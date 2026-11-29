@@ -162,7 +162,7 @@ Turn **Auto** on for conversion tables or use a pedestal's centre with an empty 
 
 ## Growing a frost habitat
 
-Bring a staff, sweet berries, a spruce sapling, a heat source and water or ice. Rabbits, foxes and goats can shelter here. Leave the core open to the sky and provide at least two patches of earth or gravel two to three blocks north, south, east or west of it. Leave a three-block-wide, four-block-high space for the crown.
+Bring a staff, sweet berries and a spruce sapling. A torch, lantern or lit campfire brings Liosha’s warmth to the soil. Water or ice supplies Vatenna’s meltwater. Rabbits, foxes and goats can shelter here. Leave the core open to the sky and provide at least two patches of earth or gravel two to three blocks north, south, east or west of it. Leave a three-block-wide, four-block-high space for the crown.
 
 | Stage | What to do | What changes |
 | --- | --- | --- |
@@ -172,6 +172,8 @@ Bring a staff, sweet berries, a spruce sapling, a heat source and water or ice. 
 | Arbera · Frostwood | Keep the grove and microclimate intact. Bring a rabbit, fox or goat within six blocks of the core | After about 15 seconds it becomes a refuge. The grove draws nearby wandering animals and restores one health point to injured visitors every five seconds |
 | Dierqin · Refuge | Keep animals, living plants and the microclimate together. Touch the core with an empty hand or a crystal to collect one | One Terroir Crystal condenses every 30 seconds, up to three. Each condensation can also seed one small bud on a nearby free or water-filled budding-amethyst face. Connect the mother rock to a vein to use that growth |
 | Andasa · Scar | Each harvest spends 28 fertility. At 20 or below the soil scars, loses its remaining crystals and sets the berry bush back to a young shoot | Rest for 90 seconds with a suitable climate to restore 48 fertility. For a snow rite, crouch-use the scar with a staff in your main hand and one snowball in your off hand to restore 68 immediately |
+
+A healthy mature refuge shelters its visiting rabbits. A fox's bite misses while both animals are within six blocks of the core. Hunting resumes if either animal leaves, the microclimate fails or the soil scars. Player attacks and other damage follow the usual rules.
 
 Conditions are sampled every five seconds. Insufficient conditions pause the current season. A loaded plot resumes where it left off. After a minute without harvest, the soil regains one fertility per five seconds of suitable climate up to 100. Surviving vegetation supports succession after repair. Losing the shrub or spruce returns the community to its earlier stage. Replant to restore it. Dismantling the core releases its ripe crystals and gravel. Crystal nourishment reaches the same area as the microclimate and seeds one face per condensation.
 

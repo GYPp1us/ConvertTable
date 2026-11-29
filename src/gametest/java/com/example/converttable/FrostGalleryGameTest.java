@@ -3,11 +3,15 @@ package com.example.converttable;
 import java.util.List;
 import java.util.Random;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.network.Filterable;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -16,6 +20,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -46,13 +51,18 @@ final class FrostGalleryGameTest {
 
     static void run(ClientGameTestContext context) {
         context.runOnClient(mc -> {
+            mc.getWindow().setWindowed(1440, 900);
+            mc.options.vignette().set(false);
+            mc.options.bobView().set(false);
+            mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
+            mc.options.guiScale().set(2);
             mc.options.renderDistance().set(5);
             mc.options.simulationDistance().set(5);
             mc.options.framerateLimit().set(30);
             mc.options.fov().set(61);
             if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle();
         });
-        try (var world = context.worldBuilder().create()) {
+        try (var world = context.worldBuilder().adjustSettings(settings -> settings.setName("冻土蕴灵 · 雪径营地")).create()) {
             var server = world.getServer();
             server.runCommand("gamemode creative @a");
             server.runCommand("weather clear");
@@ -64,16 +74,30 @@ final class FrostGalleryGameTest {
             server.runCommand("tp @a 40.45 145 45.4 facing 30.5 143.3 25.8");
             context.waitTicks(30);
             world.getConnection().waitForChunksRender();
+            if (Boolean.getBoolean("convert_table.shaderProfile")) {
+                boolean active = context.computeOnClient(mc -> {
+                    try {
+                        var api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+                        Object iris = api.getMethod("getInstance").invoke(null);
+                        return (boolean)api.getMethod("isShaderPackInUse").invoke(iris);
+                    } catch (ReflectiveOperationException exception) {
+                        throw new AssertionError("Iris shader API is unavailable", exception);
+                    }
+                });
+                if (!active) throw new AssertionError("The requested gallery shader pack is inactive");
+                ConvertTable.LOGGER.info("FROST_SHADER_PROFILE_PASS: Iris confirms an active shader pack in the rendered gallery");
+            }
             picture(context, "gallery-01-frost-cirque");
             // Set the clock shortly before sunset; low light remains on the leaves, snow, stones and tools.
             server.runCommand("time set 12110");
-            server.runCommand("tp @a 32.35 141.15 35.85 facing 32.58 141.5 32.30");
+            lookFrom(server, 27.5, 142, 36.5, 32.65, 142.10, 31.75);
             context.waitTicks(16);
             world.getConnection().waitForChunksRender();
             picture(context, "gallery-02-sanctuary-at-dusk");
-            server.runCommand("tp @a 32.35 141.15 35.85 facing 33.05 141.5 31.85");
-            context.waitTicks(8);
             captureDuskMotion(context);
+            lookFrom(server, 26.5, 141.5, 29.5, 32.65, 142.00, 31.75);
+            context.waitTicks(12);
+            picture(context, "gallery-alt-sanctuary-from-bridge");
             server.runCommand("time set 13400");
             server.runCommand("tp @a 38.20 141.20 31.45 facing 35.7 142.05 28.40");
             context.waitFor(mc -> mc.level.getBlockEntity(PEDESTAL) instanceof WorldView.Source source
@@ -82,7 +106,7 @@ final class FrostGalleryGameTest {
             world.getConnection().waitForChunksRender();
             picture(context, "gallery-03-working-crystal-vein");
             server.runCommand("time set 23200");
-            server.runCommand("tp @a 41.25 141.4 27.65 facing 38.8 141.9 23.2");
+            lookFrom(server, 42.5, 142, 31.5, 38.0, 141.85, 24.5);
             context.waitTicks(16);
             world.getConnection().waitForChunksRender();
             picture(context, "gallery-04-ritual-terrace");
@@ -93,9 +117,19 @@ final class FrostGalleryGameTest {
             context.getInput().lookAt(ORIGIN);
             context.waitTicks(10);
             picture(context, "gallery-05-observe-living-earth");
+            FrostGalleryRitePhoto.capture(context, server, BEDS.get(5));
             server.runCommand("time set 2200");
+            server.runCommand("clear @a");
+            server.runCommand("gamemode survival @a");
             server.runCommand("tp @a 40.45 145 45.4 facing 30.5 143.3 25.8");
-            server.runOnServer(game -> game.saveEverything(true, true, false));
+            server.runOnServer(game -> {
+                game.setDefaultGameType(net.minecraft.world.level.GameType.SURVIVAL);
+                game.setRespawnData(net.minecraft.world.level.storage.LevelData.RespawnData.of(
+                    game.overworld().dimension(), at(8, 5, 13), 154F, 6F));
+                game.overworld().getGameRules().set(net.minecraft.world.level.gamerules.GameRules.RESPAWN_RADIUS, 0, game);
+                checkCamp(game.overworld());
+                game.saveEverything(true, true, false);
+            });
             ConvertTable.LOGGER.info("FROST_GALLERY_SAVE {}", world.getWorldSave().getSaveDirectory().toAbsolutePath());
         }
         ConvertTable.LOGGER.info("FROST_GALLERY_PASS: six cultivated specimens and five scenic photographs");
@@ -103,6 +137,13 @@ final class FrostGalleryGameTest {
 
     private static void picture(ClientGameTestContext context, String name) {
         context.takeScreenshot(TestScreenshotOptions.of(name).withSize(1440, 900));
+    }
+
+    private static void lookFrom(TestServerContext server, double x, double y, double z,
+            double tx, double ty, double tz) {
+        double yaw = Math.toDegrees(Math.atan2(x - tx, tz - z));
+        double pitch = Math.toDegrees(Math.atan2(y + 1.62 - ty, Math.hypot(tx - x, tz - z)));
+        server.runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f %.2f %.2f", x, y, z, yaw, pitch));
     }
 
     /** Record ordinary rendered frames with their world ticks so playback keeps the actual cadence. */
@@ -156,11 +197,48 @@ final class FrostGalleryGameTest {
         lodge();
         for (int i = 0; i < BEDS.size(); i++) plantSpecimen(BEDS.get(i),i);
         machines();
+        // Real footings keep both side views available to walking visitors.
+        set(at(-5,0,4), Blocks.MOSSY_COBBLESTONE);
+        set(at(-5,1,4), Blocks.MOSSY_COBBLESTONE);
+        set(at(10,1,-1), Blocks.POLISHED_ANDESITE);
         // A low belvedere and a descending footpath put every camera on supporting blocks.
         for (int i = 0; i < 4; i++) for (int x = 7; x <= 9; x++)
             for (int y = 0; y <= 4-i; y++) set(at(x,y,13-i), (i+x)%3==0 ? Blocks.MOSSY_COBBLESTONE : Blocks.ANDESITE);
         set(at(8,4,13), Blocks.POLISHED_ANDESITE);
+        var chestPos = at(7, 4, 12);
+        level.setBlockAndUpdate(chestPos, Blocks.CHEST.defaultBlockState().setValue(
+            net.minecraft.world.level.block.ChestBlock.FACING, Direction.SOUTH));
+        var supplies = (Container) level.getBlockEntity(chestPos);
+        List<ItemStack> kit = List.of(new ItemStack(SnowEcology.STAFF), new ItemStack(ConnectionRod.ITEM),
+            new ItemStack(Items.SNOWBALL, 8), new ItemStack(Items.GRAVEL, 4), new ItemStack(Items.SNOW, 4),
+            new ItemStack(Items.SWEET_BERRIES, 4), new ItemStack(Items.SPRUCE_SAPLING, 4), new ItemStack(Items.TORCH, 4),
+            new ItemStack(Items.PACKED_ICE, 2), new ItemStack(Items.OAK_PLANKS, 16), new ItemStack(Items.GOLD_NUGGET, 8),
+            new ItemStack(Items.CHORUS_FRUIT, 4), new ItemStack(Items.SPRUCE_PLANKS), new ItemStack(Items.KELP),
+            new ItemStack(Items.BOOK), new ItemStack(Items.AMETHYST_SHARD));
+        for (int i=0; i<kit.size(); i++) supplies.setItem(i, kit.get(i));
+        var journal = new ItemStack(Items.WRITTEN_BOOK);
+        List<String> pages = List.of(
+            "雪径路书\n\n沿石阶下山。中央兽域在 32, 140, 32。准星看地力，空手或持凝晶轻采。每采一枚扣 28 地力，20 以下（含）留下伤痕。",
+            "霜土照料\n\n用杖点覆雪砂砾。露天摆火与水或冰，苏醒后给甜浆果和云杉苗，让兔、狐或山羊靠近。伤痕可休养，也可主手杖、副手雪球，潜行行祭。",
+            "营地工坊\n\n晶脉在 35, 141, 28，转换台在北面。西北投料、东北放燃料或源本、南边取出。目标实物点中心，或以杖点顶面选目标。空手点中心开工。",
+            "Field notes\n\nDescend the stone steps to the refuge at 32, 140, 32. Aim at the soil to check fertility. Each crystal harvest costs 28. A scar opens at 20 or less.",
+            "Garden care\n\nTouch snow-covered gravel with the staff. Add warmth and water or ice, then berries, a spruce sapling and a cold-country animal. Rest scarred soil or crouch-use the staff with a snowball off hand.",
+            "The workshop\n\nFind the vein at 35, 141, 28. Northwest takes material, northeast takes fuel or a sample. Collect on the south edge. Touch the centre with a product sample or use the staff on top. An empty-hand touch starts work.");
+        journal.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough("雪径路书 · Field Notes"),
+            "冻土营地", 0, pages.stream().map(page -> Filterable.<Component>passThrough(Component.literal(page))).toList(), true));
+        supplies.setItem(18, journal);
+        supplies.setChanged();
         keeper.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+    }
+
+    private static void checkCamp(ServerLevel level) {
+        var spawn = at(8, 5, 13);
+        if (!level.getRespawnData().pos().equals(spawn) || !level.getBlockState(spawn.below()).is(Blocks.POLISHED_ANDESITE)
+                || !level.isEmptyBlock(spawn) || !level.isEmptyBlock(spawn.above()))
+            throw new AssertionError("Camp spawn lacks safe footing and headroom");
+        if (!(level.getBlockEntity(at(7, 4, 12)) instanceof Container camp)
+                || !camp.getItem(0).is(SnowEcology.STAFF) || !camp.getItem(1).is(ConnectionRod.ITEM))
+            throw new AssertionError("Missing the two field tools in the trailhead chest");
     }
 
     private void landscapeColumn(int x, int z) {
@@ -250,14 +328,17 @@ final class FrostGalleryGameTest {
         if(habitat==null) throw new AssertionError("Staff did not found " + pos);
         if(desired==0) return;
         set(pos.offset(-2,0,1),Blocks.WATER);
-        set(pos.offset(-2,1,2),desired==4 ? Blocks.CAMPFIRE : Blocks.LANTERN);
+        if (desired==4) set(pos.offset(2,1,3), Blocks.CAMPFIRE);
+        else set(pos.offset(-2,1,2), Blocks.LANTERN);
         advance(habitat,1);
         if(desired>=2) { interact(pos,new ItemStack(Items.SWEET_BERRIES)); advance(habitat,2); }
         if(desired>=3) { interact(pos,new ItemStack(Items.SPRUCE_SAPLING)); advance(habitat,3); }
         if(desired<4) return;
-        var rabbit=EntityTypes.RABBIT.spawn(level,pos.south().above(),EntitySpawnReason.COMMAND);
-        if(rabbit==null) throw new AssertionError("Missing refuge visitor");
-        rabbit.setPersistenceRequired();
+        // The scar's fox and the healthy garden's rabbit inhabit different basins.
+        var visitor = desired == 4 ? EntityTypes.RABBIT.spawn(level,pos.south().above(),EntitySpawnReason.COMMAND)
+            : EntityTypes.FOX.spawn(level,pos.east().above(),EntitySpawnReason.COMMAND);
+        if(visitor==null) throw new AssertionError("Missing refuge visitor");
+        visitor.setPersistenceRequired();
         advance(habitat,4);
         while(habitat.condensates()<3) {
             for(int i=0; i<6; i++) habitat.pulse(level);
@@ -267,8 +348,8 @@ final class FrostGalleryGameTest {
             for(int i=0; i<3 && habitat.stage()==4; i++) interact(pos,ItemStack.EMPTY);
             if(habitat.stage()!=5) throw new AssertionError("Expected a scar after heavy harvest");
         } else {
-            var fox=EntityTypes.FOX.spawn(level,pos.west(3).above(),EntitySpawnReason.COMMAND);
-            if(fox!=null) fox.setPersistenceRequired();
+            var goat=EntityTypes.GOAT.spawn(level,pos.west().above(),EntitySpawnReason.COMMAND);
+            if(goat!=null) goat.setPersistenceRequired();
         }
     }
 
@@ -301,7 +382,7 @@ final class FrostGalleryGameTest {
             table.inputMode=1;
             table.setItem(0,new ItemStack(Items.OAK_PLANKS));
             if(i<2) table.setItem(1,new ItemStack(i==0 ? Items.GOLD_NUGGET : Items.CHORUS_FRUIT,64));
-            else table.deaths=4096;
+            else chargeSoulBed(station, table);
             if(i>0) table.target=BuiltInRegistries.ITEM.getKey(i==1 ? Items.BIRCH_PLANKS : Items.SPRUCE_PLANKS);
             table.setRunning(true,keeper);
         }
@@ -323,6 +404,20 @@ final class FrostGalleryGameTest {
         WorldTuning.apply(pedestal,BuiltInRegistries.ITEM.getKey(Items.SPRUCE_LOG));
         pedestal.toggleRunning(keeper);
         if(!pedestal.running()) throw new AssertionError("Gallery pedestal failed to start");
+    }
+
+    private void chargeSoulBed(BlockPos station, ConversionTableBlockEntity table) {
+        var ground = station.below().south(2);
+        for (int i = 0; i <= 2; i++) set(station.below().south(i), Blocks.SCULK);
+        level.removeBlock(ground.above(), false);
+        for (int i = 0; i < 3; i++) {
+            var mob = EntityTypes.ZOMBIE.spawn(level, ground.above(), EntitySpawnReason.COMMAND);
+            if (mob == null) throw new AssertionError("Could not spawn a visitor to the gallery soul bed");
+            mob.setBaby(false);
+            mob.snapTo(Vec3.atBottomCenterOf(ground.above()));
+            mob.hurtServer(level, level.damageSources().playerAttack(keeper), 1000);
+        }
+        if (table.deaths <= 0) throw new AssertionError("The gallery's physical soul bed failed to charge its table");
     }
 
     private void set(BlockPos pos,Block block) { set(pos,block.defaultBlockState()); }

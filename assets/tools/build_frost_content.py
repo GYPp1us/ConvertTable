@@ -17,7 +17,7 @@ RELICS = {
 STEPS = [
     ("staff", "convert_table:snow_rite_staff", "雪祀之始","First Snow Rite","以木棍、雪球与紫水晶碎片合成雪祀杖。","Craft a snow rite staff from a stick, snowball and amethyst shard."),
     ("foundation","minecraft:gravel","莫琳娜 · 砂石","Molina · Scree","雪祀杖轻触薄雪覆盖的砂砾。","Touch gravel capped with a snow layer with the staff."),
-    ("awaken","minecraft:lantern","比约妲 · 大地","Biyoda · Living Earth","让冻土见天，在三格内留下暖光与冰水，等待苏醒。","Leave open sky, a warm light and water or ice within three blocks of the soil."),
+    ("awaken","minecraft:lantern","比约妲 · 大地","Biyoda · Living Earth","让冻土见天。在三格内点亮莉欧莎的暖光，引来瓦滕娜的水或冰。","Leave open sky. Bring Liosha’s warm light and Vatenna’s water or ice within three blocks of the soil."),
     ("shrub","minecraft:sweet_berries","卢恩娜 · 灌木","Luenna · Underbrush","手持甜浆果照料苏醒的大地，给灌丛留下落脚处。","Tend the living earth with sweet berries and leave room for its bushes."),
     ("grove","minecraft:spruce_sapling","阿柏菈 · 乔木","Arbera · Frostwood","把云杉树苗交给灌丛生境，留出树冠空间。","Offer a spruce sapling to the underbrush and leave room for a canopy."),
     ("refuge","minecraft:rabbit_foot","狄尔芩 · 兽域","Dierqin · Refuge","让兔、狐或山羊在霜杉周围停留。","Shelter a rabbit, fox or goat close to the frostwood."),
@@ -62,6 +62,15 @@ def inventory(item):
     return {"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":item}]}}
 
 def main():
+    # Copy each original line directly from the word bank into the Chinese discovery journal.
+    poetry = {}
+    for row in (ROOT / "规划/雪山主题备用词库.md").read_text(encoding="utf-8").splitlines():
+        cells = [cell.strip() for cell in row.strip("|").split("|")]
+        if len(cells) == 3:
+            name, _, verse = cells
+            poetry[name] = verse
+    speakers = {"foundation":"莫琳娜", "awaken":"比约妲", "shrub":"卢恩娜", "grove":"阿柏菈",
+                "refuge":"狄尔芩", "scar":"安妲萨", "restore":"姬缇娅i"}
     recipes = {"snow_rite_staff":(["minecraft:stick","minecraft:snowball","minecraft:amethyst_shard"],"snow_rite_staff")}
     for relic, binder in RELICS.items():
         recipes["frost_" + relic] = ([PREFIX+"terroir_crystal"]*4 + ["minecraft:"+binder],relic)
@@ -88,7 +97,10 @@ def main():
         for key,pair in WORLD.items(): strings["world.convert_table."+key]=pair[col]
         for key,_,zh,en,description,english in STEPS:
             strings["advancement.convert_table.ecology."+key+".title"]=(zh,en)[col]
-            strings["advancement.convert_table.ecology."+key+".description"]=(description,english)[col]
+            text = (description,english)[col]
+            if lang == "zh_cn" and key in speakers:
+                text += "\n" + poetry[speakers[key]]
+            strings["advancement.convert_table.ecology."+key+".description"]=text
         for key in RELICS:
             line="tooltip.convert_table."+key+".use"
             strings[line]=strings[line].replace("Found by fishing","Fishing or terroir crystals").replace("钓鱼获得","垂钓或风土凝晶合成")

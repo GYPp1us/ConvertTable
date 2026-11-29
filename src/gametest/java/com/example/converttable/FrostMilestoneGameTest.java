@@ -130,6 +130,7 @@ final class FrostMilestoneGameTest {
             if (!scenario.equals("world")) return;
             var fixture = new FrostMilestoneGameTest(context, server);
             fixture.regressions();
+            StationBoundaryGameTest.run(context, server);
             fixture.viewers();
         }
         ConvertTable.LOGGER.info("FROST_MILESTONE_WORLD_PASS");
@@ -208,6 +209,13 @@ final class FrostMilestoneGameTest {
         server.runCommand("tp @a 0.5 100 4.05 180 10");
         hold(SnowEcology.STAFF, 1); top(.5, .5);
         context.waitFor(mc -> TuningOrbit.active(), 100);
+        server.runOnServer(game -> {
+            var operator = game.getPlayerList().getPlayers().getFirst();
+            var discovery = game.getAdvancements().get(ConvertTable.id("ecology/staff"));
+            check(discovery != null && operator.getAdvancements().getOrStartProgress(discovery).isDone(),
+                "Receiving the staff did not unlock the first ecological advancement");
+        });
+        ConvertTable.LOGGER.info("FROST_STAFF_ADVANCEMENT_PASS: ordinary inventory acquisition opened the journal");
         int options = context.computeOnClient(mc -> (int) TuningOrbit.nodes().stream()
             .flatMap(node -> node.targets().stream()).distinct().count());
         check(options >= 100 && context.computeOnClient(mc -> TuningOrbit.nodes().size()) <= 8,

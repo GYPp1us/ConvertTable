@@ -69,6 +69,7 @@ final class FrostEcologyGameTest {
             pulse(level, plot, 3);
             check(plot.stage() == 4 && plot.wildlife() && done(player, "refuge"), "wildlife succession");
             check(rabbit.getHealth() == rabbit.getMaxHealth(), "refuge did not heal its visitor");
+            checkFoxBite(level, player, true);
 
             var mother = PLOT.offset(-2, 0, 2);
             var sourcePos = mother.west();
@@ -101,6 +102,7 @@ final class FrostEcologyGameTest {
             int harvestBefore = player.getInventory().countItem(SnowEcology.TERROIR_CRYSTAL);
             for (int i = 0; i < 3; i++) click(level, player, PLOT, player.getMainHandItem());
             check(plot.stage() == 5 && plot.fertility() <= 20 && plot.condensates() == 0, "overharvest did not scar soil");
+            checkFoxBite(level, player, false);
             check(player.getInventory().countItem(SnowEcology.TERROIR_CRYSTAL) == harvestBefore + 3, "harvest count was not conserved");
             check(done(player, "harvest") && done(player, "scar"), "harvest/scar guidance");
             pulse(level, plot, 17);
@@ -128,6 +130,7 @@ final class FrostEcologyGameTest {
             click(level, player, PLOT, new ItemStack(Items.SWEET_BERRIES));
             pulse(level, plot, 4 + 6 + 3 + 18);
             check(plot.stage() == 4 && plot.condensates() == 3, "replacement cutting did not restore the garden");
+            FrostHarvestRecipesGameTest.run(level, player, plot);
             ConvertTable.LOGGER.info("FROST_ECOLOGY_PASS: 6 phases; physical shrub, spruce and healed rabbit; 3 crystals; growth network {} microfactors/s; rest 18 pulses; paid snow rite; saved progress; eight advancements", source.snapshot().available());
         } finally {
             player.setShiftKeyDown(false);
@@ -149,6 +152,31 @@ final class FrostEcologyGameTest {
             if (radius >= 5 && (x*z & 1) == 0) level.setBlockAndUpdate(soil.above(), Blocks.SNOW.defaultBlockState());
         }
         level.setBlockAndUpdate(PLOT.above(), Blocks.SNOW.defaultBlockState());
+    }
+
+    private static void checkFoxBite(ServerLevel level, ServerPlayer player, boolean sheltered) {
+        var rabbit = EntityTypes.RABBIT.spawn(level, PLOT.south().above(), EntitySpawnReason.COMMAND);
+        var fox = EntityTypes.FOX.spawn(level, PLOT.south(2).above(), EntitySpawnReason.COMMAND);
+        check(rabbit != null && fox != null, "failed to spawn the predator and its visitor");
+        try {
+            float baseline = rabbit.getHealth();
+            fox.setItemInHand(MAIN, ItemStack.EMPTY);
+            boolean hit = fox.doHurtTarget(level, rabbit);
+            check(hit != sheltered && (sheltered ? rabbit.getHealth() == baseline : rabbit.getHealth() < baseline),
+                "fox bite did not follow the health of the refuge");
+            if (sheltered) {
+                check(rabbit.hurtServer(level, level.damageSources().playerAttack(player), 1F)
+                    && rabbit.getHealth() < baseline, "refuge interfered with a player's attack");
+                rabbit.snapTo(Vec3.atBottomCenterOf(PLOT.east(8).above()));
+                fox.snapTo(Vec3.atBottomCenterOf(PLOT.east(7).above()));
+                check(fox.doHurtTarget(level, rabbit), "refuge protected a rabbit outside six blocks");
+            } else {
+                ConvertTable.LOGGER.info("FROST_WILDLIFE_SHELTER_PASS: actual fox bite blocked inside a mature refuge, allowed outside and on scarred soil; player damage retained");
+            }
+        } finally {
+            rabbit.discard();
+            fox.discard();
+        }
     }
 
     private static void click(ServerLevel level, ServerPlayer player, BlockPos pos, ItemStack stack) {

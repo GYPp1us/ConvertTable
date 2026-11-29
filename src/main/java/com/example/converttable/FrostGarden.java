@@ -9,8 +9,12 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BuddingAmethystBlock;
@@ -141,6 +145,32 @@ final class FrostGarden {
             }
         }
         return close;
+    }
+
+    /** Look only in loaded chunks touching the six-block shelter around the bitten rabbit. */
+    static boolean allowDamage(LivingEntity rabbit, DamageSource damage, float amount) {
+        if (rabbit.getType() != EntityTypes.RABBIT || !damage.is(DamageTypes.MOB_ATTACK)
+                || !(damage.getDirectEntity() instanceof Fox fox) || damage.getEntity() != fox
+                || !(rabbit.level() instanceof ServerLevel level)) return true;
+        var pos = rabbit.blockPosition();
+        for (int x = (pos.getX() - 6) >> 4; x <= (pos.getX() + 6) >> 4; x++) {
+            for (int z = (pos.getZ() - 6) >> 4; z <= (pos.getZ() + 6) >> 4; z++) {
+                var chunk = level.getChunkSource().getChunkNow(x, z);
+                if (chunk == null) continue;
+                for (var block : chunk.getBlockEntities().values()) {
+                    if (!(block instanceof FrostHabitatBlockEntity plot) || plot.stage() != FrostHabitatBlockEntity.REFUGE) continue;
+                    var center = Vec3.atCenterOf(plot.getBlockPos().above());
+                    if (rabbit.distanceToSqr(center) > 36 || fox.distanceToSqr(center) > 36
+                            || !bush(level, plot.bushPosition()) || !grove(level, plot.treePosition())) continue;
+                    var weather = climate(level, plot.getBlockPos());
+                    if (weather.warm() && weather.wet() && weather.sky()) {
+                        if (fox.getTarget() == rabbit) fox.setTarget(null);
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
     }
 
     /** Seed a single free, outward-facing mother-rock face. The ordinary crystal network measures it as a real bud. */

@@ -20,6 +20,15 @@ public final class ConversionTableClientGameTest implements FabricClientGameTest
         if (Boolean.getBoolean("convert_table.tooltipTest")) { ItemTooltipGameTest.runStandalone(context); return; }
         if (Boolean.getBoolean("convert_table.versionGateTest")) { VersionGateGameTest.run(context); return; }
         String scenario = System.getProperty("convert_table.milestoneTest");
+        if ("release".equals(scenario)) {
+            FrostMilestoneGameTest.run(context, "world");
+            FrostMilestoneGameTest.run(context, "legacy");
+            renderBaseline(context);
+            ItemTooltipGameTest.runStandalone(context);
+            VersionGateGameTest.run(context);
+            FrostMilestoneGameTest.run(context, "gallery");
+            return;
+        }
         if ("regression".equals(scenario)) {
             renderBaseline(context);
             ItemTooltipGameTest.runStandalone(context);

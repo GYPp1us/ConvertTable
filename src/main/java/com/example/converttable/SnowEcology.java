@@ -3,6 +3,7 @@ package com.example.converttable;
 import java.util.List;
 import java.util.Set;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -56,6 +57,7 @@ public final class SnowEcology {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> entries.accept(STAFF));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries -> entries.accept(TERROIR_CRYSTAL));
         UseBlockCallback.EVENT.register(SnowEcology::interact);
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register(FrostGarden::allowDamage);
     }
 
     public static InteractionResult interact(Player player, Level level, InteractionHand hand, BlockHitResult hit) {

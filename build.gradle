@@ -211,11 +211,26 @@ if (providers.gradleProperty('milestoneTest').isPresent()) {
     loom.runs.clientGameTest {
         vmArg '-Dconvert_table.milestoneTest=' + providers.gradleProperty('milestoneTest').get()
         vmArg '-Xmx2G'
+        vmArg '-XX:ActiveProcessorCount=4'
         if (providers.gradleProperty('legacyWorldFixture').isPresent()) {
             vmArg '-Dconvert_table.legacyWorldFixture=' + file(providers.gradleProperty('legacyWorldFixture').get()).absolutePath
         }
         if (providers.gradleProperty('witnessDir').isPresent()) {
             vmArg '-Dconvert_table.witnessDir=' + file(providers.gradleProperty('witnessDir').get()).absolutePath
+        }
+    }
+}
+if (providers.gradleProperty('testShaderPack').isPresent()) {
+    def pack = file(providers.gradleProperty('testShaderPack').get())
+    loom.runs.clientGameTest { vmArg '-Dconvert_table.shaderProfile=true' }
+    tasks.named('runClientGameTest') {
+        doFirst {
+            if (!pack.isFile() || !pack.name.endsWith('.zip')) throw new GradleException('Missing shader pack ZIP')
+            def instance = layout.buildDirectory.dir('run/clientGameTest').get().asFile
+            copy { from pack; into new File(instance, 'shaderpacks') }
+            def config = new File(instance, 'config/iris.properties')
+            config.parentFile.mkdirs()
+            config.setText("enableShaders=true\nshaderPack=${pack.name}\n", 'UTF-8')
         }
     }
 }

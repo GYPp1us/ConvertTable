@@ -132,6 +132,14 @@ final class TimedConversionGameTest {
         var actual=table.getItem(0).get(DataComponents.CONTAINER).itemCopies().toList();
         check(actual.get(3).is(Items.BIRCH_PLANKS)&&actual.get(26).getCount()==5,"Nested completion overwrote new unrelated payload");
 
+        table.matchMode=0;
+        table.filterSource=BuiltInRegistries.ITEM.getKey(Items.OAK_PLANKS);
+        contents.set(4,new ItemStack(Items.COBBLESTONE));
+        table.getItem(0).set(DataComponents.CONTAINER,ItemContainerContents.fromItems(contents));
+        var andesite=BuiltInRegistries.ITEM.getKey(Items.ANDESITE);
+        check(WorldTuning.targets(table).contains(andesite) && WorldTuning.apply(table,andesite) && table.filterSource==null,
+            "A previous shulker lock hid a legal target from another stack in the same box");
+
         // Advanced costs remain the recipe death count; ordinary's one soul is never added to it.
         table=place(level,ConversionTables.SCULK);var recipe=RecipeConfig.server().advanced().stream().filter(r->!r.catalyst().isEmpty()).findFirst().orElseThrow();
         table.target=BuiltInRegistries.ITEM.getKey(recipe.output().getItem());table.deaths=recipe.deaths()+3;

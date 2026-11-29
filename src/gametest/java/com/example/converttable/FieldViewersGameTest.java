@@ -49,10 +49,12 @@ final class FieldViewersGameTest {
                         .get().anyMatch(holder -> holder.id().identifier().equals(ConvertTable.id(craft.getKey()))),
                         "JEI missing crafting recipe " + craft.getKey());
                 }
-                check(guide.wrappedNotes(202).size() <= 13, "JEI habitat text extends below its page");
+                check(28 + 9 * guide.wrappedNotes(202).size() <= 137, "JEI habitat text extends below its page");
                 runtime.getRecipesGui().showTypes(List.of(type));
             });
             context.waitTicks(10);
+            context.runOnClient(mc -> { mc.gui.hud.getChat().clearMessages(false); mc.gui.toastManager().clear(); });
+            context.waitTicks(2);
             context.takeScreenshot(TestScreenshotOptions.of("jei-habitat-source"));
             context.runOnClient(mc -> mc.gui.screen().onClose());
             ConvertTable.LOGGER.info("FROST_JEI_GUIDE_PASS");
@@ -101,6 +103,8 @@ final class FieldViewersGameTest {
                     .setPreferredOpenedCategory(habitat.getCategoryIdentifier()).open(), "REI did not open the habitat page");
             });
             context.waitTicks(10);
+            context.runOnClient(mc -> { mc.gui.hud.getChat().clearMessages(false); mc.gui.toastManager().clear(); });
+            context.waitTicks(2);
             context.takeScreenshot(TestScreenshotOptions.of("rei-habitat-source"));
             context.runOnClient(mc -> mc.gui.screen().onClose());
             ConvertTable.LOGGER.info("FROST_REI_GUIDE_PASS: crystal and workstation queries, all growth input/output indices");

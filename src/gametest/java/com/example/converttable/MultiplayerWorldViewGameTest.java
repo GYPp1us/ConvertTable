@@ -21,6 +21,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
+import net.minecraft.server.players.NameAndId;
+import net.minecraft.server.players.UserWhiteListEntry;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -32,12 +34,15 @@ import net.minecraft.world.phys.Vec3;
 /** Two distinct Minecraft processes and accounts, connected through the ordinary loopback play protocol. */
 public final class MultiplayerWorldViewGameTest {
     private static final BlockPos STATION = new BlockPos(40, 100, 40);
+    private static final String WITNESS_NAME = "FrostWitness";
     private static final AtomicInteger PARTICLES = new AtomicInteger();
     private static final long TIMEOUT = Duration.ofMinutes(6).toNanos();
     private MultiplayerWorldViewGameTest() {}
 
     /** Called after the vanilla client actually receives and handles the station's delivery accent. */
     public static void observeParticle(ClientboundLevelParticlesPacket packet) {
+        FrostSceneWitness.observeParticle(packet);
+        FrostGalleryRitePhoto.observeParticle(packet);
         if (packet.particle().getType() == ParticleTypes.REVERSE_PORTAL && packet.count() == 3
                 && Math.abs(packet.x() - (STATION.getX() + .245)) < .001
                 && Math.abs(packet.y() - (STATION.getY() + 1.29)) < .001
@@ -79,6 +84,7 @@ public final class MultiplayerWorldViewGameTest {
         settings.setProperty("online-mode", "false");
         settings.setProperty("enforce-secure-profile", "false");
         settings.setProperty("server-ip", "127.0.0.1");
+        settings.setProperty("max-players", "2");
         settings.setProperty("view-distance", "2");
         settings.setProperty("simulation-distance", "2");
         settings.setProperty("spawn-protection", "0");
@@ -91,9 +97,21 @@ public final class MultiplayerWorldViewGameTest {
             server.runCommand("gamemode survival @a");
             server.runCommand("tp @a 40.5 100 42.9 180 18");
             server.runOnServer(game -> {
+                game.getPlayerList().getWhiteList().add(new UserWhiteListEntry(NameAndId.createOffline(WITNESS_NAME)));
+                var slots = game.getPlayerList().getMaxPlayers();
+                check(game.getLocalIp().equals("127.0.0.1") && game.getPort() > 0 && !game.usesAuthentication()
+                    && slots >= 2 && game.getPlayerList().isUsingWhitelist()
+                    && game.getPlayerList().isWhiteListed(NameAndId.createOffline(WITNESS_NAME)),
+                    "The local witness server requires two slots and its two test profiles");
+                ConvertTable.LOGGER.info("FROST_MULTIPLAYER_PREFLIGHT bind={} port={} maxPlayers={} whitelist=true offline=true",
+                    game.getLocalIp(), game.getPort(), slots);
                 var level = game.overworld();
                 level.setBlockAndUpdate(STATION, ConversionTables.END.defaultBlockState());
                 var table = (ConversionTableBlockEntity) level.getBlockEntity(STATION);
+                BlockPos endpoint = STATION.east(2);
+                level.setBlockAndUpdate(endpoint, Blocks.BARREL.defaultBlockState());
+                check(table.links.toggle(level, STATION, endpoint, Direction.WEST, true) == 1, "Could not bind fixture input");
+                level.setBlockAndUpdate(endpoint, Blocks.AIR.defaultBlockState());
                 // One incompatible output holds a completed job until the observer has seen the synchronized state.
                 table.setItem(2, new ItemStack(Items.STONE));
             });
@@ -107,6 +125,8 @@ public final class MultiplayerWorldViewGameTest {
                 "The witness did not establish a second player connection"));
             server.runCommand("tp " + visitor + " 42.45 100 42.35 135 18");
             await(context, "ready");
+            server.runOnServer(game -> FrostSceneWitness.build(game.overworld()));
+            context.waitFor(mc -> FrostSceneWitness.visible(mc.level), 600);
             hold(context, server, operator, Items.OAK_PLANKS); click(context, .235, .235);
             hold(context, server, operator, Items.CHORUS_FRUIT); click(context, .765, .235);
             hold(context, server, operator, Items.BIRCH_PLANKS); click(context, .5, .5);
@@ -153,10 +173,12 @@ public final class MultiplayerWorldViewGameTest {
 
     public static void observer(ClientGameTestContext context) {
         try {
+            context.getInput().resizeWindow(960, 540);
             int port = Integer.parseInt(await(context, "port"));
             String operator = await(context, "operator");
             context.runOnClient(mc -> {
                 check(!mc.getUser().getName().equals(operator), "Use a unique Minecraft username for the observer JVM");
+                check(mc.getUser().getName().equals(WITNESS_NAME), "Observer must use its allow-listed fixture account");
                 String address = "127.0.0.1:" + port;
                 mc.gui.setScreen(new TitleScreen());
                 ConnectScreen.startConnecting(mc.gui.screen(), mc, ServerAddress.parseString(address),
@@ -169,18 +191,20 @@ public final class MultiplayerWorldViewGameTest {
             });
             publish("joined", visitor);
             context.waitFor(mc -> mc.gui.screen() == null && mc.level.getBlockEntity(STATION) instanceof ConversionTableBlockEntity t
-                && t.getItem(2).is(Items.STONE), 1200);
+                && t.getItem(2).is(Items.STONE) && t.worldView().boundInputs() == 1 && t.worldView().inputs() == 0, 1200);
             publish("ready", visitor);
+            context.waitFor(mc -> FrostSceneWitness.visible(mc.level), 600);
+            ConvertTable.LOGGER.info("FROST_MULTIPLAYER_SCENE_PASS: remote client received black gold inputs, sculk catalyst and souls, live mother-rock supply, both pedestal models, actual awakening and its bloom packet");
             context.waitFor(mc -> mc.level.getBlockEntity(STATION) instanceof ConversionTableBlockEntity t
                 && t.worldView().processing() && t.worldView().progress() == 40 && t.worldView().status() == 6
                 && t.worldView().target().toString().equals("minecraft:birch_planks") && t.getItem(0).is(Items.OAK_PLANKS)
                 && t.getItem(1).is(Items.CHORUS_FRUIT) && t.getItem(2).is(Items.STONE), 2400);
-            context.takeScreenshot(TestScreenshotOptions.of("remote-observer-blocked").withSize(960, 540));
+            context.takeScreenshot(TestScreenshotOptions.of("remote-observer-blocked"));
             publish("blocked", "40/40 with input, fuel and blocked output");
             context.waitFor(mc -> mc.level.getBlockEntity(STATION) instanceof ConversionTableBlockEntity t
                 && !t.worldView().processing() && t.worldView().phase() == 15 && t.getItem(0).isEmpty() && t.getItem(1).isEmpty()
                 && t.getItem(2).is(Items.BIRCH_PLANKS) && PARTICLES.get() > 0, 1200);
-            context.takeScreenshot(TestScreenshotOptions.of("remote-observer-delivered").withSize(960, 540));
+            context.takeScreenshot(TestScreenshotOptions.of("remote-observer-delivered"));
             publish("delivered", "birch_planks, phase 15, particle packets " + PARTICLES.get());
             context.waitFor(mc -> mc.level.getBlockEntity(STATION) instanceof ConversionTableBlockEntity t && t.getItem(2).isEmpty(), 1200);
             context.runOnClient(mc -> check(mc.gui.screen() == null && mc.player.inventoryMenu == mc.player.containerMenu,
