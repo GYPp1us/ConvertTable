@@ -151,3 +151,14 @@ Log: latest.log
 Log: witness/observer.log
 [00:47:11] [Render thread/INFO] (convert_table) FROST_MULTIPLAYER_SCENE_PASS: black gold inputs, sculk catalyst and souls, mother-rock supply, pedestal stock, awakening and bloom packet received on the remote client
 [00:47:14] [Render thread/INFO] (convert_table) FROST_MULTIPLAYER_OBSERVER_PASS profile=FrostWitness particles=1
+
+=== network-none-a6 ===
+2026-11-30T00:51:26+08:00   pre-launch: CPU(10s) 13.8%, available RAM 15.5 GiB
+Host process ledger: 34540 exited, 30236 exited, 41792 exited
+2026-11-30T00:52:25.780838+08:00   observer pre-launch: CPU(10s) 36.2%, available RAM 13.91 GiB; PID 41420 exited 0
+Log: latest.log
+[00:53:27] [Test thread/INFO] (convert_table) FROST_MULTIPLAYER_HOST_PASS operator=Player0 observer=FrostWitness receipt=FrostWitness observed paid output, collection and 1 delivery packet(s) particles=1
+Log: witness/observer.log
+[00:52:44] [Render thread/INFO] (convert_table) FROST_RELEASE_OBSERVER_ORIGIN ordinary=true jar=convert-table-0.4.0.jar sha256=5ad962a2570f6e1113094cc53bb45c0440bf2d7bc28471389ce6b31b99090e93
+[00:53:23] [Render thread/INFO] (convert_table) FROST_MULTIPLAYER_SCENE_PASS: black gold inputs, sculk catalyst and souls, mother-rock supply, pedestal stock, awakening and bloom packet received on the remote client
+[00:53:27] [Render thread/INFO] (convert_table) FROST_MULTIPLAYER_OBSERVER_PASS profile=FrostWitness particles=1

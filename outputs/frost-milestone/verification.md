@@ -71,6 +71,8 @@
 
 观察端先读到末地台进度 40/40、投入仍在、相位为 0，输出槽被一块石头占住。操作端移走石头后，观察端读到投入清空、相位余额 15，输出槽出现一块白桦木板。两名玩家各自解码到一份交付粒子包。操作端取走木板后，观察端确认输出槽变空，两个客户端都正常退出。两张图出自观察端自己的帧缓冲。[阻塞时的实拍](evidence/remote-blocked.png) · [交付后的同机位实拍](evidence/remote-delivered.png)
 
+**普通客户端加载发行包后复测。** 另一次运行让观察端以普通 Fabric 游戏时钟和 OpenGL 渲染入服。它从 Fabric Loader 读取已加载模组的来源，确认恰好是交付包中的 JAR，并独立计算出相同的 SHA-256。五台设备、生境苏醒、堵塞、结算、收取和两个客户端的粒子断言再次通过，操作端与观察端均正常退出。早期开发启动组合曾在本机原生渲染期间退出，现有记录无法确定具体原生模块。两种最终验证路径均已保留实拍与运行记录。[正式 JAR 的堵塞画面](evidence/release-remote-blocked.png) · [正式 JAR 的出料画面](evidence/release-remote-delivered.png)
+
 专门的区块试验释放远端区块 (64, 64)，检查旧方块实体实例都已移除。重新加载后，机器仍在 40/40 刻等待出料，生境保持第一阶段的 1/3 次感应。解除阻塞后按原费用交付一次，恢复暖源后下一次生态感应进到 2/3。还从六个已保存区块读取了实际 0.3.2 世界副本，所有被检查基座的橡树树苗、橡木原木源本和已选产物准确恢复。
 
 ### 场景 D · 游戏内引导与配方
@@ -124,3 +126,5 @@ python assets/tools/validate_assets.py
 .\gradlew.bat runClientGameTest -PmilestoneTest=network -PwitnessDir=C:/Temp/frost-witness
 python assets/tools/run_frost_witness.py --directory C:/Temp/frost-witness --assets D:/Minecraft/assets
 ```
+
+复验正式 JAR 时，为该轮换一个新的共享目录，给第二条命令追加 `--driver ordinary --backend opengl --production-jar build/libs/convert-table-0.4.0.jar`。Windows 上可再加 `--native-diagnostics` 为该观察端记录原生退出信息。最后一次复核包括 59 条测试进程记录，所有测试实例和构建 JVM 均已退出。

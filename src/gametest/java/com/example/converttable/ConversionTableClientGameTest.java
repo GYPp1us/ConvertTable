@@ -36,6 +36,7 @@ public final class ConversionTableClientGameTest implements FabricClientGameTest
             return;
         }
         if ("network".equals(scenario)) { MultiplayerWorldViewGameTest.host(context); return; }
+        if ("observer".equals(scenario)) { FrostWitnessClient.runGameTest(context); return; }
         if (scenario != null || Boolean.getBoolean("convert_table.growthTest") || Boolean.getBoolean("convert_table.uiTest")) {
             FrostMilestoneGameTest.run(context, scenario == null ? "world" : scenario);
             return;

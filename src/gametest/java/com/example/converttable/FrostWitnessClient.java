@@ -3,9 +3,14 @@ package com.example.converttable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -28,13 +33,44 @@ public final class FrostWitnessClient implements ClientModInitializer {
     private long deadline;
     private long photoTick;
     private CompletableFuture<Void> image;
+    private boolean managed;
+    private Throwable failure;
+
+    /** Both drivers examine the same real remote world, take native screenshots and wait for the same acknowledgements. */
+    static void runGameTest(ClientGameTestContext context) {
+        var observer = new FrostWitnessClient();
+        observer.managed = true;
+        observer.advance(Phase.START);
+        context.getInput().resizeWindow(960, 540);
+        while (context.computeOnClient(mc -> {
+            observer.update(mc);
+            return observer.phase != Phase.FINISHED;
+        })) context.waitTicks(1);
+        if (observer.failure != null) throw new IllegalStateException("Observer's multiplayer test failed", observer.failure);
+        context.runOnClient(mc -> mc.disconnect(new TitleScreen(), false));
+    }
 
     @Override public void onInitializeClient() {
         if (!Boolean.getBoolean("convert_table.ordinaryWitness")) return;
         if (System.getProperty("fabric.client.gametest") != null)
             throw new IllegalStateException("The remote observer must run independently of the GameTest scheduler");
+        verifyProductionJar();
         advance(Phase.START);
         ClientTickEvents.END_CLIENT_TICK.register(this::update);
+    }
+
+    private static void verifyProductionJar() {
+        String required = System.getProperty("convert_table.witnessJar");
+        if (required == null) return;
+        try {
+            Path expected = Path.of(required).toRealPath();
+            var origins = FabricLoader.getInstance().getModContainer("convert_table").orElseThrow().getOrigin().getPaths();
+            if (origins.size() != 1 || !Files.isSameFile(origins.getFirst(), expected))
+                throw new IllegalStateException("Production mod loaded from " + origins + ", expected the release JAR");
+            String hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(expected)));
+            ConvertTable.LOGGER.info("FROST_RELEASE_OBSERVER_ORIGIN ordinary=true jar={} sha256={}", expected.getFileName(), hash);
+            publish("production-origin", expected.getFileName() + " sha256=" + hash);
+        } catch (IOException | NoSuchAlgorithmException e) { throw new IllegalStateException("Cannot verify the release JAR", e); }
     }
 
     private void advance(Phase next) {
@@ -52,10 +88,11 @@ public final class FrostWitnessClient implements ClientModInitializer {
                 throw new IllegalStateException("Minecraft disconnected at " + phase);
             tick(mc);
         } catch (Exception | AssertionError failure) {
+            this.failure = failure;
             ConvertTable.LOGGER.error("FROST_MULTIPLAYER_OBSERVER_FAILED at {}", phase, failure);
             if (!Files.exists(file("failed"))) publish("failed", "Observer at " + phase + ": " + failure);
             advance(Phase.FINISHED);
-            mc.stop();
+            if (!managed) mc.stop();
         }
     }
 
@@ -125,7 +162,7 @@ public final class FrostWitnessClient implements ClientModInitializer {
                 ConvertTable.LOGGER.info("FROST_MULTIPLAYER_OBSERVER_PASS profile={} particles={}", WITNESS_NAME, deliveryPackets());
                 publish("observer-passed", WITNESS_NAME);
                 advance(Phase.FINISHED);
-                mc.stop();
+                if (!managed) mc.stop();
             }
             case FINISHED -> { }
         }
