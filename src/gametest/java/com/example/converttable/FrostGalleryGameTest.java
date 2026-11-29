@@ -111,12 +111,19 @@ final class FrostGalleryGameTest {
             world.getConnection().waitForChunksRender();
             picture(context, "gallery-04-ritual-terrace");
             server.runCommand("time set 11500");
-            server.runCommand("tp @a 32.5 141.1 35.4 facing 32.5 140.5 32.5");
-            context.runOnClient(mc -> { if (mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
+            lookFrom(server, 31.5, 141, 35.5, 32.5, 140.99, 32.5);
+            context.runOnClient(mc -> {
+                if (mc.gui.hud.isHidden()) mc.gui.hud.toggle();
+                mc.gui.toastManager().clear();
+            });
             server.runCommand("item replace entity @a weapon.mainhand with convert_table:snow_rite_staff");
-            context.getInput().lookAt(ORIGIN);
-            context.waitTicks(10);
+            context.waitFor(mc -> !mc.gui.hud.isHidden() && mc.hitResult instanceof BlockHitResult hit
+                && hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK
+                && (hit.getBlockPos().equals(ORIGIN) || hit.getBlockPos().equals(ORIGIN.above())
+                    && mc.level.getBlockState(hit.getBlockPos()).is(Blocks.SNOW))
+                && mc.player.getMainHandItem().is(SnowEcology.STAFF), 120);
             picture(context, "gallery-05-observe-living-earth");
+            ConvertTable.LOGGER.info("FROST_GALLERY_OBSERVATION_PASS: visible HUD, staff in hand and real crosshair on refuge soil");
             FrostGalleryRitePhoto.capture(context, server, BEDS.get(5));
             server.runCommand("time set 2200");
             server.runCommand("clear @a");
@@ -201,6 +208,8 @@ final class FrostGalleryGameTest {
         set(at(-5,0,4), Blocks.MOSSY_COBBLESTONE);
         set(at(-5,1,4), Blocks.MOSSY_COBBLESTONE);
         set(at(10,1,-1), Blocks.POLISHED_ANDESITE);
+        set(at(-1,0,3), Blocks.GRAVEL);
+        level.removeBlock(at(-1,1,3), false);
         // A low belvedere and a descending footpath put every camera on supporting blocks.
         for (int i = 0; i < 4; i++) for (int x = 7; x <= 9; x++)
             for (int y = 0; y <= 4-i; y++) set(at(x,y,13-i), (i+x)%3==0 ? Blocks.MOSSY_COBBLESTONE : Blocks.ANDESITE);
@@ -347,8 +356,7 @@ final class FrostGalleryGameTest {
         if(desired==5) {
             for(int i=0; i<3 && habitat.stage()==4; i++) interact(pos,ItemStack.EMPTY);
             if(habitat.stage()!=5) throw new AssertionError("Expected a scar after heavy harvest");
-        } else {
-            var goat=EntityTypes.GOAT.spawn(level,pos.west().above(),EntitySpawnReason.COMMAND);
+            var goat=EntityTypes.GOAT.spawn(level,pos.south().above(),EntitySpawnReason.COMMAND);
             if(goat!=null) goat.setPersistenceRequired();
         }
     }
@@ -418,6 +426,11 @@ final class FrostGalleryGameTest {
             mob.hurtServer(level, level.damageSources().playerAttack(keeper), 1000);
         }
         if (table.deaths <= 0) throw new AssertionError("The gallery's physical soul bed failed to charge its table");
+        var surface = new net.minecraft.world.phys.AABB(ground).inflate(3);
+        level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, surface)
+            .forEach(net.minecraft.world.entity.Entity::discard);
+        level.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class, surface)
+            .forEach(net.minecraft.world.entity.Entity::discard);
     }
 
     private void set(BlockPos pos,Block block) { set(pos,block.defaultBlockState()); }

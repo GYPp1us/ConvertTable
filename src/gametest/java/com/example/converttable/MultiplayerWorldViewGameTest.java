@@ -11,12 +11,6 @@ import java.util.Properties;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
-import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
-import net.minecraft.client.gui.screens.ConnectScreen;
-import net.minecraft.client.gui.screens.DisconnectedScreen;
-import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -33,8 +27,8 @@ import net.minecraft.world.phys.Vec3;
 
 /** Two distinct Minecraft processes and accounts, connected through the ordinary loopback play protocol. */
 public final class MultiplayerWorldViewGameTest {
-    private static final BlockPos STATION = new BlockPos(40, 100, 40);
-    private static final String WITNESS_NAME = "FrostWitness";
+    static final BlockPos STATION = new BlockPos(40, 100, 40);
+    static final String WITNESS_NAME = "FrostWitness";
     private static final AtomicInteger PARTICLES = new AtomicInteger();
     private static final long TIMEOUT = Duration.ofMinutes(6).toNanos();
     private MultiplayerWorldViewGameTest() {}
@@ -53,12 +47,12 @@ public final class MultiplayerWorldViewGameTest {
     private static void check(boolean condition, String message) {
         if (!condition) throw new AssertionError(message);
     }
-    private static Path file(String name) {
+    static Path file(String name) {
         String directory = System.getProperty("convert_table.witnessDir");
         if (directory == null) throw new IllegalStateException("Set convert_table.witnessDir to this run's shared directory");
         return Path.of(directory).resolve(name);
     }
-    private static void publish(String name, String body) {
+    static void publish(String name, String body) {
         try {
             Path dest = file(name);
             Files.createDirectories(dest.getParent());
@@ -69,10 +63,12 @@ public final class MultiplayerWorldViewGameTest {
     }
     private static String await(ClientGameTestContext context, String name) {
         long start = System.nanoTime();
+        // The ordinary client has its own host CPU/RAM gate before it starts the JVM.
+        long timeout = name.equals("joined") ? Duration.ofMinutes(20).toNanos() : TIMEOUT;
         while (!Files.isRegularFile(file(name))) {
             if (Files.isRegularFile(file("failed")))
                 throw new AssertionError("Other Minecraft client reported a failed witness checkpoint");
-            check(System.nanoTime() - start < TIMEOUT, "Timed out waiting for witness checkpoint " + name);
+            check(System.nanoTime() - start < timeout, "Timed out waiting for witness checkpoint " + name);
             context.waitTicks(2);
         }
         try { return Files.readString(file(name)).strip(); }
@@ -171,51 +167,5 @@ public final class MultiplayerWorldViewGameTest {
         context.waitTicks(3);
     }
 
-    public static void observer(ClientGameTestContext context) {
-        try {
-            context.getInput().resizeWindow(960, 540);
-            int port = Integer.parseInt(await(context, "port"));
-            String operator = await(context, "operator");
-            context.runOnClient(mc -> {
-                check(!mc.getUser().getName().equals(operator), "Use a unique Minecraft username for the observer JVM");
-                check(mc.getUser().getName().equals(WITNESS_NAME), "Observer must use its allow-listed fixture account");
-                String address = "127.0.0.1:" + port;
-                mc.gui.setScreen(new TitleScreen());
-                ConnectScreen.startConnecting(mc.gui.screen(), mc, ServerAddress.parseString(address),
-                    new ServerData("Frost witness", address, ServerData.Type.OTHER), false, null);
-            });
-            context.waitFor(mc -> mc.gui.screen() instanceof DisconnectedScreen || mc.level != null && mc.player != null, 1800);
-            String visitor = context.computeOnClient(mc -> {
-                check(mc.level != null && mc.player != null, "Witness connection rejected: " + mc.gui.screen());
-                return mc.player.getGameProfile().name();
-            });
-            publish("joined", visitor);
-            context.waitFor(mc -> mc.gui.screen() == null && mc.level.getBlockEntity(STATION) instanceof ConversionTableBlockEntity t
-                && t.getItem(2).is(Items.STONE) && t.worldView().boundInputs() == 1 && t.worldView().inputs() == 0, 1200);
-            publish("ready", visitor);
-            context.waitFor(mc -> FrostSceneWitness.visible(mc.level), 600);
-            ConvertTable.LOGGER.info("FROST_MULTIPLAYER_SCENE_PASS: remote client received black gold inputs, sculk catalyst and souls, live mother-rock supply, both pedestal models, actual awakening and its bloom packet");
-            context.waitFor(mc -> mc.level.getBlockEntity(STATION) instanceof ConversionTableBlockEntity t
-                && t.worldView().processing() && t.worldView().progress() == 40 && t.worldView().status() == 6
-                && t.worldView().target().toString().equals("minecraft:birch_planks") && t.getItem(0).is(Items.OAK_PLANKS)
-                && t.getItem(1).is(Items.CHORUS_FRUIT) && t.getItem(2).is(Items.STONE), 2400);
-            context.takeScreenshot(TestScreenshotOptions.of("remote-observer-blocked"));
-            publish("blocked", "40/40 with input, fuel and blocked output");
-            context.waitFor(mc -> mc.level.getBlockEntity(STATION) instanceof ConversionTableBlockEntity t
-                && !t.worldView().processing() && t.worldView().phase() == 15 && t.getItem(0).isEmpty() && t.getItem(1).isEmpty()
-                && t.getItem(2).is(Items.BIRCH_PLANKS) && PARTICLES.get() > 0, 1200);
-            context.takeScreenshot(TestScreenshotOptions.of("remote-observer-delivered"));
-            publish("delivered", "birch_planks, phase 15, particle packets " + PARTICLES.get());
-            context.waitFor(mc -> mc.level.getBlockEntity(STATION) instanceof ConversionTableBlockEntity t && t.getItem(2).isEmpty(), 1200);
-            context.runOnClient(mc -> check(mc.gui.screen() == null && mc.player.inventoryMenu == mc.player.containerMenu,
-                "The remote observer opened a station menu"));
-            publish("received", visitor + " observed paid output, collection and " + PARTICLES.get() + " delivery packet(s)");
-            await(context, "ack");
-            ConvertTable.LOGGER.info("FROST_MULTIPLAYER_OBSERVER_PASS profile={} particles={}", visitor, PARTICLES.get());
-            context.runOnClient(mc -> mc.disconnect(new TitleScreen(), false));
-        } catch (RuntimeException | Error failure) {
-            publish("failed", "Observer: " + failure);
-            throw failure;
-        }
-    }
+    static int deliveryPackets() { return PARTICLES.get(); }
 }

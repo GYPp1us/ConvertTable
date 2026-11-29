@@ -30,6 +30,8 @@ Put `convert-table-0.4.0.jar` in `mods` with [Fabric API](https://modrinth.com/m
 
 Stand south of a station and look north. The far-left corner is northwest. The sockets stay aligned to the world even when the block faces another direction. Aim at a socket to see its purpose, the resource balance, costs or production rate at the edge of your view.
 
+The workshop runs along the north wall of the demonstration camp. Amethyst connects the crystal table and catalyst pedestal on the left. The black gold, end and sculk tables stand in that order against the wall. [See all five stations at work](assets/readme/frost-workshop.webp)
+
 | Position | Black gold | End | Sculk | Catalyst pedestal |
 | --- | --- | --- | --- | --- |
 | Northwest | Material | Material, matching sample or shulker box | Material, matching sample or shulker box | One catalyst |
@@ -161,6 +163,10 @@ There is no fixed total production-rate limit. Expand with more active budding a
 Turn **Auto** on for conversion tables or use a pedestal's centre with an empty hand to start growth. With Auto on, a table starts each eligible job automatically when its input and costs are ready, including material in linked input containers. Missing resources pause work. If output is blocked, the job still progresses to completion and waits there until delivery is possible; materials and costs are charged on delivery. Ordinary batches can shrink to fit free output space. The sculk table's side accepts catalyst materials only, so supply only what the recipe needs.
 
 ## Growing a frost habitat
+
+![A mature refuge at dusk, with aurora over the berry bush and spruce and a rabbit beside the three stored crystals](assets/readme/frost-refuge.webp)
+
+The included demonstration world, **冻土蕴灵 · 雪径营地**, opens at the trailhead **(40, 145, 45)**. Take the staff and bilingual field notes from the nearby chest and follow the steps down to **(32, 140, 32)**. Aim at the soil or its snow cover to read the stage, fertility, crystal stock and growing conditions in the upper-left corner. [See the observation HUD](assets/readme/frost-observation.webp) · [Watch three seconds in the refuge at dusk](assets/readme/frost-refuge-motion.webp)
 
 Bring a staff, sweet berries and a spruce sapling. A torch, lantern or lit campfire brings Liosha’s warmth to the soil. Water or ice supplies Vatenna’s meltwater. Rabbits, foxes and goats can shelter here. Leave the core open to the sky and provide at least two patches of earth or gravel two to three blocks north, south, east or west of it. Leave a three-block-wide, four-block-high space for the crown.
 

@@ -165,11 +165,18 @@ final class FrostEcologyGameTest {
             check(hit != sheltered && (sheltered ? rabbit.getHealth() == baseline : rabbit.getHealth() < baseline),
                 "fox bite did not follow the health of the refuge");
             if (sheltered) {
-                check(rabbit.hurtServer(level, level.damageSources().playerAttack(player), 1F)
-                    && rabbit.getHealth() < baseline, "refuge interfered with a player's attack");
                 rabbit.snapTo(Vec3.atBottomCenterOf(PLOT.east(8).above()));
                 fox.snapTo(Vec3.atBottomCenterOf(PLOT.east(7).above()));
-                check(fox.doHurtTarget(level, rabbit), "refuge protected a rabbit outside six blocks");
+                check(fox.doHurtTarget(level, rabbit) && rabbit.getHealth() < baseline,
+                    "refuge protected a rabbit outside six blocks");
+                var other = EntityTypes.RABBIT.spawn(level, PLOT.south().above(), EntitySpawnReason.COMMAND);
+                check(other != null, "could not place the visitor for the player attack");
+                try {
+                    check(other.hurtServer(level, level.damageSources().playerAttack(player), 1F)
+                        && other.getHealth() < other.getMaxHealth(), "refuge interfered with a player's attack");
+                } finally {
+                    other.discard();
+                }
             } else {
                 ConvertTable.LOGGER.info("FROST_WILDLIFE_SHELTER_PASS: actual fox bite blocked inside a mature refuge, allowed outside and on scarred soil; player damage retained");
             }

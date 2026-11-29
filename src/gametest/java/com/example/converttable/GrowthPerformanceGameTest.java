@@ -143,7 +143,7 @@ final class GrowthPerformanceGameTest {
                 body.add("invalidateAndFullRebuild", gson.toJsonTree(stats(rebuildTimings)));
                 body.addProperty("stableRebuilds", 0);
                 try {
-                    Path report = Path.of("../../reports/0.3.2/growth-performance.json").toAbsolutePath().normalize();
+                    Path report = Path.of("../../reports", VersionGate.version(), "growth-performance.json").toAbsolutePath().normalize();
                     Files.createDirectories(report.getParent()); Files.writeString(report, gson.toJson(body));
                     ConvertTable.LOGGER.info("GROWTH_PERFORMANCE_1K_RESULT: {}", gson.toJson(body).replace('\n', ' '));
                 } catch (java.io.IOException error) { throw new AssertionError("Cannot save performance report", error); }

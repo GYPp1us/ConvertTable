@@ -27,13 +27,13 @@ record CanopyAurora(Vec3 shrub, Vec3 spruce, int skyDarkness) {
                 double u = (double)section / SEGMENTS;
                 Vec3 nextLower = hem(start, end, side, u, band, time);
                 Vec3 nextUpper = crest(nextLower, u, band, time);
-                int intensity = (int)((48 + 4 * Math.clamp(skyDarkness, 0, 11))
+                int intensity = (int)((87 + 5 * Math.clamp(skyDarkness, 0, 11))
                     * Math.sin(Math.PI * u) * (.83 + .17 * Math.sin(18 * u - time * .034)));
                 int a = AuroraLines.color(green, previousAlpha), b = AuroraLines.color(green, intensity);
-                int c = AuroraLines.color(blue, 2 + intensity / 14), d = AuroraLines.color(blue, 2 + previousAlpha / 14);
+                int c = AuroraLines.color(blue, 2 + intensity / 10), d = AuroraLines.color(blue, 2 + previousAlpha / 10);
                 quad(matrix, buffer, lower, nextLower, nextUpper, upper, a, b, c, d);
                 quad(matrix, buffer, upper, nextUpper, nextLower, lower, d, c, b, a);
-                pen.edge(lower, nextLower, .009, AuroraLines.color(green, intensity + 12));
+                pen.edge(lower, nextLower, .012, AuroraLines.color(green, intensity + 16));
                 if (section % 3 == 0)
                     pen.edge(nextLower, nextLower.lerp(nextUpper, .68), .006, AuroraLines.color(blue, intensity / 2));
                 lower = nextLower;
@@ -46,13 +46,15 @@ record CanopyAurora(Vec3 shrub, Vec3 spruce, int skyDarkness) {
     private static Vec3 hem(Vec3 start, Vec3 end, Vec3 side, double u, int band, double time) {
         double arch = Math.sin(Math.PI * u);
         double bend = (.16 * Math.sin(6.4 * u + time * .018) + .15 * band) * arch;
-        Vec3 mid = new Vec3(.5, 4.5 + .21 * band, .5);
+        Vec3 towardCore = CORE.subtract(start.lerp(end, .5));
+        Vec3 outward = new Vec3(towardCore.x, 0, towardCore.z).normalize();
+        Vec3 mid = new Vec3(.5, 5.55 + .29 * band, .5).add(outward.scale(.6));
         return start.scale((1-u)*(1-u)).add(mid.scale(2*(1-u)*u)).add(end.scale(u*u))
             .add(side.scale(bend)).add(0, arch * .10 * Math.sin(9*u-time*.027), 0);
     }
 
     private static Vec3 crest(Vec3 base, double u, int band, double time) {
-        double fringe = .42 + .24 * Math.sin(14*u - .041*time + band) + .1 * Math.sin(31*u + .025*time);
+        double fringe = .64 + .29 * Math.sin(14*u - .041*time + band) + .1 * Math.sin(31*u + .025*time);
         return base.add(0, .04 + Math.sin(Math.PI*u) * fringe, 0);
     }
 

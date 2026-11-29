@@ -6,6 +6,7 @@
   "environment": "client",
   "mixins": ["convert_table_test.mixins.json"],
   "entrypoints": {
+    "client": ["com.example.converttable.FrostWitnessClient"],
     "fabric-client-gametest": ["com.example.converttable.ConversionTableClientGameTest"]
   }
 }

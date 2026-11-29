@@ -51,7 +51,7 @@ final class FrostGalleryRitePhoto {
         });
         server.runCommand("time set 12600");
         server.runCommand("gamemode survival @a");
-        server.runCommand("tp @a 44.74 141.1 44.12 facing 44.52 141.82 40.52");
+        server.runCommand("tp @a 44.74 141.1 44.12 176.5 12");
         server.runCommand("item replace entity @a weapon.mainhand with convert_table:snow_rite_staff");
         server.runCommand("item replace entity @a weapon.offhand with minecraft:snowball");
         var sneak = context.computeOnClient(mc -> mc.options.keyShift);

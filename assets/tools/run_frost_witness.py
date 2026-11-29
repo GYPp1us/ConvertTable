@@ -50,11 +50,15 @@ def main():
     launch = json.loads((root / "launch.json").read_text(encoding="utf8"))
     game = root / "observer"
     game.mkdir(exist_ok=True)
-    (game / "options.txt").write_text("renderDistance:3\nsimulationDistance:5\nmaxFps:30\nsoundCategory_master:0.0\n", encoding="utf8")
-    vm_args = [*launch["vmArgs"], "-Xmx1280m", "-XX:ActiveProcessorCount=3", "-Dconvert_table.milestoneTest=observer",
+    (game / "options.txt").write_text("renderDistance:3\nsimulationDistance:5\nmaxFps:30\nsoundCategory_master:0.0\n"
+                                      "onboardAccessibility:false\npauseOnLostFocus:false\nskipMultiplayerWarning:true\n", encoding="utf8")
+    # A normal Fabric rendering client receives the host's packets without a second GameTest thread or its Phaser.
+    ordinary_args = [arg for arg in launch["vmArgs"] if not arg.startswith("-Dfabric.client.gametest")]
+    vm_args = [*ordinary_args, "-Xmx1280m", "-XX:ActiveProcessorCount=3", "-Dconvert_table.ordinaryWitness=true",
                "-Dconvert_table.witnessDir=" + str(root), "-cp", launch["classpath"], "net.fabricmc.devlaunchinjector.Main",
                "--gameDir", str(game), "--username", "FrostWitness", "--uuid", "6e2da65f75cf4548a7eff895f27523ec",
-               "--accessToken", "0", "--assetsDir", str(args.assets.resolve()), "--assetIndex", args.asset_index]
+               "--accessToken", "0", "--assetsDir", str(args.assets.resolve()), "--assetIndex", args.asset_index,
+               "--width", "960", "--height", "540"]
     argfile = root / "observer-arguments.txt"
     command = [args.java, *vm_args]
     if os.name == "nt" and len(subprocess.list2cmdline(command)) > 32000:
@@ -82,7 +86,7 @@ def main():
                         proc.wait()
                 record(ledger, event="exit", pid=proc.pid, started=created, exited=proc.poll() is not None, exit=proc.returncode)
             print("Observer exited", proc.pid, proc.returncode, flush=True)
-            return result
+            return result or (0 if (root / "observer-passed").is_file() and not (root / "failed").exists() else 1)
     finally:
         argfile.unlink(missing_ok=True)
         (root / "launch.json").unlink(missing_ok=True)
