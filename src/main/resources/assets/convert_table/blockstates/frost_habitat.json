@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "convert_table:block/frost/moraine"
+    },
+    "stage=1": {
+      "model": "convert_table:block/frost/melt"
+    },
+    "stage=2": {
+      "model": "convert_table:block/frost/heather"
+    },
+    "stage=3": {
+      "model": "convert_table:block/frost/silverfir"
+    },
+    "stage=4": {
+      "model": "convert_table:block/frost/sanctuary"
+    },
+    "stage=5": {
+      "model": "convert_table:block/frost/scar"
+    }
+  }
+}

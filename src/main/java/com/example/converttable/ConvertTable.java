@@ -17,9 +17,11 @@ public final class ConvertTable implements ModInitializer {
         GrowthBlocks.initialize();
         GrowthNetwork.initialize();
         CraftMaterials.initialize();
+        SnowEcology.initialize();
         FishingLoot.initialize();
         VersionGate.initialize();
         ConnectionRod.initialize();
+        WorldInteraction.initialize();
         RecipeConfig.initialize();
         SculkDeathCharging.initialize();
 		LOGGER.info("ConvertTable loaded on Fabric for Minecraft 26.3");

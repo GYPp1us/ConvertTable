@@ -148,9 +148,9 @@ const craftingRows = Object.entries(crafting).map(([filename, recipe]) => {
   }
   return [nameOf(recipe.result.id), layout, ingredients.join('\n'), recipe.result.count, filename, recipe.result.id];
 });
-const crafts = setup(4, '方块合成', '在工作台按图案摆放；“·”表示空格。材料列给出每次合成的总用量。',
+const crafts = setup(4, '方块合成', '工作台可制作方块、工具与塑形材料。“·”表示空格。无序配方可以任意摆放。',
   'src/main/resources/data/convert_table/recipe/*.json');
-table(crafts, 4, ['方块', '工作台图案', '材料及总数量', '产出数量', '配方文件', '方块 ID'],
+table(crafts, 4, ['合成产物', '工作台图案', '材料及总数量', '产出数量', '配方文件', '产物 ID'],
   craftingRows, [27, 20, 59, 13, 38, 45], 118);
 crafts.getRange(`B7:B${craftingRows.length + 6}`).format.horizontalAlignment = 'center';
 crafts.getRange(`D7:D${craftingRows.length + 6}`).setNumberFormat('0');
@@ -181,7 +181,7 @@ overview.getRange('B7:B11').setNumberFormat('0');
 overview.getRange('A14:C19').values = [
   ['使用要点', '黑金', '同组随机转换；支持投入槽与连接输入容器，每批花金粒。'],
   ['使用要点', '连续', '开启后材料与费用足够时自动开始下一项；输出堵塞时会保留完成进度并等待出料，交付时才扣费。'],
-  ['使用要点', '进度', '单次操作固定用时：黑金 4 秒、末地 2 秒、幽匿 1 秒；界面显示进度动画。'],
+  ['使用要点', '进度', '台心空手启动。黑金 4 秒、末地 2 秒、幽匿 1 秒，台面光环显示进度。用目标实物点台心，或持杖点台面选目标。'],
   ['使用要点', '幽匿', `普通每批消耗 ${ordinarySculkSouls} 个可用灵魂；进阶按配方消耗可用灵魂，均不消耗相位。`],
   ['使用要点', '增殖', '触媒＋一件目标物品作源本，两者保留。晶脉没有范围、节点、母岩或总产速上限；多个增殖台共用供给。'],
   ['使用要点', '灵魂来源', '合格死亡的 1 XP = 32 灵魂；0 XP 不提供；默认无需玩家击杀；每台上限 4096。'],
@@ -237,6 +237,9 @@ for(let index=0;index<fishing.entries.length;index++) {
 }
 overview.getRange('A29').values = [['概率按原版开放水域、无海眷计算；附魔和其他模组可改变实际钓获比例。宝藏仍受开放水域条件约束。']];
 overview.getRange('A29').format.font = {name:'Arial',size:10,italic:true,color:'#667085'};
+overview.getRange('A31:C31').merge();
+overview.getRange('A31').values = [['四种塑形材料也可用风土凝晶合成，见方块合成表。成熟生境每次采收消耗 28 地力。']];
+overview.getRange('A31').format.font = {name:'Arial',size:11,color:colors[0]};
 
 workbook.recalculate();
 const summary = await workbook.inspect({ kind: 'table', range: '配方总览!A6:C11', include: 'values,formulas', tableMaxRows: 6, tableMaxCols: 3, maxChars: 2500 });

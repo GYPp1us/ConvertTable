@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:snowball",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "convert_table:snow_rite_staff",
+    "count": 1
+  }
+}

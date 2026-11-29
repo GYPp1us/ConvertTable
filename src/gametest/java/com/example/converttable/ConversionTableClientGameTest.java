@@ -19,8 +19,24 @@ public final class ConversionTableClientGameTest implements FabricClientGameTest
         if (Boolean.getBoolean("convert_table.performanceTest")) { GrowthPerformanceGameTest.run(context); return; }
         if (Boolean.getBoolean("convert_table.tooltipTest")) { ItemTooltipGameTest.runStandalone(context); return; }
         if (Boolean.getBoolean("convert_table.versionGateTest")) { VersionGateGameTest.run(context); return; }
-        if (Boolean.getBoolean("convert_table.growthTest")) { GrowthClientGameTest.run(context); return; }
-        if (Boolean.getBoolean("convert_table.uiTest")) { ConversionTableUiGameTest.run(context); return; }
+        String scenario = System.getProperty("convert_table.milestoneTest");
+        if ("regression".equals(scenario)) {
+            renderBaseline(context);
+            ItemTooltipGameTest.runStandalone(context);
+            VersionGateGameTest.run(context);
+            return;
+        }
+        if ("network".equals(scenario)) { MultiplayerWorldViewGameTest.host(context); return; }
+        if ("observer".equals(scenario)) { MultiplayerWorldViewGameTest.observer(context); return; }
+        if (scenario != null || Boolean.getBoolean("convert_table.growthTest") || Boolean.getBoolean("convert_table.uiTest")) {
+            FrostMilestoneGameTest.run(context, scenario == null ? "world" : scenario);
+            return;
+        }
+        renderBaseline(context);
+        FrostMilestoneGameTest.run(context, "world");
+    }
+
+    private static void renderBaseline(ClientGameTestContext context) {
         context.runOnClient(mc -> {
             String requested = System.getProperty("convert_table.testBackend", "");
             String active = com.mojang.blaze3d.systems.RenderSystem.getDevice().getDeviceInfo().backendName();

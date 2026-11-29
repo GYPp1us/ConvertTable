@@ -191,12 +191,31 @@ dependencies {
         gametestCompileOnly fileTree(dir: providers.gradleProperty('viewerDeps').get(), include: '*.jar')
     } else {
         clientCompileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
-        clientCompileOnly('maven.modrinth:architectury-api:1yQC4VvP') { transitive = false }
-        clientCompileOnly('maven.modrinth:jei:GSZT3dIm') { transitive = false }
-        clientCompileOnly('maven.modrinth:rei:4o0NSIMj') { transitive = false }
+        clientCompileOnly('maven.modrinth:architectury-api:BqvOgTp1') { transitive = false }
+        clientCompileOnly('maven.modrinth:jei:KW74xpQp') { transitive = false }
+        clientCompileOnly('maven.modrinth:rei:rKsAE6bX') { transitive = false }
     }
 }
 
 repositories { maven { url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } } }
 
 configurations.gametestCompileOnly.extendsFrom(configurations.clientCompileOnly)
+
+// The two optional viewers must run independently. Never place the player's mods in the test world.
+if (providers.gradleProperty('milestoneViewerMods').isPresent()) {
+    dependencies {
+        gametestRuntimeOnly fileTree(dir: providers.gradleProperty('milestoneViewerMods').get(), include: '*.jar')
+    }
+}
+if (providers.gradleProperty('milestoneTest').isPresent()) {
+    loom.runs.clientGameTest {
+        vmArg '-Dconvert_table.milestoneTest=' + providers.gradleProperty('milestoneTest').get()
+        vmArg '-Xmx2G'
+        if (providers.gradleProperty('legacyWorldFixture').isPresent()) {
+            vmArg '-Dconvert_table.legacyWorldFixture=' + file(providers.gradleProperty('legacyWorldFixture').get()).absolutePath
+        }
+        if (providers.gradleProperty('witnessDir').isPresent()) {
+            vmArg '-Dconvert_table.witnessDir=' + file(providers.gradleProperty('witnessDir').get()).absolutePath
+        }
+    }
+}

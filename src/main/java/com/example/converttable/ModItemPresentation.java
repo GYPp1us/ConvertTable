@@ -32,7 +32,9 @@ final class ModItemPresentation {
         if (path.endsWith("_conversion_table") || path.equals("crystal_table") || path.equals("catalyst_pedestal"))
             properties.component(DataComponents.LORE, new ItemLore(List.of(
                 Component.translatable("tooltip.convert_table." + path)
-                    .withStyle(Style.EMPTY.withColor(0xB9BAC8).withItalic(false)))));
+                    .withStyle(Style.EMPTY.withColor(0xB9BAC8).withItalic(false)),
+                Component.translatable("world.convert_table.guide." + path)
+                    .withStyle(Style.EMPTY.withColor(0x9ACCC0).withItalic(false)))));
         return properties;
     }
 }

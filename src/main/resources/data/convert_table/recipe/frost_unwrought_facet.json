@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "convert_table:terroir_crystal",
+    "convert_table:terroir_crystal",
+    "convert_table:terroir_crystal",
+    "convert_table:terroir_crystal",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "convert_table:unwrought_facet",
+    "count": 1
+  }
+}

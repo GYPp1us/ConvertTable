@@ -1,0 +1,23 @@
+{
+  "parent": "convert_table:ecology/scar",
+  "display": {
+    "icon": {
+      "id": "minecraft:snowball"
+    },
+    "title": {
+      "translate": "advancement.convert_table.ecology.restore.title"
+    },
+    "description": {
+      "translate": "advancement.convert_table.ecology.restore.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "observed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

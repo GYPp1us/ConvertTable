@@ -24,6 +24,8 @@ public final class ConversionJeiPlugin implements IModPlugin {
         .mapToObj(i->IRecipeType.create(ConvertTable.MOD_ID,ViewerRecipe.NAMES[i],ViewerRecipe.class)).toList();
     public static final IRecipeType<GrowthViewerRecipe> GROWTH_TYPE=
         IRecipeType.create(ConvertTable.MOD_ID,"growth",GrowthViewerRecipe.class);
+    public static final IRecipeType<FieldRecipe> HABITAT_TYPE=
+        IRecipeType.create(ConvertTable.MOD_ID,"frost_habitat",FieldRecipe.class);
     private static IJeiRuntime runtime;
     public static IJeiRuntime activeRuntime() {return runtime;}
     private List<ViewerRecipe> registered=List.of();
@@ -36,6 +38,8 @@ public final class ConversionJeiPlugin implements IModPlugin {
             registration.getJeiHelpers().getGuiHelper().createDrawableItemLike(ViewerRecipe.station(i))));
         registration.addRecipeCategories(new GrowthJeiCategory(
             registration.getJeiHelpers().getGuiHelper().createDrawableItemLike(GrowthBlocks.CATALYST)));
+        registration.addRecipeCategories(new HabitatJeiCategory(
+            registration.getJeiHelpers().getGuiHelper().createDrawableItemLike(SnowEcology.TERROIR_CRYSTAL)));
     }
     @Override public void registerRecipes(IRecipeRegistration registration) {
         registered=ViewerRecipe.all();
@@ -43,12 +47,14 @@ public final class ConversionJeiPlugin implements IModPlugin {
         var growth=registeredGrowth=GrowthViewerRecipe.all();
         growthRevision=GrowthRecipes.displayRevision();
         registration.addRecipes(GROWTH_TYPE,growth);
+        registration.addRecipes(HABITAT_TYPE,List.of(FieldRecipe.habitat()));
         ConvertTable.LOGGER.info("JEI growth recipes registered: {}",growth.size());
         ConvertTable.LOGGER.info("JEI conversion recipes registered: {}",registered.size());
     }
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         for(int i=0;i<4;i++)registration.addCraftingStation(TYPES.get(i),ViewerRecipe.station(i));
         registration.addCraftingStation(GROWTH_TYPE,GrowthBlocks.CATALYST,GrowthBlocks.CRYSTAL);
+        registration.addCraftingStation(HABITAT_TYPE,SnowEcology.STAFF);
     }
     @Override public void onRuntimeAvailable(IJeiRuntime value) {runtime=value;refresh();}
     @Override public void onRuntimeUnavailable() {runtime=null;registered=List.of();registeredGrowth=List.of();growthRevision=Long.MIN_VALUE;}

@@ -90,12 +90,22 @@ final class TimedConversionGameTest {
         check(table.processing()&&table.progressTicks()==80&&table.status==6&&table.pendingOutput.equals(chosen)
             &&table.getItem(0).getCount()==4&&table.getItem(1).getCount()==64,"Blocked output rerolled or spent resources");
         var restored=(ConversionTableBlockEntity)BlockEntity.loadStatic(ORIGIN,table.getBlockState(),table.saveWithFullMetadata(server.registryAccess()),server.registryAccess());
-        restored.setLevel(level);check(restored.progressTicks()==0&&chosen.equals(restored.pendingOutput),"Reload did not restart elapsed work/retain random output");
-        restored.setItem(2,ItemStack.EMPTY);ticks(restored,79);
-        check(restored.getItem(0).getCount()==4&&restored.getItem(1).getCount()==64,"Reloaded manual work consumed early");ticks(restored,1);
+        restored.setLevel(level);check(restored.progressTicks()==80&&chosen.equals(restored.pendingOutput),"Reload lost completed work or random output");
+        ticks(restored,5);
+        check(restored.getItem(0).getCount()==4&&restored.getItem(1).getCount()==64,"Reloaded blocked work consumed early");
+        restored.setItem(2,ItemStack.EMPTY);ticks(restored,1);
         check(BuiltInRegistries.ITEM.getKey(restored.getItem(2).getItem()).equals(chosen)&&restored.getItem(1).getCount()==64-RecipeConfig.setting("piglin","cost_n"),"Reload rerolled/charged incorrectly");
         table.setItem(2,ItemStack.EMPTY);ticks(table,1);
         check(!table.processing()&&BuiltInRegistries.ITEM.getKey(table.getItem(2).getItem()).equals(chosen),"Completed waiting job could not export when space opened");
+
+        table=place(level,ConversionTables.END);ordinary(table,4);
+        check(table.convert(false),"Partial saved job did not start");ticks(table,13);
+        var partial=(ConversionTableBlockEntity)BlockEntity.loadStatic(ORIGIN,table.getBlockState(),
+            table.saveWithFullMetadata(server.registryAccess()),server.registryAccess());
+        partial.setLevel(level);check(partial.progressTicks()==13,"Chunk save lost partial timer");
+        ticks(partial,26);check(partial.getItem(2).isEmpty()&&partial.progressTicks()==39,"Partial job spent early");
+        ticks(partial,1);check(partial.getItem(2).getCount()==4&&partial.getItem(1).getCount()==63,
+            "Resumed job failed to deliver once at exact deadline");
 
         // Linked inputs run solely from the server ticker; added stock cannot reset or enlarge a cycle.
         table=place(level,ConversionTables.END);ordinary(table,1);table.inputMode=1;table.matchMode=0;

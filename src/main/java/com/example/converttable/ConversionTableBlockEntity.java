@@ -15,7 +15,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-public final class ConversionTableBlockEntity extends BaseContainerBlockEntity implements net.minecraft.world.WorldlyContainer {
+public final class ConversionTableBlockEntity extends BaseContainerBlockEntity implements net.minecraft.world.WorldlyContainer, WorldView.Source {
+    private final WorldView.Tracker display = new WorldView.Tracker(this);
+    @Override public WorldView worldView() { return display.current(); }
+
     public final ContainerLinks links = new ContainerLinks();
     public java.util.List<ContainerLinks.Entry> inputLinks() { return links.resolve(level, worldPosition, true); }
     public java.util.List<ContainerLinks.Entry> outputLinks() { return links.resolve(level, worldPosition, false); }
@@ -97,6 +100,8 @@ public final class ConversionTableBlockEntity extends BaseContainerBlockEntity i
             status=completed.status();soulCost=completed.soulCost();
             if(status==1) {
                 job=null;manualRequested=false;progressTicks=0;
+                if (level instanceof net.minecraft.server.level.ServerLevel server)
+                    StationFlourish.delivery(server, worldPosition, variantIndex());
             }
             else if(completed.invalidated()) {cancelProcessing();status=completed.status();}
         }
@@ -113,6 +118,7 @@ public final class ConversionTableBlockEntity extends BaseContainerBlockEntity i
             table.phase = 0; table.setChanged();
         }
         table.advance();
+        table.display.tick(5);
     }
     Identifier target = BuiltInRegistries.ITEM.getKey(Items.AIR);
     private long lastScan = Long.MIN_VALUE;
@@ -160,8 +166,12 @@ public final class ConversionTableBlockEntity extends BaseContainerBlockEntity i
         links.save(output);
         advancementCredit.save(output);
         output.putInt("Phase",phase);output.putInt("Deaths",deaths);output.putBoolean("Running",running);
-        // Incomplete manual work restarts safely after load; its ingredients were never reserved/spent.
         output.putBoolean("ManualRequested",manualRequested);
+        if (job != null) {
+            job.save(output.child("WorldCycle"));
+            output.putInt("WorldElapsed", progressTicks);
+            output.putBoolean("WorldCredited", advancementCompleted);
+        }
         if(filterSource!=null)output.putString("FilterSource",filterSource.toString());
         if(pendingInput!=null)output.putString("PendingInput",pendingInput.toString());
         if(pendingOutput!=null)output.putString("PendingOutput",pendingOutput.toString());
@@ -169,6 +179,7 @@ public final class ConversionTableBlockEntity extends BaseContainerBlockEntity i
         output.putString("PreviewTarget", target.toString());
     }
     @Override protected void loadAdditional(ValueInput input) {
+        if (display.read(input, items)) return;
         super.loadAdditional(input);
         items = NonNullList.withSize(5, ItemStack.EMPTY); ContainerHelper.loadAllItems(input, items);
         links.load(input);
@@ -176,13 +187,26 @@ public final class ConversionTableBlockEntity extends BaseContainerBlockEntity i
         phase=Math.clamp(input.getIntOr("Phase",0),0,8192);deaths=Math.clamp(input.getIntOr("Deaths",0),0,4096);
         running=input.getBooleanOr("Running",false);
         manualRequested=input.getBooleanOr("ManualRequested",false);job=null;progressTicks=0;soulCost=0;status=0;advancementCompleted=false;
-        filterSource=Identifier.tryParse(input.getStringOr("FilterSource",""));
-        pendingInput=Identifier.tryParse(input.getStringOr("PendingInput",""));
-        pendingOutput=Identifier.tryParse(input.getStringOr("PendingOutput",""));
+        filterSource=input.getString("FilterSource").map(Identifier::tryParse).orElse(null);
+        pendingInput=input.getString("PendingInput").map(Identifier::tryParse).orElse(null);
+        pendingOutput=input.getString("PendingOutput").map(Identifier::tryParse).orElse(null);
         inputMode = Math.clamp(input.getIntOr("InputMode", 0), 0, 2);
         matchMode = Math.clamp(input.getIntOr("MatchMode", 0), 0, 1);
         Identifier value = Identifier.tryParse(input.getStringOr("PreviewTarget", "minecraft:air"));
         target = value != null && BuiltInRegistries.ITEM.containsKey(value) ? value : BuiltInRegistries.ITEM.getKey(Items.AIR);
+        job = input.child("WorldCycle").map(ConversionEngine.Job::restore).orElse(null);
+        if (job != null && job.controlsMatch(this) && (!job.automatic || running)) {
+            progressTicks = Math.clamp(input.getIntOr("WorldElapsed", 0), 0, totalTicks());
+            soulCost = job.soulCost;
+            advancementCompleted = progressTicks == totalTicks() && input.getBooleanOr("WorldCredited", false);
+            status = progressTicks == totalTicks() ? 6 : 12;
+        } else job = null;
         lastScan = Long.MIN_VALUE;
+    }
+    @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+    @Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider provider) {
+        return display.tag(provider);
     }
 }

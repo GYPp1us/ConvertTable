@@ -17,7 +17,10 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /** Owns a physical crystal array and distributes its export budget once per second. */
-public final class CrystalTableBlockEntity extends BlockEntity implements MenuProvider {
+public final class CrystalTableBlockEntity extends BlockEntity implements MenuProvider, WorldView.Source {
+    private final WorldView.Tracker display = new WorldView.Tracker(this);
+    @Override public WorldView worldView() { return display.current(); }
+
     private long lastSpent;
     private long cycleStart = Long.MIN_VALUE;
     private BlockPos nextPedestal;
@@ -27,7 +30,10 @@ public final class CrystalTableBlockEntity extends BlockEntity implements MenuPr
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, CrystalTableBlockEntity table) {
-        if (!level.isClientSide() && level.getGameTime() % 20 == 0) table.produce();
+        if (!level.isClientSide()) {
+            if (level.getGameTime() % 20 == 0) table.produce();
+            table.display.tick(10);
+        }
     }
 
     public GrowthNetwork.Snapshot snapshot() {
@@ -116,6 +122,7 @@ public final class CrystalTableBlockEntity extends BlockEntity implements MenuPr
     }
 
     @Override protected void loadAdditional(ValueInput input) {
+        if (display.read(input, null)) return;
         super.loadAdditional(input);
         long next = input.getLongOr("NextPedestal", Long.MIN_VALUE);
         nextPedestal = next == Long.MIN_VALUE ? null : BlockPos.of(next);
@@ -127,5 +134,11 @@ public final class CrystalTableBlockEntity extends BlockEntity implements MenuPr
 
     @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         return new CrystalTableMenu(id, inventory, this);
+    }
+    @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+    @Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider provider) {
+        return display.tag(provider);
     }
 }

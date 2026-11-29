@@ -68,7 +68,34 @@ public final class AssetModelCheck {
 				}
 			}
 		}
-		System.out.println("Validated " + checked + " models using the Minecraft 26.3 parser.");
+        Path assets = Path.of("src/main/resources/assets/convert_table");
+        var stages = JsonParser.parseString(Files.readString(assets.resolve("blockstates/frost_habitat.json")))
+                .getAsJsonObject().getAsJsonObject("variants");
+        for (int i = 0; i < 6; i++) {
+            String id = stages.getAsJsonObject("stage=" + i).get("model").getAsString();
+            checked += checkInheritedModel(assets, id);
+        }
+        for (String item : new String[]{"snow_rite_staff", "terroir_crystal"}) {
+            String id = JsonParser.parseString(Files.readString(assets.resolve("items/" + item + ".json")))
+                    .getAsJsonObject().getAsJsonObject("model").get("model").getAsString();
+            checked += checkInheritedModel(assets, id);
+        }
+		try (var paths = Files.walk(assets.resolve("models"))) {
+			for (Path path : paths.filter(file -> file.toString().endsWith(".json")).sorted().toList()) {
+				String source = Files.readString(path);
+				var json = JsonParser.parseString(source).getAsJsonObject();
+				try (var reader = new StringReader(source)) {
+					CuboidModel.fromStream(reader);
+				}
+				if (json.has("parent")) checkAsset(assets.resolve("models"), json.get("parent").getAsString(), ".json");
+				if (json.has("textures")) for (var texture : json.getAsJsonObject("textures").entrySet())
+					if (texture.getValue().isJsonPrimitive()) checkAsset(assets.resolve("textures"), texture.getValue().getAsString(), ".png");
+			}
+		}
+		try (var paths = Files.walk(assets.resolve("models"))) {
+			System.out.println("Parsed " + paths.filter(file -> file.toString().endsWith(".json")).count()
+				+ " models; resolved local parents/textures and cross-checked " + checked + " original station geometries.");
+		}
 		var rotation = new AnimationTrack(true, 12, new float[][]{{0, 0}, {12, 360}});
 		if (rotation.sample(3) != 90 || rotation.sample(12) != 0 || rotation.sample(120003) != 90)
 			throw new AssertionError("Rotation wrap or long-running precision");
@@ -80,5 +107,23 @@ public final class AssetModelCheck {
 		if (bob.sample(1) != -.5F || bob.sample(2) != -1 || bob.sample(4) != 0)
 			throw new AssertionError("Crystal bob endpoints");
 		System.out.println("Validated UV orientation and animation bounds/wrapping.");
+	}
+
+    private static int checkInheritedModel(Path assets, String id) throws Exception {
+        Path path = assets.resolve("models/" + id.split(":", 2)[1] + ".json");
+        String model = Files.readString(path);
+        CuboidModel.fromStream(new StringReader(model));
+        for (var texture : JsonParser.parseString(model).getAsJsonObject().getAsJsonObject("textures").entrySet()) {
+            String name = texture.getValue().getAsString();
+            Path sprite = assets.resolve("textures/" + name.split(":", 2)[1] + ".png");
+            var raster = javax.imageio.ImageIO.read(sprite.toFile());
+            if (raster == null || raster.getWidth() != raster.getHeight()) throw new AssertionError(sprite);
+        }
+        System.out.println("Parsed Minecraft model and resolved textures: " + id);
+        return 1;
+    }
+	private static void checkAsset(Path root, String resource, String extension) {
+		if (resource.startsWith("convert_table:") && !Files.isRegularFile(root.resolve(resource.substring("convert_table:".length()) + extension)))
+			throw new AssertionError("Missing packaged " + resource + extension);
 	}
 }

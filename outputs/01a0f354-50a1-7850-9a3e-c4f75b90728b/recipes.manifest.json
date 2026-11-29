@@ -1,11 +1,11 @@
 {
-  "version": "0.3.2",
+  "version": "0.4.0",
   "counts": {
     "groups": 107,
     "advanced": 118,
     "growth": 105,
     "catalysts": 19,
-    "crafting": 6
+    "crafting": 11
   },
   "sources": {
     "规划/conversion_tables_26.3_v1.4.toml": "83433ae66f8cc677d15f53bb97a1ea664994b8d1bedef526e84ff1bf0c1aaa9f",
@@ -13,17 +13,22 @@
     "config/convert_table/recipes.json": "de11abe23a4047989b62701bb250f4f0914cbcebaee967ccde4c42306882c596",
     "src/main/resources/data/convert_table/growth_recipes.json": "356fc84d966c9a11ad91bc8f52cc9e487c7b7abf75f64793cf60c5f2786ec094",
     "src/main/resources/data/convert_table/fishing_materials.json": "7ad5c3dde4aa5c2681befd4b2711e9190577334cd00a554d93c2ba0452b05c21",
-    "assets/tools/recipe_item_names.json": "2a685134f065efd9b52946e7d6451ddafb3c2a6995a056dd6772372e39e80d52",
-    "gradle.properties": "e750b79a0bbbb5ebe26161c6db76df050c254d6a360e904068509bec623d8922",
+    "assets/tools/recipe_item_names.json": "e70a7dfbbc9860ec199925da5b9e13b4f2b05d0817f8103c146067df0061337d",
+    "gradle.properties": "f0bcf820d2cc97785b5ef81cb625bf77634c6d59909c018ef822b13bded50d0e",
     "assets/tools/sync_recipes.py": "fc48b5148e02bdc548e11c07c9d6f85b273ef206f7379605d45b1c32c816eb67",
     "assets/tools/export_recipe_config.py": "6bf34f3a7cd7c6314531fc1edbe3ed990e1f32b22fdb992026e17fa220cdb597",
-    "assets/tools/build_recipe_workbook.mjs": "e46def096668ea4363e64eb49b02a66dbf4ddbff5bcccf9d219c65ddedbbf7f3",
+    "assets/tools/build_recipe_workbook.mjs": "d5ef5e1b991018d1e1b32dead542adb2e46a7851ab9a32a0794615ba849ad6f2",
     "src/main/resources/data/convert_table/recipe/black_gold_conversion_table.json": "16febebf6b7be28c2ad666bdbd2fa04b9a5abca27464e4e71a4d083aed2af18f",
     "src/main/resources/data/convert_table/recipe/catalyst_pedestal.json": "56b2b9872c7b963d60d98c80daefad37d4e03d82cdb34d78cae0fbd0079f7867",
     "src/main/resources/data/convert_table/recipe/connection_rod.json": "825134ccad725cb3cb0ce6f15b33509f591af79125f590f458de3a9e7abde4d5",
     "src/main/resources/data/convert_table/recipe/crystal_table.json": "62b4f9be4b56d803bd491c745dc5fdcfe544177d379cf833e1bb1003d8dbe6f5",
     "src/main/resources/data/convert_table/recipe/end_conversion_table.json": "cd333847fb7015b786fd37cbd25d2c6cdec74833fc3cf3455607fff3e40821a0",
-    "src/main/resources/data/convert_table/recipe/sculk_conversion_table.json": "a1cc3757c62d0f4084655bb8fef2d538387fc99eca820d3d59184fa162c97bd7"
+    "src/main/resources/data/convert_table/recipe/frost_boughbound_reverie.json": "2269221739559b61cbed9b929c4f484a23f451c328f97c6cb69c4fa9e1bff79f",
+    "src/main/resources/data/convert_table/recipe/frost_stillwater_palimpsest.json": "23a9b7f28832becb437e23b4da06affcc30ac74a817822a52b5d289fc76ab132",
+    "src/main/resources/data/convert_table/recipe/frost_unbroken_cognizance.json": "13f3242acc5f45a0b3824bd4ba8b2687481f9ecfe51a2bfee673613904ecd403",
+    "src/main/resources/data/convert_table/recipe/frost_unwrought_facet.json": "55e7f06628f483674b2a23788bd9a63d12aa796df5542d9e5c6c279950298f56",
+    "src/main/resources/data/convert_table/recipe/sculk_conversion_table.json": "a1cc3757c62d0f4084655bb8fef2d538387fc99eca820d3d59184fa162c97bd7",
+    "src/main/resources/data/convert_table/recipe/snow_rite_staff.json": "657bcc76744b97cf3031af4f17b6d22d0a1adbfc29108ef2fb0744d66e5b764a"
   },
-  "workbook_sha256": "4acc954a80c5ee617f45b6b7c2baba15b179c6b18c1308483481720073a08b3c"
+  "workbook_sha256": "6d44c517e0d60b114f9c5c589a67308f6f8d119da99c95d4c16abc59f30c7ec5"
 }

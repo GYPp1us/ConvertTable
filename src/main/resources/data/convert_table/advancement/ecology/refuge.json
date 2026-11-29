@@ -1,0 +1,23 @@
+{
+  "parent": "convert_table:ecology/grove",
+  "display": {
+    "icon": {
+      "id": "minecraft:rabbit_foot"
+    },
+    "title": {
+      "translate": "advancement.convert_table.ecology.refuge.title"
+    },
+    "description": {
+      "translate": "advancement.convert_table.ecology.refuge.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "observed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

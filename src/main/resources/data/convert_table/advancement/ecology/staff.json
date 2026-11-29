@@ -1,0 +1,30 @@
+{
+  "parent": "convert_table:root",
+  "display": {
+    "icon": {
+      "id": "convert_table:snow_rite_staff"
+    },
+    "title": {
+      "translate": "advancement.convert_table.ecology.staff.title"
+    },
+    "description": {
+      "translate": "advancement.convert_table.ecology.staff.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "observed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "convert_table:snow_rite_staff"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -21,7 +21,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Blocks;
 
-/** Exhaustive default-input coverage through menu selection and production block-entity tickers. */
+/** Exhaustive default-input coverage through world calibration and production block-entity tickers. */
 final class RecipeCoverageGameTest {
     private static final BlockPos ORIGIN = new BlockPos(24, 120, 24);
     private final List<String> failures = new ArrayList<>();
@@ -62,10 +62,9 @@ final class RecipeCoverageGameTest {
     }
 
     private static void select(ConversionTableBlockEntity table, ServerPlayer player, Item target) {
-        var menu = new ConversionTableMenu(90, player.getInventory(), table);
-        check(menu.clickMenuButton(player, 1000 + BuiltInRegistries.ITEM.getId(target)),
-            "menu rejected target " + itemId(target) + " status=" + table.status);
-        check(table.target.equals(BuiltInRegistries.ITEM.getKey(target)), "menu did not install target");
+        check(WorldTuning.apply(table, BuiltInRegistries.ITEM.getKey(target)),
+            "World calibration rejected " + itemId(target) + " status=" + table.status);
+        check(table.target.equals(BuiltInRegistries.ITEM.getKey(target)), "World calibration did not install target");
     }
 
     private static void finish(ConversionTableBlockEntity table, boolean automatic, int cost) {
@@ -163,7 +162,12 @@ final class RecipeCoverageGameTest {
                 box.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(contents));
                 table.setItem(0, box);
             }
-            select(table, player, target);
+            if (mode != 0 && !recipe.auto()) {
+                // A previously calibrated manual recipe can remain selected after changing input mode.
+                table.target = BuiltInRegistries.ITEM.getKey(target);
+            } else {
+                select(table, player, target);
+            }
             if (!recipe.auto() && (mode != 0 || automatic)) {
                 if (automatic) { table.setRunning(true); ticks(table, table.totalTicks()); }
                 else { check(!table.convert(false), "manual-only recipe started in container mode"); ticks(table, table.totalTicks()); }
@@ -230,10 +234,10 @@ final class RecipeCoverageGameTest {
                     var network = source.snapshot();
                     check(network.usable() && network.available() == 1 && pedestal.crystal() == source,
                         "test network invalid available=" + network.available() + " flags=" + network.flags());
-                    var menu = new CatalystPedestalMenu(91, player.getInventory(), pedestal);
-                    check(menu.clickMenuButton(player, 1000 + pedestal.recipes().indexOf(recipe)), "growth menu rejected target status=" + pedestal.status());
-                    check(pedestal.selectedRecipe() == recipe && menu.selectedRecipe() == recipe, "growth menu selected wrong recipe");
-                    check(menu.clickMenuButton(player, 0) && pedestal.running(), "growth menu did not start");
+                    check(WorldTuning.apply(pedestal, BuiltInRegistries.ITEM.getKey(recipe.output())), "growth calibration rejected target status=" + pedestal.status());
+                    check(pedestal.selectedRecipe() == recipe, "growth selected wrong recipe");
+                    pedestal.toggleRunning(player);
+                    check(pedestal.running(), "growth did not start");
                     long produced = pedestal.producedTotal();
                     long start = (level.getGameTime() / 20 + 1) * 20;
                     int duration = Math.multiplyExact(recipe.cost(), GrowthUnits.DIVISOR * 20);
