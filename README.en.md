@@ -12,7 +12,7 @@ Version **v0.4.0** supports **Minecraft Java 26.3 / Fabric**. All five workstati
 
 ## Install
 
-Download the mod JAR for 26.3 from [Releases](https://github.com/GYPp1us/ConvertTable/releases/latest). Put it in `mods` with [Fabric API](https://modrinth.com/mod/fabric-api). Use Fabric Loader 0.19.5 or newer and Java 25. Multiplayer requires the same mod version on both sides; a missing or different client version is rejected before entering the world. Remove the old version when updating and keep only one enabled mod file. Do not install the `-sources` file.
+Put `convert-table-0.4.0.jar` in `mods` with [Fabric API](https://modrinth.com/mod/fabric-api). Tagged builds are available from [Releases](https://github.com/GYPp1us/ConvertTable/releases). For a development branch, download the mod artifact from its [Build workflow](https://github.com/GYPp1us/ConvertTable/actions/workflows/build.yml). Use Fabric Loader 0.19.5 or newer and Java 25. Multiplayer checks that both sides have the same mod version before the client enters the world. Remove the old JAR when updating. The `-sources` download contains the source code.
 
 ## Choose a block
 

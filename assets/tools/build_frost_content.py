@@ -40,6 +40,7 @@ WORLD = {
     "balance.2":("可用灵魂 %s   本次 %s","Souls %s   Cost %s/batch"),"target":("目标 · %s","Target · %s"),
     "modes":("%s · %s","%s · %s"),"rate":("供给 %s/s   吸收 %s/s","Supply %s/s   Draw %s/s"),"growth_cost":("已凝聚 %s / %s 因子","Stored %s / %s factors"),
     "network":("母岩 %s   基座 %s","Mother rock %s   Pedestals %s"),"links":("输入连接 %s   输出 %s   %s","Links in %s   out %s   %s"),
+    "accessible":("可达输入 %s/%s   输出 %s/%s   %s","Accessible links: in %s/%s   out %s/%s   %s"),
     "continuous":("连续","Continuous"),"manual":("手动","Manual"),"trace":("右击点亮实际连通范围","Use to illuminate the connected network"),
     "set_input":("杖点西侧 · 切换输入模式","Use west face to change input mode"),"set_match":("杖点东侧 · 切换匹配方式","Use east face to change matching"),
     "open_ring":("杖点台面 · 打开调谐环","Use staff on top to open the orbit"), "toggle":("右击启停连续运行","Use to toggle continuous operation"),

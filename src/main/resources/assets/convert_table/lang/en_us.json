@@ -1,11 +1,11 @@
 {
   "viewer.convert_table.habitat.title": "Snowfield Succession",
-  "viewer.convert_table.habitat.mark": "Mark snow-layered gravel with the staff.",
-  "viewer.convert_table.habitat.climate": "Open sky. Heat and ice or water within 3 blocks horizontally and 1 vertically.",
-  "viewer.convert_table.habitat.plant": "Plant berries in awakened soil. At shrub stage, add a spruce sapling.",
-  "viewer.convert_table.habitat.refuge": "Shelter a fox, rabbit or goat within 6 blocks. Condensation seeds amethyst buds.",
-  "viewer.convert_table.habitat.harvest": "Empty-hand harvest costs 28 fertility. At 20 or below, the soil scars.",
-  "viewer.convert_table.habitat.restore": "Rest 90 s in good climate, or sneak-use the staff with an off-hand snowball.",
+  "viewer.convert_table.habitat.mark": "Tap snowy gravel with the staff.",
+  "viewer.convert_table.habitat.climate": "Open sky. Heat and water or ice within 3 blocks sideways and 1 vertically.",
+  "viewer.convert_table.habitat.plant": "Use berries on awake soil. Give the shrub a spruce sapling.",
+  "viewer.convert_table.habitat.refuge": "Keep a fox, rabbit or goat within 6. Crystals seed nearby amethyst buds.",
+  "viewer.convert_table.habitat.harvest": "Harvest by hand. Each costs 28 fertility. Scars appear at 20 or less.",
+  "viewer.convert_table.habitat.restore": "Rest 90 s, or sneak-use the staff with a snowball off hand. Keep good climate.",
   "world.convert_table.invalid_sample": "This sample does not match a target for the current input.",
   "world.convert_table.no_targets": "No targets resonate. Check the input or place a catalyst.",
   "world.convert_table.wrong_socket": "Use an empty hand to take the item, or aim at its matching socket.",
@@ -348,5 +348,6 @@
   "world.convert_table.random_center": "Random conversion · touch the center with an empty hand to start",
   "world.convert_table.zone.put": "%s · %s  |  Insert one, crouch-use for a stack",
   "world.convert_table.zone.take": "%s · %s  |  Take one, crouch-use for a stack",
-  "world.convert_table.zone.free_hand": "%s · %s  |  Take with an empty hand"
+  "world.convert_table.zone.free_hand": "%s · %s  |  Take with an empty hand",
+  "world.convert_table.accessible": "Accessible links: in %s/%s   out %s/%s   %s"
 }

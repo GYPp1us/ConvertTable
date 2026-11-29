@@ -94,7 +94,7 @@ public final class AssetModelCheck {
 		}
 		try (var paths = Files.walk(assets.resolve("models"))) {
 			System.out.println("Parsed " + paths.filter(file -> file.toString().endsWith(".json")).count()
-				+ " models; resolved local parents/textures and cross-checked " + checked + " original station geometries.");
+				+ " models; resolved local parents/textures and cross-checked " + checked + " station, habitat and tool models.");
 		}
 		var rotation = new AnimationTrack(true, 12, new float[][]{{0, 0}, {12, 360}});
 		if (rotation.sample(3) != 90 || rotation.sample(12) != 0 || rotation.sample(120003) != 90)

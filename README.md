@@ -12,7 +12,7 @@
 
 ## 安装
 
-从 [Releases](https://github.com/GYPp1us/ConvertTable/releases/latest) 下载适用于 26.3 的模组 JAR，与 [Fabric API](https://modrinth.com/mod/fabric-api) 一起放入 `mods`。需要 Fabric Loader 0.19.5 或更高、Java 25。联机时客户端和服务器都要安装同一版本；版本不同或未安装本模组的客户端会在进入世界前被拒绝。更新时移走旧版，只保留一个启用的模组文件。不要安装带 `-sources` 的文件。
+将 `convert-table-0.4.0.jar` 与 [Fabric API](https://modrinth.com/mod/fabric-api) 一起放入 `mods`。正式发行包可在 [Releases](https://github.com/GYPp1us/ConvertTable/releases) 按版本获取；开发分支的可安装 JAR 可在对应的 [Build 工作流](https://github.com/GYPp1us/ConvertTable/actions/workflows/build.yml) 下载。需要 Fabric Loader 0.19.5 或更高、Java 25。联机时客户端和服务器都要安装同一版本，版本检查会在进入世界前进行。更新时移走旧版，只保留一个启用的模组文件。带 `-sources` 的文件供阅读源码使用。
 
 ## 选择你的方块
 

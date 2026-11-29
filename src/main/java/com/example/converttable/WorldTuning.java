@@ -8,6 +8,7 @@ import java.util.WeakHashMap;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -58,19 +59,25 @@ public final class WorldTuning {
             for (var recipe : pedestal.recipes()) items.add(recipe.output());
         } else if (station instanceof ConversionTableBlockEntity table && table.variantIndex() > 0) {
             ItemStack input = table.getItem(0);
-            Item restrict = null;
+            Set<Item> inputs = new LinkedHashSet<>();
             if ((table.inputMode == 0 || table.inputMode == 1 && table.matchMode == 0) && !input.isEmpty())
-                restrict = input.getItem();
-            if (table.inputMode == 2 && table.matchMode == 0 && table.filterSource != null)
-                restrict = BuiltInRegistries.ITEM.getValue(table.filterSource);
+                inputs.add(input.getItem());
+            if (table.inputMode == 2) {
+                var contents = input.get(DataComponents.CONTAINER);
+                if (contents != null) contents.nonEmptyItemCopyStream().forEach(stack -> inputs.add(stack.getItem()));
+                // A new target releases the old exact-match lock. Offer every current box input before that reset.
+            }
             var catalog = RecipeConfig.server();
             for (var group : catalog.groups()) {
-                if (group.tier() > table.variantIndex() || restrict != null && !group.items().contains(restrict)) continue;
-                for (Item item : group.items()) if (item != restrict) items.add(item);
+                if (group.tier() > table.variantIndex()) continue;
+                if (inputs.isEmpty()) { items.addAll(group.items()); continue; }
+                var members = group.items().stream().filter(inputs::contains).toList();
+                if (members.size() > 1) items.addAll(group.items());
+                else if (!members.isEmpty()) for (Item item : group.items()) if (item != members.getFirst()) items.add(item);
             }
             if (table.variantIndex() == 2) {
                 for (var recipe : catalog.advanced()) {
-                    if (restrict != null && !recipe.input().is(restrict)) continue;
+                    if (!inputs.isEmpty() && !inputs.contains(recipe.input().getItem())) continue;
                     if (!recipe.auto() && (table.inputMode != 0 || table.running)) continue;
                     for (ItemStack output : recipe.outputs()) items.add(output.getItem());
                 }
@@ -108,7 +115,7 @@ public final class WorldTuning {
     static boolean apply(BlockEntity station, Identifier target) {
         if (!targets(station).contains(target)) return false;
         if (station instanceof ConversionTableBlockEntity table) {
-            if (!target.equals(table.target)) {
+            if (!target.equals(table.target) || table.filterSource != null) {
                 table.cancelProcessing();
                 table.target = target;
                 table.filterSource = null;
@@ -128,22 +135,35 @@ public final class WorldTuning {
         Set<BlockPos> visible = new LinkedHashSet<>();
         BlockPos origin = station.getBlockPos();
         visible.add(origin);
-        if (station instanceof ConversionTableBlockEntity table && table.variantIndex() == 2)
-            visible.addAll(table.rangeSnapshot().surfaces().keySet());
-        else {
+        if (station instanceof ConversionTableBlockEntity table && table.variantIndex() == 2) {
+            for (BlockPos surface : table.rangeSnapshot().surfaces().keySet()) {
+                if (visible.size() == TRACE_LIMIT) break;
+                addLoadedPoint(player, origin, visible, surface);
+            }
+        } else {
             CrystalTableBlockEntity crystal = station instanceof CatalystPedestalBlockEntity p ? p.crystal()
                 : station instanceof CrystalTableBlockEntity c ? c : null;
             if (crystal != null) {
                 var network = crystal.snapshot();
                 // Bound the visual overlay around the observer. Network discovery and production stay unlimited.
-                for (BlockPos p : network.nodes())
-                    if (p.closerThan(origin, 32) && visible.size() < TRACE_LIMIT) visible.add(p);
-                for (var bud : network.buds())
-                    if (bud.pos().closerThan(origin, 32) && visible.size() < TRACE_LIMIT) visible.add(bud.pos());
-                for (BlockPos p : network.pedestals())
-                    if (p.closerThan(origin, 32) && visible.size() < TRACE_LIMIT) visible.add(p);
+                for (BlockPos p : network.nodes()) {
+                    if (visible.size() == TRACE_LIMIT) break;
+                    addLoadedPoint(player, origin, visible, p);
+                }
+                for (var bud : network.buds()) {
+                    if (visible.size() == TRACE_LIMIT) break;
+                    addLoadedPoint(player, origin, visible, bud.pos());
+                }
+                for (BlockPos p : network.pedestals()) {
+                    if (visible.size() == TRACE_LIMIT) break;
+                    addLoadedPoint(player, origin, visible, p);
+                }
             }
         }
         ServerPlayNetworking.send(player, new Trace(origin, List.copyOf(visible)));
+    }
+
+    private static void addLoadedPoint(ServerPlayer observer, BlockPos origin, Set<BlockPos> points, BlockPos candidate) {
+        if (candidate.closerThan(origin, 32) && observer.level().hasChunkAt(candidate)) points.add(candidate);
     }
 }

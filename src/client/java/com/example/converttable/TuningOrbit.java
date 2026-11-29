@@ -55,7 +55,7 @@ public final class TuningOrbit {
         ClientTickEvents.END_CLIENT_TICK.register(mc->{
             if (!mc.options.keyUse.isDown()) waitForRelease=false;
             if (station != null && (mc.level != world || mc.player == null || world.getGameTime() >= expires ||
-                mc.player.distanceToSqr(Vec3.atCenterOf(station)) > 49 || !holdingStaff(mc) ||
+                !mc.player.isWithinBlockInteractionRange(station,0) || !holdingStaff(mc) ||
                 !(world.getBlockEntity(station) instanceof WorldView.Source))) close();
             if (trace != null && !trace.valid(mc)) trace = null;
         });

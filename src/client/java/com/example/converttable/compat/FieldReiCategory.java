@@ -72,7 +72,7 @@ public final class FieldReiCategory implements DisplayCategory<FieldReiCategory.
         return this == HABITAT ? EntryStacks.of(SnowEcology.TERROIR_CRYSTAL) : EntryStacks.of(GrowthBlocks.CATALYST);
     }
     @Override public int getDisplayWidth(Page display) { return 216; }
-    @Override public int getDisplayHeight() { return this == HABITAT ? 176 : 145; }
+    @Override public int getDisplayHeight() { return this == HABITAT ? 145 : 137; }
 
     @Override public List<Widget> setupDisplay(Page page, Rectangle bounds) {
         List<Widget> widgets = new ArrayList<>();
@@ -85,10 +85,10 @@ public final class FieldReiCategory implements DisplayCategory<FieldReiCategory.
         int arrow = this == HABITAT ? 150 : 97;
         widgets.add(Widgets.createArrow(new Point(x + arrow, y)));
         widgets.add(Widgets.createSlot(new Point(x + arrow + 31, y)).entries(page.getOutputEntries().getFirst()).markOutput());
-        y += 29;
+        y += 23;
         for (Component line : page.field.wrappedNotes(bounds.width - 14)) {
             widgets.add(Widgets.createLabel(new Point(x, y), line).leftAligned().noShadow().color(0xff3c4840, 0xffe0eee6));
-            y += 10;
+            y += 9;
         }
         return widgets;
     }

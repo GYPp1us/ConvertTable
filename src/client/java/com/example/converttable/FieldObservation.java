@@ -73,6 +73,8 @@ public final class FieldObservation {
                     }
                 }
                 if(be instanceof CrystalTableBlockEntity) lines.add(tr("network",v.inputs(),v.outputs()));
+                else if(v.boundInputs()!=v.inputs() || v.boundOutputs()!=v.outputs())
+                    lines.add(tr("accessible",v.inputs(),v.boundInputs(),v.outputs(),v.boundOutputs(),tr(v.running()?"continuous":"manual")));
                 else if(v.running() || v.inputs()>0 || v.outputs()>0 || TuningOrbit.holdingStaff(mc))
                     lines.add(tr("links",v.inputs(),v.outputs(),tr(v.running()?"continuous":"manual")));
                 lines.add(action(mc,hit,be));

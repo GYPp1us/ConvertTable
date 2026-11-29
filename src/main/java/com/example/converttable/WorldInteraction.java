@@ -43,7 +43,7 @@ public final class WorldInteraction {
     }
 
     public static boolean isStaff(ItemStack stack) {
-        return BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ConvertTable.id("snow_rite_staff"));
+        return stack.is(SnowEcology.STAFF);
     }
 
     static boolean allowed(Player player, Level level, BlockEntity entity) {

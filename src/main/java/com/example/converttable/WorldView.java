@@ -22,9 +22,9 @@ import net.minecraft.world.level.storage.ValueOutput;
 /** Read-only projection shared by chunk observers. Neither player inventories nor reserved inputs travel in it. */
 public record WorldView(boolean running, boolean processing, int status, int phase, int souls, int cost,
         long progress, long maximum, long rate, long available, int inputs, int outputs,
-        int inputMode, int matchMode, Identifier target) {
+        int inputMode, int matchMode, Identifier target, int boundInputs, int boundOutputs) {
     private static final Identifier AIR = Identifier.withDefaultNamespace("air");
-    private static final WorldView EMPTY = new WorldView(false, false, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, AIR);
+    private static final WorldView EMPTY = new WorldView(false, false, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, AIR, 0, 0);
     public interface Source { WorldView worldView(); }
 
     static final class Tracker {
@@ -110,19 +110,20 @@ public record WorldView(boolean running, boolean processing, int status, int pha
             };
             return new WorldView(table.running, table.processing(), table.status, table.phase, table.deaths, cost,
                 table.progressTicks(), table.totalTicks(), 0, 0, table.inputLinks().size(), table.outputLinks().size(),
-                table.inputMode, table.matchMode, table.target);
+                table.inputMode, table.matchMode, table.target, table.links.boundCount(true), table.links.boundCount(false));
         }
         if (entity instanceof CatalystPedestalBlockEntity table) {
             var recipe = table.selectedRecipe();
             return new WorldView(table.running(), table.processing(), table.status(), 0, 0, table.cost(),
                 table.progressUnits(), table.progressMaximum(), table.lastSpent(), table.lastAvailable(), 0,
-                table.outputContainers().size(), 0, 0, recipe == null ? AIR : BuiltInRegistries.ITEM.getKey(recipe.output()));
+                table.outputContainers().size(), 0, 0, recipe == null ? AIR : BuiltInRegistries.ITEM.getKey(recipe.output()),
+                0, table.links.boundCount(false));
         }
         if (entity instanceof CrystalTableBlockEntity table && table.getLevel() != null) {
             var network = table.snapshot();
             long spent = table.lastSpent();
             return new WorldView(spent > 0, spent > 0, 0, 0, 0, 0, spent > 0 ? table.progressTicks() : 0, 20,
-                spent, network.available(), network.mothers(), network.pedestals().size(), 0, 0, AIR);
+                spent, network.available(), network.mothers(), network.pedestals().size(), 0, 0, AIR, 0, 0);
         }
         return EMPTY;
     }
@@ -143,6 +144,8 @@ public record WorldView(boolean running, boolean processing, int status, int pha
         out.putInt("InputMode", inputMode);
         out.putInt("MatchMode", matchMode);
         out.putString("Target", target.toString());
+        out.putInt("BoundInputs", boundInputs);
+        out.putInt("BoundOutputs", boundOutputs);
     }
 
     private static WorldView read(ValueInput in) {
@@ -151,6 +154,6 @@ public record WorldView(boolean running, boolean processing, int status, int pha
             in.getIntOr("Status", 0), in.getIntOr("Phase", 0), in.getIntOr("Souls", 0), in.getIntOr("Cost", 0),
             in.getLongOr("Progress", 0), in.getLongOr("Maximum", 0), in.getLongOr("Rate", 0), in.getLongOr("Available", 0),
             in.getIntOr("Inputs", 0), in.getIntOr("Outputs", 0), in.getIntOr("InputMode", 0), in.getIntOr("MatchMode", 0),
-            target == null ? AIR : target);
+            target == null ? AIR : target, in.getIntOr("BoundInputs", 0), in.getIntOr("BoundOutputs", 0));
     }
 }

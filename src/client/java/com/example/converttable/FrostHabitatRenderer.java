@@ -25,6 +25,7 @@ public final class FrostHabitatRenderer implements BlockEntityRenderer<FrostHabi
         int stage, stock;
         double time;
         boolean near, wet, warm;
+        CanopyAurora canopy;
         ItemStackRenderState seed;
     }
     public State createRenderState() { return new State(); }
@@ -33,6 +34,9 @@ public final class FrostHabitatRenderer implements BlockEntityRenderer<FrostHabi
         s.stage=h.stage(); s.stock=h.condensates(); s.wet=h.wet(); s.warm=h.warm();
         s.time=h.getLevel().getGameTime()+partial+Math.floorMod(h.getBlockPos().asLong(),193);
         s.near=camera.distanceToSqr(Vec3.atCenterOf(h.getBlockPos()))<576 && Minecraft.getInstance().options.particles().get().ordinal()<2;
+        s.canopy = s.near && s.stage == 4 && h.wildlife() && h.bushPosition() != null && h.treePosition() != null
+            ? new CanopyAurora(Vec3.atBottomCenterOf(h.bushPosition().subtract(h.getBlockPos())),
+                Vec3.atBottomCenterOf(h.treePosition().subtract(h.getBlockPos())), h.getLevel().getSkyDarken()) : null;
         if(s.stock>0) {
             s.seed=new ItemStackRenderState();
             resolver.updateForTopItem(s.seed,new ItemStack(SnowEcology.TERROIR_CRYSTAL),ItemDisplayContext.FIXED,h.getLevel(),null,0);
@@ -48,8 +52,10 @@ public final class FrostHabitatRenderer implements BlockEntityRenderer<FrostHabi
         final int stage=s.stage;
         final double t=s.time;
         final boolean wet=s.wet, warm=s.warm, detailed=s.near;
+        final CanopyAurora canopy = s.canopy;
         collector.submitCustomGeometry(pose,RenderTypes.lightning(),(matrix,buffer)->{
             var pen=new AuroraLines(matrix,buffer);
+            if (canopy != null) canopy.draw(t, pen, matrix, buffer);
             if(wet) pen.ring(new Vec3(.34,1.012,.66), .065+(t%45)/240, .5,4.7,18,.005,0x595ec7d7);
             if(warm) {
                 double y=(t%40)/140;

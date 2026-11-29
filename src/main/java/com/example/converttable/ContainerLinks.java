@@ -75,6 +75,7 @@ public final class ContainerLinks {
     }
     public void clear(boolean input) { (input ? inputs : outputs).clear(); }
     public boolean hasInputs() { return !inputs.isEmpty(); }
+    public int boundCount(boolean input) { return (input ? inputs : outputs).size(); }
     public void save(ValueOutput output) {
         save(output, "Input", inputs); save(output, "Output", outputs);
     }

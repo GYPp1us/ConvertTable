@@ -169,4 +169,33 @@ if (geode/'runtime_faces.json').exists():
                 for z in range(round(lo[1]),round(hi[1])):tips.add((x,z))
         assert tips==wanted, f'{label}: corner buds must point to four different quadrants'
     print('catalyst_pedestal: shared geode materials and crystal emission OK')
+
+habitat = json.loads((RES / 'blockstates/frost_habitat.json').read_text())['variants']
+assert set(habitat) == {f'stage={i}' for i in range(6)}
+top_faces = set()
+for index in range(6):
+    model_id = habitat[f'stage={index}']['model'].removeprefix('convert_table:')
+    model = json.loads((RES / 'models' / (model_id + '.json')).read_text())
+    for face in ('top', 'side'):
+        texture = model['textures'][face].removeprefix('convert_table:')
+        albedo, normal, specular = [rgba(RES / 'textures' / (texture + suffix + '.png'))
+                                     for suffix in ('', '_n', '_s')]
+        assert np.all(albedo[:, :, 3] == 255), f'Holes in opaque soil: {texture}'
+        xy = normal[:, :, :2].astype(float) / 255 * 2 - 1
+        assert np.all((xy * xy).sum(axis=2) < 1), f'Invalid normal: {texture}'
+        assert specular[:, :, 1].max() < 230, f'Metallic soil: {texture}'
+        if face == 'top':
+            top_faces.add(albedo.tobytes())
+            emission = specular[:, :, 3]
+            assert emission.max() < 255 and bool(emission.any()) == (index != 0), texture
+        total_textures += 1
+    assert len(model['elements']) > 1, f'Missing surface relief: {model_id}'
+    total_faces += sum(len(cuboid['faces']) for cuboid in model['elements'])
+assert len(top_faces) == 6, 'Two habitat stages have the same top face'
+
+for item in ('snow_rite_staff', 'terroir_crystal'):
+    with Image.open(RES / 'textures/item' / (item + '.png')) as icon:
+        assert icon.size == (32, 32) and icon.mode == 'RGBA', item
+        assert icon.getchannel('A').getextrema() == (0, 255) and len(icon.getcolors()) > 8, item
+print('frost: six distinct relief models, twelve labPBR materials and two transparent 32px implements OK')
 print(f'PASS: {total_textures} material sets and {total_faces} exported faces.')

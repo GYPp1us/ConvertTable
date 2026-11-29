@@ -49,6 +49,8 @@ public final class FrostHabitatBlockEntity extends BlockEntity {
     public boolean wet() { return wet; }
     public boolean openSky() { return sky; }
     public boolean wildlife() { return wildlife; }
+    public BlockPos bushPosition() { return bush; }
+    public BlockPos treePosition() { return tree; }
 
     void founded(ServerLevel level, ServerPlayer player) {
         founder = player.getUUID();

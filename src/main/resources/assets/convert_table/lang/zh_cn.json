@@ -1,11 +1,11 @@
 {
   "viewer.convert_table.habitat.title": "雪山生境演替",
-  "viewer.convert_table.habitat.mark": "持雪祀杖轻点覆有雪层的砂砾，建立冻土生境。",
-  "viewer.convert_table.habitat.climate": "上方见天，水平 3 格、上下 1 格内同时有暖光和水或冰。",
-  "viewer.convert_table.habitat.plant": "大地觉醒后用甜浆果照料，灌木成熟后再用云杉树苗照料。",
-  "viewer.convert_table.habitat.refuge": "让狐狸、兔子或山羊在 6 格内栖居。凝晶也会为附近母岩播下晶芽。",
-  "viewer.convert_table.habitat.harvest": "空手采一枚凝晶消耗 28 地力。地力降至 20 或更低，土地出现伤痕。",
-  "viewer.convert_table.habitat.restore": "气候适宜时休养 90 秒，或主手持杖、副手持雪球潜行轻点修复。",
+  "viewer.convert_table.habitat.mark": "持杖轻点覆雪砂砾，立下生境。",
+  "viewer.convert_table.habitat.climate": "上方见天，水平 3 格、上下 1 格内有暖光和水或冰。",
+  "viewer.convert_table.habitat.plant": "觉醒后用甜浆果照料，灌木成熟后再用云杉树苗。",
+  "viewer.convert_table.habitat.refuge": "让狐狸、兔子或山羊在 6 格内栖居。凝晶会为附近母岩播芽。",
+  "viewer.convert_table.habitat.harvest": "空手采收，每枚耗 28 地力。降至 20 或更低时生伤痕。",
+  "viewer.convert_table.habitat.restore": "保持气候，休养 90 秒，或主手持杖、副手持雪球潜行轻点。",
   "world.convert_table.invalid_sample": "这个样本无法定标当前材料的产物。",
   "world.convert_table.no_targets": "没有响应的目标。请检查投入材料，或先放入触媒。",
   "world.convert_table.wrong_socket": "空手可以取物。投入材料请对准相应位置。",
@@ -348,5 +348,6 @@
   "world.convert_table.random_center": "随机转换 · 腾空主手后点中心启动",
   "world.convert_table.zone.put": "%s · %s  |  右击放一件，潜行放整组",
   "world.convert_table.zone.take": "%s · %s  |  右击取一件，潜行取整组",
-  "world.convert_table.zone.free_hand": "%s · %s  |  空手右击收取"
+  "world.convert_table.zone.free_hand": "%s · %s  |  空手右击收取",
+  "world.convert_table.accessible": "可达输入 %s/%s   输出 %s/%s   %s"
 }
