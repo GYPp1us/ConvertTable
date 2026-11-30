@@ -31,6 +31,7 @@ final class GrowthJeiGameTest {
         });
         if (FabricLoader.getInstance().isModLoaded("jei")) Jei.run(context);
         else ConvertTable.LOGGER.info("GROWTH_NO_JEI_TEST_PASS: {} recipes usable without JEI", GrowthViewerRecipe.all().size());
+        FieldViewersGameTest.run(context);
     }
 
     static void verifyServerSync(ClientGameTestContext context,

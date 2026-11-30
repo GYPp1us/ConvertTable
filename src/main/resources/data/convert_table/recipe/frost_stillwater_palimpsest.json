@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "convert_table:terroir_crystal",
+    "convert_table:terroir_crystal",
+    "convert_table:terroir_crystal",
+    "convert_table:terroir_crystal",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "convert_table:stillwater_palimpsest",
+    "count": 1
+  }
+}

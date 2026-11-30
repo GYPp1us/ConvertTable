@@ -1,0 +1,84 @@
+{
+  "run": "gallery-none-pixel-r1",
+  "photon": false,
+  "frames": [
+    {
+      "title": "Trailhead",
+      "file": "0000_gallery-01-frost-cirque.png",
+      "sha256": "32e3d9bacc51c08b489e3afd3215e77ced8096c209d8552343a16ea3b2a81565"
+    },
+    {
+      "title": "Canopy at dusk",
+      "file": "0001_gallery-02-sanctuary-at-dusk.png",
+      "sha256": "d8d9daa5cd56bf72d7718894f2911b5ea47fcac87d2053f5cf2ae804242de61d"
+    },
+    {
+      "title": "Refuge soil",
+      "file": "0029_pixel-study-04-refuge-soil.png",
+      "sha256": "ff573b40aef2371bb3196624d397d5d37f6aa9514b3f808f5c47e06a9b70a0cf"
+    },
+    {
+      "title": "Crystal vein",
+      "file": "0023_gallery-03-working-crystal-vein.png",
+      "sha256": "53901fd391f1d58cb32035b7154cde5399a7647b228f381441d45da202bd09ce"
+    },
+    {
+      "title": "Workshop",
+      "file": "0024_gallery-04-ritual-terrace.png",
+      "sha256": "e979971bfe81745304c1a3ab43a1a9b48b6ee434465010fac4b7c3c644f30611"
+    },
+    {
+      "title": "Paid rite / tick 15",
+      "file": "0036_gallery-06-snow-rite-06.png",
+      "sha256": "40f366346db9c62ef8b259c3792523b7f934459fbdcc7409607278c1e9116044"
+    },
+    {
+      "title": "Blocked output",
+      "file": "0025_pixel-study-01-blocked.png",
+      "sha256": "fb334a0b14f73806f1a1196416144d2e2701cfae736e3ae71ca15d153992dd70"
+    },
+    {
+      "title": "Delivered output",
+      "file": "0026_pixel-study-02-delivery.png",
+      "sha256": "bf44225cb2e03220e1218c3a008cb301c00f6027fe37205c2e845a5240e5eefc"
+    },
+    {
+      "title": "Focused sector",
+      "file": "0027_pixel-study-03-tuning.png",
+      "sha256": "8d616abfceaaa3d04decbcb96dc9f598116d73921e794f601d145df4f811b303"
+    }
+  ],
+  "canopyFrames": [
+    {
+      "tick": 0,
+      "file": "0002_gallery-motion-000.png",
+      "sha256": "f877efba75e0ff69bf2127af17465a5e64be63240f8526c01b7c40d7f1425c37"
+    },
+    {
+      "tick": 14,
+      "file": "0006_gallery-motion-004.png",
+      "sha256": "f8d1aa11ea8da0191c34ead0a4d1c76a0ea92647aaad29c07c653921e8443cb4"
+    },
+    {
+      "tick": 27,
+      "file": "0010_gallery-motion-008.png",
+      "sha256": "460615626b8149e61ebaa77776890795b0d22b29e37eb9bf4a9167f1603856f7"
+    },
+    {
+      "tick": 37,
+      "file": "0013_gallery-motion-011.png",
+      "sha256": "d5e66f0d0ddbd14f7cc46f3cf3c822ac5278f0887a8685fdd776ba3ca78530e2"
+    },
+    {
+      "tick": 50,
+      "file": "0017_gallery-motion-015.png",
+      "sha256": "6e4014d3705f9c7709bde8c3a4552cd94ce79a09474e2c0fb9d20d342ed679a6"
+    },
+    {
+      "tick": 64,
+      "file": "0021_gallery-motion-019.png",
+      "sha256": "09c1c3b064c15711e279b3f3f2403bd33b0a1cd19dfa0d5adabd8b17e11296c2"
+    }
+  ],
+  "staffViews": []
+}

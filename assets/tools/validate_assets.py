@@ -50,7 +50,7 @@ for variant, details in manifest['variants'].items():
     for name in scene['textures']:
         path = RES/'textures/block'/variant
         a = rgba(path/f'{name}.png')
-        assert np.array_equal(a, rgba(source/'textures'/f'{name}.png')), 'Approved albedo changed'
+        assert np.array_equal(a, rgba(source/'textures'/f'{name}.png')), f'Published albedo differs from source: {variant}/{name}'
         n, s = rgba(path/f'{name}_n.png'), rgba(path/f'{name}_s.png')
         visible = a[:, :, 3] > 127
         xy=n[:,:,:2].astype(float)/255*2-1
@@ -73,6 +73,18 @@ for variant, details in manifest['variants'].items():
         if variant == 'end' and name == 'side_midframe':
             assert not visible[2:10,3:13].any(), 'Central raised window frame returned'
         total_textures += 1
+    if variant=='end':
+        materials=[]
+        for name in ('obsidian','purpur','end_stone'):
+            tile=rgba(RES/'textures/block/end'/f'{name}.png')
+            visible=tile[:,:,3]>127
+            colors=tile[visible,:3]
+            luminance=colors@np.array([.2126,.7152,.0722])
+            assert len(np.unique(colors,axis=0))>=4 and np.ptp(luminance)>35, f'Flat End material: {name}'
+            smoothness=rgba(RES/'textures/block/end'/f'{name}_s.png')[visible,0]
+            materials.append((float(luminance.mean()),float(np.median(smoothness))))
+        for dark,light in zip(materials,materials[1:]):
+            assert light[0]-dark[0]>35 and dark[1]-light[1]>20, 'Obsidian, fired purpur and end stone lost their material separation'
     moving = json.loads((RES/'conversion_table'/f'{variant}.json').read_text())
     assert moving['format'] == 2
     assert len(moving['groups']) == (5 if variant == 'sculk' else 1)
@@ -169,4 +181,47 @@ if (geode/'runtime_faces.json').exists():
                 for z in range(round(lo[1]),round(hi[1])):tips.add((x,z))
         assert tips==wanted, f'{label}: corner buds must point to four different quadrants'
     print('catalyst_pedestal: shared geode materials and crystal emission OK')
+
+habitat = json.loads((RES / 'blockstates/frost_habitat.json').read_text())['variants']
+assert set(habitat) == {f'stage={i}' for i in range(6)}
+top_faces = set()
+for index in range(6):
+    model_id = habitat[f'stage={index}']['model'].removeprefix('convert_table:')
+    model = json.loads((RES / 'models' / (model_id + '.json')).read_text())
+    for face in ('top', 'side'):
+        texture = model['textures'][face].removeprefix('convert_table:')
+        albedo, normal, specular = [rgba(RES / 'textures' / (texture + suffix + '.png'))
+                                     for suffix in ('', '_n', '_s')]
+        assert np.all(albedo[:, :, 3] == 255), f'Holes in opaque soil: {texture}'
+        xy = normal[:, :, :2].astype(float) / 255 * 2 - 1
+        assert np.all((xy * xy).sum(axis=2) < 1), f'Invalid normal: {texture}'
+        assert specular[:, :, 1].max() < 230, f'Metallic soil: {texture}'
+        if face == 'top':
+            top_faces.add(albedo.tobytes())
+            emission = specular[:, :, 3]
+            assert emission.max() < 255 and bool(emission.any()) == (index != 0), texture
+        total_textures += 1
+    assert len(model['elements']) > 1, f'Missing surface relief: {model_id}'
+    total_faces += sum(len(cuboid['faces']) for cuboid in model['elements'])
+assert len(top_faces) == 6, 'Two habitat stages have the same top face'
+
+for item in ('snow_rite_staff', 'terroir_crystal'):
+    with Image.open(RES / 'textures/item' / (item + '.png')) as icon:
+        assert icon.size == (32, 32) and icon.mode == 'RGBA', item
+        assert icon.getchannel('A').getextrema() == (0, 255) and len(icon.getcolors()) > 8, item
+print('frost: six distinct relief models, twelve labPBR materials and two transparent 32px implements OK')
+for particle in ('frost_shard', 'willow_leaf', 'rite_flake', 'forge_ember', 'phase_chip', 'soul_wick', 'geode_spall'):
+    sequence = json.loads((RES / 'particles' / (particle + '.json')).read_text())['textures']
+    assert len(sequence) == 3 and len(set(sequence)) == 3, particle
+    poses = set()
+    for sprite in sequence:
+        namespace, frame = sprite.split(':')
+        assert namespace == 'convert_table'
+        with Image.open(RES / 'textures/particle' / (frame + '.png')) as cel:
+            assert cel.mode == 'RGBA' and cel.size == (8, 8), frame
+            colors = [color for _, color in cel.getcolors()]
+            assert 2 <= len(colors) <= 5 and {c[3] for c in colors} == {0, 255}, frame
+            poses.add(cel.tobytes())
+    assert len(poses) == 3, particle
+print('particles: seven distinct three-cel animations use native 8px cutout silhouettes')
 print(f'PASS: {total_textures} material sets and {total_faces} exported faces.')

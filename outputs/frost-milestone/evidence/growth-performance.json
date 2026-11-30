@@ -1,0 +1,60 @@
+{
+  "modVersion": "0.4.0",
+  "indexedNodes": 1000,
+  "mothers": 240,
+  "buds": 480,
+  "controllers": 4,
+  "activePedestals": 16,
+  "tickMeasurement": "START_SERVER_TICK to END_SERVER_TICK; excludes idle sleep",
+  "sampleOrder": "baseline-active-active-baseline; 60-tick warmup each, 220 requested ticks per window",
+  "baselineTick": {
+    "samples": 440,
+    "meanMs": 0.5795109090909091,
+    "p50Ms": 0.5237,
+    "p95Ms": 0.9764,
+    "p99Ms": 1.3222,
+    "maxMs": 1.6834
+  },
+  "activeTick": {
+    "samples": 440,
+    "meanMs": 1.196225909090909,
+    "p50Ms": 1.0106,
+    "p95Ms": 1.9539,
+    "p99Ms": 3.1692,
+    "maxMs": 43.8398
+  },
+  "meanDeltaMspt": 0.616715,
+  "oneThousandCachedQueryPairs": {
+    "samples": 100,
+    "meanMs": 0.864998,
+    "p50Ms": 0.8208,
+    "p95Ms": 1.5373,
+    "p99Ms": 1.6634,
+    "maxMs": 2.0508
+  },
+  "physicalBudStageUpdateIncludingVanilla": {
+    "samples": 500,
+    "meanMs": 0.0143984,
+    "p50Ms": 0.0133,
+    "p95Ms": 0.0257,
+    "p99Ms": 0.0465,
+    "maxMs": 0.0873
+  },
+  "stackedGlobalMineralUpdateIncludingVanilla": {
+    "samples": 500,
+    "meanMs": 0.231377,
+    "p50Ms": 0.2317,
+    "p95Ms": 0.3597,
+    "p99Ms": 0.4908,
+    "maxMs": 0.9983
+  },
+  "invalidateAndFullRebuild": {
+    "samples": 80,
+    "meanMs": 4.6706525,
+    "p50Ms": 4.7388,
+    "p95Ms": 7.8967,
+    "p99Ms": 8.3106,
+    "maxMs": 8.3106
+  },
+  "stableRebuilds": 0
+}

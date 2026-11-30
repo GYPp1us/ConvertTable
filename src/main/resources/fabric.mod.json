@@ -3,7 +3,7 @@
   "id": "convert_table",
   "version": "${version}",
   "name": "ConvertTable",
-  "description": "Animated conversion tables and a crystal growth system with catalyst production for Minecraft 26.3.",
+  "description": "Tune conversion tables in the world, grow amethyst networks and cultivate living snowfield habitats in Minecraft 26.3.",
   "authors": [
     "ConvertTable"
   ],

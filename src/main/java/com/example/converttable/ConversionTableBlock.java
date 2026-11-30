@@ -13,6 +13,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Interactive block entity; fixed geometry uses the chunk model renderer. */
 public final class ConversionTableBlock extends BaseEntityBlock {
@@ -49,15 +53,13 @@ public final class ConversionTableBlock extends BaseEntityBlock {
 		return RenderShape.MODEL;
 	}
 
-    @Override
-    protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state,
-            net.minecraft.world.level.Level level, BlockPos pos,
-            net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ConversionTableBlockEntity table)
-            player.openMenu(table);
-        return net.minecraft.world.InteractionResult.SUCCESS;
-    }
 
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return StationSockets.at(level, pos, false);
+    }
+    @Override protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return Shapes.block();
+    }
     @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(
             net.minecraft.world.level.Level level,BlockState state,net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
         return level.isClientSide()?null:createTickerHelper(type,ConversionTables.BLOCK_ENTITY,ConversionTableBlockEntity::tick);

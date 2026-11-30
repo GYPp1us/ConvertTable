@@ -19,8 +19,10 @@ public final class ContainerLinks {
     public record Entry(BlockPos key, Container container, Direction face) { }
     private final List<Endpoint> inputs = new ArrayList<>(), outputs = new ArrayList<>();
     public List<Entry> resolve(Level level, BlockPos origin, boolean input) {
+        List<Endpoint> endpoints = input ? inputs : outputs;
+        if (endpoints.isEmpty()) return List.of();
         Map<BlockPos, Entry> result = new LinkedHashMap<>();
-        for (Endpoint endpoint : input ? inputs : outputs) {
+        for (Endpoint endpoint : endpoints) {
             if (endpoint.pos().distManhattan(origin) > RADIUS) continue;
             Entry entry = resolve(level, endpoint.pos(), endpoint.face());
             if (entry != null) result.putIfAbsent(entry.key(), entry);
@@ -73,6 +75,7 @@ public final class ContainerLinks {
     }
     public void clear(boolean input) { (input ? inputs : outputs).clear(); }
     public boolean hasInputs() { return !inputs.isEmpty(); }
+    public int boundCount(boolean input) { return (input ? inputs : outputs).size(); }
     public void save(ValueOutput output) {
         save(output, "Input", inputs); save(output, "Output", outputs);
     }

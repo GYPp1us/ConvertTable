@@ -120,6 +120,24 @@ final class ConnectionRodGameTest {
         check(machine.inputMode == 1 && machine.inputLinks().size() == 1, "Left rod pair did not enable linked input");
         bind(player, level, origin, outputPos, Direction.WEST, false, false);
         check(machine.outputLinks().size() == 1, "Right rod pair did not add output");
+        for (boolean available : new boolean[]{true, false, true}) {
+            if (available) {
+                level.setBlockAndUpdate(inputPos, Blocks.BARREL.defaultBlockState());
+                level.setBlockAndUpdate(outputPos, Blocks.BARREL.defaultBlockState());
+            } else {
+                level.setBlockAndUpdate(inputPos, Blocks.AIR.defaultBlockState());
+                level.setBlockAndUpdate(outputPos, Blocks.AIR.defaultBlockState());
+            }
+            var authoritative = WorldView.capture(machine);
+            var mirror = new ConversionTableBlockEntity(origin, machine.getBlockState());
+            mirror.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(
+                net.minecraft.util.ProblemReporter.DISCARDING, game.registryAccess(), machine.getUpdateTag(game.registryAccess())));
+            check(mirror.worldView().equals(authoritative), "A world observation field failed its chunk packet round trip");
+            int reachable = available ? 1 : 0;
+            check(authoritative.inputs() == reachable && authoritative.outputs() == reachable &&
+                authoritative.boundInputs() == 1 && authoritative.boundOutputs() == 1,
+                "Bound connections and currently accessible connections must remain distinct");
+        }
         var restored = (ConversionTableBlockEntity) BlockEntity.loadStatic(origin, machine.getBlockState(),
             machine.saveWithFullMetadata(game.registryAccess()), game.registryAccess());
         check(restored != null, "Linked table did not reload");

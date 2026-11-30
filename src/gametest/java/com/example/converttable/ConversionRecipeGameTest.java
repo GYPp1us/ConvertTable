@@ -112,9 +112,12 @@ final class ConversionRecipeGameTest {
                     check(registry.tryGet(type).isPresent(),"REI category missing");
                 var generators=me.shedaniel.rei.api.client.registry.display.DisplayRegistry.getInstance()
                     .getCategoryDisplayGenerators(com.example.converttable.compat.ConversionReiPlugin.TYPES.get(3));
-                long eggs=generators.stream().mapToLong(g->g.getUsageFor(me.shedaniel.rei.api.common.util.EntryStacks.of(Items.EGG))
+                var material = CraftMaterials.BOUGHBOUND_REVERIE;
+                long expected = ViewerRecipe.all().stream().filter(r -> r.category() == 3
+                    && (r.input().is(material) || r.reagent().is(material))).count();
+                long indexed = generators.stream().mapToLong(g->g.getUsageFor(me.shedaniel.rei.api.common.util.EntryStacks.of(material))
                     .map(List::size).orElse(0)).sum();
-                check(eggs==24,"REI egg usage index must contain 24 spawn egg plans, got "+eggs);
+                check(expected > 0 && indexed == expected, "REI shaping index mismatch: " + indexed + "/" + expected);
                 check(me.shedaniel.rei.api.client.view.ViewSearchBuilder.builder()
                     .addCategory(com.example.converttable.compat.ConversionReiPlugin.TYPES.get(3))
                     .setPreferredOpenedCategory(com.example.converttable.compat.ConversionReiPlugin.TYPES.get(3)).open(),"REI failed to open custom recipes");

@@ -1,0 +1,23 @@
+{
+  "parent": "convert_table:ecology/harvest",
+  "display": {
+    "icon": {
+      "id": "minecraft:coarse_dirt"
+    },
+    "title": {
+      "translate": "advancement.convert_table.ecology.scar.title"
+    },
+    "description": {
+      "translate": "advancement.convert_table.ecology.scar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "observed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

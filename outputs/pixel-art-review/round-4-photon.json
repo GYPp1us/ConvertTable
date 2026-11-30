@@ -1,0 +1,105 @@
+{
+  "run": "gallery-photon-pixel-r4",
+  "photon": true,
+  "frames": [
+    {
+      "title": "Trailhead",
+      "file": "0000_gallery-01-frost-cirque.png",
+      "sha256": "17e0d1fe36395ff067eadc882bf9b74f55448eb7f1c987a999c121d3471d9ccd"
+    },
+    {
+      "title": "Canopy at dusk",
+      "file": "0001_gallery-02-sanctuary-at-dusk.png",
+      "sha256": "967f5aea0a23dc4dd42597a9c52934986cc5a8cdc9ea34b9526c540f2aef3447"
+    },
+    {
+      "title": "Refuge soil",
+      "file": "0024_pixel-study-04-refuge-soil.png",
+      "sha256": "91fd06d4dc26f34d5de6050247f5b2fd87403da0b68cc13d79ee6ac01ecdcc57"
+    },
+    {
+      "title": "Crystal vein",
+      "file": "0018_gallery-03-working-crystal-vein.png",
+      "sha256": "88d1bfaefd297612e78b09b7be46b16583c65156bb13b0af2045b3db38ade92f"
+    },
+    {
+      "title": "Workshop",
+      "file": "0019_gallery-04-ritual-terrace.png",
+      "sha256": "335930d58baab0f49cfe0b8ddf5f50b1f7b42a1d6cf9e70dfa055ac546b8f6bc"
+    },
+    {
+      "title": "Paid rite / tick 17",
+      "file": "0034_gallery-06-snow-rite-06.png",
+      "sha256": "7ce484102ae9e747b685d837d4bdd4f8936541b86923e2e674ca54f37f440c18"
+    },
+    {
+      "title": "Blocked output",
+      "file": "0020_pixel-study-01-blocked.png",
+      "sha256": "f96d71af8ca602a077d323349e2fd143799b393613d5dd567c9303ed1e95eb60"
+    },
+    {
+      "title": "Delivered output",
+      "file": "0021_pixel-study-02-delivery.png",
+      "sha256": "13f4d41bfabbcd6d51fd5b0f491741a08ebc8b77b60a33d5cce4efce721da109"
+    },
+    {
+      "title": "Focused sector",
+      "file": "0022_pixel-study-03-tuning.png",
+      "sha256": "76ef92fc2a0229c5eba27bce0a7f2a09d858aac9707136199895c4532283aaf9"
+    }
+  ],
+  "canopyFrames": [
+    {
+      "tick": 0,
+      "file": "0002_gallery-motion-000.png",
+      "sha256": "92d40796104a65a807da66849da8eb946768c72ee2ae36caa74251f3491e4ca3"
+    },
+    {
+      "tick": 13,
+      "file": "0005_gallery-motion-003.png",
+      "sha256": "aa50fa7538548ef9da3b14d0040b67951089c68d569db76a5a99723a096b61b5"
+    },
+    {
+      "tick": 22,
+      "file": "0007_gallery-motion-005.png",
+      "sha256": "30711c1420db3532c773eb84e7f3787689cd127c8d1f655f904e0292d8222571"
+    },
+    {
+      "tick": 36,
+      "file": "0010_gallery-motion-008.png",
+      "sha256": "76e915cfe6a3c7d4b9713d5039cf71365bab0cbcf4fc4ced0942cd4d67a77131"
+    },
+    {
+      "tick": 48,
+      "file": "0013_gallery-motion-011.png",
+      "sha256": "a2a4cdf1a2923f5b577e82f6d45e09c755eda95efa0a612e1c8a33cddb415c9c"
+    },
+    {
+      "tick": 61,
+      "file": "0016_gallery-motion-014.png",
+      "sha256": "1d821760ce5abf4db20e4ffbfc9e1d2d41488ef14c8ee6c065d847a6ee90ac9e"
+    }
+  ],
+  "staffViews": [
+    {
+      "title": "First person / main hand",
+      "file": "0023_gallery-05-observe-living-earth.png",
+      "sha256": "b1fbe525e3df37e7e7f2c67ee28410ac6d021ded78cc6a535e76c0d286a566ff"
+    },
+    {
+      "title": "Third person / main hand",
+      "file": "0025_pixel-study-05-held-staff.png",
+      "sha256": "6c99d68d7c20574dfce50261ac8c050bf6177a8c15790122ddfc43090a1bca28"
+    },
+    {
+      "title": "First person / off hand",
+      "file": "0026_pixel-study-06-offhand-staff.png",
+      "sha256": "4ea05e69a7239ec97a349681f084f611258a35f05e87358be4295eddd92fb82a"
+    },
+    {
+      "title": "Side view / off hand",
+      "file": "0027_pixel-study-07-offhand-profile.png",
+      "sha256": "a0e875392123417ce0e423c84992e997879b92ae6ca9bb96b6e393dafb761d69"
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Conversion Table assets
 
+## Frost habitat and world interactions
+
+`tools/build_frost_art.py` publishes the six moraine-to-scar ground models, their native top and side textures, and the 32-pixel staff and crystal sprites. Each habitat model includes exposed scree or hummocks on its surface. The trees, berry bushes, snow and wildlife around that surface are actual world objects. The localized field observations, advancement chain and crafting entries are reproducible with `tools/build_frost_content.py`.
+
+The five station renderers read synchronized world state to draw the material above its corresponding socket. Embers, violet orbits, soul streams, mineral shards and seed crystals use separate silhouettes. The habitat shows one floating crystal per harvestable item. Its root light, willow buds and auroral bands follow the soil stage. The observation staff adds the selection orbit and short-lived network outlines for the inspecting player.
+
 The current Fabric resources contain three conversion tables plus the crystal table and catalyst pedestal:
 
 | Variant | Authoring source | Blockbench project |

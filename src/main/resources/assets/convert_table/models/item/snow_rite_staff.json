@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "convert_table:item/snow_rite_staff"
+  }
+}

@@ -1,7 +1,6 @@
 """Publish the approved 16x meshes and authored labPBR materials to Fabric resources.
 
-No albedo is repainted here. Whole-texel material masks, vanilla model faces, item
-rest poses and animated atlas meshes all come from the approved scene.json files.
+Whole-texel material masks, model faces and animated atlas meshes retain the authored UVs.
 """
 from pathlib import Path
 from collections import defaultdict

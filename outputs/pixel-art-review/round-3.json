@@ -1,0 +1,95 @@
+{
+  "run": "gallery-none-pixel-r3b",
+  "photon": false,
+  "frames": [
+    {
+      "title": "Trailhead",
+      "file": "0000_gallery-01-frost-cirque.png",
+      "sha256": "05ef6b125b611e7c4a7af4d9c45bb1b81de40cee36c40e19c8d59479a28f77cf"
+    },
+    {
+      "title": "Canopy at dusk",
+      "file": "0001_gallery-02-sanctuary-at-dusk.png",
+      "sha256": "dfbed06b44a6e3bb5521887f62a62c8fd2b69dee6a23e191dcb9a2310ed2c54f"
+    },
+    {
+      "title": "Refuge soil",
+      "file": "0029_pixel-study-04-refuge-soil.png",
+      "sha256": "0c6e8f8f9e9e905fda26e545ff907c896e923b9ffae8f069f4fa0d4202552057"
+    },
+    {
+      "title": "Crystal vein",
+      "file": "0023_gallery-03-working-crystal-vein.png",
+      "sha256": "5a74383f53e48ed10710d4248c68d419952239a25726321d06ab1760f7ce62fb"
+    },
+    {
+      "title": "Workshop",
+      "file": "0024_gallery-04-ritual-terrace.png",
+      "sha256": "e76b7c13593d25033ebd60affe2aa6ba6a3e59b42e6f8d63c76c8c914114d976"
+    },
+    {
+      "title": "Paid rite / tick 15",
+      "file": "0037_gallery-06-snow-rite-06.png",
+      "sha256": "e7e1df3e4d75aa7264d0354d7a083b4ad979e2655b2e8be567c864c9351e5f71"
+    },
+    {
+      "title": "Blocked output",
+      "file": "0025_pixel-study-01-blocked.png",
+      "sha256": "9aabc6659b0465e29b6814ef75af93940c691da8777ab4239f499b539dce9854"
+    },
+    {
+      "title": "Delivered output",
+      "file": "0026_pixel-study-02-delivery.png",
+      "sha256": "9f098000a6a1582aaad3fd0c485c73e6b453ab10f6f4ea7ae156ba073fe2b86d"
+    },
+    {
+      "title": "Focused sector",
+      "file": "0027_pixel-study-03-tuning.png",
+      "sha256": "ede8bd1d6b3482b7c78bd4a8d2b2d5a1d8afca1d6099f64249a1209989296ef7"
+    }
+  ],
+  "canopyFrames": [
+    {
+      "tick": 0,
+      "file": "0002_gallery-motion-000.png",
+      "sha256": "a760b6ae4ab923025d7ef548b23ab12b1b7b1136a1e6698c2fe6ee65e8198a76"
+    },
+    {
+      "tick": 12,
+      "file": "0006_gallery-motion-004.png",
+      "sha256": "88d0f22685bb44d52593daa4b8c405c4e8aafcf9e5704399eafe9f6766868069"
+    },
+    {
+      "tick": 23,
+      "file": "0009_gallery-motion-007.png",
+      "sha256": "768f9f8e09aa11b2ae1b7f5a126745ee301d52cabf213ad776f53fd6d2753406"
+    },
+    {
+      "tick": 38,
+      "file": "0014_gallery-motion-012.png",
+      "sha256": "251e4e736f9e4fa45d76ecbaa981266071132b1e9050daf6994fa8db774087ae"
+    },
+    {
+      "tick": 48,
+      "file": "0017_gallery-motion-015.png",
+      "sha256": "f4d2878ec37408a7a05a81924452b0ebaee042c7fa672c0f831a9919d498e8c9"
+    },
+    {
+      "tick": 61,
+      "file": "0021_gallery-motion-019.png",
+      "sha256": "9d3975da60de1de9cb0e0a674765dd36d84246b0850aa1855f48ad25d57e2ed5"
+    }
+  ],
+  "staffViews": [
+    {
+      "title": "First person / camp observation",
+      "file": "0028_gallery-05-observe-living-earth.png",
+      "sha256": "213fd47ebe5f277e388a8d3cec9f561aec573d663ec53f223b3e14a469055980"
+    },
+    {
+      "title": "Third person / camp trail",
+      "file": "0030_pixel-study-05-held-staff.png",
+      "sha256": "3263838e90749498e83a1565fbef9b021cee2921cc1d41a9986f9f748f0d0100"
+    }
+  ]
+}

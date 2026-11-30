@@ -128,16 +128,16 @@
       "materials": {
         "side_purpur_guards": {
           "roughness_range": [
-            0.271,
-            0.286
+            0.251,
+            0.306
           ],
           "gold_texels": 0,
           "emissive_texels": 0
         },
         "side_midframe": {
           "roughness_range": [
-            0.627,
-            0.655
+            0.631,
+            0.659
           ],
           "gold_texels": 0,
           "emissive_texels": 0
@@ -161,15 +161,15 @@
         "end_stone": {
           "roughness_range": [
             0.627,
-            0.655
+            0.659
           ],
           "gold_texels": 0,
           "emissive_texels": 0
         },
         "purpur": {
           "roughness_range": [
-            0.271,
-            0.286
+            0.247,
+            0.302
           ],
           "gold_texels": 0,
           "emissive_texels": 0
@@ -184,8 +184,8 @@
         },
         "obsidian": {
           "roughness_range": [
-            0.106,
-            0.125
+            0.098,
+            0.129
           ],
           "gold_texels": 0,
           "emissive_texels": 0
@@ -193,7 +193,7 @@
         "top_frame": {
           "roughness_range": [
             0.627,
-            0.655
+            0.659
           ],
           "gold_texels": 0,
           "emissive_texels": 0

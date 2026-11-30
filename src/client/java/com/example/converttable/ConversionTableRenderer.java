@@ -27,14 +27,17 @@ import net.minecraft.world.phys.Vec3;
 /** Static shells are chunk models; independent animation groups use the block atlas. */
 public final class ConversionTableRenderer implements BlockEntityRenderer<ConversionTableBlockEntity, ConversionTableRenderer.State> {
     private final Map<String, Mesh> resources;
+    private final net.minecraft.client.renderer.item.ItemModelResolver resolver;
     private Map<String, Mesh> stitched;
 
     public ConversionTableRenderer(BlockEntityRendererProvider.Context context) {
+        resolver = context.itemModelResolver();
         resources = Map.of("black_gold", load("black_gold"), "end", load("end"), "sculk", load("sculk"));
     }
 
     public static final class State extends BlockEntityRenderState {
         private Mesh mesh;
+        private AltarDisplay display;
         private float[] animationValues = new float[0];
         private float facingYaw;
     }
@@ -50,6 +53,7 @@ public final class ConversionTableRenderer implements BlockEntityRenderer<Conver
     public void extractRenderState(ConversionTableBlockEntity entity, State state, float partialTick,
             Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay crumbling) {
         BlockEntityRenderer.super.extractRenderState(entity, state, partialTick, cameraPos, crumbling);
+        state.display = AltarDisplay.capture(entity, resolver, partialTick, cameraPos);
         ensureStitched();
         state.mesh = stitched.get(entity.variant());
         state.facingYaw = switch (entity.getBlockState().getValue(ConversionTableBlock.FACING)) {
@@ -70,6 +74,7 @@ public final class ConversionTableRenderer implements BlockEntityRenderer<Conver
 
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+        state.display.submit(state, pose, collector);
         if (state.mesh == null) return;
         pose.pushPose();
         pose.translate(.5F, 0, .5F);

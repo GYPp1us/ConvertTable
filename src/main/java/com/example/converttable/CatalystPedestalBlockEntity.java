@@ -23,7 +23,10 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /** A reusable catalyst and physical original; its crystal network owns the production budget. */
-public final class CatalystPedestalBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+public final class CatalystPedestalBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, WorldView.Source {
+    private final WorldView.Tracker display = new WorldView.Tracker(this);
+    @Override public WorldView worldView() { return display.current(); }
+
     public final ContainerLinks links = new ContainerLinks();
     public List<ContainerLinks.Entry> outputContainers() { return links.resolve(level, worldPosition, false); }
     public static final int OUTPUT_FIRST = 1, OUTPUT_LAST = 9;
@@ -66,6 +69,7 @@ public final class CatalystPedestalBlockEntity extends BaseContainerBlockEntity 
                 : !GrowthRecipes.isCatalyst(table.getItem(0)) ? 7
                 : table.selectedRecipe() == null ? 8 : !table.sourceReady() ? 10 : 3;
         }
+        table.display.tick(5);
     }
 
     public boolean running() { return running; }
@@ -208,6 +212,8 @@ public final class CatalystPedestalBlockEntity extends BaseContainerBlockEntity 
             producedTotal += copies;
             lastRate += copies;
             advancementCredit.completed(level, ConvertTable.id("crystal"));
+            if (level instanceof net.minecraft.server.level.ServerLevel server)
+                StationFlourish.delivery(server, worldPosition, 4);
         }
         setChanged();
     }
@@ -338,6 +344,15 @@ public final class CatalystPedestalBlockEntity extends BaseContainerBlockEntity 
         if (selectedId != null) output.putString("SelectedRecipe", selectedId.toString());
     }
     @Override protected void loadAdditional(ValueInput input) {
+        if (display.read(input, items)) {
+            selectedId = null;
+            for (var recipe : recipes())
+                if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(recipe.output()).equals(worldView().target())) {
+                    selectedId = recipe.id();
+                    break;
+                }
+            return;
+        }
         super.loadAdditional(input);
         items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input, items);
@@ -358,6 +373,6 @@ public final class CatalystPedestalBlockEntity extends BaseContainerBlockEntity 
         return ClientboundBlockEntityDataPacket.create(this);
     }
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
-        return saveWithoutMetadata(provider);
+        return display.tag(provider);
     }
 }

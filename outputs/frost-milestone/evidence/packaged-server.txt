@@ -1,0 +1,12 @@
+Artifact convert-table-0.4.0.jar, 718,782 bytes, SHA-256 5ad962a2570f6e1113094cc53bb45c0440bf2d7bc28471389ce6b31b99090e93
+Installed mods: convert-table-0.4.0.jar, fabric-api-0.161.0+26.3.jar
+Pre-launch at 2026-11-30T00:40:10+08:00: CPU (10 s) 54.0%, available RAM 16.67 GiB
+PID 25092 started at 2026-11-30T00:40:10+08:00. Its independent server process exited 0 at 2026-11-30T00:40:34+08:00.
+The world contained level.dat after shutdown.
+
+[00:40:13] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.19.5
+- convert_table 0.4.0
+[00:40:30] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:59322
+[00:40:33] [Server thread/INFO]: Done (2.909s)! For help, type "help"
+[00:40:33] [Server thread/INFO]: System chat: Saved the game
+[00:40:33] [Server thread/INFO]: Stopping server

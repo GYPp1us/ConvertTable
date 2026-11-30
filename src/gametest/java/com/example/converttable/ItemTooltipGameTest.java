@@ -67,7 +67,9 @@ final class ItemTooltipGameTest {
         var items = context.computeOnClient(mc -> BuiltInRegistries.ITEM.stream()
             .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(ConvertTable.MOD_ID))
             .map(ItemStack::new).toList());
-        if (items.size() != 10) throw new AssertionError("Unexpected mod item count: " + items.size());
+        if (items.size() < 12 || items.stream().noneMatch(stack -> stack.is(SnowEcology.STAFF))
+            || items.stream().noneMatch(stack -> stack.is(SnowEcology.TERROIR_CRYSTAL)))
+            throw new AssertionError("Incomplete station or ecology item catalogue: " + items);
         for (ItemStack stack : items) {
             var style = stack.get(DataComponents.TOOLTIP_STYLE);
             if (style == null || !style.getNamespace().equals(ConvertTable.MOD_ID))

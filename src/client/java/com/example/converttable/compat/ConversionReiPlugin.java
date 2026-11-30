@@ -22,13 +22,23 @@ public final class ConversionReiPlugin implements REIClientPlugin {
     public static final List<CategoryIdentifier<Display>> TYPES=java.util.stream.IntStream.range(0,4)
         .mapToObj(i->CategoryIdentifier.<Display>of(ConvertTable.id(ViewerRecipe.NAMES[i]))).toList();
     @Override public void registerCategories(CategoryRegistry registry) {
+        registry.add(FieldReiCategory.GROWTH);
+        registry.add(FieldReiCategory.HABITAT);
+        var growth = FieldReiCategory.GROWTH.getCategoryIdentifier();
+        var habitat = FieldReiCategory.HABITAT.getCategoryIdentifier();
+        registry.addWorkstations(growth, EntryStacks.of(GrowthBlocks.CATALYST), EntryStacks.of(GrowthBlocks.CRYSTAL));
+        registry.addWorkstations(habitat, EntryStacks.of(SnowEcology.STAFF));
+        registry.get(growth).setPlusButtonArea(bounds -> null);
+        registry.get(habitat).setPlusButtonArea(bounds -> null);
         for(int i=0;i<4;i++) {
             registry.add(new Category(i));
             registry.addWorkstations(TYPES.get(i),EntryStacks.of(ViewerRecipe.station(i)));
-            registry.removePlusButton(TYPES.get(i));
+            registry.get(TYPES.get(i)).setPlusButtonArea(bounds -> null);
         }
     }
     @Override public void registerDisplays(DisplayRegistry registry) {
+        registry.registerDisplayGenerator(FieldReiCategory.GROWTH.getCategoryIdentifier(), FieldReiCategory.GROWTH);
+        registry.registerDisplayGenerator(FieldReiCategory.HABITAT.getCategoryIdentifier(), FieldReiCategory.HABITAT);
         for(int i=0;i<4;i++) {
             final int c=i;
             registry.registerDisplayGenerator(TYPES.get(i),new DynamicDisplayGenerator<Display>() {

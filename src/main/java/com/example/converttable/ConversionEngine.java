@@ -23,7 +23,8 @@ public final class ConversionEngine {
         final Identifier target, filter;
         final BlockPos sourceKey;
         final Direction sourceFace;
-        final Object sourceAnchor;
+        private Object sourceAnchor;
+        private boolean rebindAfterLoad;
         final String recipe;
         final ItemStack input, sample, catalyst, boxIdentity, output, remainder;
         Job(ConversionTableBlockEntity t, boolean automatic, Container source, int slot,
@@ -45,6 +46,64 @@ public final class ConversionEngine {
         boolean recipeMatches(Job other) {
             return recipe.equals(other.recipe)&&units==other.units&&soulCost==other.soulCost&&phaseCost==other.phaseCost
                 &&ItemStack.matches(output,other.output)&&ItemStack.matches(remainder,other.remainder);
+        }
+
+        /** Persist the identity of work, never an inventory transaction or a previously calculated output plan. */
+        void save(net.minecraft.world.level.storage.ValueOutput out) {
+            out.putBoolean("Automatic", automatic);
+            out.putInt("Mode", mode);
+            out.putInt("Match", match);
+            out.putInt("Slot", slot);
+            out.putInt("Units", units);
+            out.putInt("Souls", soulCost);
+            out.putInt("Phase", phaseCost);
+            out.putString("Target", target.toString());
+            if (filter != null) out.putString("Filter", filter.toString());
+            if (sourceKey != null) {
+                out.putLong("Source", sourceKey.asLong());
+                out.putString("Face", sourceFace.name());
+            }
+            out.putString("Recipe", recipe);
+            out.store("Input", ItemStack.OPTIONAL_CODEC, input);
+            // Slot and shulker modes already persist the input. Only linked mode uses an independent filter sample.
+            if (mode == 1) out.store("Sample", ItemStack.OPTIONAL_CODEC, sample);
+            out.store("Catalyst", ItemStack.OPTIONAL_CODEC, catalyst);
+            out.store("Box", ItemStack.OPTIONAL_CODEC, boxIdentity);
+            out.store("Output", ItemStack.OPTIONAL_CODEC, output);
+            out.store("Remainder", ItemStack.OPTIONAL_CODEC, remainder);
+        }
+
+        private Job(net.minecraft.world.level.storage.ValueInput in) {
+            automatic = in.getBooleanOr("Automatic", false);
+            mode = in.getIntOr("Mode", -1);
+            match = in.getIntOr("Match", -1);
+            slot = in.getIntOr("Slot", -1);
+            units = in.getIntOr("Units", 0);
+            soulCost = in.getIntOr("Souls", -1);
+            phaseCost = in.getIntOr("Phase", -1);
+            target = Identifier.tryParse(in.getStringOr("Target", ""));
+            filter = in.getString("Filter").map(Identifier::tryParse).orElse(null);
+            sourceKey = mode == 1 ? BlockPos.of(in.getLongOr("Source", 0L)) : null;
+            sourceFace = mode == 1 ? Direction.valueOf(in.getStringOr("Face", "")) : null;
+            rebindAfterLoad = mode == 1;
+            recipe = in.getStringOr("Recipe", "");
+            input = in.read("Input", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+            sample = in.read("Sample", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+            catalyst = in.read("Catalyst", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+            boxIdentity = in.read("Box", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+            output = in.read("Output", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+            remainder = in.read("Remainder", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+        }
+
+        static Job restore(net.minecraft.world.level.storage.ValueInput in) {
+            try {
+                var job = new Job(in);
+                if (job.mode < 0 || job.mode > 2 || job.match < 0 || job.match > 1 || job.slot < 0 ||
+                    job.mode == 0 && job.slot != 0 || job.mode == 2 && job.slot >= 27 ||
+                    job.target == null || job.units <= 0 || job.units > 4096 || job.soulCost < 0 ||
+                    job.phaseCost < 0 || job.recipe.isEmpty() || job.input.isEmpty() || job.output.isEmpty()) return null;
+                return job;
+            } catch (IllegalArgumentException invalidFace) { return null; }
         }
     }
     private static boolean sameComponents(ItemStack first,ItemStack second) {
@@ -129,8 +188,11 @@ public final class ConversionEngine {
         if(!job.controlsMatch(t))return invalid(t.getItem(3).isEmpty()&&!job.catalyst.isEmpty()?7:2,job.soulCost);
         Container source=t;ItemStack box=null;ContainerLinks.Entry entry=null;
         if(job.mode==1) {
-            for(var candidate:t.inputLinks())if(candidate.key().equals(job.sourceKey)&&candidate.face()==job.sourceFace
-                &&t.getLevel().getBlockEntity(candidate.key())==job.sourceAnchor){entry=candidate;break;}
+            for(var candidate:t.inputLinks())if(candidate.key().equals(job.sourceKey)&&candidate.face()==job.sourceFace) {
+                Object anchor = t.getLevel().getBlockEntity(candidate.key());
+                if(job.rebindAfterLoad) {job.sourceAnchor=anchor;job.rebindAfterLoad=false;}
+                if(anchor==job.sourceAnchor) {entry=candidate;break;}
+            }
             if(entry==null)return invalid(2,job.soulCost);
             source=entry.container();
             if(job.slot>=source.getContainerSize()||!ContainerLinks.canExtract(entry,job.slot,source.getItem(job.slot),t))return invalid(2,job.soulCost);
