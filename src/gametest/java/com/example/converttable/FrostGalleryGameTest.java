@@ -130,6 +130,22 @@ final class FrostGalleryGameTest {
             lookFrom(server, 31.5, 141, 35.5, 32.5, 140.99, 32.5);
             context.waitTicks(5);
             picture(context, "pixel-study-04-refuge-soil");
+            server.runCommand("tp @a 40.45 145 45.4 150 3");
+            context.runOnClient(mc -> {
+                mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+                mc.options.fov().set(43);
+            });
+            try {
+                context.waitTicks(5);
+                picture(context, "pixel-study-05-held-staff");
+                photographOppositeHand(context, server);
+            } finally {
+                context.runOnClient(mc -> {
+                    mc.setCameraEntity(mc.player);
+                    mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                    mc.options.fov().set(61);
+                });
+            }
             FrostGalleryRitePhoto.capture(context, server, BEDS.get(5));
             server.runCommand("time set 2200");
             server.runCommand("clear @a");
@@ -150,6 +166,48 @@ final class FrostGalleryGameTest {
 
     private static void picture(ClientGameTestContext context, String name) {
         context.takeScreenshot(TestScreenshotOptions.of(name).withSize(1440, 900));
+    }
+
+    private static void photographOppositeHand(ClientGameTestContext context, TestServerContext server) {
+        server.runCommand("item replace entity @a weapon.mainhand with minecraft:air");
+        server.runCommand("item replace entity @a weapon.offhand with convert_table:snow_rite_staff");
+        context.waitFor(mc -> mc.player.getOffhandItem().is(SnowEcology.STAFF) && mc.player.getMainHandItem().isEmpty(), 80);
+        context.runOnClient(mc -> {
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            mc.options.fov().set(61);
+            if (mc.gui.hud.isHidden()) mc.gui.hud.toggle();
+        });
+        lookFrom(server, 31.5, 141, 35.5, 32.5, 140.99, 32.5);
+        context.waitTicks(12);
+        picture(context, "pixel-study-06-offhand-staff");
+        context.runOnClient(mc -> {
+            if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle();
+            mc.options.fov().set(40);
+        });
+        server.runCommand("tp @a 40.45 145 45.4 150 3");
+        int cameraId = server.computeOnServer(game -> {
+            var level = game.overworld();
+            var camera = EntityTypes.ARMOR_STAND.create(level, EntitySpawnReason.COMMAND);
+            if (camera == null) throw new AssertionError("Cannot create profile camera");
+            camera.setNoGravity(true);
+            camera.setInvisible(true);
+            camera.snapTo(37.2, 146.35 - camera.getEyeHeight(), 44.1, -68.2F, 6.0F);
+            level.addFreshEntity(camera);
+            return camera.getId();
+        });
+        try {
+            context.waitFor(mc -> mc.level.getEntity(cameraId) != null, 80);
+            context.runOnClient(mc -> mc.setCameraEntity(mc.level.getEntity(cameraId)));
+            context.waitTicks(6);
+            picture(context, "pixel-study-07-offhand-profile");
+        } finally {
+            context.runOnClient(mc -> mc.setCameraEntity(mc.player));
+            server.runOnServer(game -> {
+                var camera = game.overworld().getEntity(cameraId);
+                if (camera != null) camera.discard();
+            });
+        }
+        ConvertTable.LOGGER.info("PIXEL_STAFF_HANDS_PASS: photographed equipped staff in both hands and the offhand grip from an oblique world camera");
     }
 
     static void lookFrom(TestServerContext server, double x, double y, double z,

@@ -47,5 +47,38 @@
       "file": "0027_pixel-study-03-tuning.png",
       "sha256": "8d616abfceaaa3d04decbcb96dc9f598116d73921e794f601d145df4f811b303"
     }
-  ]
+  ],
+  "canopyFrames": [
+    {
+      "tick": 0,
+      "file": "0002_gallery-motion-000.png",
+      "sha256": "f877efba75e0ff69bf2127af17465a5e64be63240f8526c01b7c40d7f1425c37"
+    },
+    {
+      "tick": 14,
+      "file": "0006_gallery-motion-004.png",
+      "sha256": "f8d1aa11ea8da0191c34ead0a4d1c76a0ea92647aaad29c07c653921e8443cb4"
+    },
+    {
+      "tick": 27,
+      "file": "0010_gallery-motion-008.png",
+      "sha256": "460615626b8149e61ebaa77776890795b0d22b29e37eb9bf4a9167f1603856f7"
+    },
+    {
+      "tick": 37,
+      "file": "0013_gallery-motion-011.png",
+      "sha256": "d5e66f0d0ddbd14f7cc46f3cf3c822ac5278f0887a8685fdd776ba3ca78530e2"
+    },
+    {
+      "tick": 50,
+      "file": "0017_gallery-motion-015.png",
+      "sha256": "6e4014d3705f9c7709bde8c3a4552cd94ce79a09474e2c0fb9d20d342ed679a6"
+    },
+    {
+      "tick": 64,
+      "file": "0021_gallery-motion-019.png",
+      "sha256": "09c1c3b064c15711e279b3f3f2403bd33b0a1cd19dfa0d5adabd8b17e11296c2"
+    }
+  ],
+  "staffViews": []
 }

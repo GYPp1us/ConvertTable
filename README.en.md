@@ -8,6 +8,8 @@
 
 Convert building materials on a work surface, grow blocks with an amethyst vein, or tend a frost garden that shelters wildlife.
 
+A six-armed ice crystal unfolds above the soil during a snow rite. On the End table, a crossbar marks a blocked outlet. Violet chips travel toward the product socket when a batch arrives. [Watch the rite in game](assets/readme/frost-rite-motion.webp) · [See the visual review and captures](outputs/pixel-art-review/README.md)
+
 Version **v0.4.1** supports **Minecraft Java 26.3 / Fabric**. All five workstations can be crafted at a crafting table or found in the **Functional Blocks** creative tab.
 
 ## Install
@@ -42,7 +44,7 @@ The workshop runs along the north wall of the demonstration camp. Amethyst conne
 
 **Move items.** Use an item on a corner to deposit one. Use an empty hand there to take one. Crouch for a whole stack, subject to the socket's capacity. Each of the pedestal's samples takes one item. Crouch-use a conversion table's centre with an empty hand to toggle continuous operation. To attach a hopper, crouch-place it on the top centre or a side face.
 
-**Set a target.** Touch the centre with a sample of the desired output while standing. You keep the sample. Alternatively, use the **Jitiya i · Snow Rite Staff** on the top face of an end table, sculk table or pedestal. Aim at a floating product and use it to confirm. Larger catalogues divide into named ranges sorted in your current language. Aim at a range and use it to narrow the choices. Crouch-use to go up a level or close the outermost ring. Lower the staff or walk away to exit. A pedestal also needs one physical original sample in its northeast socket.
+**Set a target.** Touch the centre with a sample of the desired output while standing. You keep the sample. Alternatively, use the **Jitiya i · Snow Rite Staff** on the top face of an end table, sculk table or pedestal. Aim at a floating product. A gold frame marks the focused sector and shows its name beneath it. Larger catalogues divide into ranges sorted in your current language. Use the framed sector to narrow the choices or select a product. Crouch-use to go up a level or close the outermost ring. Lower the staff or walk away to exit. A pedestal also needs one physical original sample in its northeast socket.
 
 **Adjust a station.** Use the staff on the west side of a conversion table to change input mode. Use the east side of an end or sculk table to change exact/group matching. A black gold table with a linked input can switch between its socket and the linked container. Use the staff on the north or south face, or crouch-use the top, to toggle continuous work or pedestal growth. Touch a crystal table with the staff or an empty hand to trace nearby vein connections. Crouch-use the staff on a sculk table's side to see collection surfaces, or on a pedestal's side to trace its vein.
 

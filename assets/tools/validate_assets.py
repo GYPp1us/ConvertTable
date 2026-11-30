@@ -50,7 +50,7 @@ for variant, details in manifest['variants'].items():
     for name in scene['textures']:
         path = RES/'textures/block'/variant
         a = rgba(path/f'{name}.png')
-        assert np.array_equal(a, rgba(source/'textures'/f'{name}.png')), 'Approved albedo changed'
+        assert np.array_equal(a, rgba(source/'textures'/f'{name}.png')), f'Published albedo differs from source: {variant}/{name}'
         n, s = rgba(path/f'{name}_n.png'), rgba(path/f'{name}_s.png')
         visible = a[:, :, 3] > 127
         xy=n[:,:,:2].astype(float)/255*2-1
@@ -73,6 +73,18 @@ for variant, details in manifest['variants'].items():
         if variant == 'end' and name == 'side_midframe':
             assert not visible[2:10,3:13].any(), 'Central raised window frame returned'
         total_textures += 1
+    if variant=='end':
+        materials=[]
+        for name in ('obsidian','purpur','end_stone'):
+            tile=rgba(RES/'textures/block/end'/f'{name}.png')
+            visible=tile[:,:,3]>127
+            colors=tile[visible,:3]
+            luminance=colors@np.array([.2126,.7152,.0722])
+            assert len(np.unique(colors,axis=0))>=4 and np.ptp(luminance)>35, f'Flat End material: {name}'
+            smoothness=rgba(RES/'textures/block/end'/f'{name}_s.png')[visible,0]
+            materials.append((float(luminance.mean()),float(np.median(smoothness))))
+        for dark,light in zip(materials,materials[1:]):
+            assert light[0]-dark[0]>35 and dark[1]-light[1]>20, 'Obsidian, fired purpur and end stone lost their material separation'
     moving = json.loads((RES/'conversion_table'/f'{variant}.json').read_text())
     assert moving['format'] == 2
     assert len(moving['groups']) == (5 if variant == 'sculk' else 1)

@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "counts": {
     "groups": 107,
     "advanced": 118,
@@ -14,7 +14,7 @@
     "src/main/resources/data/convert_table/growth_recipes.json": "356fc84d966c9a11ad91bc8f52cc9e487c7b7abf75f64793cf60c5f2786ec094",
     "src/main/resources/data/convert_table/fishing_materials.json": "7ad5c3dde4aa5c2681befd4b2711e9190577334cd00a554d93c2ba0452b05c21",
     "assets/tools/recipe_item_names.json": "e70a7dfbbc9860ec199925da5b9e13b4f2b05d0817f8103c146067df0061337d",
-    "gradle.properties": "f0bcf820d2cc97785b5ef81cb625bf77634c6d59909c018ef822b13bded50d0e",
+    "gradle.properties": "398a3b2db0ea5567f26a6cc034f4cb2a4410c6713694132845d81d3781958303",
     "assets/tools/sync_recipes.py": "fc48b5148e02bdc548e11c07c9d6f85b273ef206f7379605d45b1c32c816eb67",
     "assets/tools/export_recipe_config.py": "6bf34f3a7cd7c6314531fc1edbe3ed990e1f32b22fdb992026e17fa220cdb597",
     "assets/tools/build_recipe_workbook.mjs": "d5ef5e1b991018d1e1b32dead542adb2e46a7851ab9a32a0794615ba849ad6f2",
@@ -30,5 +30,5 @@
     "src/main/resources/data/convert_table/recipe/sculk_conversion_table.json": "a1cc3757c62d0f4084655bb8fef2d538387fc99eca820d3d59184fa162c97bd7",
     "src/main/resources/data/convert_table/recipe/snow_rite_staff.json": "657bcc76744b97cf3031af4f17b6d22d0a1adbfc29108ef2fb0744d66e5b764a"
   },
-  "workbook_sha256": "6d44c517e0d60b114f9c5c589a67308f6f8d119da99c95d4c16abc59f30c7ec5"
+  "workbook_sha256": "da3c70ace25f257693dddd5f9644b220eee0927c7f267b26cd3f78718f1597f7"
 }

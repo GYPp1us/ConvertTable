@@ -31,13 +31,6 @@ def main():
                 surface.putpixel(pos, (smooth + 5*v, 230 if material == 'cast' else 12, 0, 255))
     for texture, suffix in ((color, ''), (normal, '_n'), (surface, '_s')):
         texture.save(out / f'inlay{suffix}.png')
-    from export_refined_assets import END_SURFACES, fired_end_surface, material_maps, rgba, SOURCES
-    source=SOURCES['end']/'textures'
-    for name in END_SURFACES:
-        diffuse=fired_end_surface(name,rgba(source/f'{name}.png'))
-        normal,spec,_,_=material_maps('end',name,diffuse,rgba(source/f'{name}_s.png'))
-        for pixels,suffix in ((diffuse,''),(normal,'_n'),(spec,'_s')):
-            Image.fromarray(pixels).save(out.parent/'end'/f'{name}{suffix}.png')
 
 
 if __name__ == '__main__':

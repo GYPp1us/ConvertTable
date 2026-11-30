@@ -2,7 +2,6 @@ package com.example.converttable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -55,8 +54,9 @@ final class FrostSceneWitness {
     }
 
     static void observeParticle(ClientboundLevelParticlesPacket packet) {
-        if (packet.particle().getType() == ParticleTypes.SPORE_BLOSSOM_AIR && packet.count() == 9
+        if (packet.particle().getType() == PixelParticles.LEAF && packet.count() == 5
                 && Math.abs(packet.x() - (SOIL.getX() + .5)) < .001
+                && Math.abs(packet.y() - (SOIL.getY() + 1.19)) < .001
                 && Math.abs(packet.z() - (SOIL.getZ() + .5)) < .001)
             bloomSeen = true;
     }

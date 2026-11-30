@@ -14,15 +14,52 @@ def motion_strip(run, output, stem, log):
         raise ValueError("Six native canopy frames are required")
     strip = Image.new("RGB", (3*340, 2*234), "#172128")
     draw = ImageDraw.Draw(strip)
+    detail = Image.new("RGB", (3*302, 2*387), "#172128")
+    detail_draw = ImageDraw.Draw(detail)
+    frames = []
     for index in range(6):
         name, tick = min(samples, key=lambda pair: abs(pair[1]-index*samples[-1][1]/5))
         path, = (run / "screenshots").glob("*" + name + ".png")
+        frames.append({"tick": tick, "file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
         row, col = divmod(index, 3)
         x, y = 340*col, 234*row
         with Image.open(path) as raw:
             strip.paste(raw.convert("RGB").resize((340,212),Image.Resampling.LANCZOS), (x,y))
+            if raw.size != (960, 600):
+                raise ValueError("Unexpected field of view for the fixed canopy crop")
+            detail.paste(raw.convert("RGB").crop((362,35,664,400)), (col*302, row*387))
+        detail_draw.text((col*302+6,row*387+365),f"tick {tick}",fill="#e6e9d4",font=ImageFont.load_default(size=15))
         draw.text((x+6,y+213), f"tick {tick}", fill="#e6e9d4", font=ImageFont.load_default(size=15))
     strip.save(output / (stem + "-motion.webp"), quality=94)
+    detail.save(output / (stem + "-canopy.webp"), quality=95)
+    return frames
+
+
+def held_views(run, output, stem):
+    hand = list((run / "screenshots").glob("*pixel-study-05-held-staff.png"))
+    if not hand:
+        return []
+    first, = (run / "screenshots").glob("*gallery-05-observe-living-earth.png")
+    third, = hand
+    views = [("First person / main hand", first), ("Third person / main hand", third)]
+    offhand = list((run / "screenshots").glob("*pixel-study-06-offhand-staff.png"))
+    if offhand:
+        left, = offhand
+        side, = (run / "screenshots").glob("*pixel-study-07-offhand-profile.png")
+        views.extend([("First person / off hand", left), ("Side view / off hand", side)])
+    sheet = Image.new("RGB", (1440, 478 * (len(views)//2)), "#172128")
+    draw = ImageDraw.Draw(sheet)
+    frames = []
+    for index, (label, path) in enumerate(views):
+        row, col = divmod(index, 2)
+        with Image.open(path) as raw:
+            if raw.size != (1440, 900):
+                raise ValueError(path)
+            sheet.paste(raw.convert("RGB").resize((720, 450), Image.Resampling.LANCZOS), (720 * col, 478 * row))
+        draw.text((720 * col + 8, 478 * row + 453), label, fill="#e6e9d4", font=ImageFont.load_default(size=17))
+        frames.append({"title": label, "file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+    sheet.save(output / (stem + "-staff.webp"), quality=94, method=4)
+    return frames
 
 
 def main():
@@ -66,7 +103,8 @@ def main():
         draw.text((x + 9, y + height + 3), label, fill="#e6e9d4", font=font)
         manifest["frames"].append({"title": label, "file": img.name, "sha256": hashlib.sha256(img.read_bytes()).hexdigest()})
     sheet.save(args.output / (args.stem + ".webp"), method=4, quality=93)
-    motion_strip(args.run, args.output, args.stem, log)
+    manifest["canopyFrames"] = motion_strip(args.run, args.output, args.stem, log)
+    manifest["staffViews"] = held_views(args.run, args.output, args.stem)
     (args.output / (args.stem + ".json")).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf8")
 
 

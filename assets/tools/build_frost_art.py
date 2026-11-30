@@ -191,6 +191,106 @@ def block(stage):
         detail(5,18,3,1,1,1,10)
     return {"parent":"minecraft:block/block","textures":textures,"elements":forms}
 
+def rite_staff_in_hand(art):
+    # Eight-texel material patches keep longitudinal grain and chisel marks aligned on the handle.
+    material = [
+        ("563b32","755044","3a2b2d"), ("916044","c09362","644738"),
+        ("694c47","947467","4e3c40"), ("965d46","c28a5b","704540"),
+        ("c38960","efd3a1","925d4d"), ("57746b","90a59a","445e59"),
+        ("a39984","d2c3a3","827962"), ("d7d2ba","efe8ce","a7a48e"),
+        ("428395","6eabb2","395973"), ("73bac3","a4d7d2","4a94a5"),
+        ("a2dacc","d9efdb","77b6bc"), ("8582ab","b9adc9","676b8b"),
+        ("567b79","789c91","41565b"), ("b47a44","e6ba77","8b5b46"),
+        ("c39d64","f3d297","a77b51"), ("475563","6e8189","35404a"),
+    ]
+    sheet=Image.new("RGBA",(32,32))
+    pen=ImageDraw.Draw(sheet)
+    for i,(base,bright,shade) in enumerate(material):
+        x,y=i%4*8,i//4*8
+        pen.rectangle((x,y,x+7,y+7),fill="#"+base)
+        if i<3:
+            pen.line([(x+1,y+7),(x+1,y+4),(x+2,y+3),(x+2,y)],fill="#"+shade)
+            pen.line([(x+5,y),(x+5,y+2),(x+4,y+3),(x+4,y+5)],fill="#"+bright)
+            pen.point((x+6,y+6),fill="#"+bright)
+        else:
+            pen.line((x,y+1,x+3,y+1),fill="#"+bright)
+            pen.line((x+6,y+3,x+6,y+7),fill="#"+shade)
+            pen.point((x+3,y+5),fill="#"+bright)
+    texture=art/"textures/item/snow_rite_staff_woodwork.png"
+    texture.parent.mkdir(parents=True,exist_ok=True)
+    sheet.save(texture)
+    normal=Image.new("RGBA",sheet.size)
+    spec=Image.new("RGBA",sheet.size)
+    def value(x,y):
+        r,g,b,_=sheet.getpixel((x%32,y%32))
+        return (r*2+g*5+b)//8
+    for y in range(32):
+        for x in range(32):
+            i=x//8+(y//8)*4
+            h=value(x,y)
+            normal.putpixel((x,y),(128+(value(x-1,y)-value(x+1,y))//11,
+                                   128+(value(x,y+1)-value(x,y-1))//11,232,232+h//16))
+            spec.putpixel((x,y),(185 if 8<=i<=11 else 158 if 3<=i<=5 else 57,
+                                 234 if 3<=i<=4 else 9,16,26 if i in (9,10) else 0))
+    normal.save(texture.with_stem(texture.stem+"_n"))
+    spec.save(texture.with_stem(texture.stem+"_s"))
+
+    shapes=[]
+    def box(name,x,y,z,w,h,d,tile):
+        u,v=tile%4*4,tile//4*4
+        shapes.append({"name":name,"from":[x,y,z],"to":[round(x+w,2),round(y+h,2),round(z+d,2)],
+                       "faces":{face:{"texture":"#grain","uv":[u,v,u+4,v+4]} for face in ("north","south","east","west","up","down")}})
+    # Warm shaft and two chased collars. The lower grip stays in the player's palm.
+    box("frostwood haft",7.1,-1.8,7.08,1.84,13.05,1.88,0)
+    box("planed edge",7.08,-1.1,7.04,.55,10.9,.18,1)
+    box("copper end shoe",6.99,-2.05,6.96,2.05,.97,2.1,3)
+    box("leather hand grip",6.96,1.8,6.98,2.13,4.77,2.08,2)
+    for y in (1.74,5.95,9.0):
+        box("forged collar",6.84,y,6.87,2.32,.72,2.28,3)
+        box("collar lip",6.87,y+.49,6.9,2.26,.28,2.22,4)
+    box("antler socket",6.58,10.06,6.74,2.91,1.9,2.58,5)
+    box("socket lip",6.49,11.56,6.64,3.13,.58,2.75,4)
+    # A shed-antler cradle branches both across and behind the blue lens, preserving a window of air.
+    box("antler heel",5.63,11.42,7.16,4.9,1.34,1.57,6)
+    box("west tine lower",5.17,12.2,7.14,1.59,2.94,1.62,6)
+    box("west tine high",4.76,14.62,6.97,1.1,2.86,1.22,7)
+    box("west tine tip",4.64,17.16,6.89,.64,1.47,.73,7)
+    box("west outward barb",3.81,14.56,7.48,1.9,.87,1.05,6)
+    box("west outward tip",3.48,15.16,7.49,.8,1.32,.78,7)
+    box("east crook",9.59,12.12,7.62,2.4,1.32,1.64,6)
+    box("east tine",11.24,12.98,7.99,1.28,2.13,1.3,7)
+    box("east tip",12.02,14.6,8.21,1.05,1.25,.88,7)
+    box("rear tine",8.14,12.05,8.75,1.29,1.5,1.68,6)
+    box("rear tip",8.26,13.22,9.64,.92,1.44,1.04,7)
+    # An asymmetrical ice lens and a small violet crystal emerge from the metal socket.
+    box("blue lens heel",7.61,12.19,7.03,2.02,1.84,2.0,8)
+    box("blue lens",7.84,13.44,7.06,2.41,3.59,2.09,9)
+    box("lens cut",8.46,16.77,7.4,1.79,1.78,1.56,9)
+    box("lens point",9.0,18.28,7.64,1.0,1.53,.97,10)
+    box("lens glint",7.91,14.12,6.97,.51,2.29,.21,10)
+    box("violet companion",9.59,13.30,8.21,1.32,1.94,1.16,11)
+    box("violet tip",10.21,15.0,8.46,.69,.95,.71,10)
+    # The small amber seed swings below the fork on the same green cord as the inventory illustration.
+    box("cord knot",9.35,10.48,6.65,1.04,.8,.82,12)
+    box("braid",9.9,8.76,6.72,.58,2.02,.52,12)
+    box("amber seed",9.61,7.8,6.46,1.13,1.19,.97,13)
+    box("amber cut",9.71,8.31,6.4,.53,.42,.14,14)
+
+    model={"textures":{"grain":"convert_table:item/snow_rite_staff_woodwork","particle":"#grain"},
+           "gui_light":"side","elements":shapes,"display":{}}
+    # ItemTransform.apply mirrors X translation and Y/Z rotations for the left hand.
+    for hand in ("righthand","lefthand"):
+        model["display"]["firstperson_"+hand]={"rotation":[-8,-19,18],"translation":[-1.95,.08,.65],"scale":[.70]*3}
+        # LivingEntityRenderer flips model Y; ItemInHandLayer then rotates the hand by -90 X, +180 Y.
+        # This compensating tilt holds the lower third at the palm with the antler above the wrist.
+        model["display"]["thirdperson_"+hand]={"rotation":[66,20,6],"translation":[.05,1.31,2.42],"scale":[.89]*3}
+    output(art/"models/item/snow_rite_staff_in_hand.json",model)
+    def item(model):
+        return {"type":"minecraft:model","model":"convert_table:item/"+model}
+    hands=[view+"_"+hand for view in ("firstperson","thirdperson") for hand in ("righthand","lefthand")]
+    output(art/"items/snow_rite_staff.json",{"model":{"type":"minecraft:select","property":"minecraft:display_context",
+           "cases":[{"when":hands,"model":item("snow_rite_staff_in_hand")}],"fallback":item("snow_rite_staff")}})
+
 def frost_facets():
     path=ART/"textures/block/frost/facets.png"
     image,draw=sprite(path)
@@ -222,6 +322,7 @@ def main():
     output(ART / "blockstates/frost_habitat.json", {"variants":variants})
     icon("snow_rite_staff", staff)
     icon("terroir_crystal", crystal)
+    rite_staff_in_hand(ART)
 
 if __name__ == "__main__":
     main()

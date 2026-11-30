@@ -3,28 +3,43 @@ package com.example.converttable;
 /** One of six congruent crystal arms, in native texels. Two pairs of open branches taper away from the shaft. */
 final class RiteDendrite {
     private RiteDendrite() {}
-    static void heart(FrostVoxels ice) {
-        ice.box(-2.2,-1.25,-1.4,4.4,2.5,2.8,0x638eae);
-        ice.box(-1.3,-2.1,-1.1,2.6,4.2,2.2,0x93d0d4);
-        ice.box(-1.15,-1.1,1.15,2.3,2.2,.47,0xc2e7de);
-        ice.box(-.45,-.5,1.62,.9,1.0,.25,0xecf4df);
+    static void heart(FrostVoxels ice,double age) {
+        boolean flash=age>=5 && age<11;
+        for(int row=-2;row<=2;row++) {
+            double width=4.47-Math.abs(row)*1.52;
+            ice.box(-width/2,row*.72-.35,-1.17,width,.75,2.35,0x698da9);
+        }
+        for(int row=-1;row<=1;row++) {
+            double width=row==0?2.7:1.03;
+            ice.box(-width/2,row*.65-.32,1.18,width,.67,.42,flash?0xe9f6df:0xb8d8e2);
+        }
+        ice.box(-.32,.33,1.60,.6,.52,.20,flash?0xfff8dc:0xd4e9df);
     }
 
-    static void arm(FrostVoxels ice,double length,boolean lightSide) {
-        segment(ice,0,4.3,2.55,0x639aab,length);
-        segment(ice,4.15,8.0,1.82,lightSide?0x86c6cb:0x86aaca,length);
-        segment(ice,7.9,11.2,1.33,0x9bd1d3,length);
-        segment(ice,11,13.3,.86,0xb8dedb,length);
+    static void arm(FrostVoxels ice,double length,double age,int branch) {
+        boolean lightSide=branch%2==0;
+        segment(ice,0,4.3,1.94,0x59899f,length,lightSide);
+        segment(ice,4.15,8.0,1.43,lightSide?0x77baca:0x839ac3,length,lightSide);
+        segment(ice,7.9,11.2,1.03,0x96c8cf,length,lightSide);
+        int split=switch(branch){case 1->20;case 4->23;case 2->27;default->37+branch%2;};
+        if(age<split) segment(ice,11,13.3,.70,0xb4d4d9,length,lightSide);
         fork(ice,4.0,4.8,4,length);
-        fork(ice,8.35,3.15,3,length);
+        fork(ice,8.35,3.15,3,age>=split?Math.min(length,9.3):length);
+        double lift=age-split;
+        if (lift>=0 && lift<10) {
+            double side=branch%2==0?1:-1;
+            ice.box(side*(.7+lift*.14),12.22+lift*.18,-.18,.72,.93,.56,lightSide?0xc2e7de:0xcabbdc);
+            if(lift>2) ice.box(-side*(1.52+lift*.09),12.9+lift*.11,.12,.40,.55,.40,0xaed2dd);
+        }
     }
 
-    private static void segment(FrostVoxels ice,double from,double to,double width,int color,double reach) {
+    private static void segment(FrostVoxels ice,double from,double to,double width,int color,double reach,boolean lightSide) {
         double height=Math.min(to,reach)-from;
         if (height<=0) return;
         ice.box(-width/2,from,-width*.39,width,height,width*.78,color);
         // A narrow, pale face and a cooler edge give even the axial arm a legible cross section.
-        ice.box(-width*.42,from,width*.39,width*.33,height,.18,0xb8e3dd);
+        double glint=Math.min(height*.56,1.45);
+        ice.box(-width*.42,from+height*.21,width*.39,.38,glint,.15,lightSide?0xd6eee3:0xb8daf0);
     }
 
     private static void fork(FrostVoxels ice,double root,double extension,int steps,double reach) {

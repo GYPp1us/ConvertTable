@@ -76,9 +76,18 @@ public final class AssetModelCheck {
             checked += checkInheritedModel(assets, id);
         }
         for (String item : new String[]{"snow_rite_staff", "terroir_crystal"}) {
-            String id = JsonParser.parseString(Files.readString(assets.resolve("items/" + item + ".json")))
-                    .getAsJsonObject().getAsJsonObject("model").get("model").getAsString();
-            checked += checkInheritedModel(assets, id);
+            var display = JsonParser.parseString(Files.readString(assets.resolve("items/" + item + ".json")))
+                    .getAsJsonObject().getAsJsonObject("model");
+            if ("minecraft:select".equals(display.get("type").getAsString())) {
+                if (!display.get("property").getAsString().equals("minecraft:display_context"))
+                    throw new AssertionError("Unexpected selector on " + item);
+                var models = new java.util.LinkedHashSet<String>();
+                models.add(display.getAsJsonObject("fallback").get("model").getAsString());
+                for (var entry : display.getAsJsonArray("cases"))
+                    models.add(entry.getAsJsonObject().getAsJsonObject("model").get("model").getAsString());
+                if (models.size() < 2) throw new AssertionError("Missing distinct held and inventory models for " + item);
+                for (var id : models) checked += checkInheritedModel(assets, id);
+            } else checked += checkInheritedModel(assets, display.get("model").getAsString());
         }
 		try (var paths = Files.walk(assets.resolve("models"))) {
 			for (Path path : paths.filter(file -> file.toString().endsWith(".json")).sorted().toList()) {
@@ -113,8 +122,15 @@ public final class AssetModelCheck {
         Path path = assets.resolve("models/" + id.split(":", 2)[1] + ".json");
         String model = Files.readString(path);
         CuboidModel.fromStream(new StringReader(model));
-        for (var texture : JsonParser.parseString(model).getAsJsonObject().getAsJsonObject("textures").entrySet()) {
+        var textures = JsonParser.parseString(model).getAsJsonObject().getAsJsonObject("textures");
+        for (var texture : textures.entrySet()) {
             String name = texture.getValue().getAsString();
+            var visited = new java.util.HashSet<String>();
+            while (name.startsWith("#")) {
+                if (!visited.add(name) || !textures.has(name.substring(1)))
+                    throw new AssertionError("Invalid texture reference " + name + " in " + path);
+                name = textures.get(name.substring(1)).getAsString();
+            }
             Path sprite = assets.resolve("textures/" + name.split(":", 2)[1] + ".png");
             var raster = javax.imageio.ImageIO.read(sprite.toFile());
             if (raster == null || raster.getWidth() != raster.getHeight()) throw new AssertionError(sprite);

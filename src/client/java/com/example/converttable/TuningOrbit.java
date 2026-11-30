@@ -62,6 +62,9 @@ public final class TuningOrbit {
         LevelRenderEvents.COLLECT_SUBMITS.register(TuningOrbit::submit);
     }
     public static boolean active() { return station != null; }
+    static boolean activeAt(BlockPos pos) {
+        return pos.equals(station) && Minecraft.getInstance().level == world;
+    }
     public static List<Node> nodes() { return nodes; }
     public static List<BlockPos> traceNodes() { return trace == null ? List.of() : trace.nodes; }
     static boolean holdingStaff(Minecraft mc) {
@@ -190,11 +193,13 @@ public final class TuningOrbit {
             collector.submitCustomGeometry(pose,RenderTypes.cutoutMovingBlock(),(matrix,buffer)->{
                 var m=new InlayMesh(matrix,buffer,sprite,0xf000f0);
                 double r=selected?3.7:3.05;
-                int rim=selected?0xeaba6c:0x628d89, glint=selected?0xffdf99:0xb7d8c5;
+                int rim=selected?0xf6c775:0x628d89, glint=selected?0xffedb0:0xb7d8c5;
                 if (selected) {
                     for(int sign=-1;sign<=1;sign+=2) {
-                        m.box(0,sign*r-.33,-.52,2*r-1,.66,.76,0xa8743d,InlayMesh.CAST,10);
-                        m.box(sign*r,-r+.57,-.52,.66,2*r-1.14,.76,0xa8743d,InlayMesh.CAST,10);
+                        m.box(0,sign*(r+.16)-.54,-.78,2*r+1.17,1.08,.74,0x51413b,InlayMesh.SHALE,5);
+                        m.box(sign*(r+.16),-r+.38,-.78,1.08,2*r-.76,.74,0x51413b,InlayMesh.SHALE,5);
+                        m.box(0,sign*r-.33,-.43,2*r-1,.66,.82,0xe4b562,InlayMesh.CAST,12);
+                        m.box(sign*r,-r+.57,-.43,.66,2*r-1.14,.82,0xe4b562,InlayMesh.CAST,12);
                     }
                 }
                 // Four cast jaws have open middles so even dark items keep their own silhouette.
@@ -218,7 +223,7 @@ public final class TuningOrbit {
             pose.scale(size,size,size);
             node.icon.submit(pose,collector,0xf000f0,OverlayTexture.NO_OVERLAY,0);
             pose.popPose();
-            if (!selected && node.targets.size() > 1) {
+            if (focus == null && node.targets.size() > 1) {
                 var font = Minecraft.getInstance().font;
                 String first=prefix(name(node.targets.getFirst()),3), last=prefix(name(node.targets.getLast()),3);
                 String range=first.equals(last)?first+"…":first+"–"+last;

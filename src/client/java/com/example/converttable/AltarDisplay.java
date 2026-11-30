@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Immutable frame snapshot. Each visible stack sits above its actual interaction zone. */
 record AltarDisplay(int kind, int rgb, double floor, double clock, WorldView view,
-                    List<Offering> offerings, boolean inspecting, boolean near, boolean detailed, int reserve) {
+                    List<Offering> offerings, boolean showReference, boolean inspecting, boolean near, boolean detailed, int reserve) {
     private static final int[] COLORS = {0xffb956, 0xc39aff, 0x55e3de, 0xa993ff, 0xc4ebe2};
     private static final double[][] ZONES = {{.235,.235},{.765,.235},{.235,.765},{.765,.765},{.5,.5}};
     record Offering(int zone, ItemStackRenderState model) {}
@@ -48,10 +48,11 @@ record AltarDisplay(int kind, int rgb, double floor, double clock, WorldView vie
                 break;
             }
         }
-        if (view.target() != null) item(models, 4,
+        boolean showReference = view.target() != null && !TuningOrbit.activeAt(entity.getBlockPos());
+        if (showReference) item(models, 4,
             new ItemStack(BuiltInRegistries.ITEM.getValue(view.target())), entity, resolver);
         return new AltarDisplay(kind, COLORS[kind], kind == 4 ? .53 : 1.035,
-            entity.getLevel().getGameTime() + partial, view, List.copyOf(models), inspect, near,
+            entity.getLevel().getGameTime() + partial, view, List.copyOf(models), showReference, inspect, near,
             near && mc.options.particles().get().ordinal() < 2, reserve);
     }
 
@@ -67,10 +68,11 @@ record AltarDisplay(int kind, int rgb, double floor, double clock, WorldView vie
             boolean target = offering.zone == 4;
             double[] at = ZONES[offering.zone];
             pose.pushPose();
-            pose.translate(at[0], floor + (target ? .55 : .16) + Math.sin(clock * .065 + offering.zone) * .016, at[1]);
-            pose.rotateDegrees(Axis.YP, (float)(clock * (target ? .8 : .28) + 18 * offering.zone));
-            pose.rotateDegrees(Axis.ZP, target ? 12F : 6F);
-            float size = target ? .52F : .43F;
+            double height = target ? .66 : .16 + Math.sin(clock * .065 + offering.zone) * .016;
+            pose.translate(at[0], floor + height, at[1]);
+            pose.rotateDegrees(Axis.YP, target ? 28F : (float)(clock * .28 + 18 * offering.zone));
+            pose.rotateDegrees(Axis.ZP, target ? 0F : 6F);
+            float size = target ? .32F : .43F;
             pose.scale(size, size, size);
             offering.model.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
@@ -96,7 +98,13 @@ record AltarDisplay(int kind, int rgb, double floor, double clock, WorldView vie
 
     private void draw(InlayMesh m) {
         int metal = CASINGS[kind], gleam = TRIM[kind];
-        if (near || inspecting) hardware(m,metal,gleam);
+        if (near || inspecting) {
+            hardware(m,metal,gleam);
+            if (kind != 3) {
+                productTrack(m);
+                if (showReference) sampleHolder(m);
+            }
+        }
         if (inspecting && kind != 3) {
             for (int i=0; i<(kind == 2 ? 4 : 3); i++) {
                 double x=16*ZONES[i][0], z=16*ZONES[i][1];
@@ -138,6 +146,29 @@ record AltarDisplay(int kind, int rgb, double floor, double clock, WorldView vie
             return;
         }
         if (view.processing() && detailed) work(m,gleam);
+    }
+
+    private void sampleHolder(InlayMesh m) {
+        // Two nickel-silver retaining corners sit just outside the smaller reference, above its dark foot.
+        m.box(8,7.37,8,3.55,.53,2.54,0x52545a,InlayMesh.SHALE,5);
+        for (int side=-1; side<=1; side+=2) {
+            double x=8+side*1.94, z=8-side*1.38;
+            m.box(x-side*.38,7.79,z,1.39,.49,.64,0xa59b88,InlayMesh.CAST,7);
+            m.box(x,7.79,z+side*.72,.64,.49,.80,0xa59b88,InlayMesh.CAST,7);
+            m.box(x,8.28,z,.62,.74,.62,0xe2dabd,InlayMesh.ENAMEL,10);
+        }
+    }
+
+    private void productTrack(InlayMesh m) {
+        // The recessed bed runs from the centre wheel to the southwest outlet, including on the low cradle.
+        for (int i=0; i<5; i++) {
+            double x=8.1-i*.89, z=8.25+i*.86;
+            m.box(x,.20,z,1.65,.36,.86,0x514b53,InlayMesh.SHALE,5);
+            m.box(x+.72,.33,z+.72,.65,.40,.65,i==0?0xead9a9:0x8d9c9a,InlayMesh.CAST,7);
+        }
+        for (int sign=-1; sign<=1; sign+=2) {
+            m.box(3.87+sign*1.43,.25,12.21+sign*1.43,1.18,.61,1.18,0xacb5a2,InlayMesh.CAST,8);
+        }
     }
 
     private void hardware(InlayMesh m,int metal,int gleam) {

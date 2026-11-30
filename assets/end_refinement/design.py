@@ -128,12 +128,48 @@ def energy_top():
     return np.array(colors,dtype=np.uint8)[indices],np.array([0,15,35,70,110,160],dtype=np.uint8)[indices]
 
 
+END_GLAZES = {
+    'purpur': ('523e62','6c4c74','865d88','9c7198','b485a5','ccabb9','e2c4ca'),
+    'obsidian': ('231c30','30263d','403149','4e3c56','604860','755b71','8a7080'),
+    'end_stone': ('a59b80','b7ad8e','c8c39f','d6d1ad','e4dfbb','efebc9','f4f0d5'),
+}
+END_SURFACES = {'purpur':'purpur','side_purpur_guards':'purpur','obsidian':'obsidian',
+                'end_stone':'end_stone','top_frame':'end_stone','side_midframe':'end_stone'}
+
+
+def fired_end_surface(name, source):
+    material = END_SURFACES.get(name)
+    if material is None:
+        return source
+    # Four model pixels form each corner guard. Each 4x4 quadrant needs a broad highlight,
+    # a shadow lip, and a natural chipped step that reads on both the block and the held item.
+    planes = ('55434355','54433445','44322344','33212233','45545443','44443332','34332223','32211334')
+    palette = [tuple(bytes.fromhex(value)) for value in END_GLAZES[material]]
+    result = source.copy()
+    for y in range(16):
+        for x in range(16):
+            if source[y,x,3] == 0:
+                continue
+            index = int(planes[y%8][x%8])
+            if (x + 2*y) % 13 == 0 and index > 2:
+                index -= 1
+            if material == 'purpur' and (x%8,y%8) in ((1,0),(0,1),(5,4)):
+                index = 6
+            if material == 'obsidian':
+                index = max(0,index-2)
+                if (x%8,y%8) in ((3,2),(4,3),(4,4)):
+                    index = 5
+            result[y,x,:3]=palette[index]
+    return result
+
+
 texture_names=[]
 texture_arrays={}
 
 
 def add_texture(name, color, emission=None, roughness=.8):
     if emission is None: emission=np.zeros((16,16),dtype=np.uint8)
+    color=fired_end_surface(name,color)
     Image.fromarray(color).save(TEX/f'{name}.png')
     rgba=np.zeros((16,16,4),dtype=np.uint8)
     rgba[:]=[128,128,255,255]  # Intentionally neutral: no sub-voxel normal/height relief.
