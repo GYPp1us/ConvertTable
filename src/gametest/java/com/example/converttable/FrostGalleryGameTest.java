@@ -112,6 +112,7 @@ final class FrostGalleryGameTest {
             picture(context, "gallery-04-ritual-terrace");
             PixelGalleryStudy.capture(context, server, at(6,1,-8));
             server.runCommand("time set 11500");
+            server.runCommand("gamemode survival @a");
             lookFrom(server, 31.5, 141, 35.5, 32.5, 140.99, 32.5);
             context.runOnClient(mc -> {
                 if (mc.gui.hud.isHidden()) mc.gui.hud.toggle();
@@ -146,6 +147,7 @@ final class FrostGalleryGameTest {
                     mc.options.fov().set(61);
                 });
             }
+            PixelHarvestStudy.capture(context, server, ORIGIN);
             FrostGalleryRitePhoto.capture(context, server, BEDS.get(5));
             server.runCommand("time set 2200");
             server.runCommand("clear @a");
@@ -180,34 +182,22 @@ final class FrostGalleryGameTest {
         lookFrom(server, 31.5, 141, 35.5, 32.5, 140.99, 32.5);
         context.waitTicks(12);
         picture(context, "pixel-study-06-offhand-staff");
+        server.runCommand("tp @a 40.45 145 45.4 150 3");
         context.runOnClient(mc -> {
             if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle();
-            mc.options.fov().set(40);
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            mc.options.fov().set(43);
         });
-        server.runCommand("tp @a 40.45 145 45.4 150 3");
-        int cameraId = server.computeOnServer(game -> {
-            var level = game.overworld();
-            var camera = EntityTypes.ARMOR_STAND.create(level, EntitySpawnReason.COMMAND);
-            if (camera == null) throw new AssertionError("Cannot create profile camera");
-            camera.setNoGravity(true);
-            camera.setInvisible(true);
-            camera.snapTo(37.2, 146.35 - camera.getEyeHeight(), 44.1, -68.2F, 6.0F);
-            level.addFreshEntity(camera);
-            return camera.getId();
+        context.waitTicks(6);
+        picture(context, "pixel-study-08-offhand-front");
+        // Keep the ordinary front-facing player camera framed while the character turns at the waist.
+        context.runOnClient(mc -> {
+            float pose = mc.player.getYRot() + 52F;
+            mc.player.setYBodyRot(pose);
+            mc.player.yBodyRotO = pose;
         });
-        try {
-            context.waitFor(mc -> mc.level.getEntity(cameraId) != null, 80);
-            context.runOnClient(mc -> mc.setCameraEntity(mc.level.getEntity(cameraId)));
-            context.waitTicks(6);
-            picture(context, "pixel-study-07-offhand-profile");
-        } finally {
-            context.runOnClient(mc -> mc.setCameraEntity(mc.player));
-            server.runOnServer(game -> {
-                var camera = game.overworld().getEntity(cameraId);
-                if (camera != null) camera.discard();
-            });
-        }
-        ConvertTable.LOGGER.info("PIXEL_STAFF_HANDS_PASS: photographed equipped staff in both hands and the offhand grip from an oblique world camera");
+        picture(context, "pixel-study-07-offhand-profile");
+        ConvertTable.LOGGER.info("PIXEL_STAFF_HANDS_PASS: survival player equipped the staff in both hands and rendered each grip in first and third person");
     }
 
     static void lookFrom(TestServerContext server, double x, double y, double z,

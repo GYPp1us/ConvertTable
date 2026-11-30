@@ -105,7 +105,7 @@ def main():
     sheet.save(args.output / (args.stem + ".webp"), method=4, quality=93)
     manifest["canopyFrames"] = motion_strip(args.run, args.output, args.stem, log)
     manifest["staffViews"] = held_views(args.run, args.output, args.stem)
-    (args.output / (args.stem + ".json")).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf8")
+    (args.output / (args.stem + ".json")).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf8", newline="\n")
 
 
 if __name__ == "__main__":

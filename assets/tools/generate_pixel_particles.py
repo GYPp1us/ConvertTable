@@ -55,7 +55,7 @@ def generate(root):
             frame = f"{name}_{index}"
             image.save(textures / (frame + ".png"))
             frames.append("convert_table:" + frame)
-        (descriptions / (name + ".json")).write_text(json.dumps({"textures": frames}, indent=2) + "\n", encoding="utf-8")
+        (descriptions / (name + ".json")).write_text(json.dumps({"textures": frames}, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

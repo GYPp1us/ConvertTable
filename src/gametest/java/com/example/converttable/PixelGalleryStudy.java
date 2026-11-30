@@ -52,18 +52,32 @@ final class PixelGalleryStudy {
         });
         try {
             server.runCommand("time set 3000");
+            server.runCommand("gamemode survival @a");
+            server.runCommand("item replace entity @a weapon.mainhand with minecraft:air");
             FrostGalleryGameTest.lookFrom(server, 39.73, 141.40, 27.57, 38.5, 141.63, 24.5);
             context.waitFor(mc -> mc.level.getBlockEntity(pos) instanceof ConversionTableBlockEntity t
-                && t.worldView().status() == 6 && t.worldView().progress() == 40, 200);
+                && t.worldView().status() == 6 && t.worldView().progress() == 40 && mc.player.getMainHandItem().isEmpty(), 200);
             context.takeScreenshot(TestScreenshotOptions.of("pixel-study-01-blocked").withSize(1440, 900));
-            server.runOnServer(game -> {
-                var table = (ConversionTableBlockEntity) game.overworld().getBlockEntity(pos);
-                table.removeItem(2, 1);
-                table.setChanged();
-            });
+            long time = context.computeOnClient(mc -> mc.level.getGameTime());
+            deliveryFrame(context, "jam", time);
+            useOutlet(context, pos);
             context.waitFor(mc -> mc.level.getBlockEntity(pos) instanceof ConversionTableBlockEntity t
-                && t.worldView().phase() == 15 && t.getItem(2).is(Items.BIRCH_PLANKS), 100);
+                && mc.player.getMainHandItem().is(Items.STONE) && t.worldView().phase() == 15 && t.getItem(2).is(Items.BIRCH_PLANKS), 100);
             context.takeScreenshot(TestScreenshotOptions.of("pixel-study-02-delivery").withSize(1440, 900));
+            for (int i = 0; i < 6; i++) {
+                deliveryFrame(context, "release-" + i, time);
+                context.waitTicks(1);
+            }
+            server.runCommand("item replace entity @a weapon.mainhand with minecraft:air");
+            context.waitFor(mc -> mc.player.getMainHandItem().isEmpty(), 60);
+            useOutlet(context, pos);
+            context.waitFor(mc -> mc.player.getMainHandItem().is(Items.BIRCH_PLANKS)
+                && mc.level.getBlockEntity(pos) instanceof ConversionTableBlockEntity t && t.getItem(2).isEmpty(), 100);
+            context.runOnClient(mc -> { if (mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
+            context.waitTicks(5);
+            deliveryFrame(context, "collected", time);
+            context.runOnClient(mc -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
+            ConvertTable.LOGGER.info("PIXEL_DELIVERY_STUDY_PASS: the player removed the stone obstruction, received the paid birch output, and emptied the southwest socket");
             FrostGalleryGameTest.lookFrom(server, 38.5, 141.35, 28.05, 38.5, 142.65, 24.5);
             context.waitTicks(24);
             server.runCommand("item replace entity @a weapon.mainhand with convert_table:snow_rite_staff");
@@ -93,5 +107,18 @@ final class PixelGalleryStudy {
                 level.sendBlockUpdated(pos, state, state, 3);
             });
         }
+    }
+
+    private static void useOutlet(ClientGameTestContext context, BlockPos table) {
+        var outlet = new Vec3(table.getX()+.235, table.getY()+1, table.getZ()+.765);
+        context.runOnClient(mc -> mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND,
+            new BlockHitResult(outlet, Direction.UP, table, false)));
+    }
+
+    private static void deliveryFrame(ClientGameTestContext context, String suffix, long origin) {
+        String name = "pixel-delivery-" + suffix;
+        long tick = context.computeOnClient(mc -> mc.level.getGameTime()) - origin;
+        context.takeScreenshot(TestScreenshotOptions.of(name).withSize(1440, 900));
+        ConvertTable.LOGGER.info("PIXEL_DELIVERY_FRAME {} {}", name, tick);
     }
 }

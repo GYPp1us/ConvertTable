@@ -8,7 +8,7 @@
 
 在台面上转换建筑材料，用紫水晶晶脉增殖方块，或在雪地搭建能养护动植物的微型生境。
 
-修复伤痕时，从土里升起的六辐冰晶会逐级展开。工坊里，末地台的横栅表示出口堵塞，紫色碎片沿台面移动表示成品已经交付。[观看雪祀实拍](assets/readme/frost-rite-motion.webp) · [查看像素美术与实机对照](outputs/pixel-art-review/README.md)
+修复伤痕时，从土里升起的六辐冰晶会逐级展开。工坊里，琥珀色斜纹闸片扣住西南出口表示堵塞。取走卡住的物品，闸片收起，紫色碎片把视线引向新到的成品。[观看雪祀实拍](assets/readme/frost-rite-motion.webp) · [观看工坊出料](outputs/pixel-art-review/station-delivery.webp) · [查看美术迭代与实机对照](outputs/pixel-art-review/README.md)
 
 当前版本 **v0.4.1**，适用于 **Minecraft Java 26.3 / Fabric**。五种工作方块都可以在工作台合成，也可以在创造模式的**功能方块**分类找到。
 

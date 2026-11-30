@@ -1,0 +1,30 @@
+[
+  {
+    "version": "0.4.0",
+    "run": "gallery-photon-a2",
+    "caption": "Canopy / Photon",
+    "file": "0001_gallery-02-sanctuary-at-dusk.png",
+    "sha256": "54ee9c70ef89cec6500f3e4df276dac5dc6cbc894c7fe52579e915f39c5fd067"
+  },
+  {
+    "version": "0.4.0",
+    "run": "gallery-photon-a2",
+    "caption": "Snow rite / Photon / tick 16",
+    "file": "0028_gallery-06-snow-rite-06.png",
+    "sha256": "b5130b3172f81512ceaee2b4adec028c34a5bbfce05ca04dddcc3422425f0e2f"
+  },
+  {
+    "version": "0.4.1",
+    "run": "gallery-photon-pixel-r5",
+    "caption": "Canopy / Photon",
+    "file": "0001_gallery-02-sanctuary-at-dusk.png",
+    "sha256": "516465ee8a919e2a967cacdd0d041b3871cbb50bcf0b72584c00836ff9a77b2a"
+  },
+  {
+    "version": "0.4.1",
+    "run": "gallery-photon-pixel-r5",
+    "caption": "Snow rite / Photon / tick 17",
+    "file": "0047_gallery-06-snow-rite-06.png",
+    "sha256": "d41b20a609c287c28ed0cdedc46ea39964820d1dfe2d25c1c08bd2eed99e949e"
+  }
+]

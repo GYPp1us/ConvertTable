@@ -1,8 +1,8 @@
 {
   "renderer": "assets/tools/render_readme.py",
   "source": "jar",
-  "jar": "build\\libs\\convert-table-0.3.2.jar",
-  "jar_sha256": "572843d9c0bb4586b7b2cea7df269d1b85504cbbb7ed7afee8079cc8b9f10b18",
+  "jar": "build\\libs\\convert-table-0.4.1.jar",
+  "jar_sha256": "5183a20795dfd46c6af6c3378f46c4e85425657a32571877266c91cf0e6e275d",
   "render_settings": {
     "size": 512,
     "frames": 24,
@@ -15,7 +15,7 @@
     "assets/convert_table/conversion_table/end.json": "d55acd1737cd8c96407e79e820ed5f49698ef784fac5863b776d24d37235e9a9",
     "assets/convert_table/conversion_table/sculk.json": "f6d765ed7b6094b3653d06101f6a2ba050409377347359b7d29f1ac693ef886a",
     "assets/convert_table/models/block/black_gold.json": "09d10c70a09e3bf336b859465a21da5bf5e12a7adf3ff7b0c368e383c3877241",
-    "assets/convert_table/models/block/catalyst_pedestal.json": "4e8987d08487007de9c73a2cf4477c116dad2de9673ed2664504e873e1211bc9",
+    "assets/convert_table/models/block/catalyst_pedestal.json": "e31ce3b1158939dbb15543ca224b8057e56148ad51559cbc07f68766b706d430",
     "assets/convert_table/models/block/crystal_table.json": "d2e67b824931714935580ff08e791fd0703204e2084bf8376166e6a962ddd10c",
     "assets/convert_table/models/block/end.json": "c14346d4b09f0692cd535f9ed402b5456019333db95a814c08ad1bfa7cf7dd07",
     "assets/convert_table/models/block/sculk.json": "7bfe291d0adf08074e640cb8a71ac111a6c20bc40065898aa355d67aa8bfdc24",
@@ -44,16 +44,16 @@
     "assets/convert_table/textures/block/crystal_table/side_relief.png": "bb7350f2a80ff4174ad860c2c271aa9f0a5a0a9be6f56b94ca07052f9fe4375a",
     "assets/convert_table/textures/block/crystal_table/vein.png": "a1e972c6fe18ea98b54d5680b2b6617f7cd68facce47f3684ab3951a3dfa3768",
     "assets/convert_table/textures/block/end/crystal.png": "047557a9911e01ef0dcecba4c4df6aef5d41f37f30ef24c471b595666a6a4927",
-    "assets/convert_table/textures/block/end/end_stone.png": "879ba6549e0c512c2b5b426f6b70030a808cd38f31bbfcacfb69812d756d8ef2",
-    "assets/convert_table/textures/block/end/obsidian.png": "482c442897b1fb2c777088bb7cdb4b2b5c9dc783feb165eb7fc2c5d0a9c10807",
+    "assets/convert_table/textures/block/end/end_stone.png": "dd89cc135afc1b9f8eea755c27d6ed00274e87bfee7501f50b64db472bc97a1f",
+    "assets/convert_table/textures/block/end/obsidian.png": "065f7dfc0a759c75931d2971541eb5439d989d204fdd76a1470a425e68fba709",
     "assets/convert_table/textures/block/end/pool.png": "f17d3df10c47d1543e2433a5566874ec017958cd5ea2797118253047c09e3553",
-    "assets/convert_table/textures/block/end/purpur.png": "dafbf4f8e67a889448e3f7f8555edb4c5a8adea5867ac4f6d01720559f26966f",
+    "assets/convert_table/textures/block/end/purpur.png": "4db80c29b3016c540714e755f2c0815af9e4e781ef603e2f11f07b0a8b1dcac9",
     "assets/convert_table/textures/block/end/ring_glow.png": "dafbf4f8e67a889448e3f7f8555edb4c5a8adea5867ac4f6d01720559f26966f",
     "assets/convert_table/textures/block/end/side_inset_front.png": "6c80cc33c5a3ea4fb1866f5a5090c2defc4eeeeef23d9a9f054b18d43f8fc011",
     "assets/convert_table/textures/block/end/side_inset_side.png": "e9fa5e7deedb24f83379d053845ae46fb022de380a38be4d6a571106c2e90ed8",
-    "assets/convert_table/textures/block/end/side_midframe.png": "029718721daf8ea1791f0fc2c67bda8230a25ab59786a121fe1bd53f940f8164",
-    "assets/convert_table/textures/block/end/side_purpur_guards.png": "e5c2f255f7e4fd4e71b6e12cb8cb40778ba8312575d2201fe9955e7516b9849f",
-    "assets/convert_table/textures/block/end/top_frame.png": "879ba6549e0c512c2b5b426f6b70030a808cd38f31bbfcacfb69812d756d8ef2",
+    "assets/convert_table/textures/block/end/side_midframe.png": "d23b76deafb705375362bb30af7b7ce6da7b31298078793b2a70d68b9e8143be",
+    "assets/convert_table/textures/block/end/side_purpur_guards.png": "b52eb8c3a0ce319fcce8f6a3658191d4d01111e4af257a72b7ae542c7dc473a2",
+    "assets/convert_table/textures/block/end/top_frame.png": "dd89cc135afc1b9f8eea755c27d6ed00274e87bfee7501f50b64db472bc97a1f",
     "assets/convert_table/textures/block/sculk/bone.png": "e1a05261829d7545b4bf4c10bb152e2ab8d2195628a6dc12045dbed0b8c95d34",
     "assets/convert_table/textures/block/sculk/corner_deepslate.png": "fa2884f490fe137e36b61fbf4597dca567c9ce971457434445a46490aba308f8",
     "assets/convert_table/textures/block/sculk/resonance_bed.png": "7efd9a848f6afe427737e891dabd8b5640dfcb02d3a9f7cf4beba2b16bbdeef9",
@@ -67,48 +67,6 @@
     "assets/convert_table/textures/block/sculk/tabletop.png": "b07002eea01de091224a5abd90f2454c06f69b9fa46643a11004451c6f126802"
   },
   "outputs": {
-    "black_gold.png": {
-      "size": [
-        512,
-        512
-      ],
-      "sha256": "9a57a4fd83faaab2a5d2bd40b1e08e6295672296bbc4bf7b63a333dd45876d03"
-    },
-    "end.png": {
-      "size": [
-        512,
-        512
-      ],
-      "sha256": "296fd887b131ca8accea39981e576a5c905383b3ab1c0daf0ba9a52df8306127"
-    },
-    "sculk.png": {
-      "size": [
-        512,
-        512
-      ],
-      "sha256": "55fe59af5fc4b16e295856a62944bb972411e6626ca345ed5380fed39ae1f89d"
-    },
-    "crystal_table.png": {
-      "size": [
-        512,
-        512
-      ],
-      "sha256": "80bcf2e3e6652820b5a6144e2b788866df22a2ffe38e5ec945caf514d5ac7478"
-    },
-    "catalyst_pedestal.png": {
-      "size": [
-        512,
-        512
-      ],
-      "sha256": "192b6a3a93747ff54ab95857a955e24b6475c4d534775c409ae89f346cb6613e"
-    },
-    "banner.png": {
-      "size": [
-        1600,
-        420
-      ],
-      "sha256": "9c40e80475315b3e7fa7581af166e3d731c87eabd1abe0c49542dc216d213024"
-    },
     "black_gold.gif": {
       "frames": 24,
       "frame_size": [
@@ -148,6 +106,13 @@
       ],
       "sha256": "106ebdb76860b264503e5449436d4d6455596f7c7f4209dd842c1b64f7c68635"
     },
+    "black_gold.png": {
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "9a57a4fd83faaab2a5d2bd40b1e08e6295672296bbc4bf7b63a333dd45876d03"
+    },
     "end.gif": {
       "frames": 24,
       "frame_size": [
@@ -185,7 +150,14 @@
       "animation_groups": [
         "rotor"
       ],
-      "sha256": "597af382120500455864e169a3e2d01af407cd4326b428a8faa12169fac68332"
+      "sha256": "a3898e75322bd413ef7a923f3008d0db0faefc6393387e97a676e94fe7bbb760"
+    },
+    "end.png": {
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "3f97b0001853c43b0d2636f98c3b6375ee552485836497037f9fadafbb75b1d1"
     },
     "sculk.gif": {
       "frames": 24,
@@ -229,6 +201,34 @@
         "floating_satellite_4"
       ],
       "sha256": "e5f923276dfa3baa2c698d07966afbdc39ac91b6af920a3ca2b605e7f584e638"
+    },
+    "sculk.png": {
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "55fe59af5fc4b16e295856a62944bb972411e6626ca345ed5380fed39ae1f89d"
+    },
+    "crystal_table.png": {
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "80bcf2e3e6652820b5a6144e2b788866df22a2ffe38e5ec945caf514d5ac7478"
+    },
+    "catalyst_pedestal.png": {
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "192b6a3a93747ff54ab95857a955e24b6475c4d534775c409ae89f346cb6613e"
+    },
+    "banner.png": {
+      "size": [
+        1600,
+        420
+      ],
+      "sha256": "2d336a51b5f71a3747f7557700aa6fffad47db8111d0e11e4a64c3d5006ffee8"
     }
   }
 }

@@ -125,27 +125,38 @@ record AltarDisplay(int kind, int rgb, double floor, double clock, WorldView vie
             }
         }
         if (blocked()) {
-            // Two upright gateposts and a striped crossbar physically interrupt the product chute.
-            double outlet=kind==4?13.65:15.45;
-            for (int x : new int[]{2,6}) {
-                m.box(x,-.55,outlet,1.35,3.95,1.35,0x843e28,InlayMesh.CAST,7);
-                m.box(x,3.4,outlet,1.50,.76,1.50,0xffc875,InlayMesh.ENAMEL,13);
-            }
-            m.box(4,1.2,outlet,5.4,2.38,1.36,0xd88945,InlayMesh.CAST,10);
-            m.box(4,3.57,outlet,5.55,.43,1.44,0xfae4a4,InlayMesh.ENAMEL,11);
-            for (int side=-1;side<=1;side+=2) {
-                double face=outlet+.69*side;
-                for (int tooth=0;tooth<2;tooth++) {
-                    double x=2.35+2.25*tooth;
-                    m.box(x,1.28,face,.92,.99,.18,0x523e44,InlayMesh.SHALE,6);
-                    m.box(x+.59,2.27,face,.92,1.05,.18,0x523e44,InlayMesh.SHALE,6);
-                }
-            }
-            m.box(2.65,.52,outlet,.82,.75,1.15,0xa09d89,InlayMesh.CAST,8);
-            m.box(4.90,.52,outlet,.82,.75,1.15,0xa09d89,InlayMesh.CAST,8);
+            outletGate(m);
             return;
         }
         if (view.processing() && detailed) work(m,gleam);
+    }
+
+    private void outletGate(InlayMesh m) {
+        double front = kind == 4 ? 14 : 16;
+        double left = kind == 4 ? 2 : 0;
+        double center = left + 3.8;
+        int rust = 0xb64d31, iron = 0x41404a, dark = 0x342b33, amber = 0xffb63d;
+
+        // A folded shoe grips the southwest corner. The short pin descends along the left return,
+        // leaving the station's central front ornament and the occupied item socket exposed.
+        m.box(left+.55,-1.50,front-.55,1.42,2.14,2.76,iron,InlayMesh.CAST,6);
+        m.box(left-.05,-3.25,front-1.20,.72,3.10,1.55,rust,InlayMesh.CAST,8);
+        m.box(left-.34,-2.82,front-1.18,.40,.91,.90,0xf2c497,InlayMesh.CAST,8);
+        m.box(left+6.87,-1.39,front-.39,1.33,1.98,2.26,iron,InlayMesh.CAST,7);
+        m.box(center,.14,front-.42,7.28,.76,1.48,rust,InlayMesh.CAST,8);
+
+        // This low horizontal blade sits on the front apron, with an amber warning face and
+        // broad stepped black teeth wrapping onto its top so the lowered gate reads from either height.
+        m.box(center,-1.76,front+.27,7.60,2.79,.85,dark,InlayMesh.SHALE,5);
+        m.box(center,-1.48,front+.71,7.15,2.24,.54,amber,InlayMesh.ENAMEL,13);
+        m.box(center,.76,front+.34,7.15,.28,1.28,0xffcf65,InlayMesh.ENAMEL,12);
+        for (int i=0; i<3; i++) {
+            double x=left+.91+i*2.18;
+            for (int row=0; row<3; row++) {
+                m.box(x+.33*row,-1.48+.745*row,front+1.00,1.08,.745,.16,dark,InlayMesh.SHALE,5);
+            }
+            m.box(x+.82,1.04,front+.30,1.09,.13,1.25,dark,InlayMesh.SHALE,5);
+        }
     }
 
     private void sampleHolder(InlayMesh m) {

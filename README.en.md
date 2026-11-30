@@ -8,7 +8,7 @@
 
 Convert building materials on a work surface, grow blocks with an amethyst vein, or tend a frost garden that shelters wildlife.
 
-A six-armed ice crystal unfolds above the soil during a snow rite. On the End table, a crossbar marks a blocked outlet. Violet chips travel toward the product socket when a batch arrives. [Watch the rite in game](assets/readme/frost-rite-motion.webp) · [See the visual review and captures](outputs/pixel-art-review/README.md)
+A six-armed ice crystal unfolds above the soil during a snow rite. On the End table, a striped amber latch closes across the southwest outlet when it jams. Clear the obstruction and the latch retracts. Violet chips travel toward the arriving product. [Watch the snow rite](assets/readme/frost-rite-motion.webp) · [Watch a delivery](outputs/pixel-art-review/station-delivery.webp) · [See the visual review and captures](outputs/pixel-art-review/README.md)
 
 Version **v0.4.1** supports **Minecraft Java 26.3 / Fabric**. All five workstations can be crafted at a crafting table or found in the **Functional Blocks** creative tab.
 
