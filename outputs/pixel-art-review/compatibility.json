@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Second client / jammed",
+    "file": "network-none-pixel-041/witness/observer/screenshots/remote-observer-blocked.png",
+    "sha256": "801f21f77102a919cfe5a553d8cb3640f4d0349dc8d1b381228270d201cc4548"
+  },
+  {
+    "label": "Second client / delivered",
+    "file": "network-none-pixel-041/witness/observer/screenshots/remote-observer-delivered.png",
+    "sha256": "ef7c6eeb3d259908bae249bc75e37eee50b077d3edae96943e2a0f7d2638dbab"
+  },
+  {
+    "label": "JEI / habitat source",
+    "file": "release-farmers-jei-pixel-041b/screenshots/0007_jei-habitat-source.png",
+    "sha256": "3df58498477ad1b98bf2dcaf5eda9a163339d0076c668333a45075d044d59168"
+  },
+  {
+    "label": "REI / habitat source",
+    "file": "viewer-rei-pixel-041/screenshots/0002_rei-habitat-source.png",
+    "sha256": "e4a06a0696261cc329f0aab2152dab7c7378ad7c34769392c35e89ef785c191e"
+  }
+]
