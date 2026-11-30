@@ -27,7 +27,17 @@ final class StationFlourish {
             default -> ParticleTypes.END_ROD;
         };
         level.sendParticles(core,x,y,z,3,.09,.045,.09,.018);
-        level.sendParticles(new DustParticleOptions(TINT[kind],.67F),x,y+.045,z,9,.16,.045,.16,.016);
+        level.sendParticles(new DustParticleOptions(TINT[kind],.53F),x+.065,y-.13,z-.07,3,.045,.02,.045,.008);
+        var chip = switch(kind) {
+            case 0 -> PixelParticles.EMBER;
+            case 1 -> PixelParticles.PHASE;
+            case 2 -> PixelParticles.SOUL;
+            default -> PixelParticles.GEODE;
+        };
+        // A low taper points from the table's centre into the southwest product socket, below its floating item.
+        level.sendParticles(chip,x+.32,y-.18,z-.19,0,-.017,.004,.015,1);
+        level.sendParticles(chip,x+.19,y-.18,z-.32,0,-.015,.004,.017,1);
+        level.sendParticles(chip,x+.14,y-.15,z-.14,0,-.008,.003,.008,1);
         if (kind!=4)
             level.playSound(null,pos,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,.28F,.68F+kind*.19F);
     }

@@ -30,6 +30,7 @@ public final class MultiplayerWorldViewGameTest {
     static final BlockPos STATION = new BlockPos(40, 100, 40);
     static final String WITNESS_NAME = "FrostWitness";
     private static final AtomicInteger PARTICLES = new AtomicInteger();
+    private static final AtomicInteger PHASE_CHIPS = new AtomicInteger();
     private static final long TIMEOUT = Duration.ofMinutes(6).toNanos();
     private MultiplayerWorldViewGameTest() {}
 
@@ -37,6 +38,9 @@ public final class MultiplayerWorldViewGameTest {
     public static void observeParticle(ClientboundLevelParticlesPacket packet) {
         FrostSceneWitness.observeParticle(packet);
         FrostGalleryRitePhoto.observeParticle(packet);
+        if (packet.particle().getType() == PixelParticles.PHASE && packet.count() == 0
+                && BlockPos.containing(packet.x(), packet.y() - 1, packet.z()).equals(STATION))
+            PHASE_CHIPS.incrementAndGet();
         if (packet.particle().getType() == ParticleTypes.REVERSE_PORTAL && packet.count() == 3
                 && Math.abs(packet.x() - (STATION.getX() + .245)) < .001
                 && Math.abs(packet.y() - (STATION.getY() + 1.29)) < .001
@@ -129,7 +133,7 @@ public final class MultiplayerWorldViewGameTest {
             hold(context, server, operator, Items.AIR); click(context, .5, .5);
             await(context, "blocked");
             click(context, .235, .765);
-            context.waitFor(mc -> mc.player.getMainHandItem().is(Items.STONE) && PARTICLES.get() > 0, 300);
+            context.waitFor(mc -> mc.player.getMainHandItem().is(Items.STONE) && PARTICLES.get() > 0 && pixelPackets() >= 3, 300);
             await(context, "delivered");
             hold(context, server, operator, Items.AIR); click(context, .235, .765);
             context.waitFor(mc -> mc.player.getMainHandItem().is(Items.BIRCH_PLANKS), 160);
@@ -139,8 +143,8 @@ public final class MultiplayerWorldViewGameTest {
                 check(table.getItem(0).isEmpty() && table.getItem(1).isEmpty() && table.getItem(2).isEmpty() && table.phase == 15,
                     "Two clients did not settle exactly one paid transaction");
             });
-            ConvertTable.LOGGER.info("FROST_MULTIPLAYER_HOST_PASS operator={} observer={} receipt={} particles={}",
-                operator, visitor, receipt, PARTICLES.get());
+            ConvertTable.LOGGER.info("FROST_MULTIPLAYER_HOST_PASS operator={} observer={} receipt={} particles={} phaseChips={}",
+                operator, visitor, receipt, PARTICLES.get(), pixelPackets());
             publish("ack", operator);
         } catch (RuntimeException | Error failure) {
             publish("failed", "Host: " + failure);
@@ -168,4 +172,5 @@ public final class MultiplayerWorldViewGameTest {
     }
 
     static int deliveryPackets() { return PARTICLES.get(); }
+    static int pixelPackets() { return PHASE_CHIPS.get(); }
 }

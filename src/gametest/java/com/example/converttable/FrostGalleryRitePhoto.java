@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Items;
@@ -21,15 +20,20 @@ import net.minecraft.world.phys.Vec3;
 final class FrostGalleryRitePhoto {
     private static volatile BlockPos filming;
     private static volatile boolean received;
+    private static volatile boolean receivedPixelFlake;
     private record Scenery(BlockState soil, BlockState cover, BlockState ice, BlockState light) {}
     private static final int UPDATE = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     private FrostGalleryRitePhoto() {}
 
     static void observeParticle(ClientboundLevelParticlesPacket packet) {
         BlockPos pos = filming;
-        if (pos != null && packet.particle().getType() == ParticleTypes.SNOWFLAKE && packet.count() == 16 &&
+        if (pos != null && packet.particle().getType() == PixelParticles.RITE
+                && Math.abs(packet.x() - pos.getX() - .5) < 2 && Math.abs(packet.z() - pos.getZ() - .5) < 2
+                && Math.hypot(packet.x()-pos.getX()-.5,packet.z()-pos.getZ()-.5) > .2)
+            receivedPixelFlake = true;
+        if (pos != null && packet.particle().getType() == PixelParticles.RITE && packet.count() == 1 &&
                 Math.abs(packet.x() - pos.getX() - .5) < .001 && Math.abs(packet.z() - pos.getZ() - .5) < .001 &&
-                Math.abs(packet.y() - pos.getY() - 2.66) < .001) received = true;
+                Math.abs(packet.y() - pos.getY() - 1.58) < .001) received = true;
     }
 
     static void capture(ClientGameTestContext context, TestServerContext server, BlockPos original) {
@@ -67,17 +71,19 @@ final class FrostGalleryRitePhoto {
                 && h.stage() == FrostHabitatBlockEntity.SCAR, 160);
             context.waitTicks(8);
             received = false;
+            receivedPixelFlake = false;
             filming = plot;
             context.runOnClient(mc -> mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(plot).add(0, .5, 0), Direction.UP, plot, false)));
-            context.waitFor(mc -> received, 120);
+            context.waitFor(mc -> received && receivedPixelFlake && mc.level.getBlockEntity(plot) instanceof FrostHabitatBlockEntity h
+                && h.riteStartedAt() >= 0 && h.stage() == FrostHabitatBlockEntity.AWAKE && h.fertility() == 68, 120);
             long start = context.computeOnClient(mc -> mc.level.getGameTime());
-            for (int frame = 0; frame < 8; frame++) {
+            for (int frame = 0; frame < 20; frame++) {
                 String name = "gallery-06-snow-rite-" + String.format(Locale.ROOT, "%02d", frame);
                 long tick = context.computeOnClient(mc -> mc.level.getGameTime()) - start;
                 context.takeScreenshot(TestScreenshotOptions.of(name).withSize(1440, 900));
                 ConvertTable.LOGGER.info("FROST_RITE_FRAME {} {}", name, tick);
-                if (tick >= 18) break;
+                if (tick >= 40) break;
                 context.waitTicks(1);
             }
             server.runOnServer(game -> {
@@ -100,6 +106,6 @@ final class FrostGalleryRitePhoto {
             });
             context.runOnClient(mc -> { if (mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
         }
-        ConvertTable.LOGGER.info("FROST_GALLERY_RITE_PASS: real survival use restored the temporary scar at fertility 68, consumed its only snowball and emitted its double helix and snow; original scar retained");
+        ConvertTable.LOGGER.info("FROST_GALLERY_RITE_PASS: paid survival repair restored 68 fertility; the client received the central ice crystal and outlying custom rite flakes; original scar retained");
     }
 }

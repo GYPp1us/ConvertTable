@@ -8,11 +8,11 @@
 
 Convert building materials on a work surface, grow blocks with an amethyst vein, or tend a frost garden that shelters wildlife.
 
-Version **v0.4.0** supports **Minecraft Java 26.3 / Fabric**. All five workstations can be crafted at a crafting table or found in the **Functional Blocks** creative tab.
+Version **v0.4.1** supports **Minecraft Java 26.3 / Fabric**. All five workstations can be crafted at a crafting table or found in the **Functional Blocks** creative tab.
 
 ## Install
 
-Put `convert-table-0.4.0.jar` in `mods` with [Fabric API](https://modrinth.com/mod/fabric-api). Tagged builds are available from [Releases](https://github.com/GYPp1us/ConvertTable/releases). For a development branch, download the mod artifact from its [Build workflow](https://github.com/GYPp1us/ConvertTable/actions/workflows/build.yml). Use Fabric Loader 0.19.5 or newer and Java 25. Multiplayer checks that both sides have the same mod version before the client enters the world. Remove the old JAR when updating. The `-sources` download contains the source code.
+Put `convert-table-0.4.1.jar` in `mods` with [Fabric API](https://modrinth.com/mod/fabric-api). Tagged builds are available from [Releases](https://github.com/GYPp1us/ConvertTable/releases). For a development branch, download the mod artifact from its [Build workflow](https://github.com/GYPp1us/ConvertTable/actions/workflows/build.yml). Use Fabric Loader 0.19.5 or newer and Java 25. Multiplayer checks that both sides have the same mod version before the client enters the world. Remove the old JAR when updating. The `-sources` download contains the source code.
 
 ## Choose a block
 

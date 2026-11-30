@@ -99,7 +99,7 @@ final class FrostGalleryGameTest {
             context.waitTicks(12);
             picture(context, "gallery-alt-sanctuary-from-bridge");
             server.runCommand("time set 13400");
-            server.runCommand("tp @a 38.20 141.20 31.45 facing 35.7 142.05 28.40");
+            lookFrom(server, 36.85, 141.7, 31.55, 35.8, 141.6, 28.45);
             context.waitFor(mc -> mc.level.getBlockEntity(PEDESTAL) instanceof WorldView.Source source
                 && source.worldView().running() && source.worldView().available() > 0, 220);
             context.waitTicks(10);
@@ -110,6 +110,7 @@ final class FrostGalleryGameTest {
             context.waitTicks(16);
             world.getConnection().waitForChunksRender();
             picture(context, "gallery-04-ritual-terrace");
+            PixelGalleryStudy.capture(context, server, at(6,1,-8));
             server.runCommand("time set 11500");
             lookFrom(server, 31.5, 141, 35.5, 32.5, 140.99, 32.5);
             context.runOnClient(mc -> {
@@ -124,6 +125,11 @@ final class FrostGalleryGameTest {
                 && mc.player.getMainHandItem().is(SnowEcology.STAFF), 120);
             picture(context, "gallery-05-observe-living-earth");
             ConvertTable.LOGGER.info("FROST_GALLERY_OBSERVATION_PASS: visible HUD, staff in hand and real crosshair on refuge soil");
+            context.runOnClient(mc -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
+            server.runCommand("tp @e[type=minecraft:rabbit,x=32,y=140,z=32,distance=..5,sort=nearest,limit=1] 31.2 141 31.6");
+            lookFrom(server, 31.5, 141, 35.5, 32.5, 140.99, 32.5);
+            context.waitTicks(5);
+            picture(context, "pixel-study-04-refuge-soil");
             FrostGalleryRitePhoto.capture(context, server, BEDS.get(5));
             server.runCommand("time set 2200");
             server.runCommand("clear @a");
@@ -146,7 +152,7 @@ final class FrostGalleryGameTest {
         context.takeScreenshot(TestScreenshotOptions.of(name).withSize(1440, 900));
     }
 
-    private static void lookFrom(TestServerContext server, double x, double y, double z,
+    static void lookFrom(TestServerContext server, double x, double y, double z,
             double tx, double ty, double tz) {
         double yaw = Math.toDegrees(Math.atan2(x - tx, tz - z));
         double pitch = Math.toDegrees(Math.atan2(y + 1.62 - ty, Math.hypot(tx - x, tz - z)));

@@ -198,4 +198,18 @@ for item in ('snow_rite_staff', 'terroir_crystal'):
         assert icon.size == (32, 32) and icon.mode == 'RGBA', item
         assert icon.getchannel('A').getextrema() == (0, 255) and len(icon.getcolors()) > 8, item
 print('frost: six distinct relief models, twelve labPBR materials and two transparent 32px implements OK')
+for particle in ('frost_shard', 'willow_leaf', 'rite_flake', 'forge_ember', 'phase_chip', 'soul_wick', 'geode_spall'):
+    sequence = json.loads((RES / 'particles' / (particle + '.json')).read_text())['textures']
+    assert len(sequence) == 3 and len(set(sequence)) == 3, particle
+    poses = set()
+    for sprite in sequence:
+        namespace, frame = sprite.split(':')
+        assert namespace == 'convert_table'
+        with Image.open(RES / 'textures/particle' / (frame + '.png')) as cel:
+            assert cel.mode == 'RGBA' and cel.size == (8, 8), frame
+            colors = [color for _, color in cel.getcolors()]
+            assert 2 <= len(colors) <= 5 and {c[3] for c in colors} == {0, 255}, frame
+            poses.add(cel.tobytes())
+    assert len(poses) == 3, particle
+print('particles: seven distinct three-cel animations use native 8px cutout silhouettes')
 print(f'PASS: {total_textures} material sets and {total_faces} exported faces.')

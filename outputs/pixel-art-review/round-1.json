@@ -1,0 +1,51 @@
+{
+  "run": "gallery-none-pixel-r1",
+  "photon": false,
+  "frames": [
+    {
+      "title": "Trailhead",
+      "file": "0000_gallery-01-frost-cirque.png",
+      "sha256": "32e3d9bacc51c08b489e3afd3215e77ced8096c209d8552343a16ea3b2a81565"
+    },
+    {
+      "title": "Canopy at dusk",
+      "file": "0001_gallery-02-sanctuary-at-dusk.png",
+      "sha256": "d8d9daa5cd56bf72d7718894f2911b5ea47fcac87d2053f5cf2ae804242de61d"
+    },
+    {
+      "title": "Refuge soil",
+      "file": "0029_pixel-study-04-refuge-soil.png",
+      "sha256": "ff573b40aef2371bb3196624d397d5d37f6aa9514b3f808f5c47e06a9b70a0cf"
+    },
+    {
+      "title": "Crystal vein",
+      "file": "0023_gallery-03-working-crystal-vein.png",
+      "sha256": "53901fd391f1d58cb32035b7154cde5399a7647b228f381441d45da202bd09ce"
+    },
+    {
+      "title": "Workshop",
+      "file": "0024_gallery-04-ritual-terrace.png",
+      "sha256": "e979971bfe81745304c1a3ab43a1a9b48b6ee434465010fac4b7c3c644f30611"
+    },
+    {
+      "title": "Paid rite / tick 15",
+      "file": "0036_gallery-06-snow-rite-06.png",
+      "sha256": "40f366346db9c62ef8b259c3792523b7f934459fbdcc7409607278c1e9116044"
+    },
+    {
+      "title": "Blocked output",
+      "file": "0025_pixel-study-01-blocked.png",
+      "sha256": "fb334a0b14f73806f1a1196416144d2e2701cfae736e3ae71ca15d153992dd70"
+    },
+    {
+      "title": "Delivered output",
+      "file": "0026_pixel-study-02-delivery.png",
+      "sha256": "bf44225cb2e03220e1218c3a008cb301c00f6027fe37205c2e845a5240e5eefc"
+    },
+    {
+      "title": "Focused sector",
+      "file": "0027_pixel-study-03-tuning.png",
+      "sha256": "8d616abfceaaa3d04decbcb96dc9f598116d73921e794f601d145df4f811b303"
+    }
+  ]
+}

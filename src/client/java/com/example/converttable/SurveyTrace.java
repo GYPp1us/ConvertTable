@@ -9,70 +9,59 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.phys.Vec3;
 
-/** Shared boundaries are merged once on receipt. Coordinates remain relative to the anchor. */
+/** Spaced mineral insets follow every exposed boundary of the surveyed component. */
 final class SurveyTrace {
-    record Segment(Vec3 from, Vec3 to) {}
+    private record Boundary(int x, int y, int z, boolean alongX, boolean clasp) {}
     final List<BlockPos> nodes;
-    private final float[] ribbons;
-    private static final int[] WINDING={0,1,2,3,3,2,1,0};
+    private final List<Boundary> edges;
     private final BlockPos origin;
     private final ClientLevel world;
-    private final int tint;
+    private final boolean sculk;
     private final long until;
 
     SurveyTrace(ClientLevel level, WorldTuning.Trace packet) {
         world=level; origin=packet.pos(); nodes=List.copyOf(packet.nodes());
         until=level.getGameTime()+200;
-        boolean sculk=level.getBlockEntity(origin) instanceof ConversionTableBlockEntity;
-        tint=sculk?0x63e2d5:0xc9aaff;
+        sculk=level.getBlockEntity(origin) instanceof ConversionTableBlockEntity;
         var positions=Set.copyOf(nodes);
-        var lines=new ArrayList<Segment>();
-        for (BlockPos pos:positions) {
-            Vec3 base=Vec3.atLowerCornerOf(pos.subtract(origin));
-            for (Direction direction:Direction.Plane.HORIZONTAL) {
-                if(positions.contains(pos.relative(direction))) continue;
-                Vec3 normal=new Vec3(direction.getStepX(),0,direction.getStepZ());
-                Vec3 tangent=new Vec3(normal.z,0,-normal.x);
-                Vec3 mid=base.add(.5,1.008,.5).add(normal.scale(.502));
-                lines.add(new Segment(mid.add(tangent.scale(.501)),mid.subtract(tangent.scale(.501))));
-                lines.add(new Segment(mid.add(tangent.scale(.50)),mid.add(tangent.scale(.50)).add(0,-(sculk?.16:1),0)));
-                if(!sculk) lines.add(new Segment(mid.add(tangent.scale(.50)).add(0,-1.012,0),mid.subtract(tangent.scale(.50)).add(0,-1.012,0)));
+        var exposed=new ArrayList<Boundary>();
+        for (BlockPos pos : positions) {
+            BlockPos relative = pos.subtract(origin);
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                if (positions.contains(pos.relative(direction))) continue;
+                int x=relative.getX()*16+8+direction.getStepX()*8;
+                int z=relative.getZ()*16+8+direction.getStepZ()*8;
+                boolean clasp=positions.size()<128 && ((x/8+z/8+relative.getY())&1)==0;
+                exposed.add(new Boundary(x,relative.getY()*16+16,z,direction.getStepZ()!=0,clasp));
             }
         }
-        // Directions and corner offsets never change while this survey is visible.
-        // Bake once instead of creating many thousands of short-lived vectors every frame.
-        ribbons=new float[lines.size()*24];
-        int offset=0;
-        for(var line:lines) {
-            Vec3 delta=line.to.subtract(line.from);
-            Vec3 side=delta.y==0?new Vec3(-delta.z,0,delta.x).normalize().scale(.009):new Vec3(.009,0,0);
-            offset=bake(line,side,offset);
-            offset=bake(line,delta.cross(side).normalize().scale(.009),offset);
-        }
+        edges=List.copyOf(exposed);
     }
-    private int bake(Segment line,Vec3 side,int offset) {
-        for(Vec3 point:List.of(line.from.add(side),line.from.subtract(side),line.to.subtract(side),line.to.add(side))) {
-            ribbons[offset++]=(float)point.x;
-            ribbons[offset++]=(float)point.y;
-            ribbons[offset++]=(float)point.z;
-        }
-        return offset;
-    }
+
     boolean valid(Minecraft mc) { return world==mc.level && world.getGameTime()<until; }
+
     void submit(LevelRenderContext ctx) {
         if (!valid(Minecraft.getInstance())) return;
         var camera=ctx.levelState().cameraRenderState.pos;
-        var pose=ctx.poseStack(); pose.pushPose();
+        var pose=ctx.poseStack();
+        pose.pushPose();
         pose.translate(origin.getX()-camera.x,origin.getY()-camera.y,origin.getZ()-camera.z);
-        int alpha=(int)Math.min(135,(until-world.getGameTime())*5);
-        ctx.submitNodeCollector().submitCustomGeometry(pose,RenderTypes.lightning(),(matrix,buffer)->{
-            int color=AuroraLines.color(tint,alpha);
-            for(int start=0;start<ribbons.length;start+=12) {
-                for(int index:WINDING) {
-                    int i=start+index*3;
-                    buffer.addVertex(matrix,ribbons[i],ribbons[i+1],ribbons[i+2]).setColor(color);
+        pose.scale(1/16F,1/16F,1/16F);
+        var sprite=InlayMesh.sprite();
+        long age=200-(until-world.getGameTime());
+        int tint=sculk?0x66c9bd:0xbe9add;
+        ctx.submitNodeCollector().submitCustomGeometry(pose,RenderTypes.cutoutMovingBlock(),(matrix,buffer)->{
+            var m=new InlayMesh(matrix,buffer,sprite,0xf000f0);
+            for (Boundary b:edges) {
+                boolean pulse=Math.floorMod(age/3-b.x/8-b.z/8,8)<2;
+                double length=age>190 ? 12*(200-age)/10D : 12;
+                if(length<=0) continue;
+                m.box(b.x,b.y+.12,b.z,b.alongX?length:.65,.42,b.alongX?.65:length,
+                    pulse?(sculk?0xacedd0:0xebd9fd):tint,InlayMesh.FACET,pulse?14:9);
+                if (b.clasp) {
+                    double x=b.x+(b.alongX?6.5:0), z=b.z+(b.alongX?0:6.5);
+                    m.box(x,b.y-(sculk?1:3.3),z,1.05,sculk?1.7:4,1.05,sculk?0x477a78:0x78618d,InlayMesh.CAST,7);
                 }
             }
         });

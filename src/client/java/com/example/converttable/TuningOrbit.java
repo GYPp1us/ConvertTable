@@ -158,50 +158,103 @@ public final class TuningOrbit {
         if (!active() || Minecraft.getInstance().level!=world) return;
         var pose=ctx.poseStack(); var collector=ctx.submitNodeCollector();
         var camera=ctx.levelState().cameraRenderState;
-        double clock=ctx.levelState().gameTime+ctx.levelState().worldPartialTicks;
         var focus=focused();
         List<Node> frame=nodes;
         Vec3 origin=center;
         pose.pushPose();
         pose.translate(origin.x-camera.pos.x,origin.y-camera.pos.y,origin.z-camera.pos.z);
-        collector.submitCustomGeometry(pose,RenderTypes.lightning(),(matrix,buffer)->{
-            var pen=new AuroraLines(matrix,buffer);
+        var sprite=InlayMesh.sprite();
+        pose.pushPose();
+        pose.scale(1/16F,1/16F,1/16F);
+        collector.submitCustomGeometry(pose,RenderTypes.cutoutMovingBlock(),(matrix,buffer)->{
+            var m=new InlayMesh(matrix,buffer,sprite,0xf000f0);
             for (int i=0;i<frame.size();i++) {
                 Node n=frame.get(i);
                 Vec3 p=n.position.subtract(origin), q=frame.get((i+1)%frame.size()).position.subtract(origin);
-                if(frame.size()>1) pen.edge(p.lerp(q,.20),p.lerp(q,.80),.006,0x688dc5b8);
-                pen.ring(p.add(0,-.14,0), n==focus?.19:.14, clock*.02, AuroraLines.TAU, 12,.006,n==focus?0xcdf3cf85:0x854eafa7);
-                if(n.targets.size()>1) pen.crystal(p.add(0,.19,0),.028,.048,0xcae9cc93);
+                if(frame.size()<2) continue;
+                for(double t : new double[]{.38,.62}) {
+                    Vec3 rivet=p.lerp(q,t);
+                    m.box(16*rivet.x,16*rivet.y,16*rivet.z,.72,.72,.72,0x91b5a8,InlayMesh.CAST,10);
+                }
             }
         });
+        pose.popPose();
         for (var node:frame) {
+            boolean selected=node==focus;
             pose.pushPose();
             Vec3 p=node.position.subtract(origin);
-            pose.translate(p.x,p.y+.012*Math.sin(clock*.08),p.z);
+            pose.translate(p.x,p.y,p.z);
             pose.rotate(camera.orientation);
+            pose.pushPose();
+            pose.scale(1/16F,1/16F,1/16F);
+            collector.submitCustomGeometry(pose,RenderTypes.cutoutMovingBlock(),(matrix,buffer)->{
+                var m=new InlayMesh(matrix,buffer,sprite,0xf000f0);
+                double r=selected?3.7:3.05;
+                int rim=selected?0xeaba6c:0x628d89, glint=selected?0xffdf99:0xb7d8c5;
+                if (selected) {
+                    for(int sign=-1;sign<=1;sign+=2) {
+                        m.box(0,sign*r-.33,-.52,2*r-1,.66,.76,0xa8743d,InlayMesh.CAST,10);
+                        m.box(sign*r,-r+.57,-.52,.66,2*r-1.14,.76,0xa8743d,InlayMesh.CAST,10);
+                    }
+                }
+                // Four cast jaws have open middles so even dark items keep their own silhouette.
+                for(int sx : new int[]{-1,1}) for(int sy : new int[]{-1,1}) {
+                    m.box(sx*(r-.52),sy*r-.45,-.45,2.05,.9,.78,rim,InlayMesh.CAST,11);
+                    m.box(sx*r,sy*(r-.79)-.5,-.45,.9,1.0,.78,rim,InlayMesh.CAST,11);
+                    m.box(sx*r,sy*r-.28,-.05,.63,.56,.56,glint,InlayMesh.FACET,14);
+                }
+                if(node.targets.size()>1) {
+                    m.box(0,r+.11,-.45,1.72,.65,.72,rim,InlayMesh.CAST,10);
+                    m.box(0,r+.76,-.45,.82,.7,.64,glint,InlayMesh.FACET,13);
+                }
+                if(selected) {
+                    m.box(0,-r-.53,-.1,2.0,.62,.65,0xe39141,InlayMesh.ENAMEL,13);
+                    m.box(0,-r+.09,-.1,.88,.62,.65,0xffeaab,InlayMesh.FACET,15);
+                }
+            });
+            pose.popPose();
             pose.rotateDegrees(Axis.YP,180F);
             float size=node==focus?.63F:.46F;
             pose.scale(size,size,size);
             node.icon.submit(pose,collector,0xf000f0,OverlayTexture.NO_OVERLAY,0);
             pose.popPose();
-            if (node.targets.size() > 1) {
+            if (!selected && node.targets.size() > 1) {
                 var font = Minecraft.getInstance().font;
-                String range = shortName(name(node.targets.getFirst())) + "–" + shortName(name(node.targets.getLast()));
+                String first=prefix(name(node.targets.getFirst()),3), last=prefix(name(node.targets.getLast()),3);
+                String range=first.equals(last)?first+"…":first+"–"+last;
                 pose.pushPose();
-                pose.translate(p.x,p.y-.245,p.z);
+                pose.translate(p.x,p.y-.25,p.z);
                 pose.rotate(camera.orientation);
-                float scale=Math.min(.010F,.61F/Math.max(1,font.width(range)));
+                float scale=Math.min(.012F,.6F/Math.max(1,font.width(range)));
                 pose.scale(scale,-scale,scale);
                 collector.submitText(pose,-font.width(range)*.5F,0,Component.literal(range).getVisualOrderText(),
-                    true,net.minecraft.client.gui.Font.DisplayMode.NORMAL,0xf000f0,
-                    node==focus?0xffffe2a6:0xffe0f5e9,0x8c0e2028,0);
+                    true,net.minecraft.client.gui.Font.DisplayMode.NORMAL,0xf000f0,0xffd5e9dc,0xc9182829,0);
                 pose.popPose();
             }
+        }
+        if(focus!=null) {
+            var font=Minecraft.getInstance().font;
+            boolean group=focus.targets.size()>1;
+            String first=name(focus.targets.getFirst()), last=name(focus.targets.getLast());
+            if(first.codePointCount(0,first.length())>12) first=prefix(first,11)+"…";
+            if(last.codePointCount(0,last.length())>12) last=prefix(last,11)+"…";
+            if(group) first+=" –";
+            // A reserved hub keeps the full focused range clear of the nearest item socket and its workbench.
+            pose.pushPose();
+            pose.translate(forward.x*.34,.18,forward.z*.34);
+            pose.rotate(camera.orientation);
+            float scale=Math.min(.016F,1.03F/Math.max(1,Math.max(font.width(first),font.width(last))));
+            pose.scale(scale,-scale,scale);
+            collector.submitText(pose,-font.width(first)*.5F,0,Component.literal(first).getVisualOrderText(),
+                true,net.minecraft.client.gui.Font.DisplayMode.NORMAL,0xf000f0,0xffffe19b,0xf12b2624,0);
+            if(group) collector.submitText(pose,-font.width(last)*.5F,9,Component.literal(last).getVisualOrderText(),
+                true,net.minecraft.client.gui.Font.DisplayMode.NORMAL,0xf000f0,0xffffdfa3,0xf12b2624,0);
+            pose.popPose();
         }
         pose.popPose();
     }
 
-    private static String shortName(String name) {
-        return name.codePointCount(0,name.length())<=6 ? name : name.substring(0,name.offsetByCodePoints(0,5))+"…";
+    private static String prefix(String name,int count) {
+        return name.codePointCount(0,name.length())<=count ? name : name.substring(0,name.offsetByCodePoints(0,count));
     }
 }

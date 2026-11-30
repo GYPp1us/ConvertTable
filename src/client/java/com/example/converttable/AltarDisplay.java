@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Immutable frame snapshot. Each visible stack sits above its actual interaction zone. */
 record AltarDisplay(int kind, int rgb, double floor, double clock, WorldView view,
-                    List<Offering> offerings, boolean inspecting, boolean detailed, int reserve) {
+                    List<Offering> offerings, boolean inspecting, boolean near, boolean detailed, int reserve) {
     private static final int[] COLORS = {0xffb956, 0xc39aff, 0x55e3de, 0xa993ff, 0xc4ebe2};
     private static final double[][] ZONES = {{.235,.235},{.765,.235},{.235,.765},{.765,.765},{.5,.5}};
     record Offering(int zone, ItemStackRenderState model) {}
@@ -51,7 +51,7 @@ record AltarDisplay(int kind, int rgb, double floor, double clock, WorldView vie
         if (view.target() != null) item(models, 4,
             new ItemStack(BuiltInRegistries.ITEM.getValue(view.target())), entity, resolver);
         return new AltarDisplay(kind, COLORS[kind], kind == 4 ? .53 : 1.035,
-            entity.getLevel().getGameTime() + partial, view, List.copyOf(models), inspect,
+            entity.getLevel().getGameTime() + partial, view, List.copyOf(models), inspect, near,
             near && mc.options.particles().get().ordinal() < 2, reserve);
     }
 
@@ -75,71 +75,144 @@ record AltarDisplay(int kind, int rgb, double floor, double clock, WorldView vie
             offering.model.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
-        if (inspecting || view.processing() || view.running() || reserve > 0 || view.status() == 6) {
-            collector.submitCustomGeometry(pose, RenderTypes.lightning(), (matrix, vertices) ->
-                draw(new AuroraLines(matrix, vertices)));
+        if (!near && !inspecting && !view.processing() && !blocked()) return;
+        var sprite = InlayMesh.sprite();
+        pose.pushPose();
+        pose.translate(0, floor, 0);
+        pose.scale(1/16F, 1/16F, 1/16F);
+        collector.submitCustomGeometry(pose, RenderTypes.cutoutMovingBlock(), (matrix, vertices) ->
+            draw(new InlayMesh(matrix, vertices, sprite, state.lightCoords)));
+        pose.popPose();
+    }
+
+    private static final int[] CASINGS = {0x73503d,0x795e90,0x325763,0x665b82,0x557368};
+    private static final int[] TRIM = {0xf4bd61,0xd4b1ff,0x95e1cb,0xc6a5f1,0xb8e0b8};
+    private static final int[] SOCKET_COLORS = {0x81c7ad,0xefba72,0x90c7eb,0xe1a2b1};
+    // Walk the gauge clockwise around all four sides, in integer model pixels.
+    private static final int[][] GAUGE = {{2,1},{5,1},{8,1},{11,1},{14,1},{15,4},{15,7},{15,10},
+        {15,13},{14,15},{11,15},{8,15},{5,15},{2,15},{1,12},{1,9},{1,6},{1,3}};
+
+    private boolean blocked() { return kind == 4 ? view.status() == 5 : kind < 3 && view.status() == 6; }
+
+    private void draw(InlayMesh m) {
+        int metal = CASINGS[kind], gleam = TRIM[kind];
+        if (near || inspecting) hardware(m,metal,gleam);
+        if (inspecting && kind != 3) {
+            for (int i=0; i<(kind == 2 ? 4 : 3); i++) {
+                double x=16*ZONES[i][0], z=16*ZONES[i][1];
+                m.box(x-1.5,.34,z+1.5,1.1,.48,1.1,SOCKET_COLORS[i],InlayMesh.ENAMEL,9);
+                m.box(x+1.5,.34,z-1.5,1.1,.48,1.1,SOCKET_COLORS[i],InlayMesh.ENAMEL,9);
+            }
+        }
+        double progress = view.maximum()>0 ? Math.clamp((double)view.progress()/view.maximum(),0,1) : 0;
+        if (view.processing() || blocked() || view.running()) {
+            int completed = (int)Math.floor(progress * GAUGE.length);
+            int limit = detailed || inspecting ? GAUGE.length : 8;
+            for (int i=0; i<limit; i++) {
+                int j=i*GAUGE.length/limit, x=GAUGE[j][0], z=GAUGE[j][1];
+                boolean lit = j < completed;
+                double scale=kind==4?.77:1;
+                m.box(8+(x-8)*scale,.13,8+(z-8)*scale,(x==1||x==15)?.72:1.3,.43,(z==1||z==15)?.72:1.3,
+                    lit ? blocked()?0xfec16d:gleam : metal, lit?InlayMesh.FACET:InlayMesh.SHALE,lit?13:5);
+            }
+        }
+        if (blocked()) {
+            // Two upright gateposts and a striped crossbar physically interrupt the product chute.
+            double outlet=kind==4?13.65:15.45;
+            for (int x : new int[]{2,6}) {
+                m.box(x,-.55,outlet,1.35,3.95,1.35,0x843e28,InlayMesh.CAST,7);
+                m.box(x,3.4,outlet,1.50,.76,1.50,0xffc875,InlayMesh.ENAMEL,13);
+            }
+            m.box(4,1.2,outlet,5.4,2.38,1.36,0xd88945,InlayMesh.CAST,10);
+            m.box(4,3.57,outlet,5.55,.43,1.44,0xfae4a4,InlayMesh.ENAMEL,11);
+            for (int side=-1;side<=1;side+=2) {
+                double face=outlet+.69*side;
+                for (int tooth=0;tooth<2;tooth++) {
+                    double x=2.35+2.25*tooth;
+                    m.box(x,1.28,face,.92,.99,.18,0x523e44,InlayMesh.SHALE,6);
+                    m.box(x+.59,2.27,face,.92,1.05,.18,0x523e44,InlayMesh.SHALE,6);
+                }
+            }
+            m.box(2.65,.52,outlet,.82,.75,1.15,0xa09d89,InlayMesh.CAST,8);
+            m.box(4.90,.52,outlet,.82,.75,1.15,0xa09d89,InlayMesh.CAST,8);
+            return;
+        }
+        if (view.processing() && detailed) work(m,gleam);
+    }
+
+    private void hardware(InlayMesh m,int metal,int gleam) {
+        if (kind==0) { // Dovetailed brass shoes and a firebrick vent with broad black apertures.
+            for (int x : new int[]{1,15}) for (int z : new int[]{1,15}) {
+                m.box(x,-1,z,2.35,1.4,2.35,metal,InlayMesh.CAST,6);
+                m.box(x,.4,z,1.25,.62,1.25,gleam,InlayMesh.CAST,9);
+            }
+            for (int side=-1;side<=1;side+=2) {
+                double z=8+8.02*side;
+                m.box(8,-4.75,z,7.6,2.65,.48,0xb48453,InlayMesh.CAST,8);
+                for (int x=6;x<=10;x+=2) m.box(x,-4.30,z+.28*side,.86,1.55,.22,0x472e2e,InlayMesh.SHALE,4);
+            }
+        } else if (kind==1) { // Segmented pale ceramic shoulders with a deep aubergine lip.
+            for (int z : new int[]{1,15}) {
+                m.box(8,-1.35,z,6.6,1.15,1.5,metal,InlayMesh.SHALE,6);
+                m.box(6.15,-.2,z,2.4,.60,1.35,0xead6d0,InlayMesh.ENAMEL,8);
+                m.box(9.85,-.2,z,2.4,.60,1.35,0xc99cd5,InlayMesh.ENAMEL,8);
+            }
+            for (int side=-1;side<=1;side+=2) {
+                double z=8+8.05*side;
+                m.box(8,-5.35,z,5.85,3.55,.55,0x7c6688,InlayMesh.SHALE,6);
+                m.box(7.1,-4.98,z+.23*side,2.85,2.46,.4,0xd8c4c3,InlayMesh.ENAMEL,8);
+                m.box(9.65,-4.71,z+.24*side,1.55,2.13,.43,0xae8fc4,InlayMesh.ENAMEL,8);
+                m.box(8.82,-4.49,z+.3*side,.62,1.31,.38,0xa66dcc,InlayMesh.FACET,11);
+            }
+        } else if (kind==2) { // Sculk pores are split by polished bone teeth.
+            for (int x : new int[]{1,15}) {
+                m.box(x,-1.8,8,1.5,1.8,6.6,0x264b52,InlayMesh.SHALE,7);
+                for (int z : new int[]{6,10}) m.box(x,-.12,z,1.4,.76,1.25,0xc8c6a2,InlayMesh.FACET,7);
+                m.box(x,-.08,8,.86,.52,1.45,0x57c7be,InlayMesh.ENAMEL,12);
+            }
+            for(int z : new int[]{0,16}) for(int x : new int[]{5,11}) {
+                m.box(x,-4.7,z,1.65,2.85,.63,0xb0b995,InlayMesh.FACET,7);
+                m.box(x,-5.65,z,.86,1.12,.60,0x668e85,InlayMesh.SHALE,8);
+            }
+        } else if (kind==3) { // Basalt with cut amethyst windows on two exposed sides.
+            for (int z : new int[]{0,16}) {
+                m.box(8,-4,z,6.9,2.65,.52,0x54455f,InlayMesh.SHALE,5);
+                m.box(8,-3.72,z,4.8,1.92,.62,0x9d83c3,InlayMesh.FACET,8);
+                m.box(7.6,-3.47,z,2.45,.83,.7,gleam,InlayMesh.FACET,11);
+            }
+        } else { // A low cradle with raised quartz stops; the two real offerings remain above their sockets.
+            for (double x : new double[]{2.5,13.5}) {
+                m.box(x,-.95,8,1.75,1.03,7.6,metal,InlayMesh.CAST,6);
+                for (int z : new int[]{5,11}) m.box(x,.08,z,1.25,.63,1.5,gleam,InlayMesh.FACET,9);
+            }
+        }
+        if (reserve > 0 && kind < 3) {
+            int count=Math.min(5,1+(int)(Math.log1p(reserve)/Math.log(kind==2?3.3:2)));
+            for (int n=0;n<count;n++) m.box(2.1+2.2*n,-2.05,-.13,.95,.8,.42,gleam,InlayMesh.ENAMEL,11);
         }
     }
 
-    private void draw(AuroraLines pen) {
-        Vec3 c = new Vec3(.5, floor, .5);
-        double time = clock * .047;
-        if (inspecting && kind != 3) {
-            for (int i = 0; i < (kind == 2 ? 4 : 3); i++) {
-                double[] p = ZONES[i];
-                pen.ring(new Vec3(p[0], floor + .014, p[1]), .119, Math.PI / 4, AuroraLines.TAU,
-                    4, .006, AuroraLines.color(new int[]{0x8ad6c1,0xe8c48b,0x98c9ed,0xdbafd7}[i],112));
+    private void work(InlayMesh m,int gleam) {
+        int step=(int)Math.floor(clock/3);
+        for (int i=0; i<4; i++) {
+            int age=Math.floorMod(step+i*2,8);
+            int signX=(i&1)==0 ? -1 : 1, signZ=i<2 ? -1 : 1;
+            if (kind==0) {
+                double x=8+signX*(4-age/4), z=8+signZ*4;
+                m.box(x,1+age*.78,z,.72+(.18*(age%2)),1.3,.72,age<4?0xff9b4b:0xffda85,InlayMesh.FACET,15);
+            } else if (kind==1) {
+                int[] steps={0,1,2,2,3,3,4,4};
+                double x=8+signX*(5-steps[age]),z=8+signZ*(1+steps[(age+2)%8]);
+                m.box(x,.75+age*.76,z,1.2,.84,1.2,age<5?0xa878d5:0xeac8ff,InlayMesh.FACET,14);
+            } else if (kind==2) {
+                double k=5-age*.53, y=.45+age*.61;
+                m.box(8+signX*k,y,8+signZ*k,.85,1.85,.85,age<4?0x3ea2a7:0x99ebc7,InlayMesh.FACET,14);
+                if(age==3 || age==6) m.box(8+signX*(k+.54),y+1.2,8+signZ*k,.75,.66,.7,0xa2e8c6,InlayMesh.ENAMEL,13);
+            } else {
+                double x=8+signX*(5-age*.45), z=8+signZ*(5-age*.45), h=.7+age*.44;
+                m.box(x,h,z,1.12,1.7,1.12,gleam,InlayMesh.FACET,12);
+                m.box(x,h+1.7,z,.68,.62,.68,kind==3?0xe3cefc:0xe3f7cf,InlayMesh.FACET,14);
             }
         }
-        if (kind < 3 && reserve > 0) {
-            int notches = Math.min(8, 1 + (int)(Math.log1p(reserve) / Math.log(kind == 2 ? 2.8 : 1.8)));
-            for (int i = 0; i < notches; i++) {
-                double a = -2.9 + i * .15;
-                Vec3 dot = c.add(.47 * Math.cos(a), .025, .47 * Math.sin(a));
-                pen.edge(dot, dot.add(0, .045, 0), .008, AuroraLines.color(rgb, 150));
-            }
-        }
-        double fraction = view.maximum() > 0 ? Math.clamp((double)view.progress()/view.maximum(),0,1) : 0;
-        boolean blocked = kind == 4 ? view.status() == 5 : kind < 3 && view.status() == 6;
-        if (blocked) {
-            for (int i=0;i<4;i++) pen.ring(c.add(0,.045,0), .44, i*Math.PI/2+.15, .85, 16, .014, 0xb8ff995c);
-        }
-        if (view.running()) {
-            for (int i=0;i<3;i++) pen.ring(c, .45, i*AuroraLines.TAU/3 + time*.24, .33, 24, .009, AuroraLines.color(rgb, 100));
-        }
-        if (!view.processing()) return;
-        pen.ring(c.add(0,.065,0), .405, -Math.PI/2, AuroraLines.TAU, 32, .005, AuroraLines.color(rgb, 48));
-        pen.ring(c.add(0,.069,0), .405, -Math.PI/2, AuroraLines.TAU*fraction, 32, .012, AuroraLines.color(rgb, 184));
-        if (!detailed) return;
-        int rays = kind == 0 ? 4 : kind == 2 ? 3 : 6;
-        for (int i=0; i<rays; i++) {
-            double a = i*AuroraLines.TAU/rays;
-            double pulse = (clock/32 + (double)i/rays) % 1;
-            switch (kind) {
-                case 0 -> {
-                    Vec3 coal = c.add(Math.cos(a+.785)*.335, .025, Math.sin(a+.785)*.335);
-                    pen.edge(coal.add(0,pulse*.20,0),coal.add(.016,.09+pulse*.22,0), .012*(1-pulse), AuroraLines.color(rgb, 160));
-                }
-                case 1, 2 -> {
-                    double direction = kind == 1 ? 1 : -1;
-                    for (int j=0;j<4;j++) {
-                        double u=(j+pulse)/5, v=(j+1+pulse)/5;
-                        Vec3 from=swirl(c,a + direction*time,u,kind);
-                        Vec3 to=swirl(c,a + direction*time,v,kind);
-                        pen.edge(from,to,.006,AuroraLines.color(rgb, 45+j*22));
-                    }
-                }
-                default -> {
-                    double r = (1-pulse)*.38;
-                    Vec3 flake = c.add(r*Math.cos(a+time*.18),.045+.29*pulse,r*Math.sin(a+time*.18));
-                    pen.crystal(flake,.018,.06,AuroraLines.color(rgb, 102));
-                }
-            }
-        }
-    }
-    private static Vec3 swirl(Vec3 c, double a, double u, int kind) {
-        double angle = a + u*(kind == 1 ? 1.65 : -1.35);
-        double radius = (kind == 1 ? .35 : .27)*(1-.6*u);
-        return c.add(Math.cos(angle)*radius, .07 + u*(kind==1?.37:.54), Math.sin(angle)*radius);
     }
 }

@@ -23,6 +23,7 @@ import net.minecraft.world.item.Items;
 import static com.example.converttable.MultiplayerWorldViewGameTest.STATION;
 import static com.example.converttable.MultiplayerWorldViewGameTest.WITNESS_NAME;
 import static com.example.converttable.MultiplayerWorldViewGameTest.deliveryPackets;
+import static com.example.converttable.MultiplayerWorldViewGameTest.pixelPackets;
 import static com.example.converttable.MultiplayerWorldViewGameTest.file;
 import static com.example.converttable.MultiplayerWorldViewGameTest.publish;
 
@@ -142,7 +143,7 @@ public final class FrostWitnessClient implements ClientModInitializer {
             case DELIVERED -> {
                 if (table == null || table.worldView().processing() || table.worldView().phase() != 15
                     || !table.getItem(0).isEmpty() || !table.getItem(1).isEmpty()
-                    || !table.getItem(2).is(Items.BIRCH_PLANKS) || deliveryPackets() == 0) return;
+                    || !table.getItem(2).is(Items.BIRCH_PLANKS) || deliveryPackets() == 0 || pixelPackets() < 3) return;
                 preparePhoto(mc, Phase.DELIVERED_PHOTO);
             }
             case DELIVERED_PHOTO -> {
@@ -159,7 +160,7 @@ public final class FrostWitnessClient implements ClientModInitializer {
             }
             case ACK -> {
                 if (!Files.isRegularFile(file("ack"))) return;
-                ConvertTable.LOGGER.info("FROST_MULTIPLAYER_OBSERVER_PASS profile={} particles={}", WITNESS_NAME, deliveryPackets());
+                ConvertTable.LOGGER.info("FROST_MULTIPLAYER_OBSERVER_PASS profile={} particles={} phaseChips={}", WITNESS_NAME, deliveryPackets(), pixelPackets());
                 publish("observer-passed", WITNESS_NAME);
                 advance(Phase.FINISHED);
                 if (!managed) mc.stop();

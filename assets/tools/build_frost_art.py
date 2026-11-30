@@ -57,13 +57,22 @@ def ground(stage, side):
                 d.point((x-1,y), fill="#aec998")
                 d.point((x+1,y-2),fill="#d5a0ad")
         if stage == 4:
-            for x,y in ((5,3),(9,6)):
-                d.rectangle((x,y,x+1,y+1),fill="#786d69")
-                d.point((x-1,y-1),fill="#ada68b")
+            # Fingered moss mats leave a clear mineral socket for the harvest crystals.
+            for x,y in ((2,3),(10,10),(4,12),(12,3)):
+                d.rectangle((x-1,y,x+2,y+2),fill="#365451")
+                d.line([(x-1,y+1),(x,y+1),(x,y),(x+2,y)],fill="#6aab92")
+                d.point((x+1,y-1),fill="#b2cba0")
+            d.rectangle((6,7,9,9),fill="#35545c")
+            d.line([(6,8),(7,8),(7,7),(9,7)],fill="#86b3a4")
+            d.point((9,9),fill="#c49b66")
         if stage == 5:
-            for branch in [[(0,1),(3,4),(5,4),(7,8),(11,10),(13,14),(15,15)],[(7,8),(5,10),(2,10)],[(11,10),(14,8),(15,8)]]:
-                d.line(branch, fill="#221e30", width=2)
-                d.line(branch, fill="#ae686e", width=1)
+            faults=[[(0,2),(3,2),(3,4),(5,4),(5,6),(7,6),(7,9),(10,9),(10,12),(13,12),(13,15)],
+                    [(7,8),(4,8),(4,11),(2,11),(2,12)],[(10,10),(12,10),(12,8),(15,8)]]
+            for branch in faults:
+                d.line([(x,y-1) for x,y in branch],fill="#916c70",width=2)
+                d.line(branch,fill="#292638",width=2)
+            for x,y in ((3,4),(6,6),(8,9),(12,12),(4,10),(13,8)):
+                d.point((x,y),fill="#ae686e")
     img.save(path)
     substrate_channels(img, path, stage)
 
@@ -154,10 +163,57 @@ def block(stage):
     for x,z,w,d,h in ridges[stage]:
         forms.append({"from":[x,16,z],"to":[x+w,16+h,z+d],"faces":{
             face:{"texture":"#top","uv":[x,z,x+w,z+d]} for face in directions if face!="down"}})
+    if stage >= 2:
+        textures["facet"]="convert_table:block/frost/facets"
+    def detail(x,y,z,w,h,d,swatch):
+        u,v=swatch%4*4,swatch//4*4
+        forms.append({"from":[x,y,z],"to":[x+w,y+h,z+d],"faces":{
+            face:{"texture":"#facet","uv":[u,v,u+4,v+4]} for face in directions}})
+    if stage in (2,3,4):
+        # A terraced leaf tuft grows taller with succession. Its amber tips only open in the refuge.
+        clusters=[(2,3),(10,11)] if stage==2 else [(2,3),(10,11),(12,3)]
+        for i,(x,z) in enumerate(clusters):
+            detail(x,16,z,3,1,2,0)
+            detail(x,17,z,2,1,1,1)
+            if stage>=3:
+                detail(x+1,17,z+1,1,2,1,2)
+            if stage==4:
+                detail(x+1,19,z+1,1,1,1,7)
+                detail(x+2,17,z,1,2,1,5)
+                detail(x+2,19,z,1,1,1,6)
+    if stage==5:
+        # Broad broken slabs end in angular, burnt plates instead of upright leaves.
+        for x,z,w,d in ((0,3,3,3),(4,6,2,2),(7,9,3,2),(11,12,2,3),(10,6,4,2)):
+            detail(x,16,z,w,1,d,8)
+            detail(x,17,z,w-1,1,1,9)
+            detail(x+w-1,16,z+d-1,1,1,1,11)
+        detail(4,16,3,2,2,1,12)
+        detail(5,18,3,1,1,1,10)
     return {"parent":"minecraft:block/block","textures":textures,"elements":forms}
+
+def frost_facets():
+    path=ART/"textures/block/frost/facets.png"
+    image,draw=sprite(path)
+    tones=("355955","538a75","7eac85","a6c6a9","3b6472","6a8ba3","aba7c3","d0a66f",
+           "403644","5f4950","986760","bd7a68","68535b","8f7474","455c63","8bbcaf")
+    for i, tone in enumerate(tones):
+        x,y=i%4*4,i//4*4
+        rgb=tuple(bytes.fromhex(tone))
+        draw.rectangle((x,y,x+3,y+3),fill=rgb)
+        draw.line((x,y,x+1,y),fill=tuple(min(255,c+12) for c in rgb))
+        draw.point((x+3,y+3),fill=tuple(max(0,c-15) for c in rgb))
+    image.save(path)
+    substrate_channels(image,path,4)
+    path=ART/"textures/entity/frost_lattice.png"
+    image,draw=sprite(path)
+    draw.rectangle((0,0,15,15),fill="#f1f2f0")
+    for box,tone in [((0,0,6,2),"#f9faf6"),((13,7,15,15),"#e5e8e7"),((8,12,12,15),"#e9ebea")]:
+        draw.rectangle(box,fill=tone)
+    image.save(path)
 
 def main():
     variants = {}
+    frost_facets()
     for i, name in enumerate(STAGES):
         ground(i, False)
         ground(i, True)

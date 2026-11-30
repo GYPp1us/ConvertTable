@@ -38,6 +38,8 @@ public final class FrostHabitatBlockEntity extends BlockEntity {
     private BlockPos bush, tree;
     private UUID founder;
     private int pendingMilestones;
+    private long riteStartedAt = -1;
+    private float riteYaw;
 
     public FrostHabitatBlockEntity(BlockPos pos, BlockState state) { super(SnowEcology.HABITAT_ENTITY, pos, state); }
     public int stage() { return getBlockState().getValue(FrostHabitatBlock.STAGE); }
@@ -51,6 +53,8 @@ public final class FrostHabitatBlockEntity extends BlockEntity {
     public boolean wildlife() { return wildlife; }
     public BlockPos bushPosition() { return bush; }
     public BlockPos treePosition() { return tree; }
+    public long riteStartedAt() { return riteStartedAt; }
+    public float riteYaw() { return riteYaw; }
 
     void founded(ServerLevel level, ServerPlayer player) {
         founder = player.getUUID();
@@ -181,7 +185,7 @@ public final class FrostHabitatBlockEntity extends BlockEntity {
             }
             offering.consume(1, player);
             restore(level, true);
-            snowRite(level);
+            snowRite(level, player);
             SnowEcology.award(player, "restore");
             SnowEcology.message(player, "rite_done");
         } else if (held.is(Items.SWEET_BERRIES) || held.is(Items.SPRUCE_SAPLING)) {
@@ -198,8 +202,8 @@ public final class FrostHabitatBlockEntity extends BlockEntity {
             if (shrub) bush = planted;
             else tree = planted;
             held.consume(1, player);
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, planted.getX()+.5, planted.getY()+.4, planted.getZ()+.5,
-                8, .24, .2, .24, .01);
+            level.sendParticles(PixelParticles.LEAF, planted.getX()+.5, planted.getY()+.22, planted.getZ()+.5,
+                5, .18, .11, .18, .012);
             SnowEcology.message(player, shrub ? "planted_bush" : "planted_tree");
         } else if ((held.isEmpty() || held.is(SnowEcology.TERROIR_CRYSTAL)) && stage() == REFUGE && stock > 0) {
             stock--;
@@ -208,6 +212,8 @@ public final class FrostHabitatBlockEntity extends BlockEntity {
             var harvest = new ItemStack(SnowEcology.TERROIR_CRYSTAL);
             if (!player.getInventory().add(harvest)) player.drop(harvest, false, net.minecraft.util.Prediction.SERVER_ONLY);
             SnowEcology.award(player, "harvest");
+            level.sendParticles(PixelParticles.FROST, worldPosition.getX()+.5, worldPosition.getY()+1.4,
+                worldPosition.getZ()+.5, 4, .2,.08,.2,.014);
             level.playSound(null, worldPosition, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, .7F, 1.4F);
             if (fertility <= 20) {
                 // Unripe condensates return to the soil; no duplicate harvest on restoration.
@@ -259,7 +265,7 @@ public final class FrostHabitatBlockEntity extends BlockEntity {
         var pos = Vec3.atCenterOf(worldPosition);
         if (!level.hasNearbyAlivePlayer(pos.x, pos.y, pos.z, 40)) return;
         int stage = stage();
-        int points = bloom ? 16 : 4;
+        int points = bloom ? 9 : 3;
         double phase = Math.floorMod(level.getGameTime() + worldPosition.hashCode(), 360) * Math.PI / 180;
         var color = new DustParticleOptions(COLORS[stage], bloom ? 1.15F : .65F);
         for (int i = 0; i < points; i++) {
@@ -270,14 +276,17 @@ public final class FrostHabitatBlockEntity extends BlockEntity {
                 .025, .04, .025, 0);
         }
         var fleck = switch (stage) {
-            case AWAKE -> ParticleTypes.SPORE_BLOSSOM_AIR;
-            case SHRUB -> ParticleTypes.HAPPY_VILLAGER;
-            case GROVE -> ParticleTypes.CHERRY_LEAVES;
-            case REFUGE -> ParticleTypes.END_ROD;
+            case AWAKE, SHRUB, GROVE -> PixelParticles.LEAF;
+            case REFUGE -> PixelParticles.FROST;
             case SCAR -> ParticleTypes.ASH;
-            default -> ParticleTypes.SNOWFLAKE;
+            default -> PixelParticles.FROST;
         };
-        level.sendParticles(fleck, pos.x, pos.y + 1.25, pos.z, bloom ? 9 : 2, .65, .24, .65, .016);
+        var shoot=bush==null || stage<SHRUB || stage==SCAR ? pos.add(0,.55,0) : Vec3.atCenterOf(bush);
+        level.sendParticles(fleck, shoot.x, shoot.y+.14, shoot.z, bloom ? 5 : 1, .29, .13, .29, .012);
+        if (stage==REFUGE && tree!=null) {
+            var leaf=Vec3.atCenterOf(tree.above(2));
+            level.sendParticles(PixelParticles.FROST, leaf.x-.38, leaf.y, leaf.z+.38, bloom?4:2, .27,.21,.27,.009);
+        }
         if (bloom) level.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, .55F,
             stage == SCAR ? .55F : .85F + stage * .12F);
     }
@@ -285,30 +294,34 @@ public final class FrostHabitatBlockEntity extends BlockEntity {
     private void veinTrail(ServerLevel level, BlockPos bud) {
         var start = Vec3.atCenterOf(worldPosition.above());
         var end = Vec3.atCenterOf(bud);
-        var wisp = new DustParticleOptions(0xBCA1F7, .85F);
         for (int i = 0; i <= 8; i++) {
             double t = i / 8D;
             var v = start.lerp(end, t);
-            level.sendParticles(wisp, v.x, v.y + .6 * Math.sin(Math.PI * t), v.z, 1, .02, .02, .02, 0);
+            level.sendParticles(PixelParticles.FROST, v.x, v.y + .6 * Math.sin(Math.PI * t), v.z, 1, .012, .012, .012, 0);
         }
     }
 
     /** Two intertwined snow ribbons rise from the soil only when a paid rite actually succeeds. */
-    private void snowRite(ServerLevel level) {
+    private void snowRite(ServerLevel level, ServerPlayer gardener) {
         var center = Vec3.atCenterOf(worldPosition).add(0, .56, 0);
-        var ice = new DustParticleOptions(0xB1F8EE, 1.1F);
-        var dawn = new DustParticleOptions(0xDBC4FF, .85F);
-        for (int bead = 0; bead <= 18; bead++) {
-            double t = bead / 18D;
-            double angle = t * Math.PI * 2;
-            double radius = .14 + .69 * Math.sin(Math.PI * t);
-            double x = Math.cos(angle) * radius;
-            double z = Math.sin(angle) * radius;
-            double y = center.y + 1.8 * t;
-            level.sendParticles(ice, center.x+x, y, center.z+z, 1, .02, .02, .02, 0);
-            level.sendParticles(dawn, center.x-x, y, center.z-z, 1, .02, .02, .02, 0);
+        riteStartedAt=level.getGameTime();
+        riteYaw=(float)Math.toDegrees(Math.atan2(gardener.getX()-center.x,gardener.getZ()-center.z));
+        changed(level);
+        for (int arm=0; arm<6; arm++) {
+            double angle=arm*Math.PI/3;
+            for (int step=0; step<3; step++) {
+                double radius=.28+step*.25;
+                double x=Math.cos(angle)*radius, z=Math.sin(angle)*radius;
+                level.sendParticles(step==0?PixelParticles.LEAF:PixelParticles.RITE,
+                    center.x+x,center.y+.08+step*.07,center.z+z,1,.015,.015,.015,.004);
+            }
         }
-        level.sendParticles(ParticleTypes.SNOWFLAKE, center.x, center.y+1.6, center.z, 16, .55, .2, .55, .035);
+        for (int step=0;step<8;step++) {
+            double a=step*Math.PI*.37;
+            level.sendParticles(PixelParticles.FROST,center.x+.32*Math.cos(a),center.y+.17+step*.16,
+                center.z+.32*Math.sin(a),1,.012,.012,.012,.007);
+        }
+        level.sendParticles(PixelParticles.RITE, center.x, worldPosition.getY()+1.58, center.z, 1, 0, 0, 0, 0);
         level.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, .7F, 1.28F);
     }
 
@@ -338,6 +351,8 @@ public final class FrostHabitatBlockEntity extends BlockEntity {
         wet = input.getBooleanOr("Wet", false);
         sky = input.getBooleanOr("Sky", false);
         wildlife = input.getBooleanOr("Wildlife", false);
+        riteStartedAt=input.getLongOr("RiteStartedAt",-1);
+        riteYaw=input.getFloatOr("RiteYaw",0);
         bush = readPlant(input, "Bush");
         tree = readPlant(input, "Tree");
         try { founder = UUID.fromString(input.getStringOr("Founder", "")); }
@@ -354,6 +369,10 @@ public final class FrostHabitatBlockEntity extends BlockEntity {
         var tag = saveWithoutMetadata(registry);
         tag.remove("Founder");
         tag.remove("Pending");
+        if (riteStartedAt>=0 && level!=null && level.getGameTime()-riteStartedAt<45) {
+            tag.putLong("RiteStartedAt",riteStartedAt);
+            tag.putFloat("RiteYaw",riteYaw);
+        }
         return tag;
     }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }

@@ -13,6 +13,7 @@ public final class ConvertTable implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+        PixelParticles.initialize();
 		ConversionTables.initialize();
         GrowthBlocks.initialize();
         GrowthNetwork.initialize();
