@@ -66,12 +66,12 @@ public final class CatalystPedestalScreen extends AbstractContainerScreen<Cataly
 
     @Override protected void containerTick() { super.containerTick(); updateControls(); }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
         g.fill(0, 0, width, height, 0x88000000);
         frame(g, leftPos, topPos, imageWidth, imageHeight);
         g.fill(leftPos + 180, topPos + 25, leftPos + 181, topPos + 230, 0xff96919d);
         slots(g, menu, leftPos, topPos);
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+        super.extractRenderState(g);
     }
 
     private void label(GuiGraphicsExtractor g, Component value, int x, int y, int maxWidth, int color,
@@ -81,7 +81,8 @@ public final class CatalystPedestalScreen extends AbstractContainerScreen<Cataly
             g.setTooltipForNextFrame(font, value, mouseX, mouseY);
     }
 
-    @Override protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    @Override protected void extractLabels(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
         g.text(font, title, 8, 7, TEXT, false);
         g.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT, false);
         var recipe = menu.selectedRecipe();

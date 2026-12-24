@@ -29,7 +29,7 @@ public final class GrowthPlacementHint {
         ClientChunkEvents.CHUNK_LOAD.register((level, chunk) -> GrowthNetwork.invalidateChunk(level, chunk.getPos()));
         ClientChunkEvents.CHUNK_UNLOAD.register((level, chunk) -> GrowthNetwork.invalidateChunk(level, chunk.getPos()));
         HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, ConvertTable.id("growth_placement"),
-            (g, delta) -> {
+            g -> {
                 Minecraft mc = Minecraft.getInstance();
                 if (mc.level == null || mc.player == null || mc.gui.screen() != null || mc.gui.hud.isHidden()
                         || mc.player.isSpectator() || !(mc.hitResult instanceof BlockHitResult hit)

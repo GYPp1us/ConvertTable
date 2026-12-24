@@ -39,12 +39,12 @@ final class UiGameTestInput {
         // A slot/data packet can arrive before containerTick refreshes its dependent widgets.
         // Wait for the actual clickable control, then send physical input rather than a menu call.
         context.waitFor(mc -> mc.gui.screen() != null && mc.gui.screen().children().stream()
-            .anyMatch(child -> child instanceof AbstractWidget widget && widget.visible && widget.active
+            .anyMatch(child -> child instanceof AbstractWidget widget && widget.isVisible() && widget.active
                 && matches.test(widget)), 100);
         double[] position = context.computeOnClient(mc -> {
             var screen = mc.gui.screen();
             for (var child : screen.children()) {
-                if (child instanceof AbstractWidget widget && widget.visible && widget.active && matches.test(widget)) {
+                if (child instanceof AbstractWidget widget && widget.isVisible() && widget.active && matches.test(widget)) {
                     var window = mc.getWindow();
                     return new double[]{(widget.getX() + widget.getWidth() / 2.0) * window.getScreenWidth() / screen.width,
                         (widget.getY() + widget.getHeight() / 2.0) * window.getScreenHeight() / screen.height};
@@ -53,7 +53,7 @@ final class UiGameTestInput {
             String controls = screen.children().stream().filter(child -> child instanceof AbstractWidget)
                 .map(child -> {
                     var widget = (AbstractWidget) child;
-                    return widget.getMessage().getString() + " [visible=" + widget.visible + ", active=" + widget.active + "]";
+                    return widget.getMessage().getString() + " [visible=" + widget.isVisible() + ", active=" + widget.active + "]";
                 }).toList().toString();
             throw new AssertionError("No visible enabled widget matched on " + screen.getClass().getSimpleName() + ": " + controls);
         });

@@ -22,7 +22,7 @@ public final class ConvertTable implements ModInitializer {
         ConnectionRod.initialize();
         RecipeConfig.initialize();
         SculkDeathCharging.initialize();
-		LOGGER.info("ConvertTable loaded on Fabric for Minecraft 26.3");
+		LOGGER.info("ConvertTable loaded on Fabric for Minecraft 26.4");
 	}
 
 	public static Identifier id(String path) {

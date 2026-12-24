@@ -23,15 +23,16 @@ public final class CrystalTableScreen extends AbstractContainerScreen<CrystalTab
         inventoryLabelY = 145;
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
         g.fill(0, 0, width, height, 0x88000000);
         frame(g, leftPos, topPos, imageWidth, imageHeight);
         g.fill(leftPos + 159, topPos + 26, leftPos + 160, topPos + 131, 0xff96919d);
         slots(g, menu, leftPos, topPos);
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+        super.extractRenderState(g);
     }
 
-    @Override protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    @Override protected void extractLabels(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
         g.text(font, title, 8, 7, TEXT, false);
         g.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT, false);
         g.text(font, tr("stages_heading"), 8, 27, TEXT, false);

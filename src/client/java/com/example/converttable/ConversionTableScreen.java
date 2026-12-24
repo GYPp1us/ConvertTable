@@ -86,8 +86,9 @@ public final class ConversionTableScreen extends AbstractContainerScreen<Convers
         for (int i=0;i<3;i++) modes[i].active=menu.inputMode()!=i;
         matching.setMessage(tr("match."+menu.matchMode()));
         matching.setTooltip(Tooltip.create(tr("match_help",menu.filterItem()==Items.AIR?tr("filter_auto"):menu.filterItem().getDefaultInstance().getHoverName())));
-        search.visible=!showRange;
-        previous.visible=next.visible=!showRange;
+        search.setVisible(!showRange);
+        previous.setVisible(!showRange);
+        next.setVisible(!showRange);
         previous.active=page>0; next.active=(page+1)*20<candidates.size();
         targetTab.active=showRange;
         if (rangeTab!=null) rangeTab.active=!showRange;
@@ -104,7 +105,7 @@ public final class ConversionTableScreen extends AbstractContainerScreen<Convers
         g.horizontalLine(x,x+w-1,y,0xffededee); g.verticalLine(x,y,y+h-1,0xffededee);
         g.horizontalLine(x,x+w-1,y+h-1,0xff34363e); g.verticalLine(x+w-1,y,y+h-1,0xff34363e);
     }
-    @Override public void extractRenderState(GuiGraphicsExtractor g,int mouseX,int mouseY,float partialTick) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
         g.fill(0,0,width,height,0x88000000);
         bevel(g,leftPos,topPos,imageWidth,imageHeight,0xffc6c6c6);
         g.outline(leftPos+2,topPos+2,imageWidth-4,imageHeight-4,0xff3a3c46);
@@ -119,9 +120,10 @@ public final class ConversionTableScreen extends AbstractContainerScreen<Convers
             g.horizontalLine(x,x+17,y,0xff373737); g.verticalLine(x,y,y+17,0xff373737);
             g.horizontalLine(x,x+17,y+17,0xffffffff); g.verticalLine(x+17,y,y+17,0xffffffff);
         }
-        super.extractRenderState(g,mouseX,mouseY,partialTick);
+        super.extractRenderState(g);
     }
-    @Override protected void extractLabels(GuiGraphicsExtractor g,int mouseX,int mouseY) {
+    @Override protected void extractLabels(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
         g.text(font,title,10,7,TEXT,false);
         g.text(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,TEXT,false);
         if(menu.variant==0) {
@@ -231,9 +233,9 @@ public final class ConversionTableScreen extends AbstractContainerScreen<Convers
             if (!visible && isFocused()) setFocused(false);
         }
 
-        @Override protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        @Override protected void extractContents(GuiGraphicsExtractor g) {
             int x = getX(), y = getY();
-            g.fill(x - 1, y - 1, x + 17, y + 17, isHoveredOrFocused() ? 0xffded4e7 : 0xff9c9ca4);
+            g.fill(x - 1, y - 1, x + 17, y + 17, (isHovered() || isFocused()) ? 0xffded4e7 : 0xff9c9ca4);
             if (item.is(menu.previewTarget())) g.outline(x - 2, y - 2, 20, 20, accent());
             if (isFocused()) g.outline(x - 2, y - 2, 20, 20, 0xfffaf6ff);
             g.item(item, x, y);

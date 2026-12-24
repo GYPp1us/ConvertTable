@@ -29,17 +29,17 @@ public final class CatalystPedestalMenu extends AbstractContainerMenu {
         super(GrowthMenus.CATALYST, id);
         this.storage = storage;
         this.table = table;
-        addSlot(new Slot(storage, 0, 8, 29) {
+        addSlot(new Slot(storage, 0, 8, 29, Slot.Section.INPUT) {
             @Override public boolean mayPlace(ItemStack stack) {
                 return table == null ? GrowthRecipes.isDisplayCatalyst(stack) : GrowthRecipes.isCatalyst(stack);
             }
             @Override public int getMaxStackSize() { return 1; }
         });
         for (int i = 1; i <= 9; i++)
-            addSlot(new Slot(storage, i, 8 + (i - 1) * 18, 126) {
+            addSlot(new Slot(storage, i, 8 + (i - 1) * 18, 126, Slot.Section.RESULT) {
                 @Override public boolean mayPlace(ItemStack stack) { return false; }
             });
-        addSlot(new Slot(storage, CatalystPedestalBlockEntity.SOURCE_SLOT, 40, 29) {
+        addSlot(new Slot(storage, CatalystPedestalBlockEntity.SOURCE_SLOT, 40, 29, Slot.Section.SECOND_INPUT) {
             @Override public boolean mayPlace(ItemStack stack) {
                 return table == null ? GrowthRecipes.isDisplaySource(stack) : GrowthRecipes.isSource(stack);
             }

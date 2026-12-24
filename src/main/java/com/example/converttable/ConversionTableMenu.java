@@ -28,7 +28,7 @@ public final class ConversionTableMenu extends AbstractContainerMenu {
         int[] xs = variant == 0 ? new int[]{26,80,134} : variant==2?new int[]{16,46,100}:new int[]{20,78,138};
         for (int i = 0; i < 3; i++) {
             final int index = i;
-            addSlot(new Slot(storage, i, xs[i], y) {
+            addSlot(new Slot(storage, i, xs[i], y, i == 0 ? Slot.Section.INPUT : i == 1 ? Slot.Section.FUEL : Slot.Section.RESULT) {
                 @Override public boolean mayPlace(ItemStack stack) {
                     return index != 2 && (index != 1 || variant < 2 && stack.is(fuelItem()));
                 }
@@ -36,7 +36,7 @@ public final class ConversionTableMenu extends AbstractContainerMenu {
             });
         }
         if(variant==2)for(int index:new int[]{3,4}) {
-            addSlot(new Slot(storage,index,index==3?58:142,70) {
+            addSlot(new Slot(storage,index,index==3?58:142,70, index == 3 ? Slot.Section.SECOND_INPUT : Slot.Section.RESULT) {
                 @Override public boolean mayPlace(ItemStack stack) {return index==3;}
             });
         }

@@ -3,7 +3,7 @@ package com.example.converttable;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -357,7 +357,7 @@ public final class CatalystPedestalBlockEntity extends BaseContainerBlockEntity 
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         return saveWithoutMetadata(provider);
     }
 }

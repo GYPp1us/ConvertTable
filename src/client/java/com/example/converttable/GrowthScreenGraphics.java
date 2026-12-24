@@ -100,9 +100,9 @@ final class GrowthScreenGraphics {
             }
         }
 
-        @Override protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        @Override protected void extractContents(GuiGraphicsExtractor g) {
             int x = getX(), y = getY();
-            g.fill(x, y, x + 20, y + 20, isHoveredOrFocused() ? 0xffded4e7 : 0xff9c99a3);
+            g.fill(x, y, x + 20, y + 20, (isHovered() || isFocused()) ? 0xffded4e7 : 0xff9c99a3);
             g.outline(x, y, 20, 20, selected ? USED : 0xff66616c);
             if (selected) g.outline(x + 1, y + 1, 18, 18, PURPLE);
             if (isFocused()) g.outline(x - 1, y - 1, 22, 22, 0xfffaf6ff);

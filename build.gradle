@@ -191,9 +191,9 @@ dependencies {
         gametestCompileOnly fileTree(dir: providers.gradleProperty('viewerDeps').get(), include: '*.jar')
     } else {
         clientCompileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
-        clientCompileOnly('maven.modrinth:architectury-api:1yQC4VvP') { transitive = false }
-        clientCompileOnly('maven.modrinth:jei:GSZT3dIm') { transitive = false }
-        clientCompileOnly('maven.modrinth:rei:4o0NSIMj') { transitive = false }
+        clientCompileOnly('maven.modrinth:architectury-api:xs4eFplq') { transitive = false }
+        clientCompileOnly('maven.modrinth:jei:91ezNmj9') { transitive = false }
+        clientCompileOnly('maven.modrinth:rei:xV4m3YdH') { transitive = false }
     }
 }
 

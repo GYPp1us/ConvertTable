@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
@@ -31,7 +31,7 @@ public final class GrowthBlocks {
         var id = ConvertTable.id("crystal_table");
         var key = ResourceKey.create(Registries.BLOCK, id);
         var block = new CrystalTableBlock(BlockBehaviour.Properties.of().setId(key)
-            .strength(3.5F, 8F).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)
+            .strength(3.5F, 8F).requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)
             .noOcclusion().lightLevel(state -> 5).pushReaction(PushReaction.IMMOVEABLE));
         Registry.register(BuiltInRegistries.BLOCK, key, block);
         registerItem(id, block);
@@ -42,7 +42,7 @@ public final class GrowthBlocks {
         var id = ConvertTable.id("catalyst_pedestal");
         var key = ResourceKey.create(Registries.BLOCK, id);
         var block = new CatalystPedestalBlock(BlockBehaviour.Properties.of().setId(key)
-            .strength(3.5F, 8F).requiresCorrectToolForDrops().sound(SoundType.CALCITE)
+            .strength(3.5F, 8F).requiresCorrectToolForDrops().sound(BlockSoundSets.CALCITE)
             .noOcclusion().lightLevel(state -> 3).pushReaction(PushReaction.IMMOVEABLE));
         Registry.register(BuiltInRegistries.BLOCK, key, block);
         registerItem(id, block);

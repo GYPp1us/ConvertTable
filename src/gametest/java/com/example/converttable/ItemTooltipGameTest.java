@@ -89,7 +89,8 @@ final class ItemTooltipGameTest {
         private final List<ItemStack> items;
         int selected;
         Gallery(List<ItemStack> items) { super(Component.literal("ConvertTable")); this.items = items; }
-        @Override public void extractRenderState(GuiGraphicsExtractor g, int x, int y, float delta) {
+        @Override public void extractRenderState(GuiGraphicsExtractor g) {
+            int x = g.mouseX(), y = g.mouseY();
             g.fill(0, 0, width, height, 0xEE15131D);
             int start = Math.max(12, (width - items.size() * 24) / 2);
             for (int i = 0; i < items.size(); i++) {

@@ -141,10 +141,10 @@ final class TimedConversionUiGameTest {
 
     private static void busy(ClientGameTestContext context) {
         context.waitFor(mc -> mc.gui.screen().children().stream().anyMatch(child ->
-            child instanceof AbstractWidget widget && widget.visible && !widget.active
+            child instanceof AbstractWidget widget && widget.isVisible() && !widget.active
                 && widget.getMessage().getString().equals(label("working"))), 100);
         context.runOnClient(mc -> check(mc.gui.screen().children().stream().noneMatch(child ->
-            child instanceof AbstractWidget widget && widget.visible && widget.active
+            child instanceof AbstractWidget widget && widget.isVisible() && widget.active
                 && widget.getMessage().getString().equals(label("convert"))), "Manual start remained clickable during work"));
     }
 
