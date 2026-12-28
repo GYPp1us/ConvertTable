@@ -1,0 +1,233 @@
+{
+  "ablation_mine_no_young_stock_guard": {
+    "area": 256,
+    "ash_peak": 96.0,
+    "end_ash": 0.0,
+    "end_health": 0.9719,
+    "first_recession": 2,
+    "first_recovery": 19,
+    "front_multiplier": 1.0,
+    "harvest_work": 1767.0,
+    "minutes": 120,
+    "name": "mine",
+    "regrowth_work": 1527.0,
+    "slabs": 0
+  },
+  "checks": [
+    "verified native fixtures: release, column count, ore count",
+    "generic setter misses real vein; interior veto falls through",
+    "real oak fixture includes trunks and foliage; schedules cannot run on live world",
+    "same material placed between snapshot and commit",
+    "new redstone or load-bearing neighbor invalidates a stale proposal",
+    "a player entering after plan cannot be buried",
+    "malicious or unsupported feature output remains inert",
+    "diagonal building support has an exclusion halo",
+    "boundary edit cancels old snapshot",
+    "two cores cannot replay against each other's claim",
+    "cross-border support read waits without forced loads",
+    "deliberate room stays hollow",
+    "only registered harvest void can be repaired in the regrowth pass",
+    "double delivery is idempotent",
+    "real 4-chunk vein keeps at least 70% while interior and support ring survive",
+    "real vein pays per placed block across 60 minutes, with zero free duplicate or stale writes",
+    "claim rollback cancels remaining ore budget",
+    "a clipped vein below minimum fraction produces no confetti",
+    "whole native oak footprint commits in a clear field",
+    "native oak overlaps one roof: no partial stem or canopy",
+    "thin rim and ceiling are not a target",
+    "outflow does not silently grant new territory",
+    "a newly authorized, loaded leak footprint can pass; old proposal is stale",
+    "ring escape never grants permission over a house outside the shell",
+    "near habitat preserves role, far dissolves only different roles, unknown skips",
+    "distant climate leaves visible ash for two loaded minutes and requires the inner ring",
+    "a player repairing an ash cell overrides its old redevelopment ticket",
+    "a foreign habitat or revised claim cannot reuse ash from an old ticket",
+    "projected terrain has relief with no sheer cut or roof penetration",
+    "full hopper, stale sample, then exactly one successful weighted debit",
+    "overlapping/stacked productive footprint is counted exactly once",
+    "unloaded time mints nothing",
+    "checkpoint, resume, H/ash/stock/remainders are replay-equivalent",
+    "full ash & zero stock can recover without a seed payout",
+    "Vallum does not stack",
+    "Lux bounded under spam",
+    "warm overworld summit fits; a level too low fails; natural cold bypasses built summit",
+    "24 columns, a vertical pile, sparse disconnected snow and outside-7×7 stock do not pass",
+    "short custom build height uses relative threshold with ceiling headroom",
+    "registered iron preset uses real ore host tags and produces a separate normal-scale result",
+    "optional costed snow bootstrap cannot transform unapproved water; 24/25-minute gate",
+    "hot-biome snow golem loot is possible but not a deterministic first source",
+    "second real seed and distant region keep relief bounded incl. quiet/flat ground"
+  ],
+  "measured_cost_unit": "harvest/regrowth in weighted work; areas in horizontal columns; times in loaded minutes",
+  "safety": {
+    "blacklist": {
+      "committed": 6960,
+      "proposals": 7040,
+      "protected_overwrites": 360,
+      "scenes": 40
+    },
+    "owned": {
+      "committed": 2102,
+      "proposals": 7040,
+      "protected_overwrites": 0,
+      "scenes": 40
+    },
+    "whitelist": {
+      "committed": 6960,
+      "proposals": 7040,
+      "protected_overwrites": 360,
+      "scenes": 40
+    }
+  },
+  "series": {
+    "auto_full": {
+      "area": 256,
+      "ash_peak": 96.0,
+      "end_ash": 88.0,
+      "end_health": 0.6152,
+      "first_recession": 3,
+      "first_recovery": 20,
+      "front_multiplier": 1.0,
+      "harvest_work": 679.22,
+      "minutes": 120,
+      "name": "auto_full",
+      "regrowth_work": 433.47,
+      "slabs": 0
+    },
+    "freeze": {
+      "area": 256,
+      "ash_peak": 0.0,
+      "end_ash": 0.0,
+      "end_health": 1.0,
+      "first_recession": null,
+      "first_recovery": null,
+      "front_multiplier": 0.0,
+      "harvest_work": 1056.0,
+      "minutes": 120,
+      "name": "freeze",
+      "regrowth_work": 1056.0,
+      "slabs": 9
+    },
+    "gentle": {
+      "area": 256,
+      "ash_peak": 0.0,
+      "end_ash": 0.0,
+      "end_health": 1.0,
+      "first_recession": null,
+      "first_recovery": null,
+      "front_multiplier": 1.0,
+      "harvest_work": 1056.0,
+      "minutes": 120,
+      "name": "gentle",
+      "regrowth_work": 1056.0,
+      "slabs": 9
+    },
+    "guarded": {
+      "area": 256,
+      "ash_peak": 36.0,
+      "end_ash": 12.0,
+      "end_health": 0.5471,
+      "first_recession": 3,
+      "first_recovery": 26,
+      "front_multiplier": 1.0,
+      "harvest_work": 758.72,
+      "minutes": 120,
+      "name": "guarded",
+      "regrowth_work": 502.72,
+      "slabs": 0
+    },
+    "lux": {
+      "area": 256,
+      "ash_peak": 0.0,
+      "end_ash": 0.0,
+      "end_health": 1.0,
+      "first_recession": null,
+      "first_recovery": null,
+      "front_multiplier": 1.3,
+      "harvest_work": 1056.0,
+      "minutes": 120,
+      "name": "lux",
+      "regrowth_work": 1056.0,
+      "slabs": 11
+    },
+    "mine": {
+      "area": 256,
+      "ash_peak": 96.0,
+      "end_ash": 84.0,
+      "end_health": 0.5371,
+      "first_recession": 2,
+      "first_recovery": 19,
+      "front_multiplier": 1.0,
+      "harvest_work": 674.75,
+      "minutes": 120,
+      "name": "mine",
+      "regrowth_work": 429.25,
+      "slabs": 0
+    },
+    "output_full": {
+      "area": 256,
+      "ash_peak": 0.0,
+      "end_ash": 0.0,
+      "end_health": 1.0,
+      "first_recession": null,
+      "first_recovery": null,
+      "front_multiplier": 1.0,
+      "harvest_work": 0.0,
+      "minutes": 120,
+      "name": "output_full",
+      "regrowth_work": 0.0,
+      "slabs": 9
+    },
+    "recover": {
+      "area": 256,
+      "ash_peak": 96.0,
+      "end_ash": 0.0,
+      "end_health": 1.0,
+      "first_recession": 2,
+      "first_recovery": 19,
+      "front_multiplier": 1.0,
+      "harvest_work": 272.0,
+      "minutes": 120,
+      "name": "recover",
+      "regrowth_work": 272.0,
+      "slabs": 7
+    },
+    "slow": {
+      "area": 256,
+      "ash_peak": 0.0,
+      "end_ash": 0.0,
+      "end_health": 1.0,
+      "first_recession": null,
+      "first_recovery": null,
+      "front_multiplier": 0.35,
+      "harvest_work": 1056.0,
+      "minutes": 120,
+      "name": "slow",
+      "regrowth_work": 1056.0,
+      "slabs": 9
+    }
+  },
+  "terrain": {
+    "applied_height": [
+      14,
+      17
+    ],
+    "footprint_sample_count": 113,
+    "holdout_native": [
+      43,
+      56
+    ],
+    "holdout_projected": [
+      14,
+      17
+    ],
+    "inside_native": [
+      68,
+      79
+    ],
+    "native_all": [
+      53,
+      90
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+release=26.4.1
+seed=20261228
+columns=289
+holdout_columns=289
+holdout_seed=881903
+holdout_origin_x=-247
+holdout_origin_z=1109
+raw_ore=176
+chunks=4
+generic_level_writes=0
+permission_checks=100
+interior_veto_ignored=true
+oak_logs=5
+oak_leaves=53
+oak_write_calls=112
+oak_scheduled_ticks=109
+registered_iron_size9_blocks=4

@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="372" viewBox="0 0 1000 372" role="img" aria-labelledby="title desc">
+<title id="title">Relief and the harvest/recovery experiment</title><desc id="desc">The left map shows bounded local elevation. The right chart tracks health and ashen area after the mine stops at minute 12.</desc>
+<rect width="1000" height="372" rx="16" fill="#172026"/>
+<g font-family="system-ui,sans-serif" fill="#e3eade">
+<text x="30" y="35" font-size="16" fill="#8dd2bf" >01   LOCAL RELIEF</text>
+<text x="395" y="35" font-size="16" fill="#8dd2bf" >02   MINE → REST</text>
+<text x="30" y="63" font-size="15" fill="#e3eade" >Same bed. A maximum two-block cut or fill.</text>
+<text x="395" y="63" font-size="15" fill="#e3eade" >Mine for 12 loaded minutes, then stop.</text>
+<rect x="56.4" y="202.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-24, z=0: native 70; projected 16</title></rect>
+<rect x="72.0" y="155.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-20, z=-12: native 69; projected 16</title></rect>
+<rect x="72.0" y="170.8" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=-20, z=-8: native 70; projected 15</title></rect>
+<rect x="72.0" y="186.4" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=-20, z=-4: native 71; projected 15</title></rect>
+<rect x="72.0" y="202.0" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=-20, z=0: native 71; projected 15</title></rect>
+<rect x="72.0" y="217.6" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=-20, z=4: native 71; projected 15</title></rect>
+<rect x="72.0" y="233.2" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=-20, z=8: native 70; projected 15</title></rect>
+<rect x="72.0" y="248.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-20, z=12: native 68; projected 16</title></rect>
+<rect x="87.6" y="139.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-16, z=-16: native 69; projected 16</title></rect>
+<rect x="87.6" y="155.2" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=-16, z=-12: native 69; projected 15</title></rect>
+<rect x="87.6" y="170.8" width="14" height="14" rx="2" fill="#245966"><title>x=-16, z=-8: native 73; projected 14</title></rect>
+<rect x="87.6" y="186.4" width="14" height="14" rx="2" fill="#245966"><title>x=-16, z=-4: native 72; projected 14</title></rect>
+<rect x="87.6" y="202.0" width="14" height="14" rx="2" fill="#245966"><title>x=-16, z=0: native 70; projected 14</title></rect>
+<rect x="87.6" y="217.6" width="14" height="14" rx="2" fill="#245966"><title>x=-16, z=4: native 70; projected 14</title></rect>
+<rect x="87.6" y="233.2" width="14" height="14" rx="2" fill="#245966"><title>x=-16, z=8: native 70; projected 14</title></rect>
+<rect x="87.6" y="248.8" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=-16, z=12: native 69; projected 15</title></rect>
+<rect x="87.6" y="264.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-16, z=16: native 72; projected 16</title></rect>
+<rect x="103.2" y="124.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-12, z=-20: native 69; projected 16</title></rect>
+<rect x="103.2" y="139.6" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=-12, z=-16: native 69; projected 15</title></rect>
+<rect x="103.2" y="155.2" width="14" height="14" rx="2" fill="#245966"><title>x=-12, z=-12: native 71; projected 14</title></rect>
+<rect x="103.2" y="170.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-12, z=-8: native 75; projected 16</title></rect>
+<rect x="103.2" y="186.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-12, z=-4: native 75; projected 16</title></rect>
+<rect x="103.2" y="202.0" width="14" height="14" rx="2" fill="#245966"><title>x=-12, z=0: native 71; projected 14</title></rect>
+<rect x="103.2" y="217.6" width="14" height="14" rx="2" fill="#245966"><title>x=-12, z=4: native 70; projected 14</title></rect>
+<rect x="103.2" y="233.2" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=-12, z=8: native 74; projected 15</title></rect>
+<rect x="103.2" y="248.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-12, z=12: native 75; projected 16</title></rect>
+<rect x="103.2" y="264.4" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=-12, z=16: native 74; projected 15</title></rect>
+<rect x="103.2" y="280.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-12, z=20: native 68; projected 16</title></rect>
+<rect x="118.8" y="124.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-8, z=-20: native 74; projected 16</title></rect>
+<rect x="118.8" y="139.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-8, z=-16: native 76; projected 16</title></rect>
+<rect x="118.8" y="155.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-8, z=-12: native 76; projected 16</title></rect>
+<rect x="118.8" y="170.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-8, z=-8: native 76; projected 16</title></rect>
+<rect x="118.8" y="186.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-8, z=-4: native 76; projected 16</title></rect>
+<rect x="118.8" y="202.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-8, z=0: native 76; projected 16</title></rect>
+<rect x="118.8" y="217.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-8, z=4: native 75; projected 16</title></rect>
+<rect x="118.8" y="233.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-8, z=8: native 76; projected 16</title></rect>
+<rect x="118.8" y="248.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-8, z=12: native 75; projected 16</title></rect>
+<rect x="118.8" y="264.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-8, z=16: native 75; projected 16</title></rect>
+<rect x="118.8" y="280.0" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=-8, z=20: native 72; projected 15</title></rect>
+<rect x="134.4" y="124.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-4, z=-20: native 77; projected 16</title></rect>
+<rect x="134.4" y="139.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-4, z=-16: native 77; projected 16</title></rect>
+<rect x="134.4" y="155.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-4, z=-12: native 76; projected 16</title></rect>
+<rect x="134.4" y="170.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-4, z=-8: native 76; projected 16</title></rect>
+<rect x="134.4" y="186.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-4, z=-4: native 76; projected 16</title></rect>
+<rect x="134.4" y="202.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-4, z=0: native 76; projected 16</title></rect>
+<rect x="134.4" y="217.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-4, z=4: native 76; projected 16</title></rect>
+<rect x="134.4" y="233.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-4, z=8: native 76; projected 16</title></rect>
+<rect x="134.4" y="248.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-4, z=12: native 76; projected 16</title></rect>
+<rect x="134.4" y="264.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-4, z=16: native 76; projected 16</title></rect>
+<rect x="134.4" y="280.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=-4, z=20: native 75; projected 16</title></rect>
+<rect x="150.0" y="108.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=-24: native 77; projected 16</title></rect>
+<rect x="150.0" y="124.0" width="14" height="14" rx="2" fill="#edd592"><title>x=0, z=-20: native 78; projected 17</title></rect>
+<rect x="150.0" y="139.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=-16: native 77; projected 16</title></rect>
+<rect x="150.0" y="155.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=-12: native 76; projected 16</title></rect>
+<rect x="150.0" y="170.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=-8: native 76; projected 16</title></rect>
+<rect x="150.0" y="186.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=-4: native 75; projected 16</title></rect>
+<rect x="150.0" y="202.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=0: native 76; projected 16</title></rect>
+<rect x="150.0" y="217.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=4: native 76; projected 16</title></rect>
+<rect x="150.0" y="233.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=8: native 76; projected 16</title></rect>
+<rect x="150.0" y="248.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=12: native 76; projected 16</title></rect>
+<rect x="150.0" y="264.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=16: native 76; projected 16</title></rect>
+<rect x="150.0" y="280.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=20: native 77; projected 16</title></rect>
+<rect x="150.0" y="295.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=0, z=24: native 76; projected 16</title></rect>
+<rect x="165.6" y="124.0" width="14" height="14" rx="2" fill="#edd592"><title>x=4, z=-20: native 78; projected 17</title></rect>
+<rect x="165.6" y="139.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=4, z=-16: native 77; projected 16</title></rect>
+<rect x="165.6" y="155.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=4, z=-12: native 76; projected 16</title></rect>
+<rect x="165.6" y="170.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=4, z=-8: native 75; projected 16</title></rect>
+<rect x="165.6" y="186.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=4, z=-4: native 75; projected 16</title></rect>
+<rect x="165.6" y="202.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=4, z=0: native 75; projected 16</title></rect>
+<rect x="165.6" y="217.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=4, z=4: native 76; projected 16</title></rect>
+<rect x="165.6" y="233.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=4, z=8: native 76; projected 16</title></rect>
+<rect x="165.6" y="248.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=4, z=12: native 77; projected 16</title></rect>
+<rect x="165.6" y="264.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=4, z=16: native 77; projected 16</title></rect>
+<rect x="165.6" y="280.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=4, z=20: native 77; projected 16</title></rect>
+<rect x="181.2" y="124.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=8, z=-20: native 77; projected 16</title></rect>
+<rect x="181.2" y="139.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=8, z=-16: native 77; projected 16</title></rect>
+<rect x="181.2" y="155.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=8, z=-12: native 76; projected 16</title></rect>
+<rect x="181.2" y="170.8" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=8, z=-8: native 74; projected 15</title></rect>
+<rect x="181.2" y="186.4" width="14" height="14" rx="2" fill="#4b8d8c"><title>x=8, z=-4: native 74; projected 15</title></rect>
+<rect x="181.2" y="202.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=8, z=0: native 75; projected 16</title></rect>
+<rect x="181.2" y="217.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=8, z=4: native 76; projected 16</title></rect>
+<rect x="181.2" y="233.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=8, z=8: native 77; projected 16</title></rect>
+<rect x="181.2" y="248.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=8, z=12: native 77; projected 16</title></rect>
+<rect x="181.2" y="264.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=8, z=16: native 77; projected 16</title></rect>
+<rect x="181.2" y="280.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=8, z=20: native 77; projected 16</title></rect>
+<rect x="196.8" y="124.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=12, z=-20: native 79; projected 16</title></rect>
+<rect x="196.8" y="139.6" width="14" height="14" rx="2" fill="#edd592"><title>x=12, z=-16: native 78; projected 17</title></rect>
+<rect x="196.8" y="155.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=12, z=-12: native 76; projected 16</title></rect>
+<rect x="196.8" y="170.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=12, z=-8: native 75; projected 16</title></rect>
+<rect x="196.8" y="186.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=12, z=-4: native 75; projected 16</title></rect>
+<rect x="196.8" y="202.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=12, z=0: native 75; projected 16</title></rect>
+<rect x="196.8" y="217.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=12, z=4: native 76; projected 16</title></rect>
+<rect x="196.8" y="233.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=12, z=8: native 76; projected 16</title></rect>
+<rect x="196.8" y="248.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=12, z=12: native 77; projected 16</title></rect>
+<rect x="196.8" y="264.4" width="14" height="14" rx="2" fill="#edd592"><title>x=12, z=16: native 78; projected 17</title></rect>
+<rect x="196.8" y="280.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=12, z=20: native 76; projected 16</title></rect>
+<rect x="212.4" y="139.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=16, z=-16: native 78; projected 16</title></rect>
+<rect x="212.4" y="155.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=16, z=-12: native 77; projected 16</title></rect>
+<rect x="212.4" y="170.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=16, z=-8: native 76; projected 16</title></rect>
+<rect x="212.4" y="186.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=16, z=-4: native 75; projected 16</title></rect>
+<rect x="212.4" y="202.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=16, z=0: native 75; projected 16</title></rect>
+<rect x="212.4" y="217.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=16, z=4: native 76; projected 16</title></rect>
+<rect x="212.4" y="233.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=16, z=8: native 77; projected 16</title></rect>
+<rect x="212.4" y="248.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=16, z=12: native 77; projected 16</title></rect>
+<rect x="212.4" y="264.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=16, z=16: native 77; projected 16</title></rect>
+<rect x="228.0" y="155.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=20, z=-12: native 77; projected 16</title></rect>
+<rect x="228.0" y="170.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=20, z=-8: native 77; projected 16</title></rect>
+<rect x="228.0" y="186.4" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=20, z=-4: native 76; projected 16</title></rect>
+<rect x="228.0" y="202.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=20, z=0: native 76; projected 16</title></rect>
+<rect x="228.0" y="217.6" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=20, z=4: native 76; projected 16</title></rect>
+<rect x="228.0" y="233.2" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=20, z=8: native 76; projected 16</title></rect>
+<rect x="228.0" y="248.8" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=20, z=12: native 77; projected 16</title></rect>
+<rect x="243.6" y="202.0" width="14" height="14" rx="2" fill="#9fbfa7"><title>x=24, z=0: native 77; projected 16</title></rect>
+<text x="32" y="336" font-size="14" fill="#e3eade" >Δ blocks:</text>
+<rect x="114" y="323" width="14" height="14" fill="#245966"/>
+<text x="131" y="335" font-size="11" fill="#e3eade" >-2</text>
+<rect x="156" y="323" width="14" height="14" fill="#4b8d8c"/>
+<text x="173" y="335" font-size="11" fill="#e3eade" >-1</text>
+<rect x="198" y="323" width="14" height="14" fill="#9fbfa7"/>
+<text x="215" y="335" font-size="11" fill="#e3eade" >+0</text>
+<rect x="240" y="323" width="14" height="14" fill="#edd592"/>
+<text x="257" y="335" font-size="11" fill="#e3eade" >+1</text>
+<rect x="282" y="323" width="14" height="14" fill="#ffb57d"/>
+<text x="299" y="335" font-size="11" fill="#e3eade" >+2</text>
+<path d="M404 283h545" stroke="#354449" stroke-width="1"/>
+<text x="397" y="287" font-size="10" fill="#a6b8b4" text-anchor="end">0</text>
+<path d="M404 240.5h545" stroke="#354449" stroke-width="1"/>
+<text x="397" y="244.5" font-size="10" fill="#a6b8b4" text-anchor="end">25</text>
+<path d="M404 198.0h545" stroke="#354449" stroke-width="1"/>
+<text x="397" y="202.0" font-size="10" fill="#a6b8b4" text-anchor="end">50</text>
+<path d="M404 155.5h545" stroke="#354449" stroke-width="1"/>
+<text x="397" y="159.5" font-size="10" fill="#a6b8b4" text-anchor="end">75</text>
+<path d="M404 113h545" stroke="#354449" stroke-width="1"/>
+<text x="397" y="117" font-size="10" fill="#a6b8b4" text-anchor="end">100</text>
+<text x="398.0" y="301" font-size="11" fill="#a6b8b4" >0</text>
+<text x="488.8333333333333" y="301" font-size="11" fill="#a6b8b4" >10</text>
+<text x="579.6666666666666" y="301" font-size="11" fill="#a6b8b4" >20</text>
+<text x="670.5" y="301" font-size="11" fill="#a6b8b4" >30</text>
+<text x="761.3333333333333" y="301" font-size="11" fill="#a6b8b4" >40</text>
+<text x="852.1666666666667" y="301" font-size="11" fill="#a6b8b4" >50</text>
+<text x="943.0" y="301" font-size="11" fill="#a6b8b4" >60</text>
+<path d="M513.0 113V283" stroke="#b8b2ab" stroke-dasharray="3 4"/>
+<text x="518.0" y="126" font-size="11" fill="#ecddcb" >stop</text>
+<polyline fill="none" stroke="#72d5b7" stroke-width="3" points="404.0,113.0 413.1,176.8 422.2,240.5 431.2,283.0 440.3,283.0 449.4,283.0 458.5,275.6 467.6,268.1 476.7,260.7 485.8,253.2 494.8,245.8 503.9,238.4 513.0,230.9 522.1,223.5 531.2,216.1 540.2,208.6 549.3,201.2 558.4,193.8 567.5,186.3 576.6,178.9 585.7,165.6 594.8,152.0 603.8,138.0 612.9,123.8 622.0,113.0 631.1,113.0 640.2,113.0 649.2,113.0 658.3,113.0 667.4,113.0 676.5,113.0 685.6,113.0 694.7,113.0 703.8,113.0 712.8,113.0 721.9,113.0 731.0,113.0 740.1,113.0 749.2,113.0 758.2,113.0 767.3,113.0 776.4,113.0 785.5,113.0 794.6,113.0 803.7,113.0 812.8,113.0 821.8,113.0 830.9,113.0 840.0,113.0 849.1,113.0 858.2,113.0 867.2,113.0 876.3,113.0 885.4,113.0 894.5,113.0 903.6,113.0 912.7,113.0 921.8,113.0 930.8,113.0 939.9,113.0 949.0,113.0"/>
+<polyline fill="none" stroke="#e2aa77" stroke-width="3" points="404.0,283.0 413.1,283.0 422.2,267.1 431.2,251.1 440.3,235.2 449.4,219.2 458.5,219.2 467.6,219.2 476.7,219.2 485.8,219.2 494.8,219.2 503.9,219.2 513.0,219.2 522.1,219.2 531.2,219.2 540.2,219.2 549.3,219.2 558.4,219.2 567.5,219.2 576.6,219.2 585.7,221.9 594.8,224.6 603.8,227.2 612.9,229.9 622.0,232.5 631.1,235.2 640.2,237.8 649.2,240.5 658.3,243.2 667.4,245.8 676.5,248.5 685.6,251.1 694.7,253.8 703.8,256.4 712.8,259.1 721.9,261.8 731.0,264.4 740.1,267.1 749.2,269.7 758.2,272.4 767.3,275.0 776.4,277.7 785.5,280.3 794.6,283.0 803.7,283.0 812.8,283.0 821.8,283.0 830.9,283.0 840.0,283.0 849.1,283.0 858.2,283.0 867.2,283.0 876.3,283.0 885.4,283.0 894.5,283.0 903.6,283.0 912.7,283.0 921.8,283.0 930.8,283.0 939.9,283.0 949.0,283.0"/>
+<text x="405" y="336" font-size="15" fill="#72d5b7" >Health</text>
+<text x="485" y="336" font-size="15" fill="#e2aa77" >Ash / sealed area</text>
+<text x="775" y="336" font-size="13" fill="#a6b8b4" >Time: loaded minutes</text>
+</g></svg>
