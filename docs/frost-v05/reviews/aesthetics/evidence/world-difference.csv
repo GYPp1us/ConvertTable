@@ -1,0 +1,5 @@
+observed_plate,scene_plate,width,height,alignment,x_start,y_start,x_stop_exclusive,y_stop_exclusive,changed_pixels,outside_bbox_pixels,outside_bbox_changed_pixels
+57,27,880,500,native,14,14,246,54,9188,430720,0
+58,27,440,250,2x2 BOX of original scene,7,7,123,27,2297,107680,0
+59,26,880,500,native,14,14,246,54,9187,430720,0
+60,26,440,250,2x2 BOX of original scene,7,7,123,27,2297,107680,0
