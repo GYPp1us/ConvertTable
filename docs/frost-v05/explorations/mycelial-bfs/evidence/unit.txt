@@ -1,0 +1,21 @@
+test_checkpoint_restart_unloaded_and_crash (test_wave.Tests.test_checkpoint_restart_unloaded_and_crash) ... ok
+test_coalesced_tracking_fairness_and_retries (test_wave.Tests.test_coalesced_tracking_fairness_and_retries) ... ok
+test_edit_permissions_are_not_traversal (test_wave.Tests.test_edit_permissions_are_not_traversal) ... ok
+test_holdout_random_topology_and_budget (test_wave.Tests.test_holdout_random_topology_and_budget) ... ok
+test_live_paged_resume_crash_and_extend (test_wave.Tests.test_live_paged_resume_crash_and_extend) ... ok
+test_mask_faces_one_voxel_including_negative (test_wave.Tests.test_mask_faces_one_voxel_including_negative) ... ok
+test_multi_core_same_tick_order (test_wave.Tests.test_multi_core_same_tick_order) ... ok
+test_no_diagonal_tunnelling (test_wave.Tests.test_no_diagonal_tunnelling) ... ok
+test_offline_source_blocks_stale_parked_claim (test_wave.Tests.test_offline_source_blocks_stale_parked_claim) ... ok
+test_oguna_classifies_uncertain_not_red (test_wave.Tests.test_oguna_classifies_uncertain_not_red) ... ok
+test_page_codec_negative_controls (test_wave.Tests.test_page_codec_negative_controls) ... ok
+test_process_dies_before_commit_keeps_previous_generation (test_wave.Tests.test_process_dies_before_commit_keeps_previous_generation) ... ok
+test_rates_and_axis (test_wave.Tests.test_rates_and_axis) ... ok
+test_seal_then_reopen (test_wave.Tests.test_seal_then_reopen) ... ok
+test_unbounded_sky_pauses_and_resumes_without_forcing_columns (test_wave.Tests.test_unbounded_sky_pauses_and_resumes_without_forcing_columns) ... ok
+test_unload_resume_offline_hole_and_reseal (test_wave.Tests.test_unload_resume_offline_hole_and_reseal) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.677s
+
+OK

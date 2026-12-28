@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"frost_mycelium_probe","version":"0.1","name":"Frost isolated biome protocol probe","environment":"*","entrypoints":{"fabric-gametest":["frostprobe.BiomeGameTest"]},"depends":{"minecraft":"26.4.1","fabricloader":"0.20.1","fabric-gametest-api-v1":"*"}}

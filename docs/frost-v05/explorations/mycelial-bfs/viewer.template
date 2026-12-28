@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>一格缺口 · 雪巅生态空间实验</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;color:#20332b;background:#f6f4ec;font:16px/1.65 system-ui,-apple-system,"Noto Sans CJK SC",sans-serif}
+main,header>div{max-width:1000px;margin:auto;padding:25px clamp(16px,4vw,50px)}header{background:#163b32;color:#fff}header b{font-size:.76rem;letter-spacing:.17em;color:#c4e4cc}h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.06;margin:.36em 0}header p{max-width:48em;color:#d5e5de;line-height:1.7;margin:0 0 .5em}h2{font-size:1.5rem;margin:.8em 0 .3em}p{margin:.35em 0 .85em}a{color:#135446}figcaption,label{font-size:.86rem}figure{margin:20px 0;border:1px solid #9aad9e;background:#e8ecdf;padding:15px}canvas{width:100%;height:auto;display:block;aspect-ratio:43/27;background:#20323b;image-rendering:pixelated;max-height:410px;object-fit:contain}fieldset{padding:0;border:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:.6em 0}legend{font-weight:650;margin-bottom:3px}button{font:inherit;border:1px solid #698274;border-radius:4px;background:#fbfcf6;color:#204336;padding:.3em .8em;min-height:38px;cursor:pointer}button[aria-pressed=true]{background:#225847;color:white}label{display:block;margin-top:10px}input{width:min(520px,100%);accent-color:#225847;display:block}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ab4c24;outline-offset:3px}output{display:block;font-variant-numeric:tabular-nums;min-height:1.8em}nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:1em}.scroll{width:100%;overflow:auto}table{border-collapse:collapse;font-size:.83rem;text-align:left;min-width:620px;width:100%}td,th{padding:8px;border-bottom:1px solid #bdc9bc;font-variant-numeric:tabular-nums}th{color:#294c3f}tbody tr:last-child td{border-bottom:0}details{border-top:1px solid #bbc6b8;padding:12px 0}summary{cursor:pointer;color:#214c3c;font-weight:650}small{display:block;color:#53665b}footer{border-top:1px solid #9aad9e;margin:28px 0 8px}code{font-size:.88em;overflow-wrap:anywhere}li+li{margin-top:.3em}@media(max-width:550px){figure{margin-inline:-4px;padding:9px}fieldset{gap:5px}button{padding:.28em .6em}main{padding-top:12px}header p{font-size:.94rem}}
+</style>
+<header><div><b>CONVERTTABLE / FROST 0.5</b><h1>墙上的一格空隙</h1><p>雪巅人工生态的三个生长前沿如何撞墙、绕行和越过区块边界？同一个玻璃房，移走一块玻璃，答案就不一样。</p></div></header>
+<main><nav aria-label="目录"><a href="#lab">实验切片</a><a href="#result">服端实测</a><a href="#limits">边界与决策</a></nav>
+<section id="lab"><h2>把墙打开，再把时间往后拉</h2><p>这是三维仿真在 z=0 的真实切片。白线是玻璃，黄格是根，绿色由浅到深依次为外、中、内圈；紫色属于另一颗根。数字是完整三维体积，不是切片面积。</p>
+<figure><fieldset><legend>墙与核心</legend><button data-set="closed">完整玻璃壳</button><button data-set="gap" aria-pressed="true">一格缺口</button><button data-set="two">两个核心</button></fieldset>
+<canvas width="430" height="270" id="grid" role="img" aria-label="三圈菌丝在玻璃房的中部切片"></canvas><noscript>交互切片需要 JavaScript；下方的静态实测表无需 JavaScript。单格缺口在真实服务端可通行，重新封堵后从根重查无通路。</noscript>
+<label for="time">推进时间 <strong id="clock"></strong></label><input id="time" type="range" min="0" max="6" value="3" step="1" aria-label="推进时间">
+<output id="counts" aria-live="polite"></output><figcaption id="reach"></figcaption></figure></section>
+<section id="result"><h2>为什么推荐整数队列 + 懒位页</h2><p>同样的三圈结果，Java 大整数波前在游戏线程上产生了约 93 MiB 临时分配。512 字节页配整数 FIFO 约 0.27 MiB。固定小空间中稠密表更快；开放世界中，为每个从未来过的 section 付费并不划算。</p>
+<small>原版 26.4.1、Fabric Loader 0.20.1、Fabric API 0.170.0+26.4.1，两次新 JVM／新世界。每个“/”为两次实测。MSPT 是服务器自身上一个 tick 的总时长。</small>@@TABLE0@@
+<h2>服务端立即改，客户端合并发</h2><p>单块玻璃两侧可以是不同最终群系。真实专包全列编解码后，另一份 LevelChunk 对 4,096 格读回无差异。相同 90 个工作 tick，合并把 1,440 个包降至 23 个。没有把编码器模拟的一个观察者写成真实远程或图形客户端。</p>@@TABLE1@@</section>
+<section id="limits"><h2>哪种红框可以信</h2><p>只有在虚拟补洞后证明核心与已知外侧分离，才把小开口画成“疑似漏口”。故意留门需显式声明；其他出口、未加载区块或扫描预算耗尽都显示“未知／可能另有通路”，不判断整座房已经密封。</p>
+<details><summary>大范围吞吐、内存与磁盘</summary><p>下面是同一批几何体的 Python 实验，不是 Minecraft 的 MSPT。数的是三圈归属总数，空间可以重叠。完整预填稠密表的 Java 基线与 Python 的逐坐标哈希基线并非同一种实现。</p>@@TABLE2@@</details>
+<details><summary>冷恢复：挂起和分批比“全读回来”重要</summary><p>打开时不读历史位页；恢复后若立刻同步读几千个冷页，依然会卡。磁盘 I/O 和事务不得放进游戏线程。这里是实测边界，不承诺任何世界都能守住指定毫秒线。</p>@@TABLE3@@</details>
+<details><summary>各向异性：六面扩张不是球</summary><p>40 格额定半径下，六面体对角只有约 22.52。若视觉目标要近球体，有另一个受阻即停的加权距离桶方案；它更圆，也显著更昂贵，尚未承诺全负载生产性能。</p>@@TABLE4@@</details>
+<h2>留给规格冻结的四个选择</h2><ol><li>−5、−10 是启动领先距，还是永远固定厚度？后者与持续 2.5 倍不同速度不兼容。</li><li>默认辨认得出的层状、六面流型，还是更昂贵的近球壳？</li><li>修补已泄漏墙只截断后续来路，还是自动回收外面的既有生态？</li><li>如何给冷页、改块和网络排队分配预算，以及如何标记玩家故意开放的门？</li></ol></section>
+<footer><small>独立探索，不含地形噪声或生产注册表改动。运行说明、原始 CSV／XML、差分测试与源码在同一工程目录。</small></footer></main>
+<script>
+const frames=@@DATA@@;const names={closed:'完整玻璃壳',gap:'一格缺口',two:'两个核心'};
+const colors=['#20323b','#a6cbb4','#5b9b87','#216658','#c9bcd5','#a88aaf','#7c5b8a','#e7eee7','#ffcd5a'];
+let scene='gap';const range=document.querySelector('#time'),canvas=document.querySelector('#grid'),ctx=canvas.getContext('2d');
+function draw(){const f=frames[scene][Number(range.value)],raw=atob(f.grid);for(let i=0;i<raw.length;i++){ctx.fillStyle=colors[raw.charCodeAt(i)];ctx.fillRect(i%43*10,Math.floor(i/43)*10,10,10)}if(scene!=='closed'){ctx.strokeStyle='#ff775f';ctx.lineWidth=2;ctx.strokeRect(280,130,10,10)}
+document.querySelector('#clock').textContent=f.t+' tick'; range.setAttribute('aria-valuetext',f.t+' tick');document.querySelector('#counts').textContent='三维归属：外圈 '+f.counts[0].toLocaleString('zh-CN')+' · 中圈 '+f.counts[1].toLocaleString('zh-CN')+' · 内圈 '+f.counts[2].toLocaleString('zh-CN');
+document.querySelector('#reach').textContent='外墙后一格，三个圈分别属于：'+f.beyond.map(x=>x===1?'左侧核心':x===2?'右侧核心':'尚未到达').join('／')+'。';canvas.setAttribute('aria-label',names[scene]+'，第 '+f.t+' tick；'+document.querySelector('#reach').textContent);
+document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===scene?'true':'false'));}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{scene=b.dataset.set;draw()});range.oninput=draw;draw();
+</script></html>

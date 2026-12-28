@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite><testsuite time="9.788" timestamp="2026-12-28T12:53:48.533229703Z"><testcase classname="minecraft:empty" name="minecraft:always_pass" time="0.014"/><testcase classname="fabric-gametest-api-v1:empty" name="frost_mycelium_probe:biome_game_test_measured_single_block_and_batches" time="0.862"/></testsuite></testsuite>

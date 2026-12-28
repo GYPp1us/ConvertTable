@@ -1,0 +1,4 @@
+[04:56:28] [Server thread/INFO]: [STDOUT]: MYC_RECEIPT runtime=26.4.1 loader=0.20.1 fabric-api=0.170.0+26.4.1 sections=24 wire=573 full=15981 adjacentFenceUnchanged=true roundtripChecked=4096 closedRoom=27 singleHoleAcrossChunk=true resealed=true
+[04:56:29] [Server thread/INFO]: [STDOUT]: MYC_FRONTIER compared=1572864 rings=3 oneHole=escaped allOtherWallPoints=closed
+[04:56:29] [Server thread/INFO]: ========= 2 GAME TESTS COMPLETE IN 4.587 s ======================
+[04:56:29] [Server thread/INFO]: All 2 required tests passed :)

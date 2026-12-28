@@ -1,0 +1,36 @@
+[
+  {
+    "scene": "leaking",
+    "logical_start": 93,
+    "full_open_ms": 1.416,
+    "paged_open_ms": 1.007,
+    "open_historical_reads": 0,
+    "full_owned_heap_B": 130376,
+    "initial_live_heap_B": 56112,
+    "LRU_pages": 64,
+    "two_ticks_eager_ms": 0.926,
+    "two_ticks_paged_ms": 1.59,
+    "db_mask_reads": 56,
+    "changed_historical_rows": 56,
+    "transaction_upserts": 112,
+    "transaction_ms": 3.251,
+    "continued_digest": "3722ff63ba977b7ae48924f69be40955ba2731e93ebc0b35c62b863bbe21b060"
+  },
+  {
+    "scene": "large_open",
+    "logical_start": 329,
+    "full_open_ms": 36.318,
+    "paged_open_ms": 23.423,
+    "open_historical_reads": 0,
+    "full_owned_heap_B": 5668336,
+    "initial_live_heap_B": 1843320,
+    "LRU_pages": 64,
+    "two_ticks_eager_ms": 36.362,
+    "two_ticks_paged_ms": 84.5,
+    "db_mask_reads": 5007,
+    "changed_historical_rows": 2555,
+    "transaction_upserts": 5110,
+    "transaction_ms": 73.27,
+    "continued_digest": "c3206dff510f009c59f1ce0f54cc9f01323118858d08cb69ffad852637f221e2"
+  }
+]

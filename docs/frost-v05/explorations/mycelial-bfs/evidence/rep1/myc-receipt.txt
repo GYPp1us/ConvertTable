@@ -1,0 +1,1 @@
+runtime=26.4.1 loader=0.20.1 fabric-api=0.170.0+26.4.1 sections=24 wire=573 full=16154 adjacentFenceUnchanged=true roundtripChecked=4096 closedRoom=27 singleHoleAcrossChunk=true resealed=true

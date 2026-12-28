@@ -1,0 +1,115 @@
+{
+  "units": "block / seconds, headless CPU, one core and layer",
+  "directions": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      3,
+      2,
+      1
+    ]
+  ],
+  "weighted_oracle_seeds": [
+    413,
+    821
+  ],
+  "diagonal_seal": true,
+  "rows": [
+    {
+      "radius": 12,
+      "method": "axis",
+      "voxels": 2625,
+      "seconds": 0.002753,
+      "sample_ray_lengths": [
+        12.0,
+        8.485,
+        6.928,
+        8.944,
+        7.483
+      ]
+    },
+    {
+      "radius": 12,
+      "method": "chamfer",
+      "voxels": 5889,
+      "seconds": 0.08571,
+      "sample_ray_lengths": [
+        12.0,
+        11.314,
+        12.124,
+        11.18,
+        7.483
+      ]
+    },
+    {
+      "radius": 24,
+      "method": "axis",
+      "voxels": 19649,
+      "seconds": 0.006763,
+      "sample_ray_lengths": [
+        24.0,
+        16.971,
+        13.856,
+        17.889,
+        14.967
+      ]
+    },
+    {
+      "radius": 24,
+      "method": "chamfer",
+      "voxels": 46781,
+      "seconds": 0.431833,
+      "sample_ray_lengths": [
+        24.0,
+        24.042,
+        24.249,
+        22.361,
+        18.708
+      ]
+    },
+    {
+      "radius": 40,
+      "method": "axis",
+      "voxels": 88641,
+      "seconds": 0.024011,
+      "sample_ray_lengths": [
+        40.0,
+        28.284,
+        22.517,
+        29.069,
+        22.45
+      ]
+    },
+    {
+      "radius": 40,
+      "method": "chamfer",
+      "voxels": 215969,
+      "seconds": 2.12832,
+      "sample_ray_lengths": [
+        40.0,
+        39.598,
+        39.837,
+        35.777,
+        33.675
+      ]
+    }
+  ]
+}
