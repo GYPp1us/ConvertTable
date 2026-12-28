@@ -1,0 +1,36 @@
+{
+  "before_revision": "e6f7da6b5cc8cf6898761b38c7e56caceb1065ac",
+  "before": {
+    "vfx_face_definitions": 528,
+    "non_unit_face_definitions": 514,
+    "silver_pixels": 108,
+    "silver_with_wrong_enum": 108,
+    "testable_y_slopes": 435,
+    "reversed_y_slopes": 435
+  },
+  "integrated": {
+    "vfx_face_definitions": 528,
+    "non_unit_face_definitions": 0,
+    "silver_pixels": 108,
+    "silver_with_wrong_enum": 0,
+    "testable_y_slopes": 435,
+    "reversed_y_slopes": 0
+  },
+  "upstream_editions": [
+    {
+      "task": "art-blocks-and-stelae",
+      "manifest_files_verified": 26,
+      "verified_bytes": 1376063
+    },
+    {
+      "task": "art-items-spirit-vfx",
+      "manifest_files_verified": 10,
+      "verified_bytes": 507568
+    },
+    {
+      "task": "art-ui-parchment",
+      "manifest_files_verified": 38,
+      "verified_bytes": 6620810
+    }
+  ]
+}

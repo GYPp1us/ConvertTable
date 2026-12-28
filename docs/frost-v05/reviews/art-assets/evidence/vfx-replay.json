@@ -1,0 +1,177 @@
+{
+  "materials": {
+    "item/quaestio_kytiai": {
+      "covered_px": 70,
+      "emissive_px": 5,
+      "max_emission": 106
+    },
+    "item/intuitus_oguna": {
+      "covered_px": 112,
+      "emissive_px": 10,
+      "max_emission": 106
+    },
+    "item/arcanum_valama": {
+      "covered_px": 122,
+      "emissive_px": 0,
+      "max_emission": 0
+    },
+    "item/frost_hand_material": {
+      "covered_px": 256,
+      "emissive_px": 28,
+      "max_emission": 106
+    },
+    "entity/adventus_faeda": {
+      "covered_px": 216,
+      "emissive_px": 34,
+      "max_emission": 68
+    }
+  },
+  "model_parts": {
+    "quaestio_kytiai": 0,
+    "intuitus_oguna": 0,
+    "arcanum_valama": 0,
+    "quaestio_kytiai_in_hand": 34,
+    "intuitus_oguna_in_hand": 32,
+    "adventus_faeda": 11,
+    "adventus_faeda_body": 3,
+    "adventus_faeda_orbit": 8
+  },
+  "spirit_body_px": [
+    6,
+    8,
+    1.5
+  ],
+  "orbit_segments": 8,
+  "particle_sets": 12,
+  "particle_frames": 41,
+  "legacy_identical_frames": 12,
+  "legacy_recolored_pixels_including_shape": 10,
+  "legacy_added_silhouette_texels": 2,
+  "legacy_frame_changes": [
+    {
+      "frame": "convert_table:forge_ember_2",
+      "different_texels": 1
+    },
+    {
+      "frame": "convert_table:frost_shard_2",
+      "different_texels": 1
+    },
+    {
+      "frame": "convert_table:geode_spall_2",
+      "different_texels": 1
+    },
+    {
+      "frame": "convert_table:phase_chip_2",
+      "different_texels": 2
+    },
+    {
+      "frame": "convert_table:rite_flake_2",
+      "different_texels": 1
+    },
+    {
+      "frame": "convert_table:soul_wick_2",
+      "different_texels": 1
+    },
+    {
+      "frame": "convert_table:willow_leaf_0",
+      "different_texels": 1
+    },
+    {
+      "frame": "convert_table:willow_leaf_1",
+      "different_texels": 1
+    },
+    {
+      "frame": "convert_table:willow_leaf_2",
+      "different_texels": 1
+    }
+  ],
+  "nine_slice_sizes": [
+    [
+      32,
+      32
+    ],
+    [
+      47,
+      24
+    ],
+    [
+      118,
+      42
+    ],
+    [
+      206,
+      75
+    ],
+    [
+      351,
+      93
+    ],
+    [
+      540,
+      170
+    ]
+  ],
+  "minimum_foreground_contrast_over_white": 8.43,
+  "style_consumers": 15,
+  "portable_pack_files": 86,
+  "portable_pack_sha256": "60658d987aa43b89224ec49716a2674a2ffaeea97549adf0e37352473b0a37ae",
+  "byte_identical_generated_files": 89,
+  "native_resource_files": 81,
+  "negative_controls": {
+    "reserved-emission": "reserved LabPBR emission",
+    "wrong-size": "8x8 violated: convert_table:cinder_drift_0",
+    "bad-corner-contract": "invalid nine slice metadata",
+    "wrong-display-fallback": "wrong hand/gui routing"
+  },
+  "plates": {
+    "01-family.webp": {
+      "dimensions": [
+        1080,
+        810
+      ],
+      "sha256": "83ddf7f601cc806934aa8642cebe80843063ec6dd0a05ee0a3e993afc42bd794"
+    },
+    "02-held.webp": {
+      "dimensions": [
+        1500,
+        608
+      ],
+      "sha256": "4f541e45f87bb0f79d1707b112f4c395891e4a7b85805ad7042f983015330133"
+    },
+    "03-escort.webp": {
+      "dimensions": [
+        1650,
+        458
+      ],
+      "sha256": "746550aad8cc05550c949421afff97c05fef819fcccd044ed72538c059af3624"
+    },
+    "04-hover.png": {
+      "dimensions": [
+        1544,
+        436
+      ],
+      "sha256": "5af23efa91d42cde5c9d00560ef2b31dddd946d19ed04fbfcac335d32c0eff85"
+    },
+    "05-sequences.png": {
+      "dimensions": [
+        1264,
+        786
+      ],
+      "sha256": "1513f04daf7e02a2d263fe185f23c259687611d12fb57f69e6e2d0ea9b3802b8"
+    },
+    "06-sight.webp": {
+      "dimensions": [
+        1320,
+        448
+      ],
+      "sha256": "f5a48fce75fb9be2afee83bed255e136299a203560679bc6782ab55c2b5d3cf4"
+    },
+    "07-inventory.png": {
+      "dimensions": [
+        720,
+        244
+      ],
+      "sha256": "93611b35afcf91dcc6553867e73506c872dd49825bf463d83511ac8075cb0c41"
+    }
+  }
+}

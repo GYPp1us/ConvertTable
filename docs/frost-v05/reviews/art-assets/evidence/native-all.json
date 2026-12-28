@@ -1,0 +1,23 @@
+{
+  "source": "PathPackResources",
+  "alt_titles_fixture": 15,
+  "lore_lines_fixture": 45,
+  "game": "26.4.1",
+  "verified_namespace": "convert_table",
+  "models": 76,
+  "blockstates": 13,
+  "item_dispatches": 18,
+  "particle_definitions": 12,
+  "particle_frame_refs": 41,
+  "gui_metadata": 12,
+  "other_json": 6,
+  "pngs": 353,
+  "pixels_exact_argb": 426528,
+  "partial_alpha_pixels": 81525,
+  "spec_rgb_preserved_at_zero_alpha": 18567,
+  "known_missing_lookup_rejected": true,
+  "world_started": false,
+  "shaderpack_loaded": false,
+  "client_sha1": "c51ee711a01fe08367403248f57ab6be85b372ac",
+  "official_libraries_matched": 69
+}

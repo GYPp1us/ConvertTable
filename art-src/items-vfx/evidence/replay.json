@@ -114,7 +114,7 @@
   "minimum_foreground_contrast_over_white": 8.43,
   "style_consumers": 15,
   "portable_pack_files": 86,
-  "portable_pack_sha256": "b2fdde6fd5b5b873403b2a49b686a868275b558fe1606c3452f9568a16106f51",
+  "portable_pack_sha256": "60658d987aa43b89224ec49716a2674a2ffaeea97549adf0e37352473b0a37ae",
   "byte_identical_generated_files": 89,
   "native_resource_files": 81,
   "negative_controls": {
@@ -129,28 +129,28 @@
         1080,
         810
       ],
-      "sha256": "4cd155ae9fabb0d7fc4d6b0e9ad74b37e6f6a2fb64cd7270556bf960e72b889e"
+      "sha256": "83ddf7f601cc806934aa8642cebe80843063ec6dd0a05ee0a3e993afc42bd794"
     },
     "02-held.webp": {
       "dimensions": [
         1500,
         608
       ],
-      "sha256": "59a786ae97554ae7682d35da673d47d3d6db5bd70545ac931864f9f2293a8633"
+      "sha256": "4f541e45f87bb0f79d1707b112f4c395891e4a7b85805ad7042f983015330133"
     },
     "03-escort.webp": {
       "dimensions": [
         1650,
         458
       ],
-      "sha256": "df37832532d7d96488e28331f760ab41243b480387f5a2ad34f8e68af661c695"
+      "sha256": "746550aad8cc05550c949421afff97c05fef819fcccd044ed72538c059af3624"
     },
     "04-hover.png": {
       "dimensions": [
         1544,
         436
       ],
-      "sha256": "52131345c9f534beb0e63640572a9fc9019853335bac3227a05c96d09a25e6b2"
+      "sha256": "5af23efa91d42cde5c9d00560ef2b31dddd946d19ed04fbfcac335d32c0eff85"
     },
     "05-sequences.png": {
       "dimensions": [
@@ -164,7 +164,7 @@
         1320,
         448
       ],
-      "sha256": "0dceb6021fae685507aa851faebf096f8e61530fdc69fd420e0b1a4e78432c44"
+      "sha256": "f5a48fce75fb9be2afee83bed255e136299a203560679bc6782ab55c2b5d3cf4"
     },
     "07-inventory.png": {
       "dimensions": [

@@ -1,0 +1,434 @@
+{
+  "plates": 61,
+  "total_image_bytes": 7504982,
+  "exact_rgb_plates": 43,
+  "individually_checked": [
+    {
+      "id": "01",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 78812,
+      "mean_abs_rgb_delta": 1.0127
+    },
+    {
+      "id": "02",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 76094,
+      "mean_abs_rgb_delta": 0.7886
+    },
+    {
+      "id": "03",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 62686,
+      "mean_abs_rgb_delta": 0.7288
+    },
+    {
+      "id": "04",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 66214,
+      "mean_abs_rgb_delta": 0.7306
+    },
+    {
+      "id": "05",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 74108,
+      "mean_abs_rgb_delta": 0.802
+    },
+    {
+      "id": "06",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 73754,
+      "mean_abs_rgb_delta": 0.8725
+    },
+    {
+      "id": "07",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 59460,
+      "mean_abs_rgb_delta": 0.8753
+    },
+    {
+      "id": "08",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 39988,
+      "mean_abs_rgb_delta": 0.8214
+    },
+    {
+      "id": "09",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 35254,
+      "mean_abs_rgb_delta": 0.6669
+    },
+    {
+      "id": "10",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 30452,
+      "mean_abs_rgb_delta": 0.6784
+    },
+    {
+      "id": "11",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 40186,
+      "mean_abs_rgb_delta": 0.6709
+    },
+    {
+      "id": "12",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 36292,
+      "mean_abs_rgb_delta": 0.7703
+    },
+    {
+      "id": "13",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 46352,
+      "mean_abs_rgb_delta": 0.7617
+    },
+    {
+      "id": "14",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 71512,
+      "mean_abs_rgb_delta": 0.701
+    },
+    {
+      "id": "15",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 12698,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "16",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 2598,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "17",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 25690,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "18",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 83918,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "19",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 33578,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "20",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 29034,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "21",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 60348,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "22",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 10738,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "23",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 53828,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "24",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 1460,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "25",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 65160,
+      "mean_abs_rgb_delta": 3.1134
+    },
+    {
+      "id": "26",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 39672,
+      "mean_abs_rgb_delta": 2.5061
+    },
+    {
+      "id": "27",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 69746,
+      "mean_abs_rgb_delta": 3.1634
+    },
+    {
+      "id": "28",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": false,
+      "encoded_bytes": 32172,
+      "mean_abs_rgb_delta": 2.73
+    },
+    {
+      "id": "29",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 10268,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "30",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 80798,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "31",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 331030,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "32",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 71412,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "33",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 291026,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "34",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 72330,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "35",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 295076,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "36",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 72980,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "37",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 296338,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "38",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 64470,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "39",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 261346,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "40",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 72062,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "41",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 294708,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "42",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 81244,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "43",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 336214,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "44",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 72366,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "45",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 295602,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "46",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 82988,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "47",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 337640,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "48",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 107028,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "49",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 461906,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "50",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 125092,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "51",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 534276,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "52",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 64596,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "53",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 258544,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "54",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 57602,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "55",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 228640,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "56",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 65796,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "57",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 260710,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "58",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 64744,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "59",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 258066,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "60",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 57468,
+      "mean_abs_rgb_delta": 0.0
+    },
+    {
+      "id": "61",
+      "dimensions_unchanged": true,
+      "decoded_rgb_identical": true,
+      "encoded_bytes": 228812,
+      "mean_abs_rgb_delta": 0.0
+    }
+  ]
+}

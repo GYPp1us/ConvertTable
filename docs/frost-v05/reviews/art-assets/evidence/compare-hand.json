@@ -1,0 +1,23 @@
+{
+  "frame": "staff_hand",
+  "full_dimensions": [
+    1080,
+    810
+  ],
+  "samples": 72,
+  "denoised": false,
+  "crop_ltrb": [
+    285,
+    190,
+    817,
+    626
+  ],
+  "before_sha256": "caf842242dc571d70e798104c148f22b406b3c825f2b120194c8447bcad7ecf7",
+  "after_sha256": "08811e0f48fccf7808c3a566c07c9e1041a521d7649d87589e68e8df594f65bc",
+  "render_settings": "Same camera, stage, seed and Cycles shader decoder; source meshes and texture channels vary.",
+  "absolute_mean_rgb_255": 0.7106069958847737,
+  "pixels_changed_any_byte": 45499,
+  "pixel_delta_max_over_8": 25722,
+  "num_pixels": 874800,
+  "note": "This is an image-change receipt, not an aesthetic score or a shader-specific conductor spectrum."
+}

@@ -17,7 +17,7 @@
 /give @s minecraft:stick[minecraft:item_model='convert_table:adventus_faeda',minecraft:tooltip_style='convert_table:frost_silver']
 ```
 
-物品栏中看图标，切换到手中看立体；第四条只是查看灵体造型，不生成会寻路的游戏实体。原版预览不安装模组，不替代注册，不会主动释放粒子。基本物品仍保留原版名称与文本：银河文字的最终文案及 Lore 由玩法卡绑定。资源包内已带原生物品分派，代码集成将 `bindings/items/*.json` 原样复制到 `assets/convert_table/items/` 即可；这些描述符留在本卡可写目录，没有踩其他卡的集成范围。
+物品栏中看图标，切换到手中看立体；第四条只是查看灵体造型，不生成会寻路的游戏实体。原版预览不安装模组，不替代注册，不会主动释放粒子。基本物品仍保留原版名称与文本：银河文字的最终文案及 Lore 由玩法卡绑定。原生物品分派既在预览包中，也在此整合分支的 `src/main/resources/assets/convert_table/items/` 下；源描述符与运行副本按字节核对。独立美术作者的冻结分支仅在 `bindings/items/` 提供分派。
 
 ## 集成契约
 
@@ -57,7 +57,7 @@ python3 art-src/items-vfx/native-probe.py --client /path/to/26.4.1.jar \
 
 ```bash
 blender -b -noaudio -t 4 --factory-startup --python art-src/items-vfx/render.py -- \
-  --root . --base . --out /tmp/frost-passes --width 1080 --samples 26 --receipt /tmp/render-inputs.json
+  --root . --base . --out /tmp/frost-passes --width 1080 --samples 72 --receipt /tmp/render-inputs.json
 python3 art-src/items-vfx/plates.py --root . --base . --passes /tmp/frost-passes \
   --client /path/to/26.4.1.jar --unifont /path/to/official/unifont.zip
 ```
@@ -65,3 +65,7 @@ python3 art-src/items-vfx/plates.py --root . --base . --passes /tmp/frost-passes
 图册中黑金转换桌从冻结基线实际 952 个元素读出；手是原创建模的尺寸参照。昼夜/背面仍是同一几何、同一纹理。界面图使用 26.4.1 自带的原生容器像素、`minecraft:alt` 字形与该版本的 Unifont，按游戏逻辑单位分层合成。已有证据为资源解析、编辑器/重建、像素验证和离屏运行；完整模组的角色行为、Bliss / Photon 实机画面与独立美学评价仍属于后续验收。
 
 **补充复验。** `legacy-probe.py --repo <含历史提交的仓库>` 把保存的 21 张逐像素源与 Git 原始 PNG 散列、解码像素核对。`editor-probe.py --editor <本地离线 Blockbench 网页目录> --chrome <Chromium>` 实际打开三份 Blockbench 5.2.4 工程：34 / 32 / 11 个体素、六面 UV、嵌入贴图和灵体两层骨组，重新导出至 Java 模型无几何数量丢失。图库支持逐帧、播放/暂停、键盘和减少动态效果；`gallery-probe.py --chrome <Chromium>` 在 1440 × 900 和 390 × 844 两个视口把暗亮两画布的 41 帧逐像素与原生 PNG 排队核对；两处均成功。外部编辑器、浏览器、官方字体只在验收机器上使用，不作为模组运行依赖。
+
+### 整合候选的通道与比例修订
+
+整合器保留全部输入分支。只在汇总候选纠正了银材质对应的编号（237）、与下向高度梯度相反的 DirectX 绿通道、以及体素亚像素部分的 UV 伸缩。所有五份手持／灵体模型（完整、分件均含）均按 **16 纹素/格** 映射；需转向的细长面在同一 4×8 材质格内旋转 UV，不缩放实体。采图器将下向法线转换为 Blender 的上向表示。实际差异与新版盲图见[整合记录](../../docs/frost-v05/reviews/art-assets/README.md)。

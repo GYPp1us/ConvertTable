@@ -1,5 +1,7 @@
 {
   "renderer": "4.3.2",
+  "adaptive_noise_threshold": 0.025,
+  "denoised": false,
   "frames": {
     "family": {
       "pixels": [
@@ -8,7 +10,7 @@
       ],
       "camera": "ORTHO",
       "lens": 50.0,
-      "samples": 26,
+      "samples": 72,
       "engine": "Blender Cycles CPU",
       "file": "family.png"
     },
@@ -19,7 +21,7 @@
       ],
       "camera": "PERSP",
       "lens": 38.0,
-      "samples": 26,
+      "samples": 72,
       "engine": "Blender Cycles CPU",
       "file": "staff_hand.png"
     },
@@ -30,7 +32,7 @@
       ],
       "camera": "PERSP",
       "lens": 64.0,
-      "samples": 26,
+      "samples": 72,
       "engine": "Blender Cycles CPU",
       "file": "scope_hand.png"
     },
@@ -41,7 +43,7 @@
       ],
       "camera": "ORTHO",
       "lens": 50.0,
-      "samples": 26,
+      "samples": 72,
       "engine": "Blender Cycles CPU",
       "file": "spirit_sun.png"
     },
@@ -52,7 +54,7 @@
       ],
       "camera": "ORTHO",
       "lens": 50.0,
-      "samples": 26,
+      "samples": 72,
       "engine": "Blender Cycles CPU",
       "file": "spirit_moon.png"
     },
@@ -63,7 +65,7 @@
       ],
       "camera": "ORTHO",
       "lens": 50.0,
-      "samples": 26,
+      "samples": 72,
       "engine": "Blender Cycles CPU",
       "file": "spirit_return.png"
     }
@@ -94,14 +96,14 @@
     "textures/block/black_gold/side_gold_clamps.png": "c0a8a7e1b97b0390c0ee5c2d64f04dd83c6002ba61e10e37b7b9eb548aad992d",
     "textures/block/black_gold/side_gold_clamps_s.png": "7989902824cd478bdbf91d2d6d3e412a8fa7c6c34ac8d2f17c9d536ceae53e32",
     "textures/block/black_gold/side_gold_clamps_n.png": "029c4674bdee0f418652559b6f1f6014e8dbd367ddda07f4ec60c4a4be737288",
-    "models/item/quaestio_kytiai_in_hand.json": "07876acaea41bb5b2f68e7483536c8a337146341334d552a2571b6ec30de3237",
+    "models/item/quaestio_kytiai_in_hand.json": "cab385fb65a5eafb43f02bbbf5c529014030b9f090076f2f9e82970bdc5bc553",
     "textures/item/frost_hand_material.png": "e1e2d3fdc4392f90e7e78d85a4c80beacbd89b0edd32cbf16b7f7fa3ceb89213",
-    "textures/item/frost_hand_material_s.png": "e8eb758dd84bab7dc87c009f0eaa34005ce3c4adb97eb2f97bd997bba8019dec",
-    "textures/item/frost_hand_material_n.png": "96fe593f937c4750911734d9898c2b5b7158ee0dd9ee4d8d3944024fcbc78249",
-    "models/item/intuitus_oguna_in_hand.json": "1f3ad99979ba720c45d5fdfc622b985f545231e6e3b92437fcfc80a805182786",
-    "models/item/adventus_faeda.json": "40e9aca613c753c5822e1854167a4adef45a32abcb828b4b762e90bffef44acf",
+    "textures/item/frost_hand_material_s.png": "77959f013ee4b869bec880bab5a72732b642873ee05de13c2a75cff2428da311",
+    "textures/item/frost_hand_material_n.png": "940777484dc3820a962615641a3ee277d248be0ba9859726f66816f0d4618127",
+    "models/item/intuitus_oguna_in_hand.json": "fb187e4e518a1e4fe5983c1fb77a7dae7db460e8d5ed157daf6d5b9670f05c0d",
+    "models/item/adventus_faeda.json": "897df47bfda79ade2e275612d09626e78f53d741250030c58fc539aef241c8d0",
     "textures/entity/adventus_faeda.png": "1855affc341acf9210aa95c3d10b05bc0f6f60b4cc658b417efe1f18c929c28d",
-    "textures/entity/adventus_faeda_s.png": "f59e2206950e285e94cfffd121e28fa6f91f804535ee5241b63eb52db56baff9",
-    "textures/entity/adventus_faeda_n.png": "50445d409ee6b5fc5a1b54b208967eecd646a3a786b7d36db000001f0e4695fc"
+    "textures/entity/adventus_faeda_s.png": "67a883cb24f9dec44e6223e8a919954cadbccfb8927ab4df80cf0a7d1d949acb",
+    "textures/entity/adventus_faeda_n.png": "01e6ed21dca996db89f869d756939de022f893bf173f83fadb2bbd27f6de9413"
   }
 }

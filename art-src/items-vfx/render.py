@@ -9,7 +9,7 @@ from mathutils import Vector,Matrix
 import numpy as np
 
 P=argparse.ArgumentParser()
-P.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]);P.add_argument('--base',type=Path);P.add_argument('--out',type=Path,required=True);P.add_argument('--only',nargs='+'); P.add_argument('--width',type=int,default=1120);P.add_argument('--samples',type=int,default=20);P.add_argument('--receipt',type=Path)
+P.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]);P.add_argument('--base',type=Path);P.add_argument('--out',type=Path,required=True);P.add_argument('--only',nargs='+'); P.add_argument('--width',type=int,default=1120);P.add_argument('--samples',type=int,default=20);P.add_argument('--receipt',type=Path);P.add_argument('--noise-limit',type=float,default=.045)
 A=P.parse_args(sys.argv[sys.argv.index('--')+1:]);R=Path('src/main/resources/assets/convert_table');res=A.root.resolve()/R;base=(A.base or A.root).resolve()/R;out=A.out.resolve();out.mkdir(parents=True,exist_ok=True)
 sources={};frames={}
 def recorded(p):
@@ -44,12 +44,13 @@ def material(tex,folder):
         # LabPBR alpha 255 is reserved. Assets of the older table can contain that sentinel.
         illum=val(nt,'MULTIPLY',None,s.outputs['Alpha'],val(nt,'LESS_THAN',None,s.outputs['Alpha'],.9985))
         nt.links.new(val(nt,'MULTIPLY',None,illum,.67),bs.inputs['Emission Strength']);nt.links.new(texnode.outputs['Color'],bs.inputs['Emission Color'])
+    # Shader inputs use top-down LabPBR normals; Blender's tangent-space input is Y-up.
     if normal.exists():
         nn=texture(nt,normal,True);sep=node(nt,'ShaderNodeSeparateColor');nt.links.new(nn.outputs['Color'],sep.inputs[0])
         xx=val(nt,'MULTIPLY',None,val(nt,'SUBTRACT',None,sep.outputs['Red'],.5),2)
         yy=val(nt,'MULTIPLY',None,val(nt,'SUBTRACT',None,sep.outputs['Green'],.5),2)
         zz=val(nt,'SQRT',None,val(nt,'MAXIMUM',None,0,val(nt,'SUBTRACT',None,1,val(nt,'ADD',None,val(nt,'MULTIPLY',None,xx,xx),val(nt,'MULTIPLY',None,yy,yy)))))
-        c=node(nt,'ShaderNodeCombineColor');nt.links.new(sep.outputs['Red'],c.inputs[0]);nt.links.new(sep.outputs['Green'],c.inputs[1]);nt.links.new(val(nt,'MULTIPLY',None,val(nt,'ADD',None,zz,1),.5),c.inputs[2]);nm=node(nt,'ShaderNodeNormalMap');nt.links.new(c.outputs[0],nm.inputs['Color']);nt.links.new(nm.outputs['Normal'],bs.inputs['Normal'])
+        c=node(nt,'ShaderNodeCombineColor');nt.links.new(sep.outputs['Red'],c.inputs[0]);nt.links.new(val(nt,'SUBTRACT',None,1,sep.outputs['Green']),c.inputs[1]);nt.links.new(val(nt,'MULTIPLY',None,val(nt,'ADD',None,zz,1),.5),c.inputs[2]);nm=node(nt,'ShaderNodeNormalMap');nt.links.new(c.outputs[0],nm.inputs['Color']);nt.links.new(nm.outputs['Normal'],bs.inputs['Normal'])
     tr=node(nt,'ShaderNodeBsdfTransparent');mix=node(nt,'ShaderNodeMixShader');nt.links.new(texnode.outputs['Alpha'],mix.inputs[0]);nt.links.new(tr.outputs[0],mix.inputs[1]);nt.links.new(bs.outputs[0],mix.inputs[2]);o=node(nt,'ShaderNodeOutputMaterial');nt.links.new(mix.outputs[0],o.inputs['Surface'])
     materials[key]=m;return m
 D=('north','east','south','west','up','down')
@@ -102,7 +103,7 @@ def lights(night=False):
 def setup(night=False):
     global materials
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete();bpy.data.orphans_purge(do_recursive=True)
-    materials={};s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=A.samples;s.cycles.use_denoising=False;s.cycles.seed=17850;s.cycles.max_bounces=7;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.045;s.render.resolution_x=A.width;s.render.resolution_y=A.width*3//4;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.view_settings.view_transform='AgX';lights(night)
+    materials={};s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=A.samples;s.cycles.use_denoising=False;s.cycles.seed=17850;s.cycles.max_bounces=7;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=A.noise_limit;s.render.resolution_x=A.width;s.render.resolution_y=A.width*3//4;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.view_settings.view_transform='AgX';lights(night)
     plane=cube('ground',(0,0,-.06),(200,200,.12),(43,53,66) if night else (148,155,156))
 def render(k):
     s=bpy.context.scene;s.render.filepath=str(out/(k+'.png'))
@@ -136,4 +137,4 @@ def build_scene(k):
     else:raise ValueError(k)
     render(k)
 for k in (A.only or ['family','staff_hand','scope_hand','spirit_sun','spirit_moon','spirit_return']):build_scene(k)
-if A.receipt: A.receipt.write_text(json.dumps({'renderer':bpy.app.version_string,'frames':frames,'model_inputs_and_textures':sources},indent=2)+'\n')
+if A.receipt: A.receipt.write_text(json.dumps({'renderer':bpy.app.version_string,'adaptive_noise_threshold':A.noise_limit,'denoised':False,'frames':frames,'model_inputs_and_textures':sources},indent=2)+'\n')

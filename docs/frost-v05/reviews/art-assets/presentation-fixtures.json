@@ -1,0 +1,332 @@
+[
+  {
+    "id": "boughbound_reverie",
+    "title": {
+      "text": "Boughbound Reverie",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "枝间沉梦 · 枝节蔓生叶繁茂，百兽长栖息",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "用于雪山祭坛仪式与常规转换；林木/植被生态成熟后可反哺产出",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "stillwater_palimpsest",
+    "title": {
+      "text": "Stillwater Palimpsest",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "止水重书 · 雪泥洗濯发与肤，明镜无风波",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "用于雪山祭坛仪式与常规转换；水域/沼泽/繁茂生态成熟后可反哺产出",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "unbroken_cognizance",
+    "title": {
+      "text": "Unbroken Cognizance",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "不绝灵智 · 一日发蒙生灵智，代代相连结",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "用于雪山祭坛仪式与常规转换；草原/繁花/樱花生态成熟后可反哺产出",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "unwrought_facet",
+    "title": {
+      "text": "The Unwrought Facet",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "未琢之相 · 泥土血肉皆不容，百相映其中",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "用于雪山祭坛仪式与常规转换；山脉/恶地/洞穴/蘑菇生态成熟后可反哺产出",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "limen_buvega",
+    "title": {
+      "text": "Limen Buvega",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "恍惚彼端 · 角兽踪迹银铃音，恍惚至彼端",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "置于寒冷群系或高海拔人造雪巅，放入石板与器物后以雪祀杖启仪",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "quaestio_kytiai",
+    "title": {
+      "text": "Quaestio Kytiai",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "雪祀寻途 · 卜问天地通万灵，寻求我去路",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "触发祭坛仪式、全程牵引灵体随行、右键落地种核；潜行右键可安全解体核心",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "adventus_faeda",
+    "title": {
+      "text": "Adventus Faeda",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "终至定数 · 跨越山川终已至，定数无可避",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "祭坛双不同石板唤出，主动随行手持雪祀杖的玩家，落地后凝结为生态核心",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "origo_bjorda",
+    "title": {
+      "text": "Origo Bjorda",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "万物复根 · 万物生发复归根，凡事从此始",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "不可采集；右键调节气候条件与触媒，驱动三圈人工生态生长与产板",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "litura_andasa",
+    "title": {
+      "text": "Litura Andasa",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "大地伤痕 · 灾祸磨难降生大地，行路之人灵魂浑浊",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "不可采集；生态差异过大溶解或过采萎缩形成的过渡黑灰，自然演化后消退",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "intuitus_oguna",
+    "title": {
+      "text": "Intuitus Oguna",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "幽暗所觅 · 所见所知所觅求，幽暗昏黑中",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "手持显示人工生态三圈边界、密封墙漏口红框、生态状态与阵石归属连线",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "lux_liosa",
+    "title": {
+      "text": "Lux Liosa",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "白日照临 · 地上炬火借白日，照临寒冬夜",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "置于生态圈内加快三圈扩张与再生速度，会略微提升生态负载",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "recessus_flota",
+    "title": {
+      "text": "Recessus Flota",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "声形渐远 · 声闻形貌终已远，变数未可知",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "置于生态圈内减缓扩张，右键可在「缓行」与「冻结扩张边界」间切换",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "vallum_herma",
+    "title": {
+      "text": "Vallum Herma",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "坚石冰寒 · 坚石高墙起群山，角盔覆冰寒",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "增强生态稳态缓冲并抑制过采萎缩与黑灰蔓延（每座核心最多生效 1 座）",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "venatus_vidima",
+    "title": {
+      "text": "Venatus Vidima",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "逐猎无终 · 引弓捕影风声切，逐猎无终日",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "置入目标样本后自动收获圈内对应产物，每次收获消耗生态承载力；兼容漏斗与连接棒",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  },
+  {
+    "id": "arcanum_valama",
+    "title": {
+      "text": "Arcanum Valama",
+      "font": "minecraft:alt",
+      "italic": false
+    },
+    "lore": [
+      {
+        "text": "慧眼密语 · 启开慧眼识密语，鸣呼驱鬼祟",
+        "italic": false
+      },
+      {
+        "text": ""
+      },
+      {
+        "text": "可直接右键翻阅或摆放于桌面，收录全套仪式、密封、气候调控与阵石图文指南",
+        "italic": false,
+        "color": "#b7c8ce"
+      }
+    ]
+  }
+]

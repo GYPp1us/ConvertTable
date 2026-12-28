@@ -1,0 +1,24 @@
+{
+  "renderer": "4.3.2",
+  "adaptive_noise_threshold": 0.025,
+  "denoised": false,
+  "frames": {
+    "staff_hand": {
+      "pixels": [
+        1080,
+        810
+      ],
+      "camera": "PERSP",
+      "lens": 38.0,
+      "samples": 72,
+      "engine": "Blender Cycles CPU",
+      "file": "staff_hand.png"
+    }
+  },
+  "model_inputs_and_textures": {
+    "models/item/quaestio_kytiai_in_hand.json": "07876acaea41bb5b2f68e7483536c8a337146341334d552a2571b6ec30de3237",
+    "textures/item/frost_hand_material.png": "e1e2d3fdc4392f90e7e78d85a4c80beacbd89b0edd32cbf16b7f7fa3ceb89213",
+    "textures/item/frost_hand_material_s.png": "e8eb758dd84bab7dc87c009f0eaa34005ce3c4adb97eb2f97bd997bba8019dec",
+    "textures/item/frost_hand_material_n.png": "96fe593f937c4750911734d9898c2b5b7158ee0dd9ee4d8d3944024fcbc78249"
+  }
+}

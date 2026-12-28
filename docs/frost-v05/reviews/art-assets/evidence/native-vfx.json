@@ -1,0 +1,15 @@
+{
+  "game": "26.4.1",
+  "resource_format": [
+    104,
+    0
+  ],
+  "client_sha1": "c51ee711a01fe08367403248f57ab6be85b372ac",
+  "official_libraries_matched": 69,
+  "cuboid_models_parsed": 8,
+  "particle_definitions_parsed": 12,
+  "nine_slice_codecs": 2,
+  "client_item_dispatch_codecs": 4,
+  "player_item_specs_read_back": 4,
+  "test": "Mojang client loaders, headless; not an in-world playtest"
+}

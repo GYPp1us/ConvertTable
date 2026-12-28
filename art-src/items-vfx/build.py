@@ -19,7 +19,7 @@ MATERIALS={
 'wood':  (['#3b2f2c','#534236','#775c44','#937256'],(72,10,70,0),.23),
 'bronze':(['#504138','#705b43','#997d53','#b79a6f'],(185,234,0,0),.32),
 'verd':  (['#3a514e','#4e6d65','#79998b','#a1b4a0'],(176,234,0,0),.27),
-'silver':(['#4d5e69','#788b96','#a5b6c0','#d7e0e4'],(201,232,0,0),.24),
+'silver':(['#4d5e69','#788b96','#a5b6c0','#d7e0e4'],(201,237,0,0),.24),
 'ice':   (['#205668','#357e90','#62bac8','#aae4e8'],(229,24,0,82),.26),
 'paper': (['#765b42','#9d8057','#c1a779','#e0c79a'],(62,9,65,0),.15),
 'thread':(['#3d3440','#584650','#766169','#928083'],(59,12,61,0),.17),
@@ -59,7 +59,7 @@ def surfaces(grid):
             def e(dx,dy):
                 nei=grid[max(0,min(h-1,y+dy))][max(0,min(w-1,x+dx))]
                 return height(nei) if nei and nei[0]==k else H
-            nx,ny=-(e(1,0)-e(-1,0))*.8,(e(0,1)-e(0,-1))*.8
+            nx,ny=-(e(1,0)-e(-1,0))*.8,-(e(0,1)-e(0,-1))*.8
             nz=1/math.sqrt(1+nx*nx+ny*ny)
             ao=min(255,round(230+i*8))
             N.putpixel((x,y),(round(127.5*(1+nx*nz)),round(127.5*(1+ny*nz)),ao,round(255*H)))
@@ -122,15 +122,22 @@ def spirit():
             else:a[y][x]=imat('verd',(0,1,2,1)[x-12])
     return a
 DIR=('north','east','south','west','up','down')
+def native_uv(side, lo, hi, origin, seed=0, texture='#atlas'):
+    """A face spans one texel per model unit, even when geometry is subpixel.
+    Turn long UV strips within the 4x8 material cell rather than stretching to fit."""
+    dx,dy,dz=(round(b-a,4) for a,b in zip(lo,hi))
+    w,h=(dx,dy) if side in ('north','south') else (dz,dy) if side in ('west','east') else (dx,dz)
+    turn=w>4
+    if turn:w,h=h,w
+    if not (0<w<=4 and 0<h<=8):raise ValueError((side,w,h,lo,hi))
+    u=origin[0]+seed%(math.floor(4-w+1e-6)+1);v=origin[1]+seed%(math.floor(8-h+1e-6)+1)
+    face={'uv':[u,v,round(u+w,4),round(v+h,4)],'texture':texture}
+    if turn:face['rotation']=90
+    return face
+
 def box(name,lo,hi,material='slate',*,tex='#atlas',faces=None,rot=None):
     if faces is None:
-        ox,oy=ORIGIN[material]; dx,dy,dz=[b-a for a,b in zip(lo,hi)]
-        faces={}
-        for j,d in enumerate(DIR):
-            w,h=(dx,dy) if d in ('north','south') else (dz,dy) if d in ('west','east') else (dx,dz)
-            w=max(1,min(4,round(w)));h=max(1,min(8,round(h))); off=0 if w==4 else ((j//2+len(name))%(5-w))
-            uv=[ox+off,oy+(0 if h==8 else (j+len(name))%(9-h)),ox+off+w,0];uv[3]=uv[1]+h
-            faces[d]={'uv':uv,'texture':tex}
+        faces={d:native_uv(d,lo,hi,ORIGIN[material],len(name)+j,tex) for j,d in enumerate(DIR)}
     obj={'name':name,'from':lo,'to':hi,'faces':faces}
     if rot:obj['rotation']=rot
     return obj
@@ -183,12 +190,11 @@ def spirit_parts():
     e=[]; pivot=[8,8,8]; tilt={'origin':pivot,'axis':'z','angle':-22.5}
     for name,x0,x1,y0,y1 in [('foot',6,10,4,5),('face',5,11,5,11),('crown',6,10,11,12)]:
         # North faces are seen looking south, their UV basis runs +x as viewed (world -x).
-        faces={s:{'texture':'#atlas','uv':[0,8,2,12]} for s in DIR}
-        faces['north']['uv']=[11-x1,12-y1,11-x0,12-y0]
-        faces['south']['uv']=[7+x0-5,12-y1,7+x1-5,12-y0]
-        for s in ('east','west'):faces[s]['uv']=[0,8,2,8+(y1-y0)]
-        for s in ('up','down'):faces[s]['uv']=[0,8,4,10]
-        e.append(box('body_'+name,[x0,y0,7.25],[x1,y1,8.75],faces=faces,rot=tilt))
+        low,high=[x0,y0,7.25],[x1,y1,8.75]
+        faces={side:native_uv(side,low,high,(0,8)) for side in ('east','west','up','down')}
+        faces['north']={'texture':'#atlas','uv':[11-x1,12-y1,11-x0,12-y0]}
+        faces['south']={'texture':'#atlas','uv':[7+x0-5,12-y1,7+x1-5,12-y0]}
+        e.append(box('body_'+name,low,high,faces=faces,rot=tilt))
     # A physically modelled, low-alpha one-orbit octagon (.20 px wide) rather than a billboard.
     r=4.75; side=2*r*math.tan(math.pi/8); t=.205; o=[]
     for i in range(8):
@@ -198,7 +204,7 @@ def spirit_parts():
         horizontal=i%4==0; vertical=i%4==2
         wx,wz=((side+.08,t) if horizontal or not vertical else (t,side+.08))
         lo=[round(cx-wx/2,3),7.4,round(cz-wz/2,3)];hi=[round(cx+wx/2,3),7.60,round(cz+wz/2,3)]
-        faces={s:{'texture':'#atlas','uv':[8,8,12,9]} for s in DIR}
+        faces={side_name:native_uv(side_name,lo,hi,(8,8)) for side_name in DIR}
         rot=None if horizontal or vertical else {'origin':[round(cx,3),7.5,round(cz,3)],'axis':'y','angle':45 if i%4==1 else -45}
         o.append(box('orbit_'+str(i),lo,hi,faces=faces,rot=rot))
     return e,o
@@ -306,7 +312,7 @@ def bbmodel(res,art,n):
     for e in src['elements']:
         eid=uid(e['name']);grp=('orbit' if e['name'].startswith('orbit_') else 'body') if n==SPIRIT else 'assembly'
         groups.setdefault(grp,[]).append(eid)
-        q=dict(name=e['name'],uuid=eid,**{'from':e['from'],'to':e['to']},autouv=0,box_uv=False,type='cube',origin=[8,8,8],color=4 if grp=='orbit' else 0,faces={k:dict(texture=0,uv=v['uv']) for k,v in e['faces'].items()})
+        q=dict(name=e['name'],uuid=eid,**{'from':e['from'],'to':e['to']},autouv=0,box_uv=False,type='cube',origin=[8,8,8],color=4 if grp=='orbit' else 0,faces={k:dict(texture=0,uv=v['uv'],**({'rotation':v['rotation']} if 'rotation' in v else {})) for k,v in e['faces'].items()})
         if 'rotation' in e:
             rot=e['rotation'];q['origin']=rot['origin'];q['rotation']=[rot['angle'] if i==rot['axis'] else 0 for i in 'xyz']
         elements.append(q)

@@ -59,7 +59,7 @@ def validate(root):
     orb=load(r/'models/item'/(b.SPIRIT+'_orbit.json'))['elements'];check(len(orb)==8,'wrong halo pieces')
     for e in orb:
         size=sorted(y-x for x,y in zip(e['from'],e['to']));check(size[1]<.212 and size[2]<4.1,'halo should be a thin, physical ring')
-        uv=e['faces']['up']['uv'];px=image(r/'textures/entity'/(b.SPIRIT+'.png')).crop((int(uv[0]),int(uv[1]),int(uv[2]),int(uv[3])));check(0<min(px.getchannel('A').getextrema())<=max(px.getchannel('A').getextrema())<150,'opaque halo')
+        uv=e['faces']['up']['uv'];px=image(r/'textures/entity'/(b.SPIRIT+'.png')).crop((math.floor(uv[0]),math.floor(uv[1]),math.ceil(uv[2]),math.ceil(uv[3])));check(0<min(px.getchannel('A').getextrema())<=max(px.getchannel('A').getextrema())<150,'opaque halo')
     for k in [b.STAFF,b.LENS]:
         de=load(a/'bindings/items'/(k+'.json'))['model'];check(de['property']=='minecraft:display_context' and 'gui' in de['cases'][0]['when'] and de['fallback']['model'].endswith('_in_hand') and de['cases'][0]['model']['model']==f'convert_table:item/{k}','wrong hand/gui routing')
     for k in (b.STAFF+'_in_hand',b.LENS+'_in_hand',b.SPIRIT):
