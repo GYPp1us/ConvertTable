@@ -1,0 +1,48 @@
+[
+  {
+    "name": "adventus_faeda",
+    "version": "5.2.4",
+    "format": "java_block",
+    "texture": [
+      16,
+      16
+    ],
+    "bones": [
+      "body",
+      "orbit"
+    ],
+    "cuboids": 11,
+    "all_six_faces_bound": true,
+    "native_java_export_count_matches": true
+  },
+  {
+    "name": "intuitus_oguna_in_hand",
+    "version": "5.2.4",
+    "format": "java_block",
+    "texture": [
+      16,
+      16
+    ],
+    "bones": [
+      "assembly"
+    ],
+    "cuboids": 32,
+    "all_six_faces_bound": true,
+    "native_java_export_count_matches": true
+  },
+  {
+    "name": "quaestio_kytiai_in_hand",
+    "version": "5.2.4",
+    "format": "java_block",
+    "texture": [
+      16,
+      16
+    ],
+    "bones": [
+      "assembly"
+    ],
+    "cuboids": 34,
+    "all_six_faces_bound": true,
+    "native_java_export_count_matches": true
+  }
+]

@@ -1,0 +1,180 @@
+{
+  "format_version": 1,
+  "namespace": "convert_table",
+  "tooltip_style": "convert_table:frost_silver",
+  "entity": {
+    "asset": "convert_table:item/adventus_faeda",
+    "separable_parts": [
+      "convert_table:item/adventus_faeda_body",
+      "convert_table:item/adventus_faeda_orbit"
+    ],
+    "body_local_px": [
+      6,
+      8,
+      1.5
+    ],
+    "bind_anchor_px": [
+      8,
+      8,
+      8
+    ],
+    "body_tilt_z": -22.5,
+    "render": "entity_translucent; depth-test with ordinary scene lighting",
+    "orbit_cross_section_px": 0.205,
+    "suggested_motion": {
+      "bob_amplitude_px": 0.55,
+      "bob_seconds": 2.6,
+      "orbit_nod_degrees": 9,
+      "trigger": "escorting"
+    }
+  },
+  "item_overlay": "convert_table:textures/item/optics/intuitus_oguna_aperture.png",
+  "overlay_composite": "Center a square of side min(viewWidth,viewHeight); fill its exterior with the corner color; keep the optical centre alpha-zero.",
+  "particles": {
+    "forge_ember": {
+      "frames": 3,
+      "palette": [
+        "#753c32",
+        "#ad5835",
+        "#e39846",
+        "#ffe09a"
+      ],
+      "source": "e27b696f8ae803823dc460454fcb91f17621bcf2"
+    },
+    "frost_shard": {
+      "frames": 3,
+      "palette": [
+        "#37596d",
+        "#568e9d",
+        "#98d9d8",
+        "#e1f2db"
+      ],
+      "source": "e27b696f8ae803823dc460454fcb91f17621bcf2"
+    },
+    "geode_spall": {
+      "frames": 3,
+      "palette": [
+        "#51456e",
+        "#715a91",
+        "#ad81b3",
+        "#e6bfd2"
+      ],
+      "source": "e27b696f8ae803823dc460454fcb91f17621bcf2"
+    },
+    "phase_chip": {
+      "frames": 3,
+      "palette": [
+        "#534475",
+        "#785d9c",
+        "#ac86cf",
+        "#e0cee1"
+      ],
+      "source": "e27b696f8ae803823dc460454fcb91f17621bcf2"
+    },
+    "rite_flake": {
+      "frames": 3,
+      "palette": [
+        "#386286",
+        "#578ba0",
+        "#99d4d2",
+        "#f0edd3"
+      ],
+      "source": "e27b696f8ae803823dc460454fcb91f17621bcf2"
+    },
+    "soul_wick": {
+      "frames": 3,
+      "palette": [
+        "#224d60",
+        "#286c76",
+        "#50a99e",
+        "#bce1bb"
+      ],
+      "source": "e27b696f8ae803823dc460454fcb91f17621bcf2"
+    },
+    "willow_leaf": {
+      "frames": 3,
+      "palette": [
+        "#394f44",
+        "#517964",
+        "#83ad7a",
+        "#acbf95"
+      ],
+      "source": "e27b696f8ae803823dc460454fcb91f17621bcf2"
+    },
+    "cinder_drift": {
+      "frames": 4,
+      "palette": [
+        "#373238",
+        "#615451",
+        "#8b7770",
+        "#aa9481"
+      ],
+      "source": "original"
+    },
+    "golden_ascent": {
+      "frames": 4,
+      "palette": [
+        "#796344",
+        "#a38550",
+        "#c8a767",
+        "#edd59b"
+      ],
+      "source": "original"
+    },
+    "indigo_still": {
+      "frames": 4,
+      "palette": [
+        "#49495e",
+        "#676784",
+        "#8c91ad",
+        "#bbc6d1"
+      ],
+      "source": "original"
+    },
+    "harvest_glint": {
+      "frames": 4,
+      "palette": [
+        "#706d50",
+        "#95996c",
+        "#c4c79a",
+        "#e3dfb7"
+      ],
+      "source": "original"
+    },
+    "silver_trail": {
+      "frames": 4,
+      "palette": [
+        "#506874",
+        "#819caa",
+        "#b0c7cc",
+        "#dce5e2"
+      ],
+      "source": "original"
+    }
+  },
+  "tooltip_binding": {
+    "component": "minecraft:tooltip_style",
+    "value": "convert_table:frost_silver",
+    "registry_ids": [
+      "limen_buvega",
+      "quaestio_kytiai",
+      "adventus_faeda",
+      "origo_bjorda",
+      "litura_andasa",
+      "intuitus_oguna",
+      "lux_liosa",
+      "recessus_flota",
+      "vallum_herma",
+      "venatus_vidima",
+      "arcanum_valama",
+      "boughbound_reverie",
+      "stillwater_palimpsest",
+      "unbroken_cognizance",
+      "unwrought_facet"
+    ],
+    "legacy_title_alias": {
+      "the_unwrought_facet": "unwrought_facet"
+    },
+    "legacy_registry_unchanged": true
+  }
+}
