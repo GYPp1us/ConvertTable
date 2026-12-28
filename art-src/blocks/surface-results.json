@@ -1,0 +1,133 @@
+{
+  "arcanum_valama": {
+    "open": {
+      "exterior_px2": 448.0,
+      "emitting_area_percent": 0.0,
+      "area_mean_emission_0_254": 0.0
+    }
+  },
+  "limen_buvega": {
+    "quiet": {
+      "exterior_px2": 1618.0,
+      "emitting_area_percent": 0.0,
+      "area_mean_emission_0_254": 0.0
+    },
+    "ready": {
+      "exterior_px2": 1618.0,
+      "emitting_area_percent": 1.92,
+      "area_mean_emission_0_254": 1.73
+    }
+  },
+  "litura_andasa": {
+    "0": {
+      "exterior_px2": 1536.0,
+      "emitting_area_percent": 1.43,
+      "area_mean_emission_0_254": 0.51
+    },
+    "1": {
+      "exterior_px2": 1536.0,
+      "emitting_area_percent": 1.3,
+      "area_mean_emission_0_254": 0.47
+    },
+    "2": {
+      "exterior_px2": 1536.0,
+      "emitting_area_percent": 1.43,
+      "area_mean_emission_0_254": 0.51
+    },
+    "3": {
+      "exterior_px2": 1536.0,
+      "emitting_area_percent": 1.3,
+      "area_mean_emission_0_254": 0.47
+    }
+  },
+  "lux_liosa": {
+    "off": {
+      "exterior_px2": 512.0,
+      "emitting_area_percent": 0.0,
+      "area_mean_emission_0_254": 0.0
+    },
+    "on": {
+      "exterior_px2": 512.0,
+      "emitting_area_percent": 4.88,
+      "area_mean_emission_0_254": 3.18
+    }
+  },
+  "origo_bjorda": {
+    "expanding_cold": {
+      "exterior_px2": 1416.0,
+      "emitting_area_percent": 6.43,
+      "area_mean_emission_0_254": 5.67
+    },
+    "expanding_hot": {
+      "exterior_px2": 1416.0,
+      "emitting_area_percent": 6.43,
+      "area_mean_emission_0_254": 5.48
+    },
+    "expanding_temperate": {
+      "exterior_px2": 1416.0,
+      "emitting_area_percent": 6.43,
+      "area_mean_emission_0_254": 5.48
+    },
+    "idle": {
+      "exterior_px2": 1444.0,
+      "emitting_area_percent": 6.3,
+      "area_mean_emission_0_254": 0.9
+    },
+    "stable": {
+      "exterior_px2": 1463.5,
+      "emitting_area_percent": 6.47,
+      "area_mean_emission_0_254": 5.59
+    },
+    "withering": {
+      "exterior_px2": 1482.0,
+      "emitting_area_percent": 6.14,
+      "area_mean_emission_0_254": 1.18
+    }
+  },
+  "recessus_flota": {
+    "frozen": {
+      "exterior_px2": 512.0,
+      "emitting_area_percent": 8.01,
+      "area_mean_emission_0_254": 6.39
+    },
+    "off": {
+      "exterior_px2": 512.0,
+      "emitting_area_percent": 0.0,
+      "area_mean_emission_0_254": 0.0
+    },
+    "slow": {
+      "exterior_px2": 512.0,
+      "emitting_area_percent": 2.73,
+      "area_mean_emission_0_254": 1.8
+    }
+  },
+  "vallum_herma": {
+    "active": {
+      "exterior_px2": 1356.0,
+      "emitting_area_percent": 2.06,
+      "area_mean_emission_0_254": 1.82
+    },
+    "inactive": {
+      "exterior_px2": 1356.0,
+      "emitting_area_percent": 0.0,
+      "area_mean_emission_0_254": 0.0
+    }
+  },
+  "venatus_vidima": {
+    "idle": {
+      "exterior_px2": 1462.0,
+      "emitting_area_percent": 3.97,
+      "area_mean_emission_0_254": 0.54
+    },
+    "paused": {
+      "exterior_px2": 1478.0,
+      "emitting_area_percent": 3.92,
+      "area_mean_emission_0_254": 3.32
+    },
+    "working": {
+      "exterior_px2": 1462.0,
+      "emitting_area_percent": 4.79,
+      "area_mean_emission_0_254": 3.99
+    }
+  }
+}

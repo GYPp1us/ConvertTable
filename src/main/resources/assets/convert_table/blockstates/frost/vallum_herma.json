@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "convert_table:block/frost/vallum_herma/inactive"
+    },
+    "active=true": {
+      "model": "convert_table:block/frost/vallum_herma/active"
+    }
+  }
+}

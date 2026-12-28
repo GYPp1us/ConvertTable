@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "convert_table:block/frost/arcanum_valama/open"
+    },
+    "facing=east": {
+      "model": "convert_table:block/frost/arcanum_valama/open",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "convert_table:block/frost/arcanum_valama/open",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "convert_table:block/frost/arcanum_valama/open",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "native_pngs": 90,
+  "rgba_pixels_exact": 23040,
+  "zero_emission_spec_rgb_preserved": 5817,
+  "models_read_from_stream": 49,
+  "native_blockstate_dispatchers": 8,
+  "world_started": false,
+  "shaderpack_loaded": false,
+  "minecraft": "26.4.1",
+  "minecraft_client_sha1": "c51ee711a01fe08367403248f57ab6be85b372ac",
+  "java": 25
+}
