@@ -1,0 +1,33 @@
+{
+  "schema":1,
+  "scope":"minecraft:overworld",
+  "mc":"26.4.1",
+  "zones":{"low":"地表","high":"高地","water":"水岸","cave":"地下"},
+  "slates":{"wood":["枝间沉梦","convert_table:boughbound_reverie"],"water":["止水重书","convert_table:stillwater_palimpsest"],"open":["不绝灵智","convert_table:unbroken_cognizance"],"rock":["未琢之相","convert_table:unwrought_facet"]},
+  "pools":{
+    "meadow":["low","温和 · 向阳","草花与授粉者","soil"],
+    "broadleaf":["low","温润 · 阔叶","透光林下至密冠古林","soil"],
+    "taiga":["low","凉湿 · 针叶","松针、林床与浆果","soil"],
+    "rainforest":["low","湿热 · 雨林","雨林林缘至竹海","soil"],
+    "dryland":["low","炎热 · 沙砾","沙漠、红色台地与风蚀地层","soil"],
+    "savanna":["low","暖干 · 疏树","开阔旱草地与稀树台地","soil"],
+    "snowfield":["low","寒冷 · 旷野","雪原与冰刺","soil"],
+    "ridge":["high","凉干 · 风口","裸岩山峰、碎砾和向风林","soil"],
+    "summit":["high","高寒 · 脊线","山谷林、雪坡与两种冰雪尖峰","soil"],
+    "bloom":["high","温凉 · 向阳","山花草甸与樱花坡","soil"],
+    "wetland":["water","内陆 · 缓流","河道、淡水湿地与红树林","wet"],
+    "polarwater":["water","寒流 · 冰缘","冰河、寒海、深寒海","wet"],
+    "shelf":["water","温流 · 海盆","大洋、陆架、暖海珊瑚","wet"],
+    "island":["water","潮边 · 露滩","沙滩、岩岸与孤立蘑菇岛","bank"],
+    "seep":["cave","渗水 · 有光","滴水石林与繁茂溶穴","cavern"],
+    "chasm":["cave","深部 · 复合矿带","混合矿带，可能出现冰晶、热泉或深暗；要固定温性请加触媒","cavern"]
+  },
+  "site_contract":{
+    "soil":"核心能生成小片安全地表、土/石基底和顶部有空间的自然床。不得占用玩家建筑。",
+    "wet":"含水生物群系需要连通水区、可生长水底与适宜水深。玩家可在任何起点用水桶造池；换 biome ID 不会凭空造海。",
+    "bank":"可用地表与水岸交界各一小片；允许造池修岸。蘑菇岛选稳固干燥陆块，不把菌丝扔在水底。",
+    "cavern":"地下样区有无遮挡的岩壁/顶板、空间和支撑；引水与开挖均可人工完成，不要求天然洞穴群系。"
+  },
+  "deck":{"algorithm":"sha256-rank-v1","unit":"completed_eligible_patch","state":["world_core_id","seed","pool","ecology_epoch","committed_index"],"lock":"single_item_nonconsuming","empty":"round_robin_with_per_cycle_permutation","epoch":"save per core and per pool; a lock pauses existing free deck; editing a knob, loading chunks or reopening inventory never redraws"},
+  "economy":{"credit_units_per_slate":2400,"units":"healthy productive natural cell * settlement period","common_cost_for_all_four":true,"policy":"relative example; integrate measured eligible area-time, never grant credit for toggles, previews, reloading, leasing or player-placed blocks. Charge the settled habitat's own slate ledger only. No volume in two ledgers simultaneously; lost capacity slows/halts growth, never retroactively awards output."}
+}

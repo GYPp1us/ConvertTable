@@ -1,0 +1,10 @@
+# 主世界特色产物（独立验收清单；还须覆盖 habitats.tsv 和 geology.tsv 的其余产物）
+bamboo cocoa_beans sweet_berries moss_block
+mangrove_propagule mangrove_roots mud sea_pickle
+tube_coral_block brain_coral_block bubble_coral_block fire_coral_block horn_coral_block
+cherry_sapling pink_petals pale_oak_sapling pale_moss_block closed_eyeblossom pale_hanging_moss
+poplar_sapling red_shrub shelf_mushroom
+mycelium brown_mushroom red_mushroom terracotta red_sand
+pointed_dripstone dripstone_block spore_blossom glow_berries small_dripleaf
+sculk sculk_vein ice_crystal icicle sulfur sulfur_spike cinnabar
+coal raw_copper raw_iron raw_gold lapis_lazuli redstone emerald diamond amethyst_shard calcite

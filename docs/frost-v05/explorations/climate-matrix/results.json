@@ -1,0 +1,363 @@
+{
+  "area_time": {
+    "duplicate_period_after_reload": "no-op",
+    "equal_four_40_cells_240_periods": {
+      "open": 4,
+      "rock": 4,
+      "water": 4,
+      "wood": 4
+    },
+    "equal_four_80_cells_240_periods": {
+      "open": 8,
+      "rock": 8,
+      "water": 8,
+      "wood": 8
+    },
+    "overlap_and_missing_period": "rejected atomically",
+    "split_13x195_remainders": {
+      "open": 135,
+      "rock": 135,
+      "water": 135,
+      "wood": 135
+    }
+  },
+  "base": "ac95bc8484df07c4b003132c67dc7824cf63b1d8",
+  "bootstrap_counted": {
+    "failures": 0,
+    "finite_bound_on_raw_casts": false,
+    "three_picks_with_one_block": 64,
+    "two_same_even_with_reagent_not_sufficient": 4,
+    "without_reagent_failures": 4
+  },
+  "constructive_replay": {
+    "all_declared_harvests_exposed_per_world": 100,
+    "funded_ecology_events_per_world": 227,
+    "funded_ecology_events_total": 7264,
+    "habitats_per_world": 57,
+    "physical_scope": "Event scheduler offered ready specimens in eligible test beds; does not measure game ticks or pre-world resource placement.",
+    "worlds": 32
+  },
+  "counts": {
+    "declared_harvest_items": 100,
+    "distinct_key_items": 52,
+    "goals": 242,
+    "lock_recipes": 57,
+    "mandatory_named_specialties": 49,
+    "pools": 16,
+    "rules": 740
+  },
+  "designs": {
+    "candidate_A_cartesian": {
+      "bin_size_histogram": {
+        "1": 6,
+        "2": 2,
+        "3": 6,
+        "4": 2,
+        "5": 1,
+        "7": 1,
+        "9": 1
+      },
+      "bins": {
+        "cave|0|0": [
+          "ice_caves"
+        ],
+        "cave|1|1": [
+          "lush_caves"
+        ],
+        "cave|2|1": [
+          "deep_dark",
+          "dripstone_caves",
+          "sulfur_caves"
+        ],
+        "high|0|2": [
+          "frozen_peaks",
+          "grove",
+          "jagged_peaks",
+          "snowy_slopes"
+        ],
+        "high|1|0": [
+          "windswept_forest",
+          "windswept_gravelly_hills",
+          "windswept_hills"
+        ],
+        "high|1|2": [
+          "cherry_grove",
+          "meadow"
+        ],
+        "high|3|0": [
+          "stony_peaks"
+        ],
+        "low|0|1": [
+          "ice_spikes",
+          "snowy_plains",
+          "snowy_taiga"
+        ],
+        "low|1|2": [
+          "old_growth_pine_taiga",
+          "old_growth_spruce_taiga",
+          "taiga"
+        ],
+        "low|2|1": [
+          "birch_forest",
+          "dappled_forest",
+          "old_growth_birch_forest",
+          "plains",
+          "sunflower_plains"
+        ],
+        "low|2|2": [
+          "dark_forest",
+          "flower_forest",
+          "forest",
+          "pale_garden"
+        ],
+        "low|3|0": [
+          "badlands",
+          "desert",
+          "eroded_badlands",
+          "savanna",
+          "savanna_plateau",
+          "windswept_savanna",
+          "wooded_badlands"
+        ],
+        "low|3|2": [
+          "bamboo_jungle",
+          "jungle",
+          "sparse_jungle"
+        ],
+        "water|0|0": [
+          "snowy_beach"
+        ],
+        "water|0|1": [
+          "frozen_ocean",
+          "frozen_river"
+        ],
+        "water|1|0": [
+          "stony_shore"
+        ],
+        "water|1|1": [
+          "cold_ocean",
+          "deep_cold_ocean",
+          "deep_frozen_ocean",
+          "deep_lukewarm_ocean",
+          "deep_ocean",
+          "lukewarm_ocean",
+          "ocean",
+          "river",
+          "warm_ocean"
+        ],
+        "water|2|1": [
+          "beach"
+        ],
+        "water|2|2": [
+          "mangrove_swamp",
+          "mushroom_fields",
+          "swamp"
+        ]
+      },
+      "empty_slots": 29,
+      "exact_signal_collisions": [
+        [
+          "cold_ocean",
+          "deep_cold_ocean",
+          "deep_frozen_ocean",
+          "deep_lukewarm_ocean",
+          "deep_ocean",
+          "lukewarm_ocean",
+          "ocean",
+          "river",
+          "warm_ocean"
+        ],
+        [
+          "badlands",
+          "desert",
+          "eroded_badlands",
+          "savanna",
+          "savanna_plateau",
+          "windswept_savanna",
+          "wooded_badlands"
+        ],
+        [
+          "dark_forest",
+          "flower_forest",
+          "forest",
+          "pale_garden"
+        ],
+        [
+          "birch_forest",
+          "dappled_forest",
+          "old_growth_birch_forest"
+        ],
+        [
+          "deep_dark",
+          "dripstone_caves",
+          "sulfur_caves"
+        ],
+        [
+          "windswept_forest",
+          "windswept_gravelly_hills",
+          "windswept_hills"
+        ],
+        [
+          "bamboo_jungle",
+          "jungle"
+        ],
+        [
+          "cherry_grove",
+          "meadow"
+        ],
+        [
+          "frozen_ocean",
+          "frozen_river"
+        ],
+        [
+          "frozen_peaks",
+          "jagged_peaks"
+        ],
+        [
+          "ice_spikes",
+          "snowy_plains"
+        ],
+        [
+          "mangrove_swamp",
+          "swamp"
+        ],
+        [
+          "old_growth_spruce_taiga",
+          "taiga"
+        ],
+        [
+          "plains",
+          "sunflower_plains"
+        ]
+      ],
+      "max_bin": 9,
+      "nominal_slots": 48,
+      "nonempty_slots": 19
+    },
+    "candidate_B_conditional": {
+      "distinct_selectors": 16,
+      "empty_slots": 0,
+      "max_bin": 6,
+      "nominal_slots": 16,
+      "pool_sizes": {
+        "bloom": 2,
+        "broadleaf": 6,
+        "chasm": 3,
+        "dryland": 4,
+        "island": 4,
+        "meadow": 3,
+        "polarwater": 5,
+        "rainforest": 3,
+        "ridge": 4,
+        "savanna": 3,
+        "seep": 2,
+        "shelf": 5,
+        "snowfield": 2,
+        "summit": 4,
+        "taiga": 4,
+        "wetland": 3
+      }
+    },
+    "sampling": {
+      "full_cover_deck_p50_p95_max": [
+        3,
+        6,
+        6
+      ],
+      "full_cover_iid_p50_p95_max": [
+        6,
+        16,
+        51
+      ],
+      "independent_pools": 16,
+      "largest_any_phase_bound": 11,
+      "largest_deck_p50_p95_max": [
+        6,
+        6,
+        6
+      ],
+      "largest_from_new_pool_bound": 6,
+      "largest_iid_p50_p95_max": [
+        13,
+        26,
+        51
+      ],
+      "largest_pool": "broadleaf",
+      "trials_per_pool": 1024
+    }
+  },
+  "diagnostics": {
+    "ambiguous_catalyst": "ambiguous item within meadow",
+    "desert_without_accessible_wood": 242,
+    "fake_biome": "missing, duplicate or non-overworld habitat: {'hot_snow_desert', 'plains'}",
+    "fake_item": "plains: unregistered lock item fake_shrub",
+    "foreign_feature": "plains: bad feature anchor ore_ancient_debris",
+    "no_fishing_even_if_ores_present": 236,
+    "overharvest_stops_growth_not_fishing": 153,
+    "true_self_dependent_mangrove": 4,
+    "warm_summit_requires_imported_snow": 233,
+    "water_pool_without_rebuildable_water_site": 56
+  },
+  "registry": {
+    "excluded": [
+      "basalt_deltas",
+      "crimson_forest",
+      "end_barrens",
+      "end_highlands",
+      "end_midlands",
+      "nether_wastes",
+      "small_end_islands",
+      "soul_sand_valley",
+      "the_end",
+      "the_void",
+      "warped_forest"
+    ],
+    "item_count": 1686,
+    "noise_rows": 7595,
+    "version": "26.4.1",
+    "world_biomes": 57
+  },
+  "replayed_patch_commits": 5472,
+  "schema": 1,
+  "slate_memberships": {
+    "open": 9,
+    "rock": 17,
+    "water": 16,
+    "wood": 15
+  },
+  "starts": {
+    "desert": {
+      "first_core_round": 9,
+      "free_only_unreachable": [],
+      "max_nonself_key_round": 15,
+      "max_required_round": 16,
+      "target_excluded_without_any_locks": 57,
+      "unreachable": []
+    },
+    "ocean_island": {
+      "first_core_round": 9,
+      "free_only_unreachable": [],
+      "max_nonself_key_round": 15,
+      "max_required_round": 16,
+      "target_excluded_without_any_locks": 57,
+      "unreachable": []
+    },
+    "plains": {
+      "first_core_round": 9,
+      "free_only_unreachable": [],
+      "max_nonself_key_round": 15,
+      "max_required_round": 16,
+      "target_excluded_without_any_locks": 57,
+      "unreachable": []
+    }
+  },
+  "status": "research candidate, not a mod",
+  "summit": {
+    "accepted_warm_summit_pads": 8,
+    "candidate_min_y": 192,
+    "low_or_covered_or_dry_or_lit_or_occupied": "no charge",
+    "no_imported_snow": true,
+    "no_preexisting_snow_recipe": true,
+    "player_break_after_pulse": "not replenished by this ritual; abandon/reset ritual costs supplied input"
+  }
+}

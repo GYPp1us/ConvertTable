@@ -1,0 +1,42 @@
+{
+  "chromium": "158.0.8127.0",
+  "engine": "Chromium DOM functional checks using real controls",
+  "viewports": [
+    {
+      "viewport": [
+        1280,
+        820
+      ],
+      "catalog": 57,
+      "cave": 5,
+      "deep_pool": 3,
+      "passed": [
+        "default",
+        "click",
+        "empty",
+        "permalink",
+        "id-search",
+        "width",
+        "no-js-errors"
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "catalog": 57,
+      "cave": 5,
+      "deep_pool": 3,
+      "passed": [
+        "default",
+        "click",
+        "empty",
+        "permalink",
+        "id-search",
+        "width",
+        "no-js-errors"
+      ]
+    }
+  ]
+}

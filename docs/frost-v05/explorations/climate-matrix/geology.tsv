@@ -1,0 +1,14 @@
+source	feature	harvest	tool	bed
+dripstone_caves	ore_copper_large	raw_copper	stone_pick	copper_stone
+dripstone_caves	ore_iron_middle	raw_iron	stone_pick	iron_stone
+stony_peaks	ore_coal_upper	coal	stone_pick	upper_stone
+badlands	ore_gold_extra	raw_gold	iron_pick	upper_badlands
+deep_dark	ore_redstone_lower	redstone	iron_pick	deep_stone
+deep_dark	ore_diamond	diamond	iron_pick	deep_stone
+dripstone_caves	ore_lapis	lapis_lazuli	stone_pick	deep_stone
+windswept_hills	ore_emerald	emerald	iron_pick	mountain
+lush_caves	amethyst_geode	amethyst_shard	iron_pick	exposed_geode
+dripstone_caves	amethyst_geode	calcite	stone_pick	exposed_geode
+dripstone_caves	ore_diorite_lower	diorite	stone_pick	deep_stone
+windswept_hills	ore_andesite_upper	andesite	stone_pick	upper_stone
+deep_dark	ore_tuff	tuff	stone_pick	deep_stone
