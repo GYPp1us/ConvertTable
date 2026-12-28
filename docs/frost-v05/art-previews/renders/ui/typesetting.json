@@ -1,0 +1,1238 @@
+{
+  "captures": [
+    [
+      "limen_buvega_gui",
+      "ready",
+      "rite-ready",
+      "day"
+    ],
+    [
+      "limen_buvega_gui",
+      "missing",
+      "rite-missing",
+      "night"
+    ],
+    [
+      "origo_bjorda_gui",
+      "healthy",
+      "climate-healthy",
+      "day"
+    ],
+    [
+      "origo_bjorda_gui",
+      "strained",
+      "climate-strained",
+      "overlook"
+    ],
+    [
+      "origo_bjorda_gui",
+      "withering",
+      "climate-withering",
+      "night"
+    ],
+    [
+      "origo_bjorda_gui",
+      "axes_extra",
+      "axis-overflow",
+      "day"
+    ],
+    [
+      "venatus_vidima_gui",
+      "running",
+      "harvest-working",
+      "day"
+    ],
+    [
+      "venatus_vidima_gui",
+      "paused",
+      "harvest-paused",
+      "night"
+    ],
+    [
+      "venatus_vidima_gui",
+      "full",
+      "harvest-full",
+      "overlook"
+    ],
+    [
+      "arcanum_valama",
+      "0",
+      "book-1",
+      "day"
+    ],
+    [
+      "arcanum_valama",
+      "1",
+      "book-2",
+      "night"
+    ],
+    [
+      "arcanum_valama",
+      "2",
+      "book-3",
+      "overlook"
+    ],
+    [
+      "arcanum_valama",
+      "3",
+      "book-4",
+      "day"
+    ],
+    [
+      "arcanum_valama",
+      "4",
+      "book-5",
+      "night"
+    ],
+    [
+      "intuitus_oguna_hud",
+      "sealed",
+      "survey-sealed",
+      "day"
+    ],
+    [
+      "intuitus_oguna_hud",
+      "leaking",
+      "survey-leak",
+      "night"
+    ]
+  ],
+  "measurements": [
+    {
+      "screen": "limen_buvega_gui",
+      "state": "ready",
+      "region": "title",
+      "lines": [
+        "雪线仪式"
+      ],
+      "used_width": 34.0,
+      "room": 153
+    },
+    {
+      "screen": "limen_buvega_gui",
+      "state": "ready",
+      "region": "condition",
+      "lines": [
+        "雪巅已就绪"
+      ],
+      "used_width": 41.0,
+      "room": 121
+    },
+    {
+      "screen": "limen_buvega_gui",
+      "state": "ready",
+      "region": "inventory",
+      "lines": [
+        "物品栏"
+      ],
+      "used_width": 24.0,
+      "room": 140
+    },
+    {
+      "screen": "limen_buvega_gui",
+      "state": "missing",
+      "region": "title",
+      "lines": [
+        "雪线仪式"
+      ],
+      "used_width": 34.0,
+      "room": 153
+    },
+    {
+      "screen": "limen_buvega_gui",
+      "state": "missing",
+      "region": "condition",
+      "lines": [
+        "需要天然或人造雪巅"
+      ],
+      "used_width": 75.5,
+      "room": 121
+    },
+    {
+      "screen": "limen_buvega_gui",
+      "state": "missing",
+      "region": "inventory",
+      "lines": [
+        "物品栏"
+      ],
+      "used_width": 24.0,
+      "room": 140
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "title",
+      "lines": [
+        "雪巅气候"
+      ],
+      "used_width": 34.0,
+      "room": 170
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "axis_name_0",
+      "lines": [
+        "场地"
+      ],
+      "used_width": 16.5,
+      "room": 75
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "axis_name_1",
+      "lines": [
+        "气候"
+      ],
+      "used_width": 17.0,
+      "room": 75
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "axis_value_0",
+      "lines": [
+        "高地"
+      ],
+      "used_width": 17.0,
+      "room": 44
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "axis_value_1",
+      "lines": [
+        "温凉·向阳"
+      ],
+      "used_width": 34.0,
+      "room": 44
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "zone_match",
+      "lines": [
+        "花甸"
+      ],
+      "used_width": 16.0,
+      "room": 44
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "catalyst",
+      "lines": [
+        "触媒"
+      ],
+      "used_width": 17.0,
+      "room": 40
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "health",
+      "lines": [
+        "生态"
+      ],
+      "used_width": 17.0,
+      "room": 51
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "output_label",
+      "lines": [
+        "产出"
+      ],
+      "used_width": 16.0,
+      "room": 20
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "lock_state",
+      "lines": [
+        "锁定"
+      ],
+      "used_width": 17.0,
+      "room": 31
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "target",
+      "lines": [
+        "樱花树林"
+      ],
+      "used_width": 34.0,
+      "room": 76
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "health_name",
+      "lines": [
+        "健康"
+      ],
+      "used_width": 17.0,
+      "room": 36
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "healthy",
+      "region": "inventory",
+      "lines": [
+        "物品栏"
+      ],
+      "used_width": 24.0,
+      "room": 160
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "title",
+      "lines": [
+        "雪巅气候"
+      ],
+      "used_width": 34.0,
+      "room": 170
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "axis_name_0",
+      "lines": [
+        "场地"
+      ],
+      "used_width": 16.5,
+      "room": 75
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "axis_name_1",
+      "lines": [
+        "气候"
+      ],
+      "used_width": 17.0,
+      "room": 75
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "axis_value_0",
+      "lines": [
+        "高地"
+      ],
+      "used_width": 17.0,
+      "room": 44
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "axis_value_1",
+      "lines": [
+        "温凉·向阳"
+      ],
+      "used_width": 34.0,
+      "room": 44
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "zone_match",
+      "lines": [
+        "花甸"
+      ],
+      "used_width": 16.0,
+      "room": 44
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "catalyst",
+      "lines": [
+        "触媒"
+      ],
+      "used_width": 17.0,
+      "room": 40
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "health",
+      "lines": [
+        "生态"
+      ],
+      "used_width": 17.0,
+      "room": 51
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "output_label",
+      "lines": [
+        "产出"
+      ],
+      "used_width": 16.0,
+      "room": 20
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "lock_state",
+      "lines": [
+        "不符"
+      ],
+      "used_width": 16.5,
+      "room": 31
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "target",
+      "lines": [
+        "自然演化"
+      ],
+      "used_width": 30.5,
+      "room": 76
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "health_name",
+      "lines": [
+        "吃紧"
+      ],
+      "used_width": 15.5,
+      "room": 36
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "strained",
+      "region": "inventory",
+      "lines": [
+        "物品栏"
+      ],
+      "used_width": 24.0,
+      "room": 160
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "title",
+      "lines": [
+        "雪巅气候"
+      ],
+      "used_width": 34.0,
+      "room": 170
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "axis_name_0",
+      "lines": [
+        "场地"
+      ],
+      "used_width": 16.5,
+      "room": 75
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "axis_name_1",
+      "lines": [
+        "气候"
+      ],
+      "used_width": 17.0,
+      "room": 75
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "axis_value_0",
+      "lines": [
+        "高地"
+      ],
+      "used_width": 17.0,
+      "room": 44
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "axis_value_1",
+      "lines": [
+        "温凉·向阳"
+      ],
+      "used_width": 34.0,
+      "room": 44
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "zone_match",
+      "lines": [
+        "花甸"
+      ],
+      "used_width": 16.0,
+      "room": 44
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "catalyst",
+      "lines": [
+        "触媒"
+      ],
+      "used_width": 17.0,
+      "room": 40
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "health",
+      "lines": [
+        "生态"
+      ],
+      "used_width": 17.0,
+      "room": 51
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "output_label",
+      "lines": [
+        "产出"
+      ],
+      "used_width": 16.0,
+      "room": 20
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "lock_state",
+      "lines": [
+        "未锁"
+      ],
+      "used_width": 17.0,
+      "room": 31
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "target",
+      "lines": [
+        "自然演化"
+      ],
+      "used_width": 30.5,
+      "room": 76
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "health_name",
+      "lines": [
+        "萎缩"
+      ],
+      "used_width": 17.0,
+      "room": 36
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "withering",
+      "region": "inventory",
+      "lines": [
+        "物品栏"
+      ],
+      "used_width": 24.0,
+      "room": 160
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "axes_extra",
+      "region": "title",
+      "lines": [
+        "雪巅气候"
+      ],
+      "used_width": 34.0,
+      "room": 170
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "axes_extra",
+      "region": "axis_name_0",
+      "lines": [
+        "湿度"
+      ],
+      "used_width": 17.0,
+      "room": 75
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "axes_extra",
+      "region": "axis_value_0",
+      "lines": [
+        "温润"
+      ],
+      "used_width": 16.5,
+      "room": 44
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "axes_extra",
+      "region": "zone_match",
+      "lines": [
+        "第 2 页"
+      ],
+      "used_width": 28.0,
+      "room": 44
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "axes_extra",
+      "region": "catalyst",
+      "lines": [
+        "触媒"
+      ],
+      "used_width": 17.0,
+      "room": 40
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "axes_extra",
+      "region": "health",
+      "lines": [
+        "生态"
+      ],
+      "used_width": 17.0,
+      "room": 51
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "axes_extra",
+      "region": "output_label",
+      "lines": [
+        "产出"
+      ],
+      "used_width": 16.0,
+      "room": 20
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "axes_extra",
+      "region": "lock_state",
+      "lines": [
+        "锁定"
+      ],
+      "used_width": 17.0,
+      "room": 31
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "axes_extra",
+      "region": "target",
+      "lines": [
+        "樱花树林"
+      ],
+      "used_width": 34.0,
+      "room": 76
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "axes_extra",
+      "region": "health_name",
+      "lines": [
+        "健康"
+      ],
+      "used_width": 17.0,
+      "room": 36
+    },
+    {
+      "screen": "origo_bjorda_gui",
+      "state": "axes_extra",
+      "region": "inventory",
+      "lines": [
+        "物品栏"
+      ],
+      "used_width": 24.0,
+      "room": 160
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "running",
+      "region": "title",
+      "lines": [
+        "自动收获"
+      ],
+      "used_width": 30.0,
+      "room": 97
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "running",
+      "region": "sample_label",
+      "lines": [
+        "样本"
+      ],
+      "used_width": 17.0,
+      "room": 31
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "running",
+      "region": "outputs",
+      "lines": [
+        "收获物"
+      ],
+      "used_width": 24.5,
+      "room": 43
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "running",
+      "region": "owner",
+      "lines": [
+        "归属：东坡"
+      ],
+      "used_width": 33.5,
+      "room": 64
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "running",
+      "region": "cost",
+      "lines": [
+        "消耗：低"
+      ],
+      "used_width": 26.5,
+      "room": 50
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "running",
+      "region": "state",
+      "lines": [
+        "正在收获"
+      ],
+      "used_width": 33.5,
+      "room": 86
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "running",
+      "region": "inventory",
+      "lines": [
+        "物品栏"
+      ],
+      "used_width": 24.0,
+      "room": 96
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "paused",
+      "region": "title",
+      "lines": [
+        "自动收获"
+      ],
+      "used_width": 30.0,
+      "room": 97
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "paused",
+      "region": "sample_label",
+      "lines": [
+        "样本"
+      ],
+      "used_width": 17.0,
+      "room": 31
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "paused",
+      "region": "outputs",
+      "lines": [
+        "收获物"
+      ],
+      "used_width": 24.5,
+      "room": 43
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "paused",
+      "region": "owner",
+      "lines": [
+        "归属：东坡"
+      ],
+      "used_width": 33.5,
+      "room": 64
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "paused",
+      "region": "cost",
+      "lines": [
+        "消耗：低"
+      ],
+      "used_width": 26.5,
+      "room": 50
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "paused",
+      "region": "state",
+      "lines": [
+        "已暂停"
+      ],
+      "used_width": 24.0,
+      "room": 86
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "paused",
+      "region": "inventory",
+      "lines": [
+        "物品栏"
+      ],
+      "used_width": 24.0,
+      "room": 96
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "full",
+      "region": "title",
+      "lines": [
+        "自动收获"
+      ],
+      "used_width": 30.0,
+      "room": 97
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "full",
+      "region": "sample_label",
+      "lines": [
+        "样本"
+      ],
+      "used_width": 17.0,
+      "room": 31
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "full",
+      "region": "outputs",
+      "lines": [
+        "收获物"
+      ],
+      "used_width": 24.5,
+      "room": 43
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "full",
+      "region": "owner",
+      "lines": [
+        "归属：东坡"
+      ],
+      "used_width": 33.5,
+      "room": 64
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "full",
+      "region": "cost",
+      "lines": [
+        "消耗：高"
+      ],
+      "used_width": 26.5,
+      "room": 50
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "full",
+      "region": "state",
+      "lines": [
+        "缓存已满"
+      ],
+      "used_width": 32.5,
+      "room": 86
+    },
+    {
+      "screen": "venatus_vidima_gui",
+      "state": "full",
+      "region": "inventory",
+      "lines": [
+        "物品栏"
+      ],
+      "used_width": 24.0,
+      "room": 96
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "0",
+      "region": "chapter",
+      "lines": [
+        "雪巅起仪"
+      ],
+      "used_width": 34.0,
+      "room": 109
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "0",
+      "region": "caption",
+      "lines": [
+        "沿着雪线登高，在平坦处布置",
+        "仪式。"
+      ],
+      "used_width": 104.0,
+      "room": 108
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "0",
+      "region": "heading",
+      "lines": [
+        "先看雪巅"
+      ],
+      "used_width": 34.0,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "0",
+      "region": "body",
+      "lines": [
+        "左右两格各放一件石板，中间",
+        "放入仪式所需的器物。",
+        "若环境尚未就绪，先移到天然",
+        "雪山，或已成形的人造雪巅。"
+      ],
+      "used_width": 101.5,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "0",
+      "region": "aside",
+      "lines": [
+        "看左下角的提示，再决定是否",
+        "换位置。"
+      ],
+      "used_width": 102.0,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "0",
+      "region": "page_number",
+      "lines": [
+        "1 / 5"
+      ],
+      "used_width": 19.5,
+      "room": 26
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "1",
+      "region": "chapter",
+      "lines": [
+        "牵引火种"
+      ],
+      "used_width": 32.0,
+      "room": 109
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "1",
+      "region": "caption",
+      "lines": [
+        "沿雪脊同行，留意身后的青色",
+        "余迹。"
+      ],
+      "used_width": 100.5,
+      "room": 108
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "1",
+      "region": "heading",
+      "lines": [
+        "带它回家"
+      ],
+      "used_width": 32.5,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "1",
+      "region": "body",
+      "lines": [
+        "手持牵引器物，让灵体一路跟",
+        "随。经过转角和坡地时，回头看",
+        "看它的位置。",
+        "选好新生态的落脚处，再安置",
+        "种子。"
+      ],
+      "used_width": 103.0,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "1",
+      "region": "aside",
+      "lines": [
+        "先确认灵体跟上，再向前走。"
+      ],
+      "used_width": 97.5,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "1",
+      "region": "page_number",
+      "lines": [
+        "2 / 5"
+      ],
+      "used_width": 20.0,
+      "room": 26
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "chapter",
+      "lines": [
+        "守住三圈"
+      ],
+      "used_width": 33.0,
+      "room": 109
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "caption",
+      "lines": [
+        "沿外缘巡一圈，找出向外敞开的",
+        "缺口。"
+      ],
+      "used_width": 106.5,
+      "room": 108
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "heading",
+      "lines": [
+        "补齐边缘"
+      ],
+      "used_width": 33.0,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "body",
+      "lines": [
+        "举起观测器，辨认三层前沿。圈",
+        "线缺开处值得先检查。",
+        "沿缺口回查密封墙，用可密封的",
+        "方块补齐接缝。收起观测器，轮",
+        "廓便隐去。"
+      ],
+      "used_width": 106.5,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "aside",
+      "lines": [
+        "一个缺口，也能从圈外看出来。"
+      ],
+      "used_width": 102.5,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "page_number",
+      "lines": [
+        "3 / 5"
+      ],
+      "used_width": 20.0,
+      "room": 26
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "chapter",
+      "lines": [
+        "拨动气候"
+      ],
+      "used_width": 33.5,
+      "room": 109
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "caption",
+      "lines": [
+        "铜环定下方向，触媒锁住要重",
+        "访的地方。"
+      ],
+      "used_width": 101.5,
+      "room": 108
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "heading",
+      "lines": [
+        "重访花林"
+      ],
+      "used_width": 34.0,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "body",
+      "lines": [
+        "先选场地，再选当地的气候。留",
+        "空触媒，生态会自然变化。",
+        "高地　温凉·向阳",
+        "粉色郁金香 → 樱花树林"
+      ],
+      "used_width": 103.0,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "aside",
+      "lines": [
+        "触媒不匹配时，先核对当前气",
+        "候。"
+      ],
+      "used_width": 100.5,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "page_number",
+      "lines": [
+        "4 / 5"
+      ],
+      "used_width": 20.0,
+      "room": 26
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "4",
+      "region": "chapter",
+      "lines": [
+        "收获与转运"
+      ],
+      "used_width": 41.5,
+      "room": 109
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "4",
+      "region": "caption",
+      "lines": [
+        "留出恢复的间隙，再把产物送往",
+        "仓储。"
+      ],
+      "used_width": 107.5,
+      "room": 108
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "4",
+      "region": "heading",
+      "lines": [
+        "让土地休息"
+      ],
+      "used_width": 42.5,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "4",
+      "region": "body",
+      "lines": [
+        "轻薄阵石用来加速或缓行；高",
+        "柱保护范围内的地表。",
+        "样本决定收获物。输出可接漏",
+        "斗或连接棒。生态吃紧时，暂停",
+        "收获，让它恢复。"
+      ],
+      "used_width": 104.5,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "4",
+      "region": "aside",
+      "lines": [
+        "查看运行状态，再检查缓存是",
+        "否已满。"
+      ],
+      "used_width": 104.0,
+      "room": 107
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "4",
+      "region": "page_number",
+      "lines": [
+        "5 / 5"
+      ],
+      "used_width": 20.0,
+      "room": 26
+    },
+    {
+      "screen": "intuitus_oguna_hud",
+      "state": "sealed",
+      "region": "condition",
+      "lines": [
+        "稳定"
+      ],
+      "used_width": 17.0,
+      "room": 33
+    },
+    {
+      "screen": "intuitus_oguna_hud",
+      "state": "sealed",
+      "region": "leaks",
+      "lines": [
+        "0"
+      ],
+      "used_width": 4.0,
+      "room": 17
+    },
+    {
+      "screen": "intuitus_oguna_hud",
+      "state": "leaking",
+      "region": "condition",
+      "lines": [
+        "漏口"
+      ],
+      "used_width": 15.0,
+      "room": 33
+    },
+    {
+      "screen": "intuitus_oguna_hud",
+      "state": "leaking",
+      "region": "leaks",
+      "lines": [
+        "2"
+      ],
+      "used_width": 4.0,
+      "room": 17
+    }
+  ]
+}

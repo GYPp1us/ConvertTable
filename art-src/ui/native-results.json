@@ -1,0 +1,11 @@
+{
+  "minecraft": "26.4.1",
+  "client_sha1": "c51ee711a01fe08367403248f57ab6be85b372ac",
+  "path_pack_resources": 11,
+  "nativeimage_decodes": 11,
+  "exact_argb_pixels": 228672,
+  "partial_alpha_pixels": 2297,
+  "missing_lookup_rejected": true,
+  "world_started": false,
+  "official_library_jars_matched": 69
+}

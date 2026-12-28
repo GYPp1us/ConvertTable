@@ -1,0 +1,2941 @@
+{
+  "schema": "frost.ui.v1",
+  "units": "native GUI pixels; rect = [left,top,width,height], right and bottom exclusive",
+  "assets": "convert_table:textures/gui/frost/",
+  "states_atlas": "frost_controls.png",
+  "screens": {
+    "limen_buvega_gui": {
+      "size": [
+        176,
+        166
+      ],
+      "slots": [
+        {
+          "id": "left_tablet",
+          "role": "input",
+          "box": [
+            24,
+            28,
+            18,
+            18
+          ],
+          "item": [
+            25,
+            29,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "right_tablet",
+          "role": "input",
+          "box": [
+            130,
+            28,
+            18,
+            18
+          ],
+          "item": [
+            131,
+            29,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "offering",
+          "role": "input",
+          "box": [
+            79,
+            24,
+            18,
+            18
+          ],
+          "item": [
+            80,
+            25,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_9",
+          "role": "inventory",
+          "box": [
+            7,
+            84,
+            18,
+            18
+          ],
+          "item": [
+            8,
+            85,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_10",
+          "role": "inventory",
+          "box": [
+            25,
+            84,
+            18,
+            18
+          ],
+          "item": [
+            26,
+            85,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_11",
+          "role": "inventory",
+          "box": [
+            43,
+            84,
+            18,
+            18
+          ],
+          "item": [
+            44,
+            85,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_12",
+          "role": "inventory",
+          "box": [
+            61,
+            84,
+            18,
+            18
+          ],
+          "item": [
+            62,
+            85,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_13",
+          "role": "inventory",
+          "box": [
+            79,
+            84,
+            18,
+            18
+          ],
+          "item": [
+            80,
+            85,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_14",
+          "role": "inventory",
+          "box": [
+            97,
+            84,
+            18,
+            18
+          ],
+          "item": [
+            98,
+            85,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_15",
+          "role": "inventory",
+          "box": [
+            115,
+            84,
+            18,
+            18
+          ],
+          "item": [
+            116,
+            85,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_16",
+          "role": "inventory",
+          "box": [
+            133,
+            84,
+            18,
+            18
+          ],
+          "item": [
+            134,
+            85,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_17",
+          "role": "inventory",
+          "box": [
+            151,
+            84,
+            18,
+            18
+          ],
+          "item": [
+            152,
+            85,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_18",
+          "role": "inventory",
+          "box": [
+            7,
+            102,
+            18,
+            18
+          ],
+          "item": [
+            8,
+            103,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_19",
+          "role": "inventory",
+          "box": [
+            25,
+            102,
+            18,
+            18
+          ],
+          "item": [
+            26,
+            103,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_20",
+          "role": "inventory",
+          "box": [
+            43,
+            102,
+            18,
+            18
+          ],
+          "item": [
+            44,
+            103,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_21",
+          "role": "inventory",
+          "box": [
+            61,
+            102,
+            18,
+            18
+          ],
+          "item": [
+            62,
+            103,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_22",
+          "role": "inventory",
+          "box": [
+            79,
+            102,
+            18,
+            18
+          ],
+          "item": [
+            80,
+            103,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_23",
+          "role": "inventory",
+          "box": [
+            97,
+            102,
+            18,
+            18
+          ],
+          "item": [
+            98,
+            103,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_24",
+          "role": "inventory",
+          "box": [
+            115,
+            102,
+            18,
+            18
+          ],
+          "item": [
+            116,
+            103,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_25",
+          "role": "inventory",
+          "box": [
+            133,
+            102,
+            18,
+            18
+          ],
+          "item": [
+            134,
+            103,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_26",
+          "role": "inventory",
+          "box": [
+            151,
+            102,
+            18,
+            18
+          ],
+          "item": [
+            152,
+            103,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_27",
+          "role": "inventory",
+          "box": [
+            7,
+            120,
+            18,
+            18
+          ],
+          "item": [
+            8,
+            121,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_28",
+          "role": "inventory",
+          "box": [
+            25,
+            120,
+            18,
+            18
+          ],
+          "item": [
+            26,
+            121,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_29",
+          "role": "inventory",
+          "box": [
+            43,
+            120,
+            18,
+            18
+          ],
+          "item": [
+            44,
+            121,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_30",
+          "role": "inventory",
+          "box": [
+            61,
+            120,
+            18,
+            18
+          ],
+          "item": [
+            62,
+            121,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_31",
+          "role": "inventory",
+          "box": [
+            79,
+            120,
+            18,
+            18
+          ],
+          "item": [
+            80,
+            121,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_32",
+          "role": "inventory",
+          "box": [
+            97,
+            120,
+            18,
+            18
+          ],
+          "item": [
+            98,
+            121,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_33",
+          "role": "inventory",
+          "box": [
+            115,
+            120,
+            18,
+            18
+          ],
+          "item": [
+            116,
+            121,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_34",
+          "role": "inventory",
+          "box": [
+            133,
+            120,
+            18,
+            18
+          ],
+          "item": [
+            134,
+            121,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_35",
+          "role": "inventory",
+          "box": [
+            151,
+            120,
+            18,
+            18
+          ],
+          "item": [
+            152,
+            121,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_0",
+          "role": "hotbar",
+          "box": [
+            7,
+            142,
+            18,
+            18
+          ],
+          "item": [
+            8,
+            143,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_1",
+          "role": "hotbar",
+          "box": [
+            25,
+            142,
+            18,
+            18
+          ],
+          "item": [
+            26,
+            143,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_2",
+          "role": "hotbar",
+          "box": [
+            43,
+            142,
+            18,
+            18
+          ],
+          "item": [
+            44,
+            143,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_3",
+          "role": "hotbar",
+          "box": [
+            61,
+            142,
+            18,
+            18
+          ],
+          "item": [
+            62,
+            143,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_4",
+          "role": "hotbar",
+          "box": [
+            79,
+            142,
+            18,
+            18
+          ],
+          "item": [
+            80,
+            143,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_5",
+          "role": "hotbar",
+          "box": [
+            97,
+            142,
+            18,
+            18
+          ],
+          "item": [
+            98,
+            143,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_6",
+          "role": "hotbar",
+          "box": [
+            115,
+            142,
+            18,
+            18
+          ],
+          "item": [
+            116,
+            143,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_7",
+          "role": "hotbar",
+          "box": [
+            133,
+            142,
+            18,
+            18
+          ],
+          "item": [
+            134,
+            143,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_8",
+          "role": "hotbar",
+          "box": [
+            151,
+            142,
+            18,
+            18
+          ],
+          "item": [
+            152,
+            143,
+            16,
+            16
+          ]
+        }
+      ],
+      "text": {
+        "title": {
+          "box": [
+            10,
+            8,
+            153,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "condition": {
+          "box": [
+            23,
+            59,
+            121,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "inventory": {
+          "box": [
+            9,
+            75,
+            140,
+            8
+          ],
+          "rgb": "#263034"
+        }
+      },
+      "anchors": {
+        "readiness": [
+          9,
+          58,
+          10,
+          10
+        ],
+        "recipe_preview": [
+          148,
+          55,
+          16,
+          16
+        ]
+      },
+      "actions": {}
+    },
+    "origo_bjorda_gui": {
+      "size": [
+        196,
+        192
+      ],
+      "slots": [
+        {
+          "id": "catalyst",
+          "role": "input",
+          "box": [
+            101,
+            34,
+            18,
+            18
+          ],
+          "item": [
+            102,
+            35,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "condensate",
+          "role": "extract_only",
+          "box": [
+            169,
+            54,
+            18,
+            18
+          ],
+          "item": [
+            170,
+            55,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_9",
+          "role": "inventory",
+          "box": [
+            17,
+            109,
+            18,
+            18
+          ],
+          "item": [
+            18,
+            110,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_10",
+          "role": "inventory",
+          "box": [
+            35,
+            109,
+            18,
+            18
+          ],
+          "item": [
+            36,
+            110,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_11",
+          "role": "inventory",
+          "box": [
+            53,
+            109,
+            18,
+            18
+          ],
+          "item": [
+            54,
+            110,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_12",
+          "role": "inventory",
+          "box": [
+            71,
+            109,
+            18,
+            18
+          ],
+          "item": [
+            72,
+            110,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_13",
+          "role": "inventory",
+          "box": [
+            89,
+            109,
+            18,
+            18
+          ],
+          "item": [
+            90,
+            110,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_14",
+          "role": "inventory",
+          "box": [
+            107,
+            109,
+            18,
+            18
+          ],
+          "item": [
+            108,
+            110,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_15",
+          "role": "inventory",
+          "box": [
+            125,
+            109,
+            18,
+            18
+          ],
+          "item": [
+            126,
+            110,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_16",
+          "role": "inventory",
+          "box": [
+            143,
+            109,
+            18,
+            18
+          ],
+          "item": [
+            144,
+            110,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_17",
+          "role": "inventory",
+          "box": [
+            161,
+            109,
+            18,
+            18
+          ],
+          "item": [
+            162,
+            110,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_18",
+          "role": "inventory",
+          "box": [
+            17,
+            127,
+            18,
+            18
+          ],
+          "item": [
+            18,
+            128,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_19",
+          "role": "inventory",
+          "box": [
+            35,
+            127,
+            18,
+            18
+          ],
+          "item": [
+            36,
+            128,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_20",
+          "role": "inventory",
+          "box": [
+            53,
+            127,
+            18,
+            18
+          ],
+          "item": [
+            54,
+            128,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_21",
+          "role": "inventory",
+          "box": [
+            71,
+            127,
+            18,
+            18
+          ],
+          "item": [
+            72,
+            128,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_22",
+          "role": "inventory",
+          "box": [
+            89,
+            127,
+            18,
+            18
+          ],
+          "item": [
+            90,
+            128,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_23",
+          "role": "inventory",
+          "box": [
+            107,
+            127,
+            18,
+            18
+          ],
+          "item": [
+            108,
+            128,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_24",
+          "role": "inventory",
+          "box": [
+            125,
+            127,
+            18,
+            18
+          ],
+          "item": [
+            126,
+            128,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_25",
+          "role": "inventory",
+          "box": [
+            143,
+            127,
+            18,
+            18
+          ],
+          "item": [
+            144,
+            128,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_26",
+          "role": "inventory",
+          "box": [
+            161,
+            127,
+            18,
+            18
+          ],
+          "item": [
+            162,
+            128,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_27",
+          "role": "inventory",
+          "box": [
+            17,
+            145,
+            18,
+            18
+          ],
+          "item": [
+            18,
+            146,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_28",
+          "role": "inventory",
+          "box": [
+            35,
+            145,
+            18,
+            18
+          ],
+          "item": [
+            36,
+            146,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_29",
+          "role": "inventory",
+          "box": [
+            53,
+            145,
+            18,
+            18
+          ],
+          "item": [
+            54,
+            146,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_30",
+          "role": "inventory",
+          "box": [
+            71,
+            145,
+            18,
+            18
+          ],
+          "item": [
+            72,
+            146,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_31",
+          "role": "inventory",
+          "box": [
+            89,
+            145,
+            18,
+            18
+          ],
+          "item": [
+            90,
+            146,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_32",
+          "role": "inventory",
+          "box": [
+            107,
+            145,
+            18,
+            18
+          ],
+          "item": [
+            108,
+            146,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_33",
+          "role": "inventory",
+          "box": [
+            125,
+            145,
+            18,
+            18
+          ],
+          "item": [
+            126,
+            146,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_34",
+          "role": "inventory",
+          "box": [
+            143,
+            145,
+            18,
+            18
+          ],
+          "item": [
+            144,
+            146,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_35",
+          "role": "inventory",
+          "box": [
+            161,
+            145,
+            18,
+            18
+          ],
+          "item": [
+            162,
+            146,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_0",
+          "role": "hotbar",
+          "box": [
+            17,
+            167,
+            18,
+            18
+          ],
+          "item": [
+            18,
+            168,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_1",
+          "role": "hotbar",
+          "box": [
+            35,
+            167,
+            18,
+            18
+          ],
+          "item": [
+            36,
+            168,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_2",
+          "role": "hotbar",
+          "box": [
+            53,
+            167,
+            18,
+            18
+          ],
+          "item": [
+            54,
+            168,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_3",
+          "role": "hotbar",
+          "box": [
+            71,
+            167,
+            18,
+            18
+          ],
+          "item": [
+            72,
+            168,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_4",
+          "role": "hotbar",
+          "box": [
+            89,
+            167,
+            18,
+            18
+          ],
+          "item": [
+            90,
+            168,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_5",
+          "role": "hotbar",
+          "box": [
+            107,
+            167,
+            18,
+            18
+          ],
+          "item": [
+            108,
+            168,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_6",
+          "role": "hotbar",
+          "box": [
+            125,
+            167,
+            18,
+            18
+          ],
+          "item": [
+            126,
+            168,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_7",
+          "role": "hotbar",
+          "box": [
+            143,
+            167,
+            18,
+            18
+          ],
+          "item": [
+            144,
+            168,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_8",
+          "role": "hotbar",
+          "box": [
+            161,
+            167,
+            18,
+            18
+          ],
+          "item": [
+            162,
+            168,
+            16,
+            16
+          ]
+        }
+      ],
+      "text": {
+        "title": {
+          "box": [
+            10,
+            8,
+            170,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "axis_name_0": {
+          "box": [
+            10,
+            20,
+            75,
+            8
+          ],
+          "rgb": "#f5efe0"
+        },
+        "axis_value_0": {
+          "box": [
+            23,
+            31,
+            44,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "axis_name_1": {
+          "box": [
+            10,
+            47,
+            75,
+            8
+          ],
+          "rgb": "#f5efe0"
+        },
+        "axis_value_1": {
+          "box": [
+            23,
+            58,
+            44,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "zone_match": {
+          "box": [
+            9,
+            82,
+            44,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "catalyst": {
+          "box": [
+            89,
+            20,
+            40,
+            8
+          ],
+          "rgb": "#f5efe0"
+        },
+        "lock_state": {
+          "box": [
+            101,
+            58,
+            31,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "target": {
+          "box": [
+            89,
+            79,
+            76,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "health": {
+          "box": [
+            135,
+            20,
+            51,
+            8
+          ],
+          "rgb": "#f5efe0"
+        },
+        "health_name": {
+          "box": [
+            148,
+            31,
+            36,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "output_label": {
+          "box": [
+            168,
+            75,
+            20,
+            8
+          ],
+          "rgb": "#f5efe0"
+        },
+        "inventory": {
+          "box": [
+            19,
+            99,
+            160,
+            8
+          ],
+          "rgb": "#263034"
+        }
+      },
+      "anchors": {
+        "catalyst_badge": [
+          89,
+          57,
+          10,
+          10
+        ],
+        "health_status": [
+          135,
+          30,
+          10,
+          10
+        ],
+        "health_fill": [
+          136,
+          44,
+          43,
+          4
+        ],
+        "rings": [
+          133,
+          53,
+          32,
+          22
+        ],
+        "stela_sunstone": [
+          140,
+          89,
+          8,
+          7
+        ],
+        "stela_slowstone": [
+          149,
+          89,
+          8,
+          7
+        ],
+        "stela_wardstone": [
+          158,
+          89,
+          8,
+          7
+        ],
+        "stela_gatherstone": [
+          167,
+          89,
+          8,
+          7
+        ]
+      },
+      "actions": {
+        "axis_panel": {
+          "box": [
+            8,
+            19,
+            79,
+            57
+          ],
+          "kind": "flow",
+          "layout": "paged",
+          "rows_visible": 2,
+          "supports_axis_count": [
+            1,
+            null
+          ],
+          "row_stride": 27,
+          "page_previous": [
+            55,
+            82,
+            12,
+            12
+          ],
+          "page_next": [
+            70,
+            82,
+            12,
+            12
+          ]
+        },
+        "axis_0_left": {
+          "box": [
+            9,
+            29,
+            12,
+            12
+          ],
+          "kind": "button"
+        },
+        "axis_0_right": {
+          "box": [
+            70,
+            29,
+            12,
+            12
+          ],
+          "kind": "button"
+        },
+        "axis_1_left": {
+          "box": [
+            9,
+            56,
+            12,
+            12
+          ],
+          "kind": "button"
+        },
+        "axis_1_right": {
+          "box": [
+            70,
+            56,
+            12,
+            12
+          ],
+          "kind": "button"
+        }
+      }
+    },
+    "venatus_vidima_gui": {
+      "size": [
+        176,
+        158
+      ],
+      "slots": [
+        {
+          "id": "sample",
+          "role": "sample",
+          "box": [
+            13,
+            24,
+            18,
+            18
+          ],
+          "item": [
+            14,
+            25,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "output_0",
+          "role": "extract_only",
+          "box": [
+            112,
+            11,
+            18,
+            18
+          ],
+          "item": [
+            113,
+            12,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "output_1",
+          "role": "extract_only",
+          "box": [
+            130,
+            11,
+            18,
+            18
+          ],
+          "item": [
+            131,
+            12,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "output_2",
+          "role": "extract_only",
+          "box": [
+            148,
+            11,
+            18,
+            18
+          ],
+          "item": [
+            149,
+            12,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "output_3",
+          "role": "extract_only",
+          "box": [
+            112,
+            29,
+            18,
+            18
+          ],
+          "item": [
+            113,
+            30,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "output_4",
+          "role": "extract_only",
+          "box": [
+            130,
+            29,
+            18,
+            18
+          ],
+          "item": [
+            131,
+            30,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "output_5",
+          "role": "extract_only",
+          "box": [
+            148,
+            29,
+            18,
+            18
+          ],
+          "item": [
+            149,
+            30,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "output_6",
+          "role": "extract_only",
+          "box": [
+            112,
+            47,
+            18,
+            18
+          ],
+          "item": [
+            113,
+            48,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "output_7",
+          "role": "extract_only",
+          "box": [
+            130,
+            47,
+            18,
+            18
+          ],
+          "item": [
+            131,
+            48,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "output_8",
+          "role": "extract_only",
+          "box": [
+            148,
+            47,
+            18,
+            18
+          ],
+          "item": [
+            149,
+            48,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_9",
+          "role": "inventory",
+          "box": [
+            7,
+            75,
+            18,
+            18
+          ],
+          "item": [
+            8,
+            76,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_10",
+          "role": "inventory",
+          "box": [
+            25,
+            75,
+            18,
+            18
+          ],
+          "item": [
+            26,
+            76,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_11",
+          "role": "inventory",
+          "box": [
+            43,
+            75,
+            18,
+            18
+          ],
+          "item": [
+            44,
+            76,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_12",
+          "role": "inventory",
+          "box": [
+            61,
+            75,
+            18,
+            18
+          ],
+          "item": [
+            62,
+            76,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_13",
+          "role": "inventory",
+          "box": [
+            79,
+            75,
+            18,
+            18
+          ],
+          "item": [
+            80,
+            76,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_14",
+          "role": "inventory",
+          "box": [
+            97,
+            75,
+            18,
+            18
+          ],
+          "item": [
+            98,
+            76,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_15",
+          "role": "inventory",
+          "box": [
+            115,
+            75,
+            18,
+            18
+          ],
+          "item": [
+            116,
+            76,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_16",
+          "role": "inventory",
+          "box": [
+            133,
+            75,
+            18,
+            18
+          ],
+          "item": [
+            134,
+            76,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_17",
+          "role": "inventory",
+          "box": [
+            151,
+            75,
+            18,
+            18
+          ],
+          "item": [
+            152,
+            76,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_18",
+          "role": "inventory",
+          "box": [
+            7,
+            93,
+            18,
+            18
+          ],
+          "item": [
+            8,
+            94,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_19",
+          "role": "inventory",
+          "box": [
+            25,
+            93,
+            18,
+            18
+          ],
+          "item": [
+            26,
+            94,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_20",
+          "role": "inventory",
+          "box": [
+            43,
+            93,
+            18,
+            18
+          ],
+          "item": [
+            44,
+            94,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_21",
+          "role": "inventory",
+          "box": [
+            61,
+            93,
+            18,
+            18
+          ],
+          "item": [
+            62,
+            94,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_22",
+          "role": "inventory",
+          "box": [
+            79,
+            93,
+            18,
+            18
+          ],
+          "item": [
+            80,
+            94,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_23",
+          "role": "inventory",
+          "box": [
+            97,
+            93,
+            18,
+            18
+          ],
+          "item": [
+            98,
+            94,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_24",
+          "role": "inventory",
+          "box": [
+            115,
+            93,
+            18,
+            18
+          ],
+          "item": [
+            116,
+            94,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_25",
+          "role": "inventory",
+          "box": [
+            133,
+            93,
+            18,
+            18
+          ],
+          "item": [
+            134,
+            94,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_26",
+          "role": "inventory",
+          "box": [
+            151,
+            93,
+            18,
+            18
+          ],
+          "item": [
+            152,
+            94,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_27",
+          "role": "inventory",
+          "box": [
+            7,
+            111,
+            18,
+            18
+          ],
+          "item": [
+            8,
+            112,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_28",
+          "role": "inventory",
+          "box": [
+            25,
+            111,
+            18,
+            18
+          ],
+          "item": [
+            26,
+            112,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_29",
+          "role": "inventory",
+          "box": [
+            43,
+            111,
+            18,
+            18
+          ],
+          "item": [
+            44,
+            112,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_30",
+          "role": "inventory",
+          "box": [
+            61,
+            111,
+            18,
+            18
+          ],
+          "item": [
+            62,
+            112,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_31",
+          "role": "inventory",
+          "box": [
+            79,
+            111,
+            18,
+            18
+          ],
+          "item": [
+            80,
+            112,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_32",
+          "role": "inventory",
+          "box": [
+            97,
+            111,
+            18,
+            18
+          ],
+          "item": [
+            98,
+            112,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_33",
+          "role": "inventory",
+          "box": [
+            115,
+            111,
+            18,
+            18
+          ],
+          "item": [
+            116,
+            112,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_34",
+          "role": "inventory",
+          "box": [
+            133,
+            111,
+            18,
+            18
+          ],
+          "item": [
+            134,
+            112,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_35",
+          "role": "inventory",
+          "box": [
+            151,
+            111,
+            18,
+            18
+          ],
+          "item": [
+            152,
+            112,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_0",
+          "role": "hotbar",
+          "box": [
+            7,
+            135,
+            18,
+            18
+          ],
+          "item": [
+            8,
+            136,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_1",
+          "role": "hotbar",
+          "box": [
+            25,
+            135,
+            18,
+            18
+          ],
+          "item": [
+            26,
+            136,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_2",
+          "role": "hotbar",
+          "box": [
+            43,
+            135,
+            18,
+            18
+          ],
+          "item": [
+            44,
+            136,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_3",
+          "role": "hotbar",
+          "box": [
+            61,
+            135,
+            18,
+            18
+          ],
+          "item": [
+            62,
+            136,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_4",
+          "role": "hotbar",
+          "box": [
+            79,
+            135,
+            18,
+            18
+          ],
+          "item": [
+            80,
+            136,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_5",
+          "role": "hotbar",
+          "box": [
+            97,
+            135,
+            18,
+            18
+          ],
+          "item": [
+            98,
+            136,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_6",
+          "role": "hotbar",
+          "box": [
+            115,
+            135,
+            18,
+            18
+          ],
+          "item": [
+            116,
+            136,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_7",
+          "role": "hotbar",
+          "box": [
+            133,
+            135,
+            18,
+            18
+          ],
+          "item": [
+            134,
+            136,
+            16,
+            16
+          ]
+        },
+        {
+          "id": "player_8",
+          "role": "hotbar",
+          "box": [
+            151,
+            135,
+            18,
+            18
+          ],
+          "item": [
+            152,
+            136,
+            16,
+            16
+          ]
+        }
+      ],
+      "text": {
+        "title": {
+          "box": [
+            9,
+            5,
+            97,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "sample_label": {
+          "box": [
+            13,
+            15,
+            31,
+            8
+          ],
+          "rgb": "#f5efe0"
+        },
+        "outputs": {
+          "box": [
+            112,
+            3,
+            43,
+            8
+          ],
+          "rgb": "#f5efe0"
+        },
+        "cost": {
+          "box": [
+            57,
+            27,
+            50,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "owner": {
+          "box": [
+            45,
+            39,
+            64,
+            8
+          ],
+          "rgb": "#f5efe0"
+        },
+        "state": {
+          "box": [
+            22,
+            50,
+            86,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "inventory": {
+          "box": [
+            9,
+            66,
+            96,
+            8
+          ],
+          "rgb": "#263034"
+        }
+      },
+      "anchors": {
+        "sample_badge": [
+          32,
+          25,
+          10,
+          10
+        ],
+        "load": [
+          45,
+          26,
+          10,
+          10
+        ],
+        "operation": [
+          9,
+          49,
+          10,
+          10
+        ]
+      },
+      "actions": {}
+    },
+    "arcanum_valama": {
+      "size": [
+        276,
+        188
+      ],
+      "slots": [],
+      "text": {
+        "chapter": {
+          "box": [
+            17,
+            22,
+            109,
+            11
+          ],
+          "rgb": "#332a24"
+        },
+        "caption": {
+          "box": [
+            17,
+            130,
+            108,
+            26
+          ],
+          "rgb": "#332a24"
+        },
+        "heading": {
+          "box": [
+            149,
+            22,
+            107,
+            11
+          ],
+          "rgb": "#332a24"
+        },
+        "body": {
+          "box": [
+            149,
+            41,
+            107,
+            91
+          ],
+          "rgb": "#332a24"
+        },
+        "aside": {
+          "box": [
+            149,
+            136,
+            107,
+            23
+          ],
+          "rgb": "#332a24"
+        },
+        "page_number": {
+          "box": [
+            171,
+            160,
+            26,
+            9
+          ],
+          "rgb": "#332a24"
+        }
+      },
+      "anchors": {
+        "woodcut": [
+          16,
+          38,
+          112,
+          84
+        ]
+      },
+      "actions": {
+        "chapter_1": {
+          "box": [
+            262,
+            25,
+            12,
+            16
+          ],
+          "kind": "tab",
+          "icon": "hill"
+        },
+        "chapter_2": {
+          "box": [
+            262,
+            51,
+            12,
+            16
+          ],
+          "kind": "tab",
+          "icon": "escort"
+        },
+        "chapter_3": {
+          "box": [
+            262,
+            77,
+            12,
+            16
+          ],
+          "kind": "tab",
+          "icon": "rings"
+        },
+        "chapter_4": {
+          "box": [
+            262,
+            103,
+            12,
+            16
+          ],
+          "kind": "tab",
+          "icon": "globe"
+        },
+        "chapter_5": {
+          "box": [
+            262,
+            129,
+            12,
+            16
+          ],
+          "kind": "tab",
+          "icon": "stone"
+        },
+        "previous": {
+          "box": [
+            18,
+            157,
+            15,
+            13
+          ],
+          "kind": "button"
+        },
+        "next": {
+          "box": [
+            244,
+            157,
+            15,
+            13
+          ],
+          "kind": "button"
+        }
+      }
+    },
+    "intuitus_oguna_hud": {
+      "size": [
+        116,
+        20
+      ],
+      "slots": [],
+      "text": {
+        "condition": {
+          "box": [
+            16,
+            5,
+            33,
+            9
+          ],
+          "rgb": "#f5efe0"
+        },
+        "leaks": {
+          "box": [
+            94,
+            5,
+            17,
+            9
+          ],
+          "rgb": "#f5efe0"
+        }
+      },
+      "anchors": {
+        "condition": [
+          4,
+          5,
+          10,
+          10
+        ],
+        "gauge": [
+          52,
+          9,
+          26,
+          3
+        ],
+        "seams": [
+          82,
+          5,
+          10,
+          10
+        ]
+      },
+      "actions": {}
+    }
+  },
+  "states": {
+    "size": [
+      256,
+      128
+    ],
+    "cells": {
+      "axis_left_normal": [
+        1,
+        1,
+        12,
+        12
+      ],
+      "page_left_normal": [
+        15,
+        1,
+        15,
+        13
+      ],
+      "axis_left_hover": [
+        32,
+        1,
+        12,
+        12
+      ],
+      "page_left_hover": [
+        46,
+        1,
+        15,
+        13
+      ],
+      "axis_left_pressed": [
+        63,
+        1,
+        12,
+        12
+      ],
+      "page_left_pressed": [
+        77,
+        1,
+        15,
+        13
+      ],
+      "axis_left_focused": [
+        94,
+        1,
+        12,
+        12
+      ],
+      "page_left_focused": [
+        108,
+        1,
+        15,
+        13
+      ],
+      "axis_left_disabled": [
+        125,
+        1,
+        12,
+        12
+      ],
+      "page_left_disabled": [
+        139,
+        1,
+        15,
+        13
+      ],
+      "axis_right_normal": [
+        156,
+        1,
+        12,
+        12
+      ],
+      "page_right_normal": [
+        170,
+        1,
+        15,
+        13
+      ],
+      "axis_right_hover": [
+        187,
+        1,
+        12,
+        12
+      ],
+      "page_right_hover": [
+        201,
+        1,
+        15,
+        13
+      ],
+      "axis_right_pressed": [
+        218,
+        1,
+        12,
+        12
+      ],
+      "page_right_pressed": [
+        232,
+        1,
+        15,
+        13
+      ],
+      "axis_right_focused": [
+        1,
+        16,
+        12,
+        12
+      ],
+      "page_right_focused": [
+        15,
+        16,
+        15,
+        13
+      ],
+      "axis_right_disabled": [
+        32,
+        16,
+        12,
+        12
+      ],
+      "page_right_disabled": [
+        46,
+        16,
+        15,
+        13
+      ],
+      "ready": [
+        63,
+        16,
+        10,
+        10
+      ],
+      "missing": [
+        75,
+        16,
+        10,
+        10
+      ],
+      "locked": [
+        87,
+        16,
+        10,
+        10
+      ],
+      "unlocked": [
+        99,
+        16,
+        10,
+        10
+      ],
+      "mismatch": [
+        111,
+        16,
+        10,
+        10
+      ],
+      "running": [
+        123,
+        16,
+        10,
+        10
+      ],
+      "paused": [
+        135,
+        16,
+        10,
+        10
+      ],
+      "full": [
+        147,
+        16,
+        10,
+        10
+      ],
+      "healthy": [
+        159,
+        16,
+        10,
+        10
+      ],
+      "strained": [
+        171,
+        16,
+        10,
+        10
+      ],
+      "withering": [
+        183,
+        16,
+        10,
+        10
+      ],
+      "load": [
+        195,
+        16,
+        10,
+        10
+      ],
+      "leak": [
+        207,
+        16,
+        10,
+        10
+      ],
+      "sealed": [
+        219,
+        16,
+        10,
+        10
+      ],
+      "sunstone_active": [
+        231,
+        16,
+        8,
+        7
+      ],
+      "sunstone_inactive": [
+        241,
+        16,
+        8,
+        7
+      ],
+      "slowstone_active": [
+        1,
+        31,
+        8,
+        7
+      ],
+      "slowstone_inactive": [
+        11,
+        31,
+        8,
+        7
+      ],
+      "wardstone_active": [
+        21,
+        31,
+        8,
+        7
+      ],
+      "wardstone_inactive": [
+        31,
+        31,
+        8,
+        7
+      ],
+      "gatherstone_active": [
+        41,
+        31,
+        8,
+        7
+      ],
+      "gatherstone_inactive": [
+        51,
+        31,
+        8,
+        7
+      ],
+      "bar_healthy": [
+        61,
+        31,
+        43,
+        4
+      ],
+      "bar_strained": [
+        106,
+        31,
+        43,
+        4
+      ],
+      "bar_withering": [
+        151,
+        31,
+        43,
+        4
+      ],
+      "map_sealed": [
+        196,
+        31,
+        32,
+        22
+      ],
+      "map_leaking": [
+        1,
+        55,
+        32,
+        22
+      ],
+      "tab_hill_normal": [
+        35,
+        55,
+        12,
+        16
+      ],
+      "tab_hill_selected": [
+        49,
+        55,
+        12,
+        16
+      ],
+      "tab_hill_focused": [
+        63,
+        55,
+        12,
+        16
+      ],
+      "tab_escort_normal": [
+        77,
+        55,
+        12,
+        16
+      ],
+      "tab_escort_selected": [
+        91,
+        55,
+        12,
+        16
+      ],
+      "tab_escort_focused": [
+        105,
+        55,
+        12,
+        16
+      ],
+      "tab_rings_normal": [
+        119,
+        55,
+        12,
+        16
+      ],
+      "tab_rings_selected": [
+        133,
+        55,
+        12,
+        16
+      ],
+      "tab_rings_focused": [
+        147,
+        55,
+        12,
+        16
+      ],
+      "tab_globe_normal": [
+        161,
+        55,
+        12,
+        16
+      ],
+      "tab_globe_selected": [
+        175,
+        55,
+        12,
+        16
+      ],
+      "tab_globe_focused": [
+        189,
+        55,
+        12,
+        16
+      ],
+      "tab_stone_normal": [
+        203,
+        55,
+        12,
+        16
+      ],
+      "tab_stone_selected": [
+        217,
+        55,
+        12,
+        16
+      ],
+      "tab_stone_focused": [
+        231,
+        55,
+        12,
+        16
+      ]
+    }
+  },
+  "woodcuts": [
+    "woodcuts/snow_rites.png",
+    "woodcuts/leading_the_seed.png",
+    "woodcuts/three_frontiers.png",
+    "woodcuts/armillary.png",
+    "woodcuts/stones_and_transfer.png"
+  ]
+}
