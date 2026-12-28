@@ -1,0 +1,9 @@
+id	sample	bbox (right/bottom exclusive)	foreground	adjacent background	ratio	ink pixels in ROI	ink height in ROI	ink width in ROI
+35	核心标题	130,35,181,47	#F5EFE0	#313B3E	10.03	131	8	33
+36	核心标题	260,70,362,94	#F5EFE0	#313B3E	10.03	310	16	66
+36	背包栏名	280,250,356,276	#263034	#AAB5B5	6.42	198	16	46
+32	祭坛标题	279,99,380,121	#F5EFE0	#313B3E	10.03	261	16	66
+68	触媒指南右页正文	462,159,670,251	#332A24	#D2AE7E	6.74	2845	92	208
+69	阵石指南左页图注	96,154,212,185	#332A24	#CDA97B	6.38	447	21	107
+52	漏口HUD文字	46,24,80,44	#F5EFE0	#1C242B	13.7	137	15	28
+22	物品动作末行	91,324,446,346	#AFC2CA	#1F242C	8.46	138	4	179

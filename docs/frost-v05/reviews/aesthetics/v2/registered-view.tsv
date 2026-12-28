@@ -1,0 +1,5 @@
+scene	held	raised	bbox left,top,right,bottom; right/bottom exclusive	pixels	exact matches	max RGB error	whole frame exact fraction
+leak 1x	51	53	96,86,351,197	28305	28305	0	0.633500
+leak 2x	52	54	192,172,702,394	113220	113220	0	0.633991
+sealed 1x	57	59	96,86,351,197	28305	28305	0	0.631718
+sealed 2x	58	60	192,172,702,394	113220	113220	0	0.632864

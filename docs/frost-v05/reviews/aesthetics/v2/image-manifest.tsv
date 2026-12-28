@@ -1,0 +1,76 @@
+id	submitted image	width	height	sha256 (original)	offline rendering	layer source
+01	plates/blocks/comparison-three-works.png	1720	1792	99adf3de6f824437f40e7ec3fa8641ef964a2d5ed3b03e5acaef53ed67ae8837	review proxy	
+02	plates/blocks/collection-day.png	2280	1380	ed7d08e8b2a0663d8c86edfdbfdcb34e2073c011b5490f9ad584fbe0f8da98cb	review proxy	
+03	plates/blocks/collection-night.png	2280	1380	e007fa745a898223ce78b81d92be9d75ef217490d89211d71a83e76f4feedb91	review proxy	
+04	plates/blocks/collection-rake.png	2280	1380	ae24882d29909a7cd76fb6f23f238c659df6c2717d88707cd6570e52c6641de0	review proxy	
+05	plates/blocks/collection-rear.png	2280	1380	3a28d0713b3264ceff1fb41cd67f3b3eff0489a135272490c6d93a3e7a89c636	review proxy	
+06	plates/blocks/states-origo_bjorda.png	2250	1400	79c133da4c74086ba0f54d1addd34594889f6ca0805824ebe8a9e7fdfe333413	review proxy	
+07	plates/blocks/states-origo_bjorda-climates.png	1720	1400	d60be1b5a964fdf2ea2c100f16a362d70e8624965c33f8a052a47f810c30f82f	review proxy	
+08	plates/blocks/states-limen_buvega.png	1310	1400	40bd814dac6fc08328b07856b3d856885cd1296b8a14f869bf2ccbbae7a0845a	review proxy	
+09	plates/blocks/states-litura_andasa.png	2250	1400	ff0015aefc9e4540c92a13d478ee0bbb07cf6763c87ca20ebd06d1a73b375267	review proxy	
+10	plates/blocks/states-lux_liosa.png	1310	1400	9f023e98a044f0e80addb91ca2ee4d9207107454a92ae6ddab76906d03635426	review proxy	
+11	plates/blocks/states-recessus_flota.png	1720	1400	bfdd18d6dfa2743c88a177be6ba2c5573b0151a2c6a94e52d4261df345c7ce0f	review proxy	
+12	plates/blocks/states-vallum_herma.png	1310	1400	f2ba2e0164ee86b4c27bd2d1f094dd991838b9384251fd2cf4c320b9609fe466	review proxy	
+13	plates/blocks/states-venatus_vidima.png	1720	1400	6be846e9beb0d4df2d14eb2db70bb25149447a777be6ac3008acc9c4a96465d9	review proxy	
+14	plates/blocks/facing-and-fracture.png	2230	1750	0c8a394f3af8d8bc14b5e38be6470f7f835750250702509f17b184fefb2e5284	review proxy	
+15	plates/blocks/inventory-scale.png	1736	480	33b72bdebb6f122e43e1b24bfcc06bec1cf92dc8bdb23756e434484367b3808d	pixel-exact	
+16	plates/blocks/hotbar-native-1x.png	182	22	3381c2e03959160a502d3b50033603668ddd022c4fdeae1ac857b6ca50aa0313	pixel-exact	
+17	plates/blocks/family-day.png	1450	950	cdba9b8b1392bdfe89346e709760d758732220ecdf9f0b0691ab78c4dce19e83	review proxy	
+18	plates/blocks/family-night.png	1450	950	865a6f41900722a8ae67815a194f3ac25c2125247232bdd8cc63ada3544e8c31	review proxy	
+19	plates/items/01-family.webp	1080	810	83ddf7f601cc806934aa8642cebe80843063ec6dd0a05ee0a3e993afc42bd794	pixel-exact	
+20	plates/items/02-held.webp	1500	608	4f541e45f87bb0f79d1707b112f4c395891e4a7b85805ad7042f983015330133	pixel-exact	
+21	plates/items/03-escort.webp	1650	458	746550aad8cc05550c949421afff97c05fef819fcccd044ed72538c059af3624	pixel-exact	
+22	plates/items/04-hover.png	1544	436	3d6516f049477939be678f5bf35d66c634d3244a6279b12ed020e51194f335ca	pixel-exact	
+23	plates/items/05-sequences.png	1264	786	1513f04daf7e02a2d263fe185f23c259687611d12fb57f69e6e2d0ea9b3802b8	pixel-exact	
+24	plates/items/06-sight.webp	1980	421	ef0eaf603e706e1b343ef298db9b51671241736b05f3a30c4a780c4d3542d292	pixel-exact	
+25	plates/items/07-inventory.png	720	244	93611b35afcf91dcc6553867e73506c872dd49825bf463d83511ac8075cb0c41	pixel-exact	
+26	plates/ui/field/day.png	880	500	e66f3d6df3fc7048f7de4ada41214bf0bbe23318410106e4aff0d8b3c7843fca	review proxy	
+27	plates/ui/field/night.png	880	500	84301a1802cd25d94ea482ac1262b18af6417ae62bab388059a302601229a3ad	review proxy	
+28	plates/ui/field/overlook.png	880	500	bd028502e3fde312dccb46639d3907e5b4feae4a0d957b52fba083bda4854e89	review proxy	
+29	plates/ui/field-views.png	1056	205	7ab6de826c61ecefcc1a09e53d7ce53a3cfc36ee83901581d20fc03a68025088	review proxy	
+30	plates/ui/states.png	1224	527	49ca783889109159cb3b2090a65733b43f53d58d94a0bdc26cbe5a7ea13c16a7	pixel-exact	
+31	plates/ui/plates/rite-ready.png	440	250	10a3dca63d579cab591876488522a64fa843b2afe47a468a1d84c735dfba52de	pixel-exact	
+32	plates/ui/plates/rite-ready-2x.png	880	500	76cb52bec9676bfababa15f186f44f3172f5311cfa5f53ca0dc78d7cebb7a82f	pixel-exact	
+33	plates/ui/plates/rite-missing.png	440	250	0476503490d273ff94bdbee6cfea8a7105572000927264f23755ce323fbb5727	pixel-exact	
+34	plates/ui/plates/rite-missing-2x.png	880	500	08b7fc9256d4c1655fdd87c3eab5022b0a3fb9a69d648b801a0abbf051652f7d	pixel-exact	
+35	plates/ui/plates/climate-healthy.png	440	250	dc6fb05149b32780cf39b2161cde45fd6337b145ebbea2cc8dfab6d60f6fb40e	pixel-exact	
+36	plates/ui/plates/climate-healthy-2x.png	880	500	876c95214e38228bf94a0aa79a12744beab0d05e4358ac241ac571190e61bd31	pixel-exact	
+37	plates/ui/plates/climate-strained.png	440	250	e6dadf7ad795b31282e214af1af88c26ed9e3af763ce4e6c5fb879473df53cfe	pixel-exact	
+38	plates/ui/plates/climate-strained-2x.png	880	500	6a811c7400bae16c98d0687de43134d86c93acbcbe820192de2923e704ac976a	pixel-exact	
+39	plates/ui/plates/climate-withering.png	440	250	26c738e6c13de55a5d333a115b5d727163dcd1f970ff1c51e69980a59e075079	pixel-exact	
+40	plates/ui/plates/climate-withering-2x.png	880	500	c7e4439517083eed627e702b7aa8b10d79a9ca0cf7d6745ce64a1c1dd1805c9e	pixel-exact	
+41	plates/ui/plates/axis-overflow.png	440	250	0f1f43b4a42a521cd70e2e83bab4f08801e5e5949c194063865cb57d8bacba28	pixel-exact	
+42	plates/ui/plates/axis-overflow-2x.png	880	500	f9de60f302160479fd8757f43e9a5b6721c2d0fc97f5dba0329b65b6baf5a942	pixel-exact	
+43	plates/ui/plates/harvest-working.png	440	250	1e1636ad12322f95faba8572e07f038880b97eace34127e539124ad7669ca88e	pixel-exact	
+44	plates/ui/plates/harvest-working-2x.png	880	500	699a0ccf3c43acc32ed738db9a62dd069005a8db551eda024a4fa8391c0b0ce3	pixel-exact	
+45	plates/ui/plates/harvest-paused.png	440	250	8c24a4c8f8c382950c8e7f15de4383a8b75827baa024d3d5a4d7b841d4c4a1dc	pixel-exact	
+46	plates/ui/plates/harvest-paused-2x.png	880	500	10f9f608282304bee57ce2d7f63478b38e7454df0a48b4614e82969c02a1ed7f	pixel-exact	
+47	plates/ui/plates/harvest-full.png	440	250	4c0f874cb8e2f80ad14bc1aa500a0de2a653a58917f04a053fff9b5e260b086f	pixel-exact	
+48	plates/ui/plates/harvest-full-2x.png	880	500	f1ec78c9369d4f2caf468961e2904d31b6ce0714b5064ec692a0c9f41a5996eb	pixel-exact	
+49	plates/ui/plates/survey-leak-stowed.png	440	250	9f873c0418872062b6d54d742336719cb8888ac9d6fc4f942b3155e996339518	pixel-exact	
+50	plates/ui/plates/survey-leak-stowed-2x.png	880	500	7a286629cc835309fb3c7ad04606eb52849abee0972b4599550c9a3299cc6391	pixel-exact	
+51	plates/ui/plates/survey-leak.png	440	250	b6af49bfc601c45818e8ffe00c4d0f844d8e0cfb75334f20553a723883317e97	pixel-exact	49
+52	plates/ui/plates/survey-leak-2x.png	880	500	eaab396d4320dfaf1c6b52978551d5b90c90cbc8cadd6be8e9ee4282264846ac	pixel-exact	50
+53	plates/ui/plates/survey-leak-raised.png	440	250	742255c85a97a463905df3c43349245217e5da481ba58fd2e796613218d61c85	pixel-exact	51
+54	plates/ui/plates/survey-leak-raised-2x.png	880	500	3c36b2b16300f200bbface432a62755833eccfa33f7463be71a5d6a73dcb95e9	pixel-exact	52
+55	plates/ui/plates/survey-sealed-stowed.png	440	250	2dc89c3b34674ca80d8c468d226bc6f4c73b78922955636b847a118a05d99322	pixel-exact	
+56	plates/ui/plates/survey-sealed-stowed-2x.png	880	500	71692aa732a72f345a5c0e290967f9074272a1d5c6fb6c57e7270c309e71d798	pixel-exact	
+57	plates/ui/plates/survey-sealed.png	440	250	d42916af31b7883e145a1d7e764f5ec31b55a4819f81a0c5a0cb656f00be6123	pixel-exact	55
+58	plates/ui/plates/survey-sealed-2x.png	880	500	aa0bfd9e298e1d47742b23fe5243abafe2528bf5b08e6f3ca94d9258c53466fa	pixel-exact	56
+59	plates/ui/plates/survey-sealed-raised.png	440	250	60a4de38ca9a27766db47da6b852f853ca818bf0523cc10a042ac8b417e9b137	pixel-exact	57
+60	plates/ui/plates/survey-sealed-raised-2x.png	880	500	a8d23717ce5dc136fcb3414423e07e4bdbf66f2b65fc986928628a0123a8e315	pixel-exact	58
+61	plates/ui/plates/book-1.png	440	250	5bf470ac43b26cc0d85a352c57919d2c2cef7cce0dc9f6a09173ec8a83998f41	pixel-exact	
+62	plates/ui/plates/book-1-2x.png	880	500	e3aed0b0b32c48b2c85bdc7b60ae19c24020d490afc3205bcff2404236dd78a1	pixel-exact	
+63	plates/ui/plates/book-2.png	440	250	4efbe5f3a142bf3ac323af25ab7f6d004d45b29a6f919dcfac8a32ad28fec81b	pixel-exact	
+64	plates/ui/plates/book-2-2x.png	880	500	ea13390de0d95112c0099fdbc7fd91eddc6ee9e98e9efddd092f008733e37556	pixel-exact	
+65	plates/ui/plates/book-3.png	440	250	4556896b77691264406d44ad192588985da6cd4847585fea0a45d2ccf339697f	pixel-exact	
+66	plates/ui/plates/book-3-2x.png	880	500	b80043eaa28803c0798efe069911fe53935e21697c1b4b4d7410945b9dff3046	pixel-exact	
+67	plates/ui/plates/book-4.png	440	250	b1a881ac9705b7461ed53515734f47e649c8f141f0197305724a8c73d6140648	pixel-exact	
+68	plates/ui/plates/book-4-2x.png	880	500	7dcf98dfe046ad4ca9ccc72dde2da7b0bcfb3d71a66bfec22193d34399bb3ea0	pixel-exact	
+69	plates/ui/plates/book-5.png	440	250	f9259d07f089b18657f73202c74b4dd02e62f71af32d140032b78b755885ab00	pixel-exact	
+70	plates/ui/plates/book-5-2x.png	880	500	5a27f75ce929dbd362e6b7bf8ce18e754a4c0436494787bb7e0b0f8e94402d39	pixel-exact	
+R01	old-five/black_gold.png	512	512	9a57a4fd83faaab2a5d2bd40b1e08e6295672296bbc4bf7b63a333dd45876d03	pixel-exact	
+R02	old-five/catalyst_pedestal.png	512	512	192b6a3a93747ff54ab95857a955e24b6475c4d534775c409ae89f346cb6613e	pixel-exact	
+R03	old-five/crystal_table.png	512	512	80bcf2e3e6652820b5a6144e2b788866df22a2ffe38e5ec945caf514d5ac7478	pixel-exact	
+R04	old-five/end.png	512	512	296fd887b131ca8accea39981e576a5c905383b3ab1c0daf0ba9a52df8306127	pixel-exact	
+R05	old-five/sculk.png	512	512	55fe59af5fc4b16e295856a62944bb972411e6626ca345ed5380fed39ae1f89d	pixel-exact	
