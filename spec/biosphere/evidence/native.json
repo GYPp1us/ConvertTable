@@ -1,0 +1,105 @@
+{
+  "native_retest_utc": {
+    "begin": "2026-12-28T14:03:17Z",
+    "terrain_end": "2026-12-28T14:03:30Z",
+    "climate_end": "2026-12-28T14:03:48Z",
+    "frontier_end": "2026-12-28T14:04:12Z"
+  },
+  "plain_note": "Independent Linux processes, pinned official 26.4.1, JDK 25. Runtime tests exercise the three research harnesses, not the integrated production mod.",
+  "terrain_byte_for_byte": 6,
+  "climate_actual": {
+    "server_sha1": "20079a472e74225dc17f924ae69eb7710b372f58",
+    "version": "26.4.1",
+    "biome_set_readback": 57,
+    "vanilla_item_stack_readback": 108,
+    "negative_mismatches": 2,
+    "mine_loot_probes": 20,
+    "mine_loot_negative": 3,
+    "observed_lines": [
+      "[06:03:45] [Server thread/INFO]: [Not Secure] [Server] CLM_BIOMES_57_PASS",
+      "[06:03:45] [Server thread/INFO]: [Not Secure] [Server] CLM_ITEMS_108_PASS",
+      "[06:03:45] [Server thread/INFO]: [Not Secure] [Server] CLM_NEGATIVE_2_PASS",
+      "[06:03:45] [Server thread/INFO]: [Not Secure] [Server] CLM_LOOT_20_PASS"
+    ],
+    "launcher_returned": 0
+  },
+  "mc_frontier_actual": "runtime=26.4.1 loader=0.20.1 fabric-api=0.170.0+26.4.1 sections=24 wire=573 full=16276 adjacentFenceUnchanged=true roundtripChecked=4096 closedRoom=27 singleHoleAcrossChunk=true resealed=true",
+  "instrumented": {
+    "frontier": {
+      "1": {
+        "N": 144,
+        "total_mspt_p95": 4.16229,
+        "callback_ms_p95": 4.06927,
+        "packets": 0,
+        "uncompressed_bytes": 0
+      },
+      "2": {
+        "N": 144,
+        "total_mspt_p95": 0.85805,
+        "callback_ms_p95": 0.70334,
+        "packets": 0,
+        "uncompressed_bytes": 0
+      },
+      "0": {
+        "N": 144,
+        "total_mspt_p95": 0.47563,
+        "callback_ms_p95": 0.39317,
+        "packets": 0,
+        "uncompressed_bytes": 0
+      }
+    },
+    "sync": {
+      "0": {
+        "N": 91,
+        "total_mspt_p95": 0.3507,
+        "callback_ms_p95": 0.00031,
+        "packets": 0,
+        "uncompressed_bytes": 0
+      },
+      "1": {
+        "N": 90,
+        "total_mspt_p95": 2.91439,
+        "callback_ms_p95": 2.59051,
+        "packets": 1440,
+        "uncompressed_bytes": 825120
+      },
+      "2": {
+        "N": 90,
+        "total_mspt_p95": 0.40698,
+        "callback_ms_p95": 0.22792,
+        "packets": 23,
+        "uncompressed_bytes": 13179
+      }
+    }
+  },
+  "source_verifiers": {
+    "climate-matrix": {
+      "exit": 0,
+      "key_output": [
+        "plains: 242 goals, unreachable=0; without any locks=0 missing; nonself keys=57/57",
+        "desert: 242 goals, unreachable=0; without any locks=0 missing; nonself keys=57/57"
+      ]
+    },
+    "biome-noise-regen": {
+      "exit": 0,
+      "key_output": [
+        "PASS: 26.4.1 fixtures × protective journal, economic ledger, thresholds and deterministic replay.",
+        "43 explicit invariants; 40 × 3 competing policies; 9 scenarios × 120 min; 8 plot sizes × 600 min."
+      ]
+    },
+    "mycelial-bfs": {
+      "exit": 0,
+      "key_output": [
+        "16 unit tests, CPU differential and restart checks, archived evidence verified"
+      ]
+    }
+  },
+  "file_digests": {
+    "gametest.xml": "b9b2ba26ecfb11c4bc969a87f5fb337f8933b40bd9b43258e4bd3bbb282b4a14",
+    "myc-ticks.csv": "6804ecb69684f2463abd1bfd1df2f6485d87861ecbbde069693ebd581f4ee773",
+    "myc-frontier-ticks.csv": "f8a34a00d4eb52c86ce1f06d558242c8b3fad3f9e580624ee90af6260ad4fc97",
+    "myc-receipt.txt": "c4e18a3468fd0c11c9453ecc0600f99ee4944cf06ff25a31b8b4d650fc89e24a",
+    "terrain-native.txt": "32199a8cd43fe5c93f7e009c7c94b8e437590e7fd19c13cf893e6318f87168e4",
+    "climate-gametest.json": "fe907bd14cbe40dee6b0f2bb4281a6879d04777e636432d531dd1e7c89819532"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "scenes": {
+    "plains": {
+      "climate_goals": 242,
+      "extra_entrances_and_economy": 12,
+      "unlocked_nonself": 57
+    },
+    "desert": {
+      "climate_goals": 242,
+      "extra_entrances_and_economy": 12,
+      "unlocked_nonself": 57
+    },
+    "ocean_island": {
+      "climate_goals": 242,
+      "extra_entrances_and_economy": 12,
+      "unlocked_nonself": 57
+    }
+  },
+  "biomes": 57,
+  "nonself_without_silk_or_lock": 171,
+  "each_goal_has_independent_witness": true,
+  "preset_cases": 16,
+  "altar_cases_checked_including_invalid": 900,
+  "fair_deck_holdout_windows": 3648,
+  "budget_regressions": {
+    "3_floor_physical_positions": 300,
+    "payable_columns": 100,
+    "area100_120min_board_work_W": "60",
+    "nominal_A256_min_per_board": "25/2",
+    "diamond_harvester_first_eligible_period": 8
+  }
+}
