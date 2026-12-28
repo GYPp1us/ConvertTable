@@ -1,0 +1,107 @@
+{
+  "renderer": "4.3.2",
+  "frames": {
+    "family": {
+      "pixels": [
+        1080,
+        810
+      ],
+      "camera": "ORTHO",
+      "lens": 50.0,
+      "samples": 26,
+      "engine": "Blender Cycles CPU",
+      "file": "family.png"
+    },
+    "staff_hand": {
+      "pixels": [
+        1080,
+        810
+      ],
+      "camera": "PERSP",
+      "lens": 38.0,
+      "samples": 26,
+      "engine": "Blender Cycles CPU",
+      "file": "staff_hand.png"
+    },
+    "scope_hand": {
+      "pixels": [
+        1080,
+        810
+      ],
+      "camera": "PERSP",
+      "lens": 64.0,
+      "samples": 26,
+      "engine": "Blender Cycles CPU",
+      "file": "scope_hand.png"
+    },
+    "spirit_sun": {
+      "pixels": [
+        1080,
+        810
+      ],
+      "camera": "ORTHO",
+      "lens": 50.0,
+      "samples": 26,
+      "engine": "Blender Cycles CPU",
+      "file": "spirit_sun.png"
+    },
+    "spirit_moon": {
+      "pixels": [
+        1080,
+        810
+      ],
+      "camera": "ORTHO",
+      "lens": 50.0,
+      "samples": 26,
+      "engine": "Blender Cycles CPU",
+      "file": "spirit_moon.png"
+    },
+    "spirit_return": {
+      "pixels": [
+        1080,
+        810
+      ],
+      "camera": "ORTHO",
+      "lens": 50.0,
+      "samples": 26,
+      "engine": "Blender Cycles CPU",
+      "file": "spirit_return.png"
+    }
+  },
+  "model_inputs_and_textures": {
+    "models/block/black_gold.json": "09d10c70a09e3bf336b859465a21da5bf5e12a7adf3ff7b0c368e383c3877241",
+    "textures/block/black_gold/tabletop.png": "f02c59d85ea86c9c1e260a5c45426085e729a80e53216c54d9f036143c9e358e",
+    "textures/block/black_gold/tabletop_s.png": "6a1681c7dc874bd3df88f73da9195d95c50d1ba5e2d8fc25fd2d2a0ef23f8254",
+    "textures/block/black_gold/tabletop_n.png": "477faef1b6f9d27628f59f4f7ff58fc552993a252820b5fc364b6a790e0bc14d",
+    "textures/block/black_gold/side_inset_side.png": "e39c62a80c921ace688e92ad996697d857ea7fbb186fd57711669fe13819c751",
+    "textures/block/black_gold/side_inset_side_s.png": "bd467697a6888ae0cc2adde678ef584d4ecb42d419536a8cae6ddf708b2ce397",
+    "textures/block/black_gold/side_inset_side_n.png": "6059f267f31ac89512deee7b4454af129da14b31c18a5969c53a43371aeb33fa",
+    "textures/block/black_gold/gold.png": "d9fa2e7917029c366fd11e9365bd50bbe84d883bbbdc7a6b9e09682daec61dd6",
+    "textures/block/black_gold/gold_s.png": "29c6e5681eec4c27e711cd1ea07e81ae87e0f9921e901a36215806908d5f63f2",
+    "textures/block/black_gold/gold_n.png": "dc62204afbc4e8f1b6a4977378c5cec68694354fd746207603c0cabf5ab6d70c",
+    "textures/block/black_gold/side_inset_front.png": "ba19551e58465d0afc12e1042f326de0c65ab0365db5eb406487796fda433742",
+    "textures/block/black_gold/side_inset_front_s.png": "417ae0566cd538aa1dd6f9dc35ac66bae189d20477c45f3d00ef941d726fd2fd",
+    "textures/block/black_gold/side_inset_front_n.png": "0f68b5745a41534a580968822c58651c74b5982544c73bd268d4d0ace80c52c3",
+    "textures/block/black_gold/pit_wall.png": "b605caca15b8781c409f6ac4dcd46c55750012be80b6d393f0e07d2c03fd65e1",
+    "textures/block/black_gold/pit_wall_s.png": "5c87da5a9fab8250820366f9c86376caba2eb420a38030f16e6dfcc6af75d443",
+    "textures/block/black_gold/pit_wall_n.png": "b2317a69e591a07186e3cf2ebdedc65b90ad4c7baec9fc775a8728557aa4c6c3",
+    "textures/block/black_gold/pit_steps.png": "38e63a738544e83581817c66a1332f60cf7ab90493afc5fc472c1ada314bca60",
+    "textures/block/black_gold/pit_steps_s.png": "e66fafcbdeaae5ec0c9f8811ba3ee614537164aa9b2e7cb83767bbcda330f22a",
+    "textures/block/black_gold/pit_steps_n.png": "6b0d2c58d194a8083d1c4b43b95e9e49f1c354247679c992354f42ef0e1205f3",
+    "textures/block/black_gold/side_carved_frame.png": "79708277170d6097755c68112cb8604efd9595eb46648ee2447259c00bb727f3",
+    "textures/block/black_gold/side_carved_frame_s.png": "4fbf266f822506b807fe0e1564d078dc337f82f1bd131e39922890cae1e08c5c",
+    "textures/block/black_gold/side_carved_frame_n.png": "bf0a8c93f80685e11d68049ea9504806657e38dc8f14a0d2b7ecaabd43691c0e",
+    "textures/block/black_gold/side_gold_clamps.png": "c0a8a7e1b97b0390c0ee5c2d64f04dd83c6002ba61e10e37b7b9eb548aad992d",
+    "textures/block/black_gold/side_gold_clamps_s.png": "7989902824cd478bdbf91d2d6d3e412a8fa7c6c34ac8d2f17c9d536ceae53e32",
+    "textures/block/black_gold/side_gold_clamps_n.png": "029c4674bdee0f418652559b6f1f6014e8dbd367ddda07f4ec60c4a4be737288",
+    "models/item/quaestio_kytiai_in_hand.json": "07876acaea41bb5b2f68e7483536c8a337146341334d552a2571b6ec30de3237",
+    "textures/item/frost_hand_material.png": "e1e2d3fdc4392f90e7e78d85a4c80beacbd89b0edd32cbf16b7f7fa3ceb89213",
+    "textures/item/frost_hand_material_s.png": "e8eb758dd84bab7dc87c009f0eaa34005ce3c4adb97eb2f97bd997bba8019dec",
+    "textures/item/frost_hand_material_n.png": "96fe593f937c4750911734d9898c2b5b7158ee0dd9ee4d8d3944024fcbc78249",
+    "models/item/intuitus_oguna_in_hand.json": "1f3ad99979ba720c45d5fdfc622b985f545231e6e3b92437fcfc80a805182786",
+    "models/item/adventus_faeda.json": "40e9aca613c753c5822e1854167a4adef45a32abcb828b4b762e90bffef44acf",
+    "textures/entity/adventus_faeda.png": "1855affc341acf9210aa95c3d10b05bc0f6f60b4cc658b417efe1f18c929c28d",
+    "textures/entity/adventus_faeda_s.png": "f59e2206950e285e94cfffd121e28fa6f91f804535ee5241b63eb52db56baff9",
+    "textures/entity/adventus_faeda_n.png": "50445d409ee6b5fc5a1b54b208967eecd646a3a786b7d36db000001f0e4695fc"
+  }
+}

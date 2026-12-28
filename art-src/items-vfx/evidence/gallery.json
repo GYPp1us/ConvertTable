@@ -1,0 +1,30 @@
+[
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "native_animation_frames_checked": 41,
+    "same_bytes_both_backgrounds": true,
+    "all_plates_decoded": 7,
+    "reduce_motion_static": true,
+    "keyboard_play_pause": true,
+    "unintended_horizontal_scroll": false,
+    "pack_sha256": "b2fdde6fd5b5b873403b2a49b686a868275b558fe1606c3452f9568a16106f51",
+    "page_errors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "native_animation_frames_checked": 41,
+    "same_bytes_both_backgrounds": true,
+    "all_plates_decoded": 7,
+    "reduce_motion_static": true,
+    "keyboard_play_pause": true,
+    "unintended_horizontal_scroll": false,
+    "pack_sha256": "b2fdde6fd5b5b873403b2a49b686a868275b558fe1606c3452f9568a16106f51",
+    "page_errors": []
+  }
+]
