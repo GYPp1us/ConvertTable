@@ -27,7 +27,7 @@ class MergedPackProbe {
         boolean archive=Files.isRegularFile(destination);
         FileSystem zip=archive?FileSystems.newFileSystem(destination):null;
         Path root=archive?zip.getPath("/"):destination, assets=root.resolve("assets/convert_table");
-        int png=0, models=0, states=0, items=0, particles=0, sprites=0, definitions=0, frames=0;
+        int png=0, models=0, states=0, items=0, particles=0, sprites=0, definitions=0, frames=0, fontFiles=0, fontGlyphs=0, fontAdvances=0;
         long pixels=0, alphaMid=0, hiddenMaterial=0;
         var type=PackType.CLIENT_RESOURCES;
         var info=new PackLocationInfo("frost-assembly",Component.literal("Resource audit"),PackSource.DEFAULT,Optional.empty());
@@ -66,6 +66,39 @@ class MergedPackProbe {
                         else if(file.startsWith("items/")){ClientItem.CODEC.parse(JsonOps.INSTANCE,raw).getOrThrow();items++;}
                         else if(file.startsWith("particles/")){frames+=ParticleDescription.fromJson(raw.getAsJsonObject()).getTextures().size();particles++;}
                         else if(file.endsWith(".png.mcmeta")&&raw.getAsJsonObject().has("gui")){GuiMetadataSection.CODEC.parse(JsonOps.INSTANCE,raw.getAsJsonObject().get("gui")).getOrThrow();sprites++;}
+                        else if(file.startsWith("font/snowline_")&&file.endsWith(".json")){
+                            var manager=new net.minecraft.server.packs.resources.MultiPackResourceManager(type,List.of(pack));
+                            var providers=raw.getAsJsonObject().getAsJsonArray("providers");
+                            require(providers.size()==3,"font provider count");
+                            for(var element:providers){
+                                var def=net.minecraft.client.gui.font.providers.GlyphProviderDefinition.MAP_CODEC.codec().parse(JsonOps.INSTANCE,element).getOrThrow();
+                                var loader=def.unpack().left();
+                                if(loader.isEmpty())continue;
+                                try(var glyphs=loader.get().load(manager)){
+                                    if(def instanceof net.minecraft.client.gui.font.providers.BitmapProvider.Definition bitmap){
+                                        var grid=bitmap.codepointGrid();
+                                        var texture=manager.getResource(bitmap.file().withPrefix("textures/")).orElseThrow();
+                                        try(var f=texture.open();var img=NativeImage.read(f)){
+                                            int size=bitmap.height();require(img.getWidth()==grid[0].length*size && img.getHeight()==grid.length*size,"font dimensions");
+                                            int count=0;
+                                            for(int y=0;y<grid.length;y++)for(int x=0;x<grid[y].length;x++){
+                                                int cp=grid[y][x];if(cp==0)continue;
+                                                int right=-1;
+                                                for(int yy=0;yy<size;yy++)for(int xx=0;xx<size;xx++)
+                                                    if((img.getPixel(x*size+xx,y*size+yy)>>>24)>0)right=Math.max(right,xx);
+                                                require(right>=0 && glyphs.getGlyph(cp)!=null,"missing native glyph "+cp);
+                                                require(glyphs.getGlyph(cp).info().getAdvance()==right+2,"native glyph advance mismatch "+cp);
+                                                count++;fontAdvances++;
+                                            }
+                                            require(glyphs.getSupportedGlyphs().size()==count,"native glyph coverage");fontGlyphs+=count;
+                                        }
+                                    }else{
+                                        require(glyphs.getGlyph(32)!=null && glyphs.getGlyph(0x3000)!=null,"actual space glyphs");
+                                    }
+                                }
+                            }
+                            fontFiles++;
+                        }
                         else definitions++;
                     }
                 }
@@ -89,7 +122,7 @@ class MergedPackProbe {
         var result=new JsonObject();result.addProperty("source",archive?"FilePackResources":"PathPackResources");if(archive)result.addProperty("archive_compatible",true);result.addProperty("alt_titles_fixture",titleCount);result.addProperty("lore_lines_fixture",lineCount);result.addProperty("game","26.4.1");result.addProperty("verified_namespace","convert_table");
         result.addProperty("models",models);result.addProperty("blockstates",states);result.addProperty("item_dispatches",items);result.addProperty("particle_definitions",particles);result.addProperty("particle_frame_refs",frames);result.addProperty("gui_metadata",sprites);result.addProperty("other_json",definitions);
         result.addProperty("pngs",png);result.addProperty("pixels_exact_argb",pixels);result.addProperty("partial_alpha_pixels",alphaMid);result.addProperty("spec_rgb_preserved_at_zero_alpha",hiddenMaterial);
-        result.addProperty("known_missing_lookup_rejected",true);result.addProperty("world_started",false);result.addProperty("shaderpack_loaded",false);
+        result.addProperty("font_provider_files",fontFiles);result.addProperty("bitmap_glyphs_loaded",fontGlyphs);result.addProperty("native_glyph_advances_matched",fontAdvances);result.addProperty("known_missing_lookup_rejected",true);result.addProperty("world_started",false);result.addProperty("shaderpack_loaded",false);
         System.out.println("ARC_RESULT "+result);
     }
 }

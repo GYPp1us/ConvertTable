@@ -7,7 +7,7 @@ import argparse,hashlib,math,random,runpy,sys
 from pathlib import Path
 import bpy
 from mathutils import Vector
-p=argparse.ArgumentParser();p.add_argument('--blocks',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--survey-only',action='store_true')
+p=argparse.ArgumentParser();p.add_argument('--blocks',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--survey-only',action='store_true');p.add_argument('--client',type=Path)
 a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
 repo=Path(__file__).resolve().parents[2];sr=a.blocks.resolve();importer=sr/'art-src/blocks/render_blender.py'
 if hashlib.sha256(importer.read_bytes()).hexdigest()!='b1ea2b457de728d36ced28918c4705a9800d714a61b4077e0294ead05ea1b18d':raise SystemExit('BLK face importer does not match frozen art')
@@ -51,6 +51,7 @@ def cube(x,y,z,w,d,h,k,top=None):
     face([(a,b,z),(x,b,z),(x,b,c),(a,b,c)],k)
     face([(x,b,z),(x,y,z),(x,y,c),(x,b,c)],k)
 def height(x,y):
+    if a.survey_only and -11<=x<=11 and -7<=y<=6:return 0
     if -6<=x<=6 and -3<=y<=4:return 0
     if y<-5:
         ridge=max(0,1-abs(y+16)/11)
@@ -80,7 +81,7 @@ sc.view_settings.view_transform='AgX'
 if a.survey_only:
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     from survey_scene import survey
-    survey(sc,cam,track,ns,mats,out)
+    survey(sc,cam,track,ns,mats,out,a.client)
     raise SystemExit(0)
 sun=bpy.data.lights.new('Winter sun','SUN');so=bpy.data.objects.new('Winter sun',sun);sc.collection.objects.link(so);sun.angle=math.radians(6)
 for key,loc,target,energy,col,world in [

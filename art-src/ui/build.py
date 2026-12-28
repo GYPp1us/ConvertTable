@@ -153,8 +153,9 @@ def atlas():
 
 def view(size):
     return {'size':list(size),'slots':[],'text':{},'anchors':{},'actions':{}}
-def text(v,k,x,y,w,h=9,fg='light'):
-    v['text'][k]={'box':[x,y,w,h],'rgb':color(fg)}
+def text(v,k,x,y,w,h=10,fg='light'):
+    size=12 if h>=12 and (k in ('title','state') or (v['size'][0]==276 and k!='page_number')) else 10
+    v['text'][k]={'box':[x,y,w,h],'rgb':color(fg),'font':'convert_table:snowline_'+str(size)}
 def machine(v,im,k,x,y,role,style):
     slot(im,x,y,style);v['slots'].append({'id':k,'role':role,'box':[x,y,18,18],'item':[x+1,y+1,16,16]})
 def bags(im,v,x,y,hot):
@@ -174,42 +175,42 @@ def draw_snow():
     # No fixed button or outcome icon; the server drives condition / item preview.
     line(im,[(9,54),(166,54)],'#414e4c')
     v['anchors'].update(readiness=[9,58,10,10],recipe_preview=[148,55,16,16])
-    text(v,'title',10,8,153);text(v,'condition',23,59,121)
-    text(v,'inventory',9,75,140,8,'dark');bags(im,v,7,84,142)
+    text(v,'title',10,6,153,12);text(v,'condition',23,58,121,10)
+    text(v,'inventory',9,73,140,10,'dark');bags(im,v,7,84,142)
     return im,v
 def draw_core():
     im=surface(196,192);v=view(im.size);skin(im,96)
-    text(v,'title',10,8,170)
+    text(v,'title',10,5,170,12)
     v['actions']['axis_panel']={'box':[8,19,79,57],'kind':'flow','layout':'paged','rows_visible':2,
         'supports_axis_count':[1,None],'row_stride':27,'page_previous':[55,82,12,12],'page_next':[70,82,12,12]}
     for i in (0,1):
         y=20+i*27
-        text(v,'axis_name_'+str(i),10,y,75,8)
-        text(v,'axis_value_'+str(i),23,y+11,44,9)
+        text(v,'axis_name_'+str(i),10,y-1,75,10)
+        text(v,'axis_value_'+str(i),23,y+11,46,10)
         for d,x in [('left',9),('right',70)]:v['actions'][f'axis_{i}_{d}']={'box':[x,y+9,12,12],'kind':'button'}
-    text(v,'zone_match',22,82,31,9)
-    text(v,'catalyst',89,20,40,8);machine(v,im,'catalyst',101,34,'input','seal')
-    v['anchors']['catalyst_badge']=[89,57,10,10];text(v,'lock_state',101,58,31,9)
-    text(v,'target',89,77,76)
-    text(v,'health',135,20,51,8);v['anchors']['health_status']=[135,30,10,10]
-    text(v,'health_name',148,31,36,9)
+    text(v,'zone_match',22,82,31,10)
+    text(v,'catalyst',89,19,40,10);machine(v,im,'catalyst',101,34,'input','seal')
+    v['anchors']['catalyst_badge']=[89,57,10,10];text(v,'lock_state',101,57,31,10)
+    text(v,'target',89,76,76,10)
+    text(v,'health',135,19,51,10);v['anchors']['health_status']=[135,30,10,10]
+    text(v,'health_name',148,30,36,10)
     box(im,135,43,45,6,'slit');v['anchors']['health_fill']=[136,44,43,4]
     v['anchors']['rings']=[133,53,32,22]
     machine(v,im,'condensate',169,54,'extract_only','crystal')
     for i,g in enumerate(('sunstone','slowstone','wardstone','gatherstone')):
         v['anchors']['stela_'+g]=[132+i*13,87,8,7]
-    text(v,'output_label',168,75,20,8)
-    text(v,'inventory',19,99,160,8,'dark');bags(im,v,17,109,167)
+    text(v,'output_label',168,74,22,10)
+    text(v,'inventory',19,97,160,10,'dark');bags(im,v,17,109,167)
     return im,v
 def draw_harvest():
     im=surface(176,158);v=view(im.size);skin(im,64)
-    text(v,'title',9,5,97);text(v,'sample_label',13,15,31,8);text(v,'outputs',112,3,43,8)
+    text(v,'title',9,5,97,10);text(v,'sample_label',34,15,23,10);text(v,'outputs',59,15,48,10)
     machine(v,im,'sample',13,24,'sample','imprint')
     for r in range(3):
         for c in range(3):machine(v,im,'output_'+str(r*3+c),112+c*18,11+r*18,'extract_only','output')
     v['anchors'].update(sample_badge=[32,25,10,10],load=[45,26,10,10],operation=[9,49,10,10])
-    text(v,'cost',57,27,50,9);text(v,'owner',45,39,64,8);text(v,'state',22,50,86,9)
-    text(v,'inventory',9,66,96,8,'dark');bags(im,v,7,75,135)
+    text(v,'cost',57,25,50,10);text(v,'owner',45,38,64,10);text(v,'state',22,49,86,12)
+    text(v,'inventory',9,64,96,10,'dark');bags(im,v,7,75,135)
     return im,v
 def draw_book():
     im=surface(276,188);v=view(im.size)
@@ -231,8 +232,10 @@ def draw_book():
     # A woven strap peeks from the gutter, outside the content grid.
     side([(135,174),(139,175),(142,184),(139,182),(137,185)],'#804b39')
     v['anchors']['woodcut']=[16,38,112,84]
-    for k,x,y,w,h in [('chapter',17,22,109,11),('caption',17,130,108,26),('heading',149,22,107,11),
-                      ('body',149,41,107,91),('aside',149,136,107,23),('page_number',171,160,26,9)]:text(v,k,x,y,w,h,'ink')
+    for k,x,y,w,h in [('chapter',17,20,109,12),('caption',17,128,112,28),('heading',149,20,107,12),
+                      ('body',149,40,108,94),('aside',149,137,108,23),('page_number',168,160,32,10)]:text(v,k,x,y,w,h,'ink')
+    v['guide_catalog']={'two_columns':[16,149],'rows_per_column':3,'row_y':[52,82,112],'icon_size':16,'label_x_offset':20,'label_width':94,
+      'target_font':'convert_table:snowline_12','key_font':'convert_table:snowline_10','page_controls':'previous / next','source':'live CatalogView'}
     for i,g in enumerate(['hill','escort','rings','globe','stone']):
         v['actions']['chapter_'+str(i+1)]={'box':[262,25+26*i,12,16],'kind':'tab','icon':g}
     v['actions']['previous']={'box':[18,157,15,13],'kind':'button'}
@@ -245,7 +248,7 @@ def draw_hud():
     line(im,[(114,4),(114,16),(112,18),(4,18)],(52,65,63,217))
     box(im,51,8,28,5,(19,27,29,230))
     v['anchors'].update(condition=[4,5,10,10],gauge=[52,9,26,3],seams=[82,5,10,10])
-    text(v,'condition',16,5,33,9);text(v,'leaks',94,5,17,9)
+    text(v,'condition',16,4,35,10);text(v,'leaks',94,4,19,10)
     return im,v
 SCREENS={'limen_buvega_gui':draw_snow,'origo_bjorda_gui':draw_core,'venatus_vidima_gui':draw_harvest,
          'arcanum_valama':draw_book,'intuitus_oguna_hud':draw_hud}

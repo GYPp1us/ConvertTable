@@ -1,0 +1,10 @@
+{
+  "all_five_files_byte_identical": true,
+  "files": {
+    "src/main/resources/assets/convert_table/font/snowline_10.json": "6400dfbf03a5a06c64d63bc38bc31189fbcf2d8ebd04fd8a2ed34abbd4535da8",
+    "src/main/resources/assets/convert_table/font/snowline_12.json": "88262fd6f704c0c961abaf7f1c8188eab0f0ee6dcd59443432654e1b0f2c22bb",
+    "src/main/resources/assets/convert_table/font/frost/ofl-and-notices.txt": "04cb31b344daa33a816302000fb3c14be457fa036bce0a6b35c557803017db7a",
+    "src/main/resources/assets/convert_table/textures/font/frost/snowline_10.png": "e12e7b60aed9f9186814f1cade8ef9aa8500b043f18bc0b828dbf554f983a5fe",
+    "src/main/resources/assets/convert_table/textures/font/frost/snowline_12.png": "84c4190fca97189a9cf0d712f0862c93e449db54e9ecab53ed6f705887942356"
+  }
+}

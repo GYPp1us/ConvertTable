@@ -639,29 +639,32 @@
         "title": {
           "box": [
             10,
-            8,
+            6,
             153,
-            9
+            12
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_12"
         },
         "condition": {
           "box": [
             23,
-            59,
+            58,
             121,
-            9
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "inventory": {
           "box": [
             9,
-            75,
+            73,
             140,
-            8
+            10
           ],
-          "rgb": "#263034"
+          "rgb": "#263034",
+          "font": "convert_table:snowline_10"
         }
       },
       "anchors": {
@@ -1299,119 +1302,132 @@
         "title": {
           "box": [
             10,
-            8,
+            5,
             170,
-            9
+            12
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_12"
         },
         "axis_name_0": {
           "box": [
             10,
-            20,
+            19,
             75,
-            8
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "axis_value_0": {
           "box": [
             23,
             31,
-            44,
-            9
+            46,
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "axis_name_1": {
           "box": [
             10,
-            47,
+            46,
             75,
-            8
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "axis_value_1": {
           "box": [
             23,
             58,
-            44,
-            9
+            46,
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "zone_match": {
           "box": [
             22,
             82,
             31,
-            9
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "catalyst": {
           "box": [
             89,
-            20,
+            19,
             40,
-            8
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "lock_state": {
           "box": [
             101,
-            58,
+            57,
             31,
-            9
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "target": {
           "box": [
             89,
-            77,
             76,
-            9
+            76,
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "health": {
           "box": [
             135,
-            20,
+            19,
             51,
-            8
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "health_name": {
           "box": [
             148,
-            31,
+            30,
             36,
-            9
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "output_label": {
           "box": [
             168,
-            75,
-            20,
-            8
+            74,
+            22,
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "inventory": {
           "box": [
             19,
-            99,
+            97,
             160,
-            8
+            10
           ],
-          "rgb": "#263034"
+          "rgb": "#263034",
+          "font": "convert_table:snowline_10"
         }
       },
       "anchors": {
@@ -2280,63 +2296,70 @@
             9,
             5,
             97,
-            9
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "sample_label": {
           "box": [
-            13,
+            34,
             15,
-            31,
-            8
+            23,
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "outputs": {
           "box": [
-            112,
-            3,
-            43,
-            8
+            59,
+            15,
+            48,
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "cost": {
           "box": [
             57,
-            27,
+            25,
             50,
-            9
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "owner": {
           "box": [
             45,
-            39,
+            38,
             64,
-            8
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "state": {
           "box": [
             22,
-            50,
+            49,
             86,
-            9
+            12
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_12"
         },
         "inventory": {
           "box": [
             9,
-            66,
+            64,
             96,
-            8
+            10
           ],
-          "rgb": "#263034"
+          "rgb": "#263034",
+          "font": "convert_table:snowline_10"
         }
       },
       "anchors": {
@@ -2371,56 +2394,62 @@
         "chapter": {
           "box": [
             17,
-            22,
+            20,
             109,
-            11
+            12
           ],
-          "rgb": "#332a24"
+          "rgb": "#332a24",
+          "font": "convert_table:snowline_12"
         },
         "caption": {
           "box": [
             17,
-            130,
-            108,
-            26
+            128,
+            112,
+            28
           ],
-          "rgb": "#332a24"
+          "rgb": "#332a24",
+          "font": "convert_table:snowline_12"
         },
         "heading": {
           "box": [
             149,
-            22,
+            20,
             107,
-            11
+            12
           ],
-          "rgb": "#332a24"
+          "rgb": "#332a24",
+          "font": "convert_table:snowline_12"
         },
         "body": {
           "box": [
             149,
-            41,
-            107,
-            91
+            40,
+            108,
+            94
           ],
-          "rgb": "#332a24"
+          "rgb": "#332a24",
+          "font": "convert_table:snowline_12"
         },
         "aside": {
           "box": [
             149,
-            136,
-            107,
+            137,
+            108,
             23
           ],
-          "rgb": "#332a24"
+          "rgb": "#332a24",
+          "font": "convert_table:snowline_12"
         },
         "page_number": {
           "box": [
-            171,
+            168,
             160,
-            26,
-            9
+            32,
+            10
           ],
-          "rgb": "#332a24"
+          "rgb": "#332a24",
+          "font": "convert_table:snowline_10"
         }
       },
       "anchors": {
@@ -2500,6 +2529,25 @@
           ],
           "kind": "button"
         }
+      },
+      "guide_catalog": {
+        "two_columns": [
+          16,
+          149
+        ],
+        "rows_per_column": 3,
+        "row_y": [
+          52,
+          82,
+          112
+        ],
+        "icon_size": 16,
+        "label_x_offset": 20,
+        "label_width": 94,
+        "target_font": "convert_table:snowline_12",
+        "key_font": "convert_table:snowline_10",
+        "page_controls": "previous / next",
+        "source": "live CatalogView"
       }
     },
     "intuitus_oguna_hud": {
@@ -2512,20 +2560,22 @@
         "condition": {
           "box": [
             16,
-            5,
-            33,
-            9
+            4,
+            35,
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         },
         "leaks": {
           "box": [
             94,
-            5,
-            17,
-            9
+            4,
+            19,
+            10
           ],
-          "rgb": "#f5efe0"
+          "rgb": "#f5efe0",
+          "font": "convert_table:snowline_10"
         }
       },
       "anchors": {

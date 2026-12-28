@@ -24,6 +24,7 @@ BASE="ac95bc8484df07c4b003132c67dc7824cf63b1d8"
 UPSTREAM=("beff00bd7c12b55d9829f5defe677f709621f774","e6f7da6b5cc8cf6898761b38c7e56caceb1065ac","48ca04ecf772cf47583afb802eaadd4cdb5296cc")
 BUILTIN_MODELS={"minecraft:block/block","minecraft:item/generated"}
 ITEMS={"quaestio_kytiai","intuitus_oguna","arcanum_valama","adventus_faeda"}
+FONT_PATHS={"font/snowline_10.json","font/snowline_12.json","font/frost/ofl-and-notices.txt","textures/font/frost/snowline_10.png","textures/font/frost/snowline_12.png"}
 DEFAULTS=["limen_buvega","origo_bjorda","litura_andasa","lux_liosa","recessus_flota","vallum_herma","venatus_vidima","arcanum_valama"]
 HEX_SILVER={"4d5e69","788b96","a5b6c0","d7e0e4"}
 HEX_COPPER={"504138","705b43","997d53","b79a6f","3a514e","4e6d65","79998b","a1b4a0"}
@@ -67,7 +68,7 @@ def project_paths(root):
         subprocess.run(["git","-C",str(root),"merge-base","--is-ancestor",upstream,"HEAD"],check=True)
         for p in git("diff","--name-only",BASE,upstream,"--","src"):
             check(p not in owners,"overlapping upstream path: "+p); owners[p]=upstream
-    expected=set(owners)|{str(AS/"items"/(n+".json")) for n in ITEMS}
+    expected=set(owners)|{str(AS/"items"/(n+".json")) for n in ITEMS}|{str(AS/name) for name in FONT_PATHS}
     check(source-base==expected,"unexpected runtime addition or deletion: "+str(sorted((source-base)^expected)[:5]))
     expect_java=[p for p in source if p.endswith(".java")]
     path_text=lambda p:(root/p).read_text(encoding="utf8",errors="strict").casefold()
@@ -217,7 +218,7 @@ def plates(root):
     for p in native:
         with Image.open(p) as a, Image.open(p.with_stem(p.stem+"-2x")) as b:
             check(a.size==(440,250) and b.size==(880,500),"incorrect native/double GUI pair: "+p.name)
-    check(len(native)==20 and len(img)==70,"GUI or neutral plate families")
+    check(len(native)==36 and len(img)==102,"GUI or neutral plate families")
     return {"images":len(img),"native_gui_states":len(native),"original_plus_double_gui":2*len(native),"world_modes_in_native_gui_pairs":6}
 
 def mutation_controls(assets):
@@ -288,7 +289,8 @@ def main():
         check(lore[1]["text"]=="" and len(lore[2]["text"])>=6,"lore spacer and purpose")
     r={"presentation_contract":{"fixture_titles":len(ids),"reader_lines":45,"actual_production_game_bindings_verified":False},"source_integrity":project_paths(root),"resource_graph":graph(a,args.client),"labpbr":material_audit(a),"blind_inputs":plates(root),"negative_controls":mutation_controls(a)}
     import runpy
-    r["rework_visual_pixels"]=runpy.run_path(str(HERE/"rework-proof.py"))["report"](root)
+    r["third_visual_pixels"]=runpy.run_path(str(HERE/"third-proof.py"))["report"](root)
+    r["core_projected_gap"]=runpy.run_path(str(HERE/"crown_gap.py"))["calculate"](root)
     subprocess.run([__import__("sys").executable,str(root/"art-src/blocks/sample_proof.py"),"--out",str(root/"docs/frost-v05/reviews/art-assets/evidence/vene-sample-display"),"--check-only"],check=True,stdout=subprocess.DEVNULL)
     if args.out:args.out.write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(r,ensure_ascii=False,indent=2))

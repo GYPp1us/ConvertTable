@@ -17,7 +17,7 @@ def sprite(model,assets,transform):
    name=fd['texture']
    while name.startswith('#'):name=d['textures'][name[1:]]
    if name not in images:
-    path=assets/'textures'/(name.split(':')[-1]+'.png');images[name]=np.asarray(Image.open(path).convert('RGB'))
+    path=assets/'textures'/(name.split(':')[-1]+'.png');images[name]=np.asarray(Image.open(path).convert('RGBA'))
    pts=np.array(corners(face,e['from'],e['to']));world=((pts-8)@rot.T)*scale+travel
    points=np.stack((8+world[:,0],8-world[:,1]),axis=1)
    # Local projection basis spans one textured planar quad.
@@ -36,7 +36,9 @@ def sprite(model,assets,transform):
      z=world[0,2]+i*(world[1,2]-world[0,2])+j*(world[3,2]-world[0,2])
      if z<=zbuf[sy,sx]:continue
      u1,v1=np.clip(np.floor(uv[0]+i*(uv[1]-uv[0])+j*(uv[3]-uv[0])),0,15).astype(int)
-     color=images[name][v1,u1];rgba[sy,sx,:3]=np.rint(color*shade[face]).astype('uint8');rgba[sy,sx,3]=255;zbuf[sy,sx]=z
+     color=images[name][v1,u1]
+     if not color[3]:continue
+     rgba[sy,sx,:3]=np.rint(color[:3]*shade[face]).astype('uint8');rgba[sy,sx,3]=color[3];zbuf[sy,sx]=z
  return Image.fromarray(rgba)
 def main(jar,root,base,out):
  A='src/main/resources/assets/convert_table';assets=root/A;old=base/A

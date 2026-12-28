@@ -14,8 +14,9 @@ def evidence_dir(proofs):
 
 def observation(proofs,state,mode,k):
     d=evidence_dir(proofs)
-    facts=json.loads((d/'survey-world.json').read_text())[state]
-    size=(440*k,250*k);base=Image.open(d/f'survey-{state}-world.png').convert('RGBA').resize(size,BOX)
+    outer=json.loads((d/'survey-world.json').read_text())[state];facts=outer['views']['raised' if mode=='raised' else 'held']
+    filename=f'survey-{state}-'+('raised-world.png' if mode=='raised' else 'world.png')
+    size=(440*k,250*k);base=Image.open(d/filename).convert('RGBA').resize(size,BOX)
     if mode=='stowed':return base
     if mode not in ('raised','held'):raise ValueError(mode)
     # In optics mode the rim is read from the actual shipped texture. Low
@@ -28,7 +29,7 @@ def observation(proofs,state,mode,k):
             tex=tex.parent
         tex=tex/'src/main/resources/assets/convert_table/textures/item/optics/intuitus_oguna_aperture.png'
         ink=Image.open(tex).convert('RGBA').resize(size,NN)
-        ink.putalpha(ink.getchannel('A').point(lambda a:round(a*.27)))
+        ink.putalpha(ink.getchannel('A').point(lambda a:round(a*.18)))
         base.alpha_composite(ink)
     color=[(127,184,190,209),(89,161,158,216),(167,193,144,222)]
     overlay=Image.new('RGBA',size);dr=ImageDraw.Draw(overlay)

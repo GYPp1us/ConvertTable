@@ -97,28 +97,508 @@
       "night"
     ]
   ],
+  "catalog_captures": [
+    {
+      "pool": "meadow",
+      "landform": "low",
+      "landform_label": "地表",
+      "title": "温和 · 向阳",
+      "members": [
+        {
+          "biome": "minecraft:plains",
+          "target": "平原",
+          "key": "minecraft:wheat_seeds",
+          "key_label": "小麦种子"
+        },
+        {
+          "biome": "minecraft:sunflower_plains",
+          "target": "向日葵平原",
+          "key": "minecraft:yellow_dye",
+          "key_label": "黄色染料"
+        },
+        {
+          "biome": "minecraft:flower_forest",
+          "target": "繁花森林",
+          "key": "minecraft:oxeye_daisy",
+          "key_label": "滨菊"
+        }
+      ]
+    },
+    {
+      "pool": "broadleaf",
+      "landform": "low",
+      "landform_label": "地表",
+      "title": "温润 · 阔叶",
+      "members": [
+        {
+          "biome": "minecraft:forest",
+          "target": "森林",
+          "key": "minecraft:oak_sapling",
+          "key_label": "橡树苗"
+        },
+        {
+          "biome": "minecraft:birch_forest",
+          "target": "桦木森林",
+          "key": "minecraft:birch_sapling",
+          "key_label": "白桦苗"
+        },
+        {
+          "biome": "minecraft:old_growth_birch_forest",
+          "target": "原始桦木林",
+          "key": "minecraft:birch_log",
+          "key_label": "白桦原木"
+        },
+        {
+          "biome": "minecraft:dark_forest",
+          "target": "黑森林",
+          "key": "minecraft:brown_mushroom",
+          "key_label": "棕蘑菇"
+        },
+        {
+          "biome": "minecraft:pale_garden",
+          "target": "苍白之园",
+          "key": "minecraft:lily_of_the_valley",
+          "key_label": "铃兰"
+        },
+        {
+          "biome": "minecraft:dappled_forest",
+          "target": "斑驳森林",
+          "key": "minecraft:orange_tulip",
+          "key_label": "橙郁金香"
+        }
+      ]
+    },
+    {
+      "pool": "taiga",
+      "landform": "low",
+      "landform_label": "地表",
+      "title": "凉湿 · 针叶",
+      "members": [
+        {
+          "biome": "minecraft:taiga",
+          "target": "针叶林",
+          "key": "minecraft:spruce_sapling",
+          "key_label": "云杉苗"
+        },
+        {
+          "biome": "minecraft:snowy_taiga",
+          "target": "积雪针叶林",
+          "key": "minecraft:snow_block",
+          "key_label": "雪块"
+        },
+        {
+          "biome": "minecraft:old_growth_pine_taiga",
+          "target": "原始松木针叶林",
+          "key": "minecraft:mossy_cobblestone",
+          "key_label": "苔石"
+        },
+        {
+          "biome": "minecraft:old_growth_spruce_taiga",
+          "target": "原始云杉针叶林",
+          "key": "minecraft:spruce_log",
+          "key_label": "云杉原木"
+        }
+      ]
+    },
+    {
+      "pool": "rainforest",
+      "landform": "low",
+      "landform_label": "地表",
+      "title": "湿热 · 雨林",
+      "members": [
+        {
+          "biome": "minecraft:jungle",
+          "target": "丛林",
+          "key": "minecraft:vine",
+          "key_label": "藤蔓"
+        },
+        {
+          "biome": "minecraft:sparse_jungle",
+          "target": "稀疏丛林",
+          "key": "minecraft:melon_slice",
+          "key_label": "西瓜片"
+        },
+        {
+          "biome": "minecraft:bamboo_jungle",
+          "target": "竹林",
+          "key": "minecraft:bamboo",
+          "key_label": "竹子"
+        }
+      ]
+    },
+    {
+      "pool": "dryland",
+      "landform": "low",
+      "landform_label": "地表",
+      "title": "炎热 · 沙砾",
+      "members": [
+        {
+          "biome": "minecraft:desert",
+          "target": "沙漠",
+          "key": "minecraft:cactus",
+          "key_label": "仙人掌"
+        },
+        {
+          "biome": "minecraft:badlands",
+          "target": "恶地",
+          "key": "minecraft:terracotta",
+          "key_label": "陶瓦"
+        },
+        {
+          "biome": "minecraft:eroded_badlands",
+          "target": "风蚀恶地",
+          "key": "minecraft:red_sand",
+          "key_label": "红沙"
+        },
+        {
+          "biome": "minecraft:wooded_badlands",
+          "target": "疏林恶地",
+          "key": "minecraft:dead_bush",
+          "key_label": "枯灌木"
+        }
+      ]
+    },
+    {
+      "pool": "savanna",
+      "landform": "low",
+      "landform_label": "地表",
+      "title": "暖干 · 疏树",
+      "members": [
+        {
+          "biome": "minecraft:savanna",
+          "target": "热带草原",
+          "key": "minecraft:acacia_sapling",
+          "key_label": "金合欢苗"
+        },
+        {
+          "biome": "minecraft:savanna_plateau",
+          "target": "热带高原",
+          "key": "minecraft:acacia_log",
+          "key_label": "金合欢原木"
+        },
+        {
+          "biome": "minecraft:windswept_savanna",
+          "target": "风袭热带草原",
+          "key": "minecraft:coarse_dirt",
+          "key_label": "砂土"
+        }
+      ]
+    },
+    {
+      "pool": "snowfield",
+      "landform": "low",
+      "landform_label": "地表",
+      "title": "寒冷 · 旷野",
+      "members": [
+        {
+          "biome": "minecraft:snowy_plains",
+          "target": "积雪平原",
+          "key": "minecraft:snowball",
+          "key_label": "雪球"
+        },
+        {
+          "biome": "minecraft:ice_spikes",
+          "target": "冰刺平原",
+          "key": "minecraft:icicle",
+          "key_label": "冰锥"
+        }
+      ]
+    },
+    {
+      "pool": "ridge",
+      "landform": "high",
+      "landform_label": "高地",
+      "title": "凉干 · 风口",
+      "members": [
+        {
+          "biome": "minecraft:windswept_hills",
+          "target": "风袭丘陵",
+          "key": "minecraft:cobblestone",
+          "key_label": "圆石"
+        },
+        {
+          "biome": "minecraft:windswept_gravelly_hills",
+          "target": "风袭沙砾丘陵",
+          "key": "minecraft:gravel",
+          "key_label": "沙砾"
+        },
+        {
+          "biome": "minecraft:windswept_forest",
+          "target": "风袭森林",
+          "key": "minecraft:fern",
+          "key_label": "蕨"
+        },
+        {
+          "biome": "minecraft:stony_peaks",
+          "target": "裸石山峰",
+          "key": "minecraft:calcite",
+          "key_label": "方解石"
+        }
+      ]
+    },
+    {
+      "pool": "summit",
+      "landform": "high",
+      "landform_label": "高地",
+      "title": "高寒 · 脊线",
+      "members": [
+        {
+          "biome": "minecraft:grove",
+          "target": "雪林",
+          "key": "minecraft:sweet_berries",
+          "key_label": "甜浆果"
+        },
+        {
+          "biome": "minecraft:snowy_slopes",
+          "target": "积雪山坡",
+          "key": "minecraft:white_wool",
+          "key_label": "白羊毛"
+        },
+        {
+          "biome": "minecraft:jagged_peaks",
+          "target": "尖峭山峰",
+          "key": "minecraft:flint",
+          "key_label": "燧石"
+        },
+        {
+          "biome": "minecraft:frozen_peaks",
+          "target": "冰封山峰",
+          "key": "minecraft:snow_block",
+          "key_label": "雪块"
+        }
+      ]
+    },
+    {
+      "pool": "bloom",
+      "landform": "high",
+      "landform_label": "高地",
+      "title": "温凉 · 向阳",
+      "members": [
+        {
+          "biome": "minecraft:meadow",
+          "target": "草甸",
+          "key": "minecraft:cornflower",
+          "key_label": "矢车菊"
+        },
+        {
+          "biome": "minecraft:cherry_grove",
+          "target": "樱花树林",
+          "key": "minecraft:pink_tulip",
+          "key_label": "粉郁金香"
+        }
+      ]
+    },
+    {
+      "pool": "wetland",
+      "landform": "water",
+      "landform_label": "水岸",
+      "title": "内陆 · 缓流",
+      "members": [
+        {
+          "biome": "minecraft:river",
+          "target": "河流",
+          "key": "minecraft:sugar_cane",
+          "key_label": "甘蔗"
+        },
+        {
+          "biome": "minecraft:swamp",
+          "target": "沼泽",
+          "key": "minecraft:lily_pad",
+          "key_label": "睡莲"
+        },
+        {
+          "biome": "minecraft:mangrove_swamp",
+          "target": "红树林沼泽",
+          "key": "minecraft:mud",
+          "key_label": "泥巴"
+        }
+      ]
+    },
+    {
+      "pool": "polarwater",
+      "landform": "water",
+      "landform_label": "水岸",
+      "title": "寒流 · 冰缘",
+      "members": [
+        {
+          "biome": "minecraft:frozen_river",
+          "target": "冻河",
+          "key": "minecraft:snow",
+          "key_label": "雪"
+        },
+        {
+          "biome": "minecraft:frozen_ocean",
+          "target": "冻洋",
+          "key": "minecraft:snow_block",
+          "key_label": "雪块"
+        },
+        {
+          "biome": "minecraft:deep_frozen_ocean",
+          "target": "深冻洋",
+          "key": "minecraft:ice_crystal",
+          "key_label": "冰晶"
+        },
+        {
+          "biome": "minecraft:cold_ocean",
+          "target": "冷水海洋",
+          "key": "minecraft:kelp",
+          "key_label": "海带"
+        },
+        {
+          "biome": "minecraft:deep_cold_ocean",
+          "target": "冷水深海",
+          "key": "minecraft:dried_kelp",
+          "key_label": "干海带"
+        }
+      ]
+    },
+    {
+      "pool": "shelf",
+      "landform": "water",
+      "landform_label": "水岸",
+      "title": "温流 · 海盆",
+      "members": [
+        {
+          "biome": "minecraft:ocean",
+          "target": "海洋",
+          "key": "minecraft:seagrass",
+          "key_label": "海草"
+        },
+        {
+          "biome": "minecraft:deep_ocean",
+          "target": "深海",
+          "key": "minecraft:ink_sac",
+          "key_label": "墨囊"
+        },
+        {
+          "biome": "minecraft:lukewarm_ocean",
+          "target": "温水海洋",
+          "key": "minecraft:sand",
+          "key_label": "沙子"
+        },
+        {
+          "biome": "minecraft:deep_lukewarm_ocean",
+          "target": "温水深海",
+          "key": "minecraft:clay_ball",
+          "key_label": "黏土球"
+        },
+        {
+          "biome": "minecraft:warm_ocean",
+          "target": "暖水海洋",
+          "key": "minecraft:pufferfish",
+          "key_label": "河豚"
+        }
+      ]
+    },
+    {
+      "pool": "island",
+      "landform": "water",
+      "landform_label": "水岸",
+      "title": "潮边 · 露滩",
+      "members": [
+        {
+          "biome": "minecraft:beach",
+          "target": "沙滩",
+          "key": "minecraft:sandstone",
+          "key_label": "砂岩"
+        },
+        {
+          "biome": "minecraft:snowy_beach",
+          "target": "积雪沙滩",
+          "key": "minecraft:snowball",
+          "key_label": "雪球"
+        },
+        {
+          "biome": "minecraft:stony_shore",
+          "target": "石岸",
+          "key": "minecraft:andesite",
+          "key_label": "安山岩"
+        },
+        {
+          "biome": "minecraft:mushroom_fields",
+          "target": "蘑菇岛",
+          "key": "minecraft:red_mushroom",
+          "key_label": "红蘑菇"
+        }
+      ]
+    },
+    {
+      "pool": "seep",
+      "landform": "cave",
+      "landform_label": "地下",
+      "title": "渗水 · 有光",
+      "members": [
+        {
+          "biome": "minecraft:lush_caves",
+          "target": "繁茂洞穴",
+          "key": "minecraft:vine",
+          "key_label": "藤蔓"
+        },
+        {
+          "biome": "minecraft:dripstone_caves",
+          "target": "溶洞",
+          "key": "minecraft:water_bucket",
+          "key_label": "水桶"
+        }
+      ]
+    },
+    {
+      "pool": "chasm",
+      "landform": "cave",
+      "landform_label": "地下",
+      "title": "深部 · 复合矿带",
+      "members": [
+        {
+          "biome": "minecraft:sulfur_caves",
+          "target": "硫磺洞穴",
+          "key": "minecraft:magma_block",
+          "key_label": "岩浆块"
+        },
+        {
+          "biome": "minecraft:ice_caves",
+          "target": "冰晶洞穴",
+          "key": "minecraft:snowball",
+          "key_label": "雪球"
+        },
+        {
+          "biome": "minecraft:deep_dark",
+          "target": "深暗之域",
+          "key": "minecraft:cobbled_deepslate",
+          "key_label": "深板岩圆石"
+        }
+      ]
+    }
+  ],
   "measurements": [
     {
       "screen": "limen_buvega_gui",
       "state": "ready",
       "region": "title",
       "lines": [
-        "雪线仪式"
+        "雪巅仪式"
       ],
-      "used_width": 34.0,
+      "used_width": 48,
       "room": 153,
-      "font_height": 8
+      "font_height": 12,
+      "x": 10,
+      "y": 6,
+      "line_height": 14,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "limen_buvega_gui",
       "state": "ready",
       "region": "condition",
       "lines": [
-        "雪巅已就绪"
+        "雪巅就绪"
       ],
-      "used_width": 41.0,
+      "used_width": 40,
       "room": 121,
-      "font_height": 8
+      "font_height": 10,
+      "x": 23,
+      "y": 58,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "limen_buvega_gui",
@@ -127,31 +607,43 @@
       "lines": [
         "物品栏"
       ],
-      "used_width": 24.0,
+      "used_width": 30,
       "room": 140,
-      "font_height": 8
+      "font_height": 10,
+      "x": 9,
+      "y": 73,
+      "line_height": 12,
+      "rgb": "#263034"
     },
     {
       "screen": "limen_buvega_gui",
       "state": "missing",
       "region": "title",
       "lines": [
-        "雪线仪式"
+        "雪巅仪式"
       ],
-      "used_width": 34.0,
+      "used_width": 48,
       "room": 153,
-      "font_height": 8
+      "font_height": 12,
+      "x": 10,
+      "y": 6,
+      "line_height": 14,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "limen_buvega_gui",
       "state": "missing",
       "region": "condition",
       "lines": [
-        "需要天然或人造雪巅"
+        "须天然或人造雪巅"
       ],
-      "used_width": 75.5,
+      "used_width": 80,
       "room": 121,
-      "font_height": 8
+      "font_height": 10,
+      "x": 23,
+      "y": 58,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "limen_buvega_gui",
@@ -160,9 +652,13 @@
       "lines": [
         "物品栏"
       ],
-      "used_width": 24.0,
+      "used_width": 30,
       "room": 140,
-      "font_height": 8
+      "font_height": 10,
+      "x": 9,
+      "y": 73,
+      "line_height": 12,
+      "rgb": "#263034"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -171,9 +667,13 @@
       "lines": [
         "雪巅气候"
       ],
-      "used_width": 34.0,
+      "used_width": 48,
       "room": 170,
-      "font_height": 8
+      "font_height": 12,
+      "x": 10,
+      "y": 5,
+      "line_height": 14,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -182,9 +682,13 @@
       "lines": [
         "场地"
       ],
-      "used_width": 16.5,
+      "used_width": 20,
       "room": 75,
-      "font_height": 8
+      "font_height": 10,
+      "x": 10,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -193,9 +697,13 @@
       "lines": [
         "气候"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 75,
-      "font_height": 8
+      "font_height": 10,
+      "x": 10,
+      "y": 46,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -204,31 +712,43 @@
       "lines": [
         "高地"
       ],
-      "used_width": 17.0,
-      "room": 44,
-      "font_height": 8
+      "used_width": 20,
+      "room": 46,
+      "font_height": 10,
+      "x": 23,
+      "y": 31,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
       "state": "healthy",
       "region": "axis_value_1",
       "lines": [
-        "温凉·向阳"
+        "温凉向阳"
       ],
-      "used_width": 34.0,
-      "room": 44,
-      "font_height": 8
+      "used_width": 40,
+      "room": 46,
+      "font_height": 10,
+      "x": 23,
+      "y": 58,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
       "state": "healthy",
       "region": "zone_match",
       "lines": [
-        "花甸"
+        "草甸"
       ],
-      "used_width": 16.0,
+      "used_width": 20,
       "room": 31,
-      "font_height": 8
+      "font_height": 10,
+      "x": 22,
+      "y": 82,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -237,9 +757,13 @@
       "lines": [
         "触媒"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 40,
-      "font_height": 8
+      "font_height": 10,
+      "x": 89,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -248,9 +772,13 @@
       "lines": [
         "生态"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 51,
-      "font_height": 8
+      "font_height": 10,
+      "x": 135,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -259,9 +787,13 @@
       "lines": [
         "产出"
       ],
-      "used_width": 16.0,
-      "room": 20,
-      "font_height": 8
+      "used_width": 20,
+      "room": 22,
+      "font_height": 10,
+      "x": 168,
+      "y": 74,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -270,9 +802,13 @@
       "lines": [
         "锁定"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 31,
-      "font_height": 8
+      "font_height": 10,
+      "x": 101,
+      "y": 57,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -281,9 +817,13 @@
       "lines": [
         "樱花树林"
       ],
-      "used_width": 34.0,
+      "used_width": 40,
       "room": 76,
-      "font_height": 8
+      "font_height": 10,
+      "x": 89,
+      "y": 76,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -292,9 +832,13 @@
       "lines": [
         "健康"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 36,
-      "font_height": 8
+      "font_height": 10,
+      "x": 148,
+      "y": 30,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -303,9 +847,13 @@
       "lines": [
         "物品栏"
       ],
-      "used_width": 24.0,
+      "used_width": 30,
       "room": 160,
-      "font_height": 8
+      "font_height": 10,
+      "x": 19,
+      "y": 97,
+      "line_height": 12,
+      "rgb": "#263034"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -314,9 +862,13 @@
       "lines": [
         "雪巅气候"
       ],
-      "used_width": 34.0,
+      "used_width": 48,
       "room": 170,
-      "font_height": 8
+      "font_height": 12,
+      "x": 10,
+      "y": 5,
+      "line_height": 14,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -325,9 +877,13 @@
       "lines": [
         "场地"
       ],
-      "used_width": 16.5,
+      "used_width": 20,
       "room": 75,
-      "font_height": 8
+      "font_height": 10,
+      "x": 10,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -336,9 +892,13 @@
       "lines": [
         "气候"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 75,
-      "font_height": 8
+      "font_height": 10,
+      "x": 10,
+      "y": 46,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -347,31 +907,43 @@
       "lines": [
         "高地"
       ],
-      "used_width": 17.0,
-      "room": 44,
-      "font_height": 8
+      "used_width": 20,
+      "room": 46,
+      "font_height": 10,
+      "x": 23,
+      "y": 31,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
       "state": "strained",
       "region": "axis_value_1",
       "lines": [
-        "温凉·向阳"
+        "温凉向阳"
       ],
-      "used_width": 34.0,
-      "room": 44,
-      "font_height": 8
+      "used_width": 40,
+      "room": 46,
+      "font_height": 10,
+      "x": 23,
+      "y": 58,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
       "state": "strained",
       "region": "zone_match",
       "lines": [
-        "花甸"
+        "草甸"
       ],
-      "used_width": 16.0,
+      "used_width": 20,
       "room": 31,
-      "font_height": 8
+      "font_height": 10,
+      "x": 22,
+      "y": 82,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -380,9 +952,13 @@
       "lines": [
         "触媒"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 40,
-      "font_height": 8
+      "font_height": 10,
+      "x": 89,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -391,9 +967,13 @@
       "lines": [
         "生态"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 51,
-      "font_height": 8
+      "font_height": 10,
+      "x": 135,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -402,9 +982,13 @@
       "lines": [
         "产出"
       ],
-      "used_width": 16.0,
-      "room": 20,
-      "font_height": 8
+      "used_width": 20,
+      "room": 22,
+      "font_height": 10,
+      "x": 168,
+      "y": 74,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -413,9 +997,13 @@
       "lines": [
         "不符"
       ],
-      "used_width": 16.5,
+      "used_width": 20,
       "room": 31,
-      "font_height": 8
+      "font_height": 10,
+      "x": 101,
+      "y": 57,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -424,20 +1012,28 @@
       "lines": [
         "自然演化"
       ],
-      "used_width": 30.5,
+      "used_width": 39,
       "room": 76,
-      "font_height": 8
+      "font_height": 10,
+      "x": 89,
+      "y": 76,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
       "state": "strained",
       "region": "health_name",
       "lines": [
-        "吃紧"
+        "紧张"
       ],
-      "used_width": 15.5,
+      "used_width": 20,
       "room": 36,
-      "font_height": 8
+      "font_height": 10,
+      "x": 148,
+      "y": 30,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -446,9 +1042,13 @@
       "lines": [
         "物品栏"
       ],
-      "used_width": 24.0,
+      "used_width": 30,
       "room": 160,
-      "font_height": 8
+      "font_height": 10,
+      "x": 19,
+      "y": 97,
+      "line_height": 12,
+      "rgb": "#263034"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -457,9 +1057,13 @@
       "lines": [
         "雪巅气候"
       ],
-      "used_width": 34.0,
+      "used_width": 48,
       "room": 170,
-      "font_height": 8
+      "font_height": 12,
+      "x": 10,
+      "y": 5,
+      "line_height": 14,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -468,9 +1072,13 @@
       "lines": [
         "场地"
       ],
-      "used_width": 16.5,
+      "used_width": 20,
       "room": 75,
-      "font_height": 8
+      "font_height": 10,
+      "x": 10,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -479,9 +1087,13 @@
       "lines": [
         "气候"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 75,
-      "font_height": 8
+      "font_height": 10,
+      "x": 10,
+      "y": 46,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -490,31 +1102,43 @@
       "lines": [
         "高地"
       ],
-      "used_width": 17.0,
-      "room": 44,
-      "font_height": 8
+      "used_width": 20,
+      "room": 46,
+      "font_height": 10,
+      "x": 23,
+      "y": 31,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
       "state": "withering",
       "region": "axis_value_1",
       "lines": [
-        "温凉·向阳"
+        "温凉向阳"
       ],
-      "used_width": 34.0,
-      "room": 44,
-      "font_height": 8
+      "used_width": 40,
+      "room": 46,
+      "font_height": 10,
+      "x": 23,
+      "y": 58,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
       "state": "withering",
       "region": "zone_match",
       "lines": [
-        "花甸"
+        "草甸"
       ],
-      "used_width": 16.0,
+      "used_width": 20,
       "room": 31,
-      "font_height": 8
+      "font_height": 10,
+      "x": 22,
+      "y": 82,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -523,9 +1147,13 @@
       "lines": [
         "触媒"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 40,
-      "font_height": 8
+      "font_height": 10,
+      "x": 89,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -534,9 +1162,13 @@
       "lines": [
         "生态"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 51,
-      "font_height": 8
+      "font_height": 10,
+      "x": 135,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -545,9 +1177,13 @@
       "lines": [
         "产出"
       ],
-      "used_width": 16.0,
-      "room": 20,
-      "font_height": 8
+      "used_width": 20,
+      "room": 22,
+      "font_height": 10,
+      "x": 168,
+      "y": 74,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -556,9 +1192,13 @@
       "lines": [
         "未锁"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 31,
-      "font_height": 8
+      "font_height": 10,
+      "x": 101,
+      "y": 57,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -567,9 +1207,13 @@
       "lines": [
         "自然演化"
       ],
-      "used_width": 30.5,
+      "used_width": 39,
       "room": 76,
-      "font_height": 8
+      "font_height": 10,
+      "x": 89,
+      "y": 76,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -578,9 +1222,13 @@
       "lines": [
         "萎缩"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 36,
-      "font_height": 8
+      "font_height": 10,
+      "x": 148,
+      "y": 30,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -589,9 +1237,13 @@
       "lines": [
         "物品栏"
       ],
-      "used_width": 24.0,
+      "used_width": 30,
       "room": 160,
-      "font_height": 8
+      "font_height": 10,
+      "x": 19,
+      "y": 97,
+      "line_height": 12,
+      "rgb": "#263034"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -600,9 +1252,13 @@
       "lines": [
         "雪巅气候"
       ],
-      "used_width": 34.0,
+      "used_width": 48,
       "room": 170,
-      "font_height": 8
+      "font_height": 12,
+      "x": 10,
+      "y": 5,
+      "line_height": 14,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -611,9 +1267,13 @@
       "lines": [
         "湿度"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 75,
-      "font_height": 8
+      "font_height": 10,
+      "x": 10,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -622,9 +1282,13 @@
       "lines": [
         "温润"
       ],
-      "used_width": 16.5,
-      "room": 44,
-      "font_height": 8
+      "used_width": 20,
+      "room": 46,
+      "font_height": 10,
+      "x": 23,
+      "y": 31,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -633,9 +1297,13 @@
       "lines": [
         "第2页"
       ],
-      "used_width": 20.0,
+      "used_width": 25,
       "room": 31,
-      "font_height": 8
+      "font_height": 10,
+      "x": 22,
+      "y": 82,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -644,9 +1312,13 @@
       "lines": [
         "触媒"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 40,
-      "font_height": 8
+      "font_height": 10,
+      "x": 89,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -655,9 +1327,13 @@
       "lines": [
         "生态"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 51,
-      "font_height": 8
+      "font_height": 10,
+      "x": 135,
+      "y": 19,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -666,9 +1342,13 @@
       "lines": [
         "产出"
       ],
-      "used_width": 16.0,
-      "room": 20,
-      "font_height": 8
+      "used_width": 20,
+      "room": 22,
+      "font_height": 10,
+      "x": 168,
+      "y": 74,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -677,9 +1357,13 @@
       "lines": [
         "锁定"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 31,
-      "font_height": 8
+      "font_height": 10,
+      "x": 101,
+      "y": 57,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -688,9 +1372,13 @@
       "lines": [
         "樱花树林"
       ],
-      "used_width": 34.0,
+      "used_width": 40,
       "room": 76,
-      "font_height": 8
+      "font_height": 10,
+      "x": 89,
+      "y": 76,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -699,9 +1387,13 @@
       "lines": [
         "健康"
       ],
-      "used_width": 17.0,
+      "used_width": 20,
       "room": 36,
-      "font_height": 8
+      "font_height": 10,
+      "x": 148,
+      "y": 30,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "origo_bjorda_gui",
@@ -710,9 +1402,13 @@
       "lines": [
         "物品栏"
       ],
-      "used_width": 24.0,
+      "used_width": 30,
       "room": 160,
-      "font_height": 8
+      "font_height": 10,
+      "x": 19,
+      "y": 97,
+      "line_height": 12,
+      "rgb": "#263034"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -721,9 +1417,13 @@
       "lines": [
         "自动收获"
       ],
-      "used_width": 30.0,
+      "used_width": 39,
       "room": 97,
-      "font_height": 8
+      "font_height": 10,
+      "x": 9,
+      "y": 5,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -732,9 +1432,13 @@
       "lines": [
         "样本"
       ],
-      "used_width": 17.0,
-      "room": 31,
-      "font_height": 8
+      "used_width": 20,
+      "room": 23,
+      "font_height": 10,
+      "x": 34,
+      "y": 15,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -743,31 +1447,43 @@
       "lines": [
         "收获物"
       ],
-      "used_width": 24.5,
-      "room": 43,
-      "font_height": 8
+      "used_width": 30,
+      "room": 48,
+      "font_height": 10,
+      "x": 59,
+      "y": 15,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
       "state": "running",
       "region": "owner",
       "lines": [
-        "归属：东坡"
+        "归属东坡"
       ],
-      "used_width": 33.5,
+      "used_width": 40,
       "room": 64,
-      "font_height": 8
+      "font_height": 10,
+      "x": 45,
+      "y": 38,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
       "state": "running",
       "region": "cost",
       "lines": [
-        "消耗：低"
+        "消耗低"
       ],
-      "used_width": 26.5,
+      "used_width": 30,
       "room": 50,
-      "font_height": 8
+      "font_height": 10,
+      "x": 57,
+      "y": 25,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -776,9 +1492,13 @@
       "lines": [
         "正在收获"
       ],
-      "used_width": 33.5,
+      "used_width": 48,
       "room": 86,
-      "font_height": 8
+      "font_height": 12,
+      "x": 22,
+      "y": 49,
+      "line_height": 14,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -787,9 +1507,13 @@
       "lines": [
         "物品栏"
       ],
-      "used_width": 24.0,
+      "used_width": 30,
       "room": 96,
-      "font_height": 8
+      "font_height": 10,
+      "x": 9,
+      "y": 64,
+      "line_height": 12,
+      "rgb": "#263034"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -798,9 +1522,13 @@
       "lines": [
         "自动收获"
       ],
-      "used_width": 30.0,
+      "used_width": 39,
       "room": 97,
-      "font_height": 8
+      "font_height": 10,
+      "x": 9,
+      "y": 5,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -809,9 +1537,13 @@
       "lines": [
         "样本"
       ],
-      "used_width": 17.0,
-      "room": 31,
-      "font_height": 8
+      "used_width": 20,
+      "room": 23,
+      "font_height": 10,
+      "x": 34,
+      "y": 15,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -820,42 +1552,58 @@
       "lines": [
         "收获物"
       ],
-      "used_width": 24.5,
-      "room": 43,
-      "font_height": 8
+      "used_width": 30,
+      "room": 48,
+      "font_height": 10,
+      "x": 59,
+      "y": 15,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
       "state": "paused",
       "region": "owner",
       "lines": [
-        "归属：东坡"
+        "归属东坡"
       ],
-      "used_width": 33.5,
+      "used_width": 40,
       "room": 64,
-      "font_height": 8
+      "font_height": 10,
+      "x": 45,
+      "y": 38,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
       "state": "paused",
       "region": "cost",
       "lines": [
-        "消耗：低"
+        "消耗低"
       ],
-      "used_width": 26.5,
+      "used_width": 30,
       "room": 50,
-      "font_height": 8
+      "font_height": 10,
+      "x": 57,
+      "y": 25,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
       "state": "paused",
       "region": "state",
       "lines": [
-        "已暂停"
+        "暂停，可恢复"
       ],
-      "used_width": 24.0,
+      "used_width": 65,
       "room": 86,
-      "font_height": 8
+      "font_height": 12,
+      "x": 22,
+      "y": 49,
+      "line_height": 14,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -864,9 +1612,13 @@
       "lines": [
         "物品栏"
       ],
-      "used_width": 24.0,
+      "used_width": 30,
       "room": 96,
-      "font_height": 8
+      "font_height": 10,
+      "x": 9,
+      "y": 64,
+      "line_height": 12,
+      "rgb": "#263034"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -875,9 +1627,13 @@
       "lines": [
         "自动收获"
       ],
-      "used_width": 30.0,
+      "used_width": 39,
       "room": 97,
-      "font_height": 8
+      "font_height": 10,
+      "x": 9,
+      "y": 5,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -886,9 +1642,13 @@
       "lines": [
         "样本"
       ],
-      "used_width": 17.0,
-      "room": 31,
-      "font_height": 8
+      "used_width": 20,
+      "room": 23,
+      "font_height": 10,
+      "x": 34,
+      "y": 15,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -897,42 +1657,58 @@
       "lines": [
         "收获物"
       ],
-      "used_width": 24.5,
-      "room": 43,
-      "font_height": 8
+      "used_width": 30,
+      "room": 48,
+      "font_height": 10,
+      "x": 59,
+      "y": 15,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
       "state": "full",
       "region": "owner",
       "lines": [
-        "归属：东坡"
+        "归属东坡"
       ],
-      "used_width": 33.5,
+      "used_width": 40,
       "room": 64,
-      "font_height": 8
+      "font_height": 10,
+      "x": 45,
+      "y": 38,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
       "state": "full",
       "region": "cost",
       "lines": [
-        "消耗：高"
+        "消耗高"
       ],
-      "used_width": 26.5,
+      "used_width": 30,
       "room": 50,
-      "font_height": 8
+      "font_height": 10,
+      "x": 57,
+      "y": 25,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
       "state": "full",
       "region": "state",
       "lines": [
-        "收获栏已满，取走产物"
+        "已满，请取走"
       ],
-      "used_width": 76.0,
+      "used_width": 65,
       "room": 86,
-      "font_height": 8
+      "font_height": 12,
+      "x": 22,
+      "y": 49,
+      "line_height": 14,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "venatus_vidima_gui",
@@ -941,9 +1717,13 @@
       "lines": [
         "物品栏"
       ],
-      "used_width": 24.0,
+      "used_width": 30,
       "room": 96,
-      "font_height": 8
+      "font_height": 10,
+      "x": 9,
+      "y": 64,
+      "line_height": 12,
+      "rgb": "#263034"
     },
     {
       "screen": "arcanum_valama",
@@ -952,56 +1732,78 @@
       "lines": [
         "雪巅起仪"
       ],
-      "used_width": 40,
+      "used_width": 48,
       "room": 109,
-      "font_height": 10
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "0",
       "region": "caption",
       "lines": [
-        "沿雪线登高，在平地起仪。"
+        "天然雪山，或人工雪",
+        "巅。"
       ],
-      "used_width": 105,
-      "room": 108,
-      "font_height": 10
+      "used_width": 101,
+      "room": 112,
+      "font_height": 12,
+      "x": 17,
+      "y": 128,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "0",
       "region": "heading",
       "lines": [
-        "先看雪巅"
+        "准备起仪"
       ],
-      "used_width": 40,
+      "used_width": 48,
       "room": 107,
-      "font_height": 10
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "0",
       "region": "body",
       "lines": [
-        "左右放不同的石板。",
-        "中央放入仪式器物。",
-        "须在天然雪山，或已成形",
-        "的人造雪巅起仪。"
+        "左右各放石板。",
+        "按仪式添器物或留",
+        "空。",
+        "手持雪祀杖启动。",
+        "同板加紫晶可重铸。"
       ],
-      "used_width": 99,
-      "room": 107,
-      "font_height": 10
+      "used_width": 102,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 40,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "0",
       "region": "aside",
       "lines": [
-        "先看左下提示。"
+        "先备两件石板"
       ],
-      "used_width": 63,
-      "room": 107,
-      "font_height": 10
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -1010,67 +1812,92 @@
       "lines": [
         "1 / 5"
       ],
-      "used_width": 19.5,
-      "room": 26,
-      "font_height": 8
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "1",
       "region": "chapter",
       "lines": [
-        "牵引火种"
+        "牵引种核"
       ],
-      "used_width": 39,
+      "used_width": 47,
       "room": 109,
-      "font_height": 10
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "1",
       "region": "caption",
       "lines": [
-        "沿雪脊同行，留意青色余",
-        "迹。"
+        "沿雪脊同行，留意灵",
+        "体。"
       ],
-      "used_width": 100,
-      "room": 108,
-      "font_height": 10
+      "used_width": 101,
+      "room": 112,
+      "font_height": 12,
+      "x": 17,
+      "y": 128,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "1",
       "region": "heading",
       "lines": [
-        "带它回家"
+        "安置核心"
       ],
-      "used_width": 39,
+      "used_width": 48,
       "room": 107,
-      "font_height": 10
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "1",
       "region": "body",
       "lines": [
-        "手持器物，牵引灵体。",
-        "过转角时回头确认。",
-        "选好落脚处，再安置种子。"
+        "手持杖，灵体跟随。",
+        "选定新生态的地点。",
+        "右键安置种核。",
+        "潜行右键安全拆核。"
       ],
-      "used_width": 105,
-      "room": 107,
-      "font_height": 10
+      "used_width": 102,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 40,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "1",
       "region": "aside",
       "lines": [
-        "灵体跟上再走。"
+        "拆核不返核心"
       ],
-      "used_width": 63,
-      "room": 107,
-      "font_height": 10
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -1079,67 +1906,92 @@
       "lines": [
         "2 / 5"
       ],
-      "used_width": 20.0,
-      "room": 26,
-      "font_height": 8
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "2",
       "region": "chapter",
       "lines": [
-        "守住三圈"
+        "三圈与密封"
       ],
-      "used_width": 39,
+      "used_width": 60,
       "room": 109,
-      "font_height": 10
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "2",
       "region": "caption",
       "lines": [
-        "巡外缘，找到敞开的缺口。"
+        "能封与不能封"
       ],
-      "used_width": 102,
-      "room": 108,
-      "font_height": 10
+      "used_width": 72,
+      "room": 112,
+      "font_height": 12,
+      "x": 17,
+      "y": 128,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "2",
       "region": "heading",
       "lines": [
-        "补齐边缘"
+        "哪些墙有效"
       ],
-      "used_width": 39,
+      "used_width": 60,
       "room": 107,
-      "font_height": 10
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "2",
       "region": "body",
       "lines": [
-        "举镜，看三圈前沿。",
-        "红角指向墙的漏口。",
-        "用可密封方块补齐。",
-        "收镜后边线便隐去。"
+        "玻璃、玻璃板可封。",
+        "硬化混凝土可封。",
+        "粉末、石、楼梯不封。",
+        "举镜找到漏口。",
+        "补齐红角处空格。"
       ],
-      "used_width": 83,
-      "room": 107,
-      "font_height": 10
+      "used_width": 100,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 40,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "2",
       "region": "aside",
       "lines": [
-        "圈外亦可辨漏口。"
+        "收镜即隐去"
       ],
-      "used_width": 70,
-      "room": 107,
-      "font_height": 10
+      "used_width": 60,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -1148,69 +2000,212 @@
       "lines": [
         "3 / 5"
       ],
-      "used_width": 20.0,
-      "room": 26,
-      "font_height": 8
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "seals_positive",
+      "lines": [
+        "能封"
+      ],
+      "used_width": 20,
+      "room": 52,
+      "font_height": 10,
+      "x": 17,
+      "y": 39,
+      "line_height": 10,
+      "rgb": "#436f5d"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "seals_negative",
+      "lines": [
+        "不能封"
+      ],
+      "used_width": 30,
+      "room": 55,
+      "font_height": 10,
+      "x": 74,
+      "y": 39,
+      "line_height": 10,
+      "rgb": "#904d3a"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "actual_seal_example",
+      "lines": [
+        "玻璃"
+      ],
+      "used_width": 20,
+      "room": 40,
+      "font_height": 10,
+      "x": 34,
+      "y": 58,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "actual_seal_example",
+      "lines": [
+        "玻璃板"
+      ],
+      "used_width": 30,
+      "room": 40,
+      "font_height": 10,
+      "x": 34,
+      "y": 80,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "actual_seal_example",
+      "lines": [
+        "混凝土"
+      ],
+      "used_width": 30,
+      "room": 40,
+      "font_height": 10,
+      "x": 34,
+      "y": 102,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "actual_seal_example",
+      "lines": [
+        "普通石"
+      ],
+      "used_width": 30,
+      "room": 40,
+      "font_height": 10,
+      "x": 91,
+      "y": 58,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "actual_seal_example",
+      "lines": [
+        "混凝土粉"
+      ],
+      "used_width": 40,
+      "room": 40,
+      "font_height": 10,
+      "x": 91,
+      "y": 80,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "actual_seal_example",
+      "lines": [
+        "楼梯"
+      ],
+      "used_width": 20,
+      "room": 40,
+      "font_height": 10,
+      "x": 91,
+      "y": 102,
+      "line_height": 10,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "3",
       "region": "chapter",
       "lines": [
-        "拨动气候"
+        "气候与触媒"
       ],
-      "used_width": 40,
+      "used_width": 60,
       "room": 109,
-      "font_height": 10
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "3",
       "region": "caption",
       "lines": [
-        "选定场地与气候，再放触",
-        "媒。"
+        "按场地查全部气候",
+        "档。"
       ],
-      "used_width": 102,
-      "room": 108,
-      "font_height": 10
+      "used_width": 96,
+      "room": 112,
+      "font_height": 12,
+      "x": 17,
+      "y": 128,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "3",
       "region": "heading",
       "lines": [
-        "重访花林"
+        "实际触媒表"
       ],
-      "used_width": 40,
+      "used_width": 60,
       "room": 107,
-      "font_height": 10
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "3",
       "region": "body",
       "lines": [
-        "先选场地，再选气候。",
-        "触媒锁定目标；留空则自然",
-        "变化。",
-        "高地，温凉向阳。",
-        "粉郁金香引向樱林。"
+        "先选场地与气候。",
+        "匹配触媒才会锁定。",
+        "取出触媒，自然演化。",
+        "翻页查看各档实例。"
       ],
       "used_width": 106,
-      "room": 107,
-      "font_height": 10
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 40,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "3",
       "region": "aside",
       "lines": [
-        "不符时核对气候。"
+        "触媒不消耗"
       ],
-      "used_width": 73,
-      "room": 107,
-      "font_height": 10
+      "used_width": 60,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -1219,69 +2214,197 @@
       "lines": [
         "4 / 5"
       ],
-      "used_width": 20.0,
-      "room": 26,
-      "font_height": 8
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "catalyst_heading",
+      "lines": [
+        "同档实例"
+      ],
+      "used_width": 40,
+      "room": 104,
+      "font_height": 10,
+      "x": 17,
+      "y": 40,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "key_example",
+      "lines": [
+        "矢车菊"
+      ],
+      "used_width": 30,
+      "room": 90,
+      "font_height": 10,
+      "x": 36,
+      "y": 56,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "biome_example",
+      "lines": [
+        "→草甸"
+      ],
+      "used_width": 30,
+      "room": 90,
+      "font_height": 10,
+      "x": 36,
+      "y": 66,
+      "line_height": 10,
+      "rgb": "#436f5d"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "key_example",
+      "lines": [
+        "粉郁金香"
+      ],
+      "used_width": 40,
+      "room": 90,
+      "font_height": 10,
+      "x": 36,
+      "y": 78,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "biome_example",
+      "lines": [
+        "→樱花树林"
+      ],
+      "used_width": 50,
+      "room": 90,
+      "font_height": 10,
+      "x": 36,
+      "y": 88,
+      "line_height": 10,
+      "rgb": "#436f5d"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "key_example",
+      "lines": [
+        "橡树苗"
+      ],
+      "used_width": 30,
+      "room": 90,
+      "font_height": 10,
+      "x": 36,
+      "y": 100,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "3",
+      "region": "biome_example",
+      "lines": [
+        "→森林"
+      ],
+      "used_width": 30,
+      "room": 90,
+      "font_height": 10,
+      "x": 36,
+      "y": 110,
+      "line_height": 10,
+      "rgb": "#436f5d"
     },
     {
       "screen": "arcanum_valama",
       "state": "4",
       "region": "chapter",
       "lines": [
-        "收获与转运"
+        "四石与采收"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 109,
-      "font_height": 10
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "4",
       "region": "caption",
       "lines": [
-        "留出恢复的间隙，转送产物",
-        "。"
+        "四款石器，作用各异。"
       ],
-      "used_width": 108,
-      "room": 108,
-      "font_height": 10
+      "used_width": 106,
+      "room": 112,
+      "font_height": 12,
+      "x": 17,
+      "y": 128,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "4",
       "region": "heading",
       "lines": [
-        "让土地休息"
+        "如何选阵石"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
-      "font_height": 10
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "4",
       "region": "body",
       "lines": [
-        "阵石加快、减缓或保护生",
-        "态。",
-        "样本决定收获物。",
-        "输出接漏斗或连接棒。",
-        "生态吃紧，暂停收获。"
+        "白日照临　加速",
+        "声形渐远　缓停",
+        "坚石冰寒　护地",
+        "逐猎无终　采收",
+        "吃紧时暂停采收。"
       ],
-      "used_width": 103,
-      "room": 107,
-      "font_height": 10
+      "used_width": 90,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 40,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
       "state": "4",
       "region": "aside",
       "lines": [
-        "看运行与收获栏。"
+        "护地每核最多一座"
       ],
-      "used_width": 73,
-      "room": 107,
-      "font_height": 10
+      "used_width": 96,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -1290,9 +2413,73 @@
       "lines": [
         "5 / 5"
       ],
-      "used_width": 20.0,
-      "room": 26,
-      "font_height": 8
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "4",
+      "region": "stone_verb",
+      "lines": [
+        "加速"
+      ],
+      "used_width": 20,
+      "room": 42,
+      "font_height": 10,
+      "x": 32,
+      "y": 65,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "4",
+      "region": "stone_verb",
+      "lines": [
+        "缓停"
+      ],
+      "used_width": 20,
+      "room": 42,
+      "font_height": 10,
+      "x": 88,
+      "y": 65,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "4",
+      "region": "stone_verb",
+      "lines": [
+        "护地"
+      ],
+      "used_width": 20,
+      "room": 42,
+      "font_height": 10,
+      "x": 32,
+      "y": 105,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "4",
+      "region": "stone_verb",
+      "lines": [
+        "采收"
+      ],
+      "used_width": 20,
+      "room": 42,
+      "font_height": 10,
+      "x": 88,
+      "y": 105,
+      "line_height": 10,
+      "rgb": "#332a24"
     },
     {
       "screen": "intuitus_oguna_hud",
@@ -1301,9 +2488,13 @@
       "lines": [
         "无漏口"
       ],
-      "used_width": 23.0,
-      "room": 33,
-      "font_height": 8
+      "used_width": 29,
+      "room": 35,
+      "font_height": 10,
+      "x": 16,
+      "y": 4,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "intuitus_oguna_hud",
@@ -1312,9 +2503,13 @@
       "lines": [
         ""
       ],
-      "used_width": 0.0,
-      "room": 17,
-      "font_height": 8
+      "used_width": 0,
+      "room": 19,
+      "font_height": 10,
+      "x": 94,
+      "y": 4,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "intuitus_oguna_hud",
@@ -1323,20 +2518,3418 @@
       "lines": [
         "漏口"
       ],
-      "used_width": 15.0,
-      "room": 33,
-      "font_height": 8
+      "used_width": 19,
+      "room": 35,
+      "font_height": 10,
+      "x": 16,
+      "y": 4,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "intuitus_oguna_hud",
       "state": "leaking",
       "region": "leaks",
       "lines": [
-        "2"
+        "2处"
       ],
-      "used_width": 4.0,
-      "room": 17,
-      "font_height": 8
+      "used_width": 15,
+      "room": 19,
+      "font_height": 10,
+      "x": 94,
+      "y": 4,
+      "line_height": 12,
+      "rgb": "#f5efe0"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "heading",
+      "lines": [
+        "地表"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "actual_climate_pool",
+      "lines": [
+        "温和 · 向阳"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "catalog_key",
+      "lines": [
+        "小麦种子"
+      ],
+      "used_width": 40,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "catalog_biome",
+      "lines": [
+        "平原"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "catalog_key",
+      "lines": [
+        "黄色染料"
+      ],
+      "used_width": 40,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "catalog_biome",
+      "lines": [
+        "向日葵平原"
+      ],
+      "used_width": 59,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "catalog_key",
+      "lines": [
+        "滨菊"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "catalog_biome",
+      "lines": [
+        "繁花森林"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:meadow",
+      "region": "page_number",
+      "lines": [
+        "1/16"
+      ],
+      "used_width": 20,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "heading",
+      "lines": [
+        "地表"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "actual_climate_pool",
+      "lines": [
+        "温润 · 阔叶"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_key",
+      "lines": [
+        "橡树苗"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_biome",
+      "lines": [
+        "森林"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_key",
+      "lines": [
+        "白桦苗"
+      ],
+      "used_width": 29,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_biome",
+      "lines": [
+        "桦木森林"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_key",
+      "lines": [
+        "白桦原木"
+      ],
+      "used_width": 39,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_biome",
+      "lines": [
+        "原始桦木林"
+      ],
+      "used_width": 60,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_key",
+      "lines": [
+        "棕蘑菇"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_biome",
+      "lines": [
+        "黑森林"
+      ],
+      "used_width": 36,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_key",
+      "lines": [
+        "铃兰"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_biome",
+      "lines": [
+        "苍白之园"
+      ],
+      "used_width": 47,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_key",
+      "lines": [
+        "橙郁金香"
+      ],
+      "used_width": 40,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "catalog_biome",
+      "lines": [
+        "斑驳森林"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:broadleaf",
+      "region": "page_number",
+      "lines": [
+        "2/16"
+      ],
+      "used_width": 20,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "heading",
+      "lines": [
+        "地表"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "actual_climate_pool",
+      "lines": [
+        "凉湿 · 针叶"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "catalog_key",
+      "lines": [
+        "云杉苗"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "catalog_biome",
+      "lines": [
+        "针叶林"
+      ],
+      "used_width": 36,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "catalog_key",
+      "lines": [
+        "雪块"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "catalog_biome",
+      "lines": [
+        "积雪针叶林"
+      ],
+      "used_width": 60,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "catalog_key",
+      "lines": [
+        "苔石"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "catalog_biome",
+      "lines": [
+        "原始松木针叶林"
+      ],
+      "used_width": 84,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "catalog_key",
+      "lines": [
+        "云杉原木"
+      ],
+      "used_width": 40,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "catalog_biome",
+      "lines": [
+        "原始云杉针叶林"
+      ],
+      "used_width": 84,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:taiga",
+      "region": "page_number",
+      "lines": [
+        "3/16"
+      ],
+      "used_width": 20,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "heading",
+      "lines": [
+        "地表"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "actual_climate_pool",
+      "lines": [
+        "湿热 · 雨林"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "catalog_key",
+      "lines": [
+        "藤蔓"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "catalog_biome",
+      "lines": [
+        "丛林"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "catalog_key",
+      "lines": [
+        "西瓜片"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "catalog_biome",
+      "lines": [
+        "稀疏丛林"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "catalog_key",
+      "lines": [
+        "竹子"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "catalog_biome",
+      "lines": [
+        "竹林"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:rainforest",
+      "region": "page_number",
+      "lines": [
+        "4/16"
+      ],
+      "used_width": 20,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "heading",
+      "lines": [
+        "地表"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "actual_climate_pool",
+      "lines": [
+        "炎热 · 沙砾"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "catalog_key",
+      "lines": [
+        "仙人掌"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "catalog_biome",
+      "lines": [
+        "沙漠"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "catalog_key",
+      "lines": [
+        "陶瓦"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "catalog_biome",
+      "lines": [
+        "恶地"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "catalog_key",
+      "lines": [
+        "红沙"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "catalog_biome",
+      "lines": [
+        "风蚀恶地"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "catalog_key",
+      "lines": [
+        "枯灌木"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "catalog_biome",
+      "lines": [
+        "疏林恶地"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:dryland",
+      "region": "page_number",
+      "lines": [
+        "5/16"
+      ],
+      "used_width": 20,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "heading",
+      "lines": [
+        "地表"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "actual_climate_pool",
+      "lines": [
+        "暖干 · 疏树"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "catalog_key",
+      "lines": [
+        "金合欢苗"
+      ],
+      "used_width": 40,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "catalog_biome",
+      "lines": [
+        "热带草原"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "catalog_key",
+      "lines": [
+        "金合欢原木"
+      ],
+      "used_width": 50,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "catalog_biome",
+      "lines": [
+        "热带高原"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "catalog_key",
+      "lines": [
+        "砂土"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "catalog_biome",
+      "lines": [
+        "风袭热带草原"
+      ],
+      "used_width": 72,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:savanna",
+      "region": "page_number",
+      "lines": [
+        "6/16"
+      ],
+      "used_width": 20,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:snowfield",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:snowfield",
+      "region": "heading",
+      "lines": [
+        "地表"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:snowfield",
+      "region": "actual_climate_pool",
+      "lines": [
+        "寒冷 · 旷野"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:snowfield",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:snowfield",
+      "region": "catalog_key",
+      "lines": [
+        "雪球"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:snowfield",
+      "region": "catalog_biome",
+      "lines": [
+        "积雪平原"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:snowfield",
+      "region": "catalog_key",
+      "lines": [
+        "冰锥"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:snowfield",
+      "region": "catalog_biome",
+      "lines": [
+        "冰刺平原"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:snowfield",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:snowfield",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:snowfield",
+      "region": "page_number",
+      "lines": [
+        "7/16"
+      ],
+      "used_width": 20,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "heading",
+      "lines": [
+        "高地"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "actual_climate_pool",
+      "lines": [
+        "凉干 · 风口"
+      ],
+      "used_width": 56,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "catalog_key",
+      "lines": [
+        "圆石"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "catalog_biome",
+      "lines": [
+        "风袭丘陵"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "catalog_key",
+      "lines": [
+        "沙砾"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "catalog_biome",
+      "lines": [
+        "风袭沙砾丘陵"
+      ],
+      "used_width": 72,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "catalog_key",
+      "lines": [
+        "蕨"
+      ],
+      "used_width": 10,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "catalog_biome",
+      "lines": [
+        "风袭森林"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "catalog_key",
+      "lines": [
+        "方解石"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "catalog_biome",
+      "lines": [
+        "裸石山峰"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:ridge",
+      "region": "page_number",
+      "lines": [
+        "8/16"
+      ],
+      "used_width": 20,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "heading",
+      "lines": [
+        "高地"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "actual_climate_pool",
+      "lines": [
+        "高寒 · 脊线"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "catalog_key",
+      "lines": [
+        "甜浆果"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "catalog_biome",
+      "lines": [
+        "雪林"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "catalog_key",
+      "lines": [
+        "白羊毛"
+      ],
+      "used_width": 29,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "catalog_biome",
+      "lines": [
+        "积雪山坡"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "catalog_key",
+      "lines": [
+        "燧石"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "catalog_biome",
+      "lines": [
+        "尖峭山峰"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "catalog_key",
+      "lines": [
+        "雪块"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "catalog_biome",
+      "lines": [
+        "冰封山峰"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "page_number",
+      "lines": [
+        "9/16"
+      ],
+      "used_width": 20,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:bloom",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:bloom",
+      "region": "heading",
+      "lines": [
+        "高地"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:bloom",
+      "region": "actual_climate_pool",
+      "lines": [
+        "温凉 · 向阳"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:bloom",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:bloom",
+      "region": "catalog_key",
+      "lines": [
+        "矢车菊"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:bloom",
+      "region": "catalog_biome",
+      "lines": [
+        "草甸"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:bloom",
+      "region": "catalog_key",
+      "lines": [
+        "粉郁金香"
+      ],
+      "used_width": 40,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:bloom",
+      "region": "catalog_biome",
+      "lines": [
+        "樱花树林"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:bloom",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:bloom",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:bloom",
+      "region": "page_number",
+      "lines": [
+        "10/16"
+      ],
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "heading",
+      "lines": [
+        "水岸"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "actual_climate_pool",
+      "lines": [
+        "内陆 · 缓流"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "catalog_key",
+      "lines": [
+        "甘蔗"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "catalog_biome",
+      "lines": [
+        "河流"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "catalog_key",
+      "lines": [
+        "睡莲"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "catalog_biome",
+      "lines": [
+        "沼泽"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "catalog_key",
+      "lines": [
+        "泥巴"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "catalog_biome",
+      "lines": [
+        "红树林沼泽"
+      ],
+      "used_width": 60,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:wetland",
+      "region": "page_number",
+      "lines": [
+        "11/16"
+      ],
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "heading",
+      "lines": [
+        "水岸"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "actual_climate_pool",
+      "lines": [
+        "寒流 · 冰缘"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "catalog_key",
+      "lines": [
+        "雪"
+      ],
+      "used_width": 10,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "catalog_biome",
+      "lines": [
+        "冻河"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "catalog_key",
+      "lines": [
+        "雪块"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "catalog_biome",
+      "lines": [
+        "冻洋"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "catalog_key",
+      "lines": [
+        "冰晶"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "catalog_biome",
+      "lines": [
+        "深冻洋"
+      ],
+      "used_width": 36,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "catalog_key",
+      "lines": [
+        "海带"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "catalog_biome",
+      "lines": [
+        "冷水海洋"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "catalog_key",
+      "lines": [
+        "干海带"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "catalog_biome",
+      "lines": [
+        "冷水深海"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:polarwater",
+      "region": "page_number",
+      "lines": [
+        "12/16"
+      ],
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "heading",
+      "lines": [
+        "水岸"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "actual_climate_pool",
+      "lines": [
+        "温流 · 海盆"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "catalog_key",
+      "lines": [
+        "海草"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "catalog_biome",
+      "lines": [
+        "海洋"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "catalog_key",
+      "lines": [
+        "墨囊"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "catalog_biome",
+      "lines": [
+        "深海"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "catalog_key",
+      "lines": [
+        "沙子"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "catalog_biome",
+      "lines": [
+        "温水海洋"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "catalog_key",
+      "lines": [
+        "黏土球"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "catalog_biome",
+      "lines": [
+        "温水深海"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "catalog_key",
+      "lines": [
+        "河豚"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "catalog_biome",
+      "lines": [
+        "暖水海洋"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:shelf",
+      "region": "page_number",
+      "lines": [
+        "13/16"
+      ],
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "heading",
+      "lines": [
+        "水岸"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "actual_climate_pool",
+      "lines": [
+        "潮边 · 露滩"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "catalog_key",
+      "lines": [
+        "砂岩"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "catalog_biome",
+      "lines": [
+        "沙滩"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "catalog_key",
+      "lines": [
+        "雪球"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "catalog_biome",
+      "lines": [
+        "积雪沙滩"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "catalog_key",
+      "lines": [
+        "安山岩"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "catalog_biome",
+      "lines": [
+        "石岸"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "catalog_key",
+      "lines": [
+        "红蘑菇"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "catalog_biome",
+      "lines": [
+        "蘑菇岛"
+      ],
+      "used_width": 36,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "page_number",
+      "lines": [
+        "14/16"
+      ],
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:seep",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:seep",
+      "region": "heading",
+      "lines": [
+        "地下"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:seep",
+      "region": "actual_climate_pool",
+      "lines": [
+        "渗水 · 有光"
+      ],
+      "used_width": 57,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:seep",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:seep",
+      "region": "catalog_key",
+      "lines": [
+        "藤蔓"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:seep",
+      "region": "catalog_biome",
+      "lines": [
+        "繁茂洞穴"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:seep",
+      "region": "catalog_key",
+      "lines": [
+        "水桶"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:seep",
+      "region": "catalog_biome",
+      "lines": [
+        "溶洞"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:seep",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:seep",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:seep",
+      "region": "page_number",
+      "lines": [
+        "15/16"
+      ],
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "chapter",
+      "lines": [
+        "触媒对照"
+      ],
+      "used_width": 48,
+      "room": 109,
+      "font_height": 12,
+      "x": 17,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "heading",
+      "lines": [
+        "地下"
+      ],
+      "used_width": 24,
+      "room": 107,
+      "font_height": 12,
+      "x": 149,
+      "y": 20,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "actual_climate_pool",
+      "lines": [
+        "深部 · 复合矿带"
+      ],
+      "used_width": 77,
+      "room": 112,
+      "font_height": 10,
+      "x": 16,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "catalog_heading",
+      "lines": [
+        "触媒　群系"
+      ],
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10,
+      "x": 149,
+      "y": 38,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "catalog_key",
+      "lines": [
+        "岩浆块"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 53,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "catalog_biome",
+      "lines": [
+        "硫磺洞穴"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "catalog_key",
+      "lines": [
+        "雪球"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "catalog_biome",
+      "lines": [
+        "冰晶洞穴"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "catalog_key",
+      "lines": [
+        "深板岩圆石"
+      ],
+      "used_width": 50,
+      "room": 94,
+      "font_height": 10,
+      "x": 36,
+      "y": 111,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "catalog_biome",
+      "lines": [
+        "深暗之域"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 36,
+      "y": 123,
+      "line_height": 12,
+      "rgb": "#386256"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "guide_data",
+      "lines": [
+        "先核对场地"
+      ],
+      "used_width": 50,
+      "room": 112,
+      "font_height": 10,
+      "x": 17,
+      "y": 143,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "aside",
+      "lines": [
+        "装入对应触媒"
+      ],
+      "used_width": 72,
+      "room": 108,
+      "font_height": 12,
+      "x": 149,
+      "y": 137,
+      "line_height": 14,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:chasm",
+      "region": "page_number",
+      "lines": [
+        "16/16"
+      ],
+      "used_width": 25,
+      "room": 32,
+      "font_height": 10,
+      "x": 168,
+      "y": 160,
+      "line_height": 12,
+      "rgb": "#332a24"
     },
     {
       "screen": "intuitus_oguna_hud",
@@ -1345,20 +5938,28 @@
       "lines": [
         "漏口"
       ],
-      "used_width": 15.0,
-      "room": 33,
-      "font_height": 8
+      "used_width": 19,
+      "room": 35,
+      "font_height": 10,
+      "x": 16,
+      "y": 4,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "intuitus_oguna_hud",
       "state": "leaking",
       "region": "leaks",
       "lines": [
-        "2"
+        "2处"
       ],
-      "used_width": 4.0,
-      "room": 17,
-      "font_height": 8
+      "used_width": 15,
+      "room": 19,
+      "font_height": 10,
+      "x": 94,
+      "y": 4,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "intuitus_oguna_hud",
@@ -1367,9 +5968,13 @@
       "lines": [
         "无漏口"
       ],
-      "used_width": 23.0,
-      "room": 33,
-      "font_height": 8
+      "used_width": 29,
+      "room": 35,
+      "font_height": 10,
+      "x": 16,
+      "y": 4,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     },
     {
       "screen": "intuitus_oguna_hud",
@@ -1378,9 +5983,13 @@
       "lines": [
         ""
       ],
-      "used_width": 0.0,
-      "room": 17,
-      "font_height": 8
+      "used_width": 0,
+      "room": 19,
+      "font_height": 10,
+      "x": 94,
+      "y": 4,
+      "line_height": 12,
+      "rgb": "#f5efe0"
     }
   ]
 }

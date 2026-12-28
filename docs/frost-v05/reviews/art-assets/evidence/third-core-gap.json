@@ -1,0 +1,27 @@
+{
+  "rendered_silhouette": {
+    "actual_alpha_components": 2,
+    "crown_pixels": 4939,
+    "real_render_background_gap_px": 35.777,
+    "render_sha256": "fcb987e630317366f21516b41400429cd0fefeb03d78ff12a4d3714ffee92dd7"
+  },
+  "views": [
+    {
+      "azimuth": 32.0,
+      "elevation": 27.0,
+      "overlap_pixels": 0,
+      "minimum_separation_px": 34.438,
+      "crown_visible_pixels": 5040
+    },
+    {
+      "azimuth": 12.000000000000002,
+      "elevation": 25.0,
+      "overlap_pixels": 0,
+      "minimum_separation_px": 44.598,
+      "crown_visible_pixels": 5238
+    }
+  ],
+  "actual_crown_model_sha256": "3894d235c0a5a6ea052fad87037fd23177abda1499a60c7fb20e0b224a2c25ab",
+  "unit": "520px native block render",
+  "not_a_subjective_score": true
+}

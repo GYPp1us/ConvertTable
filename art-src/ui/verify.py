@@ -122,12 +122,17 @@ def run(root,record=None):
     checks['negative_controls']=list(negatives)
     ty=json.loads((root/D/'typesetting.json').read_text())
     pairs=ty['captures'];must(len(pairs)==16,'missing state scenes')
+    catalog=ty['catalog_captures'];must(len(catalog)==16 and sum(len(x['members']) for x in catalog)==57,'incomplete guide catalog')
+    for p0 in catalog:
+        slug='book-catalog-'+p0['pool']
+        for suf,extent in [('',(440,250)),('-2x',(880,500))]:
+            im=Image.open(root/D/'plates'/(slug+suf+'.png'));must(im.size==extent,'invalid native catalog plate')
     for id,state,slug,bg in pairs:
         imgs=[Image.open(root/D/'plates'/(slug+s+'.png')) for s in ('','-2x')]
         must([p.size for p in imgs]==[(440,250),(880,500)],'1x or 2x scene absent')
         must(all(p.convert('RGB').getextrema()!=((0,0),(0,0),(0,0)) for p in imgs),'empty proof')
     for row in ty['measurements']:must(row['used_width']<=row['room'] and row['lines'],'overflow: '+row['region'])
-    checks.update(state_scenes=len(pairs),paired_scene_files=2*len(pairs),typeset_regions_measured=len(ty['measurements']))
+    checks.update(state_scenes=len(pairs),paired_scene_files=2*len(pairs),guide_pools=len(catalog),guide_native_pairs=len(catalog)*2,typeset_regions_measured=len(ty['measurements']))
     if (root/'.git').exists():
         cmd=['git','-C',str(root)]
         parent=subprocess.run(cmd+['cat-file','-e',BASE+'^{tree}'],capture_output=True)

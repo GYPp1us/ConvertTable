@@ -1,5 +1,7 @@
 # 雪线手记：原生像素界面与手刻图录
 
+当前第三版原生图册、FontProvider与完整触媒检索见[第三版](../../docs/frost-v05/reviews/art-assets/third.md)。以下首版说明为历史设计记录。实际新界面使用附带 OFL 的 Snowline 10/12px 字模，完整运行资源为原生 font provider，旧界面没有被替换。
+
 [打开独立图录](../../docs/frost-v05/art-previews/renders/ui/index.html) · [三组状态并排](../../docs/frost-v05/art-previews/renders/ui/states.png) · [三个机位](../../docs/frost-v05/art-previews/renders/ui/field-views.png) · [完整像素坐标](../../docs/frost-v05/art-previews/renders/ui/ui_layout_coords.json)
 
 本分支只制作 GUI 美术，不实现游戏菜单。运行资源位于 `src/main/resources/assets/convert_table/textures/gui/frost/`；没有改动旧五台工作台或任何 Java 游戏类。预览背包、环境和状态是示例输入，雪地景观是真实三维模型的离屏渲染，不是游戏内截图或光影包实拍。
@@ -48,7 +50,7 @@ python3 art-src/ui/native.py --client /path/to/26.4.1.jar --meta /path/to/26.4.1
 ```sh
 D=docs/frost-v05/art-previews/renders/ui
 blender -b --python-exit-code 1 -P art-src/ui/field_scene.py -- --blocks /path/to/block-art-checkout --out "$D/field"
-python3 art-src/ui/proof.py --client /path/to/26.4.1.jar --unifont /path/to/unifont.zip
+python3 art-src/ui/proof.py --client /path/to/26.4.1.jar
 python3 art-src/ui/boards.py
 python3 art-src/ui/verify.py
 ```

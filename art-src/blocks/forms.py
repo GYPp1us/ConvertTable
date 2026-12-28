@@ -102,6 +102,7 @@ def origo(phase,climate="cold"):
     s.loop([(x,9+round(lift*(x-7)/5),z) for x,z in plan],"verdigris" if phase=="withering" else "bronze")
     s.group="meridian"
     curve=[(7,3),(10,4),(12,7),(12,10),(10,13),(8,15),(6,15),(4,13),(3,10),(3,7),(5,4)]
+    if phase=="stable":curve=[(x,round(3+(y-3)*.68)) for x,y in curve]
     s.loop([(x,y,7+(round((y-8)*.35) if phase=="withering" else round((x-7)*.35))) for x,y in curve],"bronze" if phase=="withering" else "silver")
     s.group="crystal"
     crystal={"idle":"ice_low","expanding":{"cold":"ice","temperate":"green_ice","hot":"amber_ice"}[climate],"stable":"steady_ice","withering":"cinder_ice"}[phase]
@@ -111,7 +112,7 @@ def origo(phase,climate="cold"):
     b(6.5,10,6.5,9.5,10.5,9.5,crystal);b(7,10.5,7,9,11.5,9,crystal);b(7.5,11.5,7.5,8.5,12,8.5,crystal)
     s.group="crown"
     if phase=="stable":
-        b(5.5,14,3.5,10.5,16,4.5,"silver");b(6.5,14.5,3,9.5,15.5,3.5,"indigo",north="steady_ice");b(7,13.5,4,9,14,5,"bronze")
+        b(5.5,14,13,11.5,16,14,"silver");b(6.5,14.5,12.5,10.5,15.5,13,"indigo");b(7.5,14.5,12,9.5,15.5,12.5,"steady_ice")
     elif phase=="withering":
         b(4,3,8,6,4,10,"ash");b(5,4,8,6,5,9,"lith_1")
     return s

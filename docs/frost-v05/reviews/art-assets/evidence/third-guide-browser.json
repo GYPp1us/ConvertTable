@@ -1,0 +1,44 @@
+[
+  {
+    "width": 320,
+    "total_rows": 57,
+    "pools": 16,
+    "search_verified": true,
+    "landform_counts": {
+      "low": 25,
+      "high": 10,
+      "water": 17,
+      "cave": 5
+    },
+    "link_reaches_exact_native_plate": true,
+    "overflow_px": 0
+  },
+  {
+    "width": 390,
+    "total_rows": 57,
+    "pools": 16,
+    "search_verified": true,
+    "landform_counts": {
+      "low": 25,
+      "high": 10,
+      "water": 17,
+      "cave": 5
+    },
+    "link_reaches_exact_native_plate": true,
+    "overflow_px": 0
+  },
+  {
+    "width": 1280,
+    "total_rows": 57,
+    "pools": 16,
+    "search_verified": true,
+    "landform_counts": {
+      "low": 25,
+      "high": 10,
+      "water": 17,
+      "cave": 5
+    },
+    "link_reaches_exact_native_plate": true,
+    "overflow_px": 0
+  }
+]

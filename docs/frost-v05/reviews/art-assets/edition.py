@@ -27,6 +27,11 @@ def listing():
     for k,v in U.items():
         for s,label in [("", "原生"),("-2x","双倍")]:
             pairs.append(("界面","ui/plates/"+k+s+".png",v+" · "+label))
+    guide=json.loads((ROOT/"art-src/ui/guide-catalog.json").read_text())
+    for pool in guide["pools"]:
+        for suffix,label in [("", "原生"),("-2x","双倍")]:
+            pairs.append(("界面","ui/plates/book-catalog-"+pool["pool"]+suffix+".png","触媒对照 · "+pool["landform_label"]+" / "+pool["title"]+" · "+label))
+
     files={p.relative_to(VIEW).as_posix() for sub in ["blocks","items","ui"] for p in (VIEW/sub).rglob("*") if p.suffix in (".png",".webp")}
     assert {p for _,p,_ in pairs}==files
     result=[]

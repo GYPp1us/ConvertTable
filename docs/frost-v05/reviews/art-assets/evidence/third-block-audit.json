@@ -1,0 +1,55 @@
+{
+  "families": 8,
+  "reachable_models": 23,
+  "runtime_quads_by_family_and_state": {
+    "limen_buvega": {
+      "quiet": 340,
+      "ready": 340
+    },
+    "origo_bjorda": {
+      "expanding_cold": 450,
+      "expanding_hot": 450,
+      "expanding_temperate": 450,
+      "idle": 467,
+      "stable": 479,
+      "withering": 515
+    },
+    "litura_andasa": {
+      "0": 6,
+      "1": 6,
+      "2": 6,
+      "3": 6
+    },
+    "lux_liosa": {
+      "off": 111,
+      "on": 111
+    },
+    "recessus_flota": {
+      "frozen": 112,
+      "off": 98,
+      "slow": 98
+    },
+    "vallum_herma": {
+      "active": 323,
+      "inactive": 323
+    },
+    "venatus_vidima": {
+      "idle": 299,
+      "paused": 313,
+      "working": 311
+    },
+    "arcanum_valama": {
+      "open": 109
+    }
+  },
+  "texture_triplets": 30,
+  "component_models": 26,
+  "channel_alpha_max": 94,
+  "emissive_ash_texels_per_256": {
+    "lith_1": 3,
+    "lith_0": 4,
+    "lith_2": 4,
+    "lith_3": 3
+  },
+  "negative_controls_rejected": 4
+}

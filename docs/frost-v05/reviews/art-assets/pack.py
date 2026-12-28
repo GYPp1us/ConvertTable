@@ -9,7 +9,7 @@ def build(root,destination):
     pending=subprocess.check_output(["git","-C",str(root),"ls-files","--others","--exclude-standard","--",str(AS)],text=True).splitlines()
     paths=sorted(set(changes)|set(pending))
     entries={str((root/s).relative_to(prefix)):(root/s).read_bytes() for s in paths}
-    if len(entries)!=243:raise ValueError(f"unexpected runtime entries: {len(entries)}")
+    if len(entries)!=248:raise ValueError(f"unexpected runtime entries: {len(entries)}")
     def encoded(obj):return (json.dumps(obj,separators=(",",":"),ensure_ascii=False)+"\n").encode()
     entries["pack.mcmeta"]=encoded({"pack":{"description":"雪线 | Frost assembly · native resource preview","min_format":[104,0],"max_format":[104,0]}})
     info=[]

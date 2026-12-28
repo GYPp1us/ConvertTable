@@ -40,8 +40,8 @@
     "comparison-three-works.png": {
       "width": 1720,
       "height": 1792,
-      "bytes": 1451886,
-      "sha256": "99adf3de6f824437f40e7ec3fa8641ef964a2d5ed3b03e5acaef53ed67ae8837"
+      "bytes": 1451146,
+      "sha256": "f57e67428cc490fc1635a7cbfd98f296b8797125e160f8cd8f83a23ca860328d"
     },
     "facing-and-fracture.png": {
       "width": 2230,
@@ -52,26 +52,26 @@
     "family-day.png": {
       "width": 1450,
       "height": 950,
-      "bytes": 1687839,
-      "sha256": "cdba9b8b1392bdfe89346e709760d758732220ecdf9f0b0691ab78c4dce19e83"
+      "bytes": 1694466,
+      "sha256": "d11ba998ca1175ce03d59de3864e5800510a83025ac4476d19e7cf54d956c8a9"
     },
     "family-night.png": {
       "width": 1450,
       "height": 950,
-      "bytes": 1491388,
-      "sha256": "865a6f41900722a8ae67815a194f3ac25c2125247232bdd8cc63ada3544e8c31"
+      "bytes": 1498833,
+      "sha256": "3594e6ffea8ebc9d2438465f6447973fdb3827c291028c1994e61a4e46cea9ef"
     },
     "hotbar-native-1x.png": {
       "width": 182,
       "height": 22,
-      "bytes": 6431,
-      "sha256": "3381c2e03959160a502d3b50033603668ddd022c4fdeae1ac857b6ca50aa0313"
+      "bytes": 6439,
+      "sha256": "0cfbea5caf961b437d3b5e163014ceab4bcab353de8e695f1d3b9f22ffc054ef"
     },
     "inventory-scale.png": {
       "width": 1736,
       "height": 480,
-      "bytes": 34682,
-      "sha256": "33b72bdebb6f122e43e1b24bfcc06bec1cf92dc8bdb23756e434484367b3808d"
+      "bytes": 34693,
+      "sha256": "a577237cf5fa2ae6769d011ea11f46e2f01c353a40b32eb48dee69706a3f8c7f"
     },
     "states-limen_buvega.png": {
       "width": 1310,
@@ -100,8 +100,8 @@
     "states-origo_bjorda.png": {
       "width": 2250,
       "height": 1400,
-      "bytes": 894406,
-      "sha256": "79c133da4c74086ba0f54d1addd34594889f6ca0805824ebe8a9e7fdfe333413"
+      "bytes": 906012,
+      "sha256": "2b20003e15b5c9f19377f01c84895e19afbfef4dd87c7ae86803dd976ad016d3"
     },
     "states-recessus_flota.png": {
       "width": 1720,

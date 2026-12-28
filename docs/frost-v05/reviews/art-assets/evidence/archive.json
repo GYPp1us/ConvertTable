@@ -1,15 +1,15 @@
 {
-  "sha256": "f40b08d70be4da37a0325d812d5acaf21ca2abfb3766108c99f8df5583b3a336",
-  "bytes": 233094,
+  "sha256": "d776495484b49358f3c789f4cfd6c493d9e2edb1f5f2c8c3a11bb041036e8220",
+  "bytes": 261716,
   "game": "26.4.1",
   "resource_format": [
     104,
     0
   ],
-  "production_assets": 243,
+  "production_assets": 248,
   "pack_metadata": 1,
   "preview_only_models": 23,
-  "entries": 267,
+  "entries": 272,
   "display_items": [
     {
       "id": "convert_table:proof/limen_buvega/quiet",
