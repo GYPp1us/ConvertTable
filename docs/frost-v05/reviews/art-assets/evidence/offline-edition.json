@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "format": "ZIP / static offline HTML",
-  "images": 61,
-  "size_bytes": 22738219,
-  "original_bytes_verified": 22895941,
-  "sha256": "f8387b6bb693e75497d64d059b8def29f8668b3133f2dcd07674fa3b8555e8cd",
+  "images": 70,
+  "size_bytes": 27705157,
+  "original_bytes_verified": 27841101,
+  "sha256": "b7e4493a593d41a99bfacd44e0e6fa0112754e8cca84ed9e5494e46badf7d4b1",
   "zip_crc_and_all_original_hashes": true
 }

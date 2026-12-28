@@ -10,7 +10,7 @@
       "limen_buvega_gui",
       "missing",
       "rite-missing",
-      "night"
+      "day"
     ],
     [
       "origo_bjorda_gui",
@@ -106,7 +106,8 @@
         "雪线仪式"
       ],
       "used_width": 34.0,
-      "room": 153
+      "room": 153,
+      "font_height": 8
     },
     {
       "screen": "limen_buvega_gui",
@@ -116,7 +117,8 @@
         "雪巅已就绪"
       ],
       "used_width": 41.0,
-      "room": 121
+      "room": 121,
+      "font_height": 8
     },
     {
       "screen": "limen_buvega_gui",
@@ -126,7 +128,8 @@
         "物品栏"
       ],
       "used_width": 24.0,
-      "room": 140
+      "room": 140,
+      "font_height": 8
     },
     {
       "screen": "limen_buvega_gui",
@@ -136,7 +139,8 @@
         "雪线仪式"
       ],
       "used_width": 34.0,
-      "room": 153
+      "room": 153,
+      "font_height": 8
     },
     {
       "screen": "limen_buvega_gui",
@@ -146,7 +150,8 @@
         "需要天然或人造雪巅"
       ],
       "used_width": 75.5,
-      "room": 121
+      "room": 121,
+      "font_height": 8
     },
     {
       "screen": "limen_buvega_gui",
@@ -156,7 +161,8 @@
         "物品栏"
       ],
       "used_width": 24.0,
-      "room": 140
+      "room": 140,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -166,7 +172,8 @@
         "雪巅气候"
       ],
       "used_width": 34.0,
-      "room": 170
+      "room": 170,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -176,7 +183,8 @@
         "场地"
       ],
       "used_width": 16.5,
-      "room": 75
+      "room": 75,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -186,7 +194,8 @@
         "气候"
       ],
       "used_width": 17.0,
-      "room": 75
+      "room": 75,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -196,7 +205,8 @@
         "高地"
       ],
       "used_width": 17.0,
-      "room": 44
+      "room": 44,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -206,7 +216,8 @@
         "温凉·向阳"
       ],
       "used_width": 34.0,
-      "room": 44
+      "room": 44,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -216,7 +227,8 @@
         "花甸"
       ],
       "used_width": 16.0,
-      "room": 44
+      "room": 31,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -226,7 +238,8 @@
         "触媒"
       ],
       "used_width": 17.0,
-      "room": 40
+      "room": 40,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -236,7 +249,8 @@
         "生态"
       ],
       "used_width": 17.0,
-      "room": 51
+      "room": 51,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -246,7 +260,8 @@
         "产出"
       ],
       "used_width": 16.0,
-      "room": 20
+      "room": 20,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -256,7 +271,8 @@
         "锁定"
       ],
       "used_width": 17.0,
-      "room": 31
+      "room": 31,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -266,7 +282,8 @@
         "樱花树林"
       ],
       "used_width": 34.0,
-      "room": 76
+      "room": 76,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -276,7 +293,8 @@
         "健康"
       ],
       "used_width": 17.0,
-      "room": 36
+      "room": 36,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -286,7 +304,8 @@
         "物品栏"
       ],
       "used_width": 24.0,
-      "room": 160
+      "room": 160,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -296,7 +315,8 @@
         "雪巅气候"
       ],
       "used_width": 34.0,
-      "room": 170
+      "room": 170,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -306,7 +326,8 @@
         "场地"
       ],
       "used_width": 16.5,
-      "room": 75
+      "room": 75,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -316,7 +337,8 @@
         "气候"
       ],
       "used_width": 17.0,
-      "room": 75
+      "room": 75,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -326,7 +348,8 @@
         "高地"
       ],
       "used_width": 17.0,
-      "room": 44
+      "room": 44,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -336,7 +359,8 @@
         "温凉·向阳"
       ],
       "used_width": 34.0,
-      "room": 44
+      "room": 44,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -346,7 +370,8 @@
         "花甸"
       ],
       "used_width": 16.0,
-      "room": 44
+      "room": 31,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -356,7 +381,8 @@
         "触媒"
       ],
       "used_width": 17.0,
-      "room": 40
+      "room": 40,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -366,7 +392,8 @@
         "生态"
       ],
       "used_width": 17.0,
-      "room": 51
+      "room": 51,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -376,7 +403,8 @@
         "产出"
       ],
       "used_width": 16.0,
-      "room": 20
+      "room": 20,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -386,7 +414,8 @@
         "不符"
       ],
       "used_width": 16.5,
-      "room": 31
+      "room": 31,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -396,7 +425,8 @@
         "自然演化"
       ],
       "used_width": 30.5,
-      "room": 76
+      "room": 76,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -406,7 +436,8 @@
         "吃紧"
       ],
       "used_width": 15.5,
-      "room": 36
+      "room": 36,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -416,7 +447,8 @@
         "物品栏"
       ],
       "used_width": 24.0,
-      "room": 160
+      "room": 160,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -426,7 +458,8 @@
         "雪巅气候"
       ],
       "used_width": 34.0,
-      "room": 170
+      "room": 170,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -436,7 +469,8 @@
         "场地"
       ],
       "used_width": 16.5,
-      "room": 75
+      "room": 75,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -446,7 +480,8 @@
         "气候"
       ],
       "used_width": 17.0,
-      "room": 75
+      "room": 75,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -456,7 +491,8 @@
         "高地"
       ],
       "used_width": 17.0,
-      "room": 44
+      "room": 44,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -466,7 +502,8 @@
         "温凉·向阳"
       ],
       "used_width": 34.0,
-      "room": 44
+      "room": 44,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -476,7 +513,8 @@
         "花甸"
       ],
       "used_width": 16.0,
-      "room": 44
+      "room": 31,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -486,7 +524,8 @@
         "触媒"
       ],
       "used_width": 17.0,
-      "room": 40
+      "room": 40,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -496,7 +535,8 @@
         "生态"
       ],
       "used_width": 17.0,
-      "room": 51
+      "room": 51,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -506,7 +546,8 @@
         "产出"
       ],
       "used_width": 16.0,
-      "room": 20
+      "room": 20,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -516,7 +557,8 @@
         "未锁"
       ],
       "used_width": 17.0,
-      "room": 31
+      "room": 31,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -526,7 +568,8 @@
         "自然演化"
       ],
       "used_width": 30.5,
-      "room": 76
+      "room": 76,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -536,7 +579,8 @@
         "萎缩"
       ],
       "used_width": 17.0,
-      "room": 36
+      "room": 36,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -546,7 +590,8 @@
         "物品栏"
       ],
       "used_width": 24.0,
-      "room": 160
+      "room": 160,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -556,7 +601,8 @@
         "雪巅气候"
       ],
       "used_width": 34.0,
-      "room": 170
+      "room": 170,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -566,7 +612,8 @@
         "湿度"
       ],
       "used_width": 17.0,
-      "room": 75
+      "room": 75,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -576,17 +623,19 @@
         "温润"
       ],
       "used_width": 16.5,
-      "room": 44
+      "room": 44,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
       "state": "axes_extra",
       "region": "zone_match",
       "lines": [
-        "第 2 页"
+        "第2页"
       ],
-      "used_width": 28.0,
-      "room": 44
+      "used_width": 20.0,
+      "room": 31,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -596,7 +645,8 @@
         "触媒"
       ],
       "used_width": 17.0,
-      "room": 40
+      "room": 40,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -606,7 +656,8 @@
         "生态"
       ],
       "used_width": 17.0,
-      "room": 51
+      "room": 51,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -616,7 +667,8 @@
         "产出"
       ],
       "used_width": 16.0,
-      "room": 20
+      "room": 20,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -626,7 +678,8 @@
         "锁定"
       ],
       "used_width": 17.0,
-      "room": 31
+      "room": 31,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -636,7 +689,8 @@
         "樱花树林"
       ],
       "used_width": 34.0,
-      "room": 76
+      "room": 76,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -646,7 +700,8 @@
         "健康"
       ],
       "used_width": 17.0,
-      "room": 36
+      "room": 36,
+      "font_height": 8
     },
     {
       "screen": "origo_bjorda_gui",
@@ -656,7 +711,8 @@
         "物品栏"
       ],
       "used_width": 24.0,
-      "room": 160
+      "room": 160,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -666,7 +722,8 @@
         "自动收获"
       ],
       "used_width": 30.0,
-      "room": 97
+      "room": 97,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -676,7 +733,8 @@
         "样本"
       ],
       "used_width": 17.0,
-      "room": 31
+      "room": 31,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -686,7 +744,8 @@
         "收获物"
       ],
       "used_width": 24.5,
-      "room": 43
+      "room": 43,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -696,7 +755,8 @@
         "归属：东坡"
       ],
       "used_width": 33.5,
-      "room": 64
+      "room": 64,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -706,7 +766,8 @@
         "消耗：低"
       ],
       "used_width": 26.5,
-      "room": 50
+      "room": 50,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -716,7 +777,8 @@
         "正在收获"
       ],
       "used_width": 33.5,
-      "room": 86
+      "room": 86,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -726,7 +788,8 @@
         "物品栏"
       ],
       "used_width": 24.0,
-      "room": 96
+      "room": 96,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -736,7 +799,8 @@
         "自动收获"
       ],
       "used_width": 30.0,
-      "room": 97
+      "room": 97,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -746,7 +810,8 @@
         "样本"
       ],
       "used_width": 17.0,
-      "room": 31
+      "room": 31,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -756,7 +821,8 @@
         "收获物"
       ],
       "used_width": 24.5,
-      "room": 43
+      "room": 43,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -766,7 +832,8 @@
         "归属：东坡"
       ],
       "used_width": 33.5,
-      "room": 64
+      "room": 64,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -776,7 +843,8 @@
         "消耗：低"
       ],
       "used_width": 26.5,
-      "room": 50
+      "room": 50,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -786,7 +854,8 @@
         "已暂停"
       ],
       "used_width": 24.0,
-      "room": 86
+      "room": 86,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -796,7 +865,8 @@
         "物品栏"
       ],
       "used_width": 24.0,
-      "room": 96
+      "room": 96,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -806,7 +876,8 @@
         "自动收获"
       ],
       "used_width": 30.0,
-      "room": 97
+      "room": 97,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -816,7 +887,8 @@
         "样本"
       ],
       "used_width": 17.0,
-      "room": 31
+      "room": 31,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -826,7 +898,8 @@
         "收获物"
       ],
       "used_width": 24.5,
-      "room": 43
+      "room": 43,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -836,7 +909,8 @@
         "归属：东坡"
       ],
       "used_width": 33.5,
-      "room": 64
+      "room": 64,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -846,17 +920,19 @@
         "消耗：高"
       ],
       "used_width": 26.5,
-      "room": 50
+      "room": 50,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
       "state": "full",
       "region": "state",
       "lines": [
-        "缓存已满"
+        "收获栏已满，取走产物"
       ],
-      "used_width": 32.5,
-      "room": 86
+      "used_width": 76.0,
+      "room": 86,
+      "font_height": 8
     },
     {
       "screen": "venatus_vidima_gui",
@@ -866,7 +942,8 @@
         "物品栏"
       ],
       "used_width": 24.0,
-      "room": 96
+      "room": 96,
+      "font_height": 8
     },
     {
       "screen": "arcanum_valama",
@@ -875,19 +952,20 @@
       "lines": [
         "雪巅起仪"
       ],
-      "used_width": 34.0,
-      "room": 109
+      "used_width": 40,
+      "room": 109,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "0",
       "region": "caption",
       "lines": [
-        "沿着雪线登高，在平坦处布置",
-        "仪式。"
+        "沿雪线登高，在平地起仪。"
       ],
-      "used_width": 104.0,
-      "room": 108
+      "used_width": 105,
+      "room": 108,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
@@ -896,32 +974,34 @@
       "lines": [
         "先看雪巅"
       ],
-      "used_width": 34.0,
-      "room": 107
+      "used_width": 40,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "0",
       "region": "body",
       "lines": [
-        "左右两格各放一件石板，中间",
-        "放入仪式所需的器物。",
-        "若环境尚未就绪，先移到天然",
-        "雪山，或已成形的人造雪巅。"
+        "左右放不同的石板。",
+        "中央放入仪式器物。",
+        "须在天然雪山，或已成形",
+        "的人造雪巅起仪。"
       ],
-      "used_width": 101.5,
-      "room": 107
+      "used_width": 99,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "0",
       "region": "aside",
       "lines": [
-        "看左下角的提示，再决定是否",
-        "换位置。"
+        "先看左下提示。"
       ],
-      "used_width": 102.0,
-      "room": 107
+      "used_width": 63,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
@@ -931,7 +1011,8 @@
         "1 / 5"
       ],
       "used_width": 19.5,
-      "room": 26
+      "room": 26,
+      "font_height": 8
     },
     {
       "screen": "arcanum_valama",
@@ -940,19 +1021,21 @@
       "lines": [
         "牵引火种"
       ],
-      "used_width": 32.0,
-      "room": 109
+      "used_width": 39,
+      "room": 109,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "1",
       "region": "caption",
       "lines": [
-        "沿雪脊同行，留意身后的青色",
-        "余迹。"
+        "沿雪脊同行，留意青色余",
+        "迹。"
       ],
-      "used_width": 100.5,
-      "room": 108
+      "used_width": 100,
+      "room": 108,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
@@ -961,32 +1044,33 @@
       "lines": [
         "带它回家"
       ],
-      "used_width": 32.5,
-      "room": 107
+      "used_width": 39,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "1",
       "region": "body",
       "lines": [
-        "手持牵引器物，让灵体一路跟",
-        "随。经过转角和坡地时，回头看",
-        "看它的位置。",
-        "选好新生态的落脚处，再安置",
-        "种子。"
+        "手持器物，牵引灵体。",
+        "过转角时回头确认。",
+        "选好落脚处，再安置种子。"
       ],
-      "used_width": 103.0,
-      "room": 107
+      "used_width": 105,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "1",
       "region": "aside",
       "lines": [
-        "先确认灵体跟上，再向前走。"
+        "灵体跟上再走。"
       ],
-      "used_width": 97.5,
-      "room": 107
+      "used_width": 63,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
@@ -996,7 +1080,8 @@
         "2 / 5"
       ],
       "used_width": 20.0,
-      "room": 26
+      "room": 26,
+      "font_height": 8
     },
     {
       "screen": "arcanum_valama",
@@ -1005,19 +1090,20 @@
       "lines": [
         "守住三圈"
       ],
-      "used_width": 33.0,
-      "room": 109
+      "used_width": 39,
+      "room": 109,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "2",
       "region": "caption",
       "lines": [
-        "沿外缘巡一圈，找出向外敞开的",
-        "缺口。"
+        "巡外缘，找到敞开的缺口。"
       ],
-      "used_width": 106.5,
-      "room": 108
+      "used_width": 102,
+      "room": 108,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
@@ -1026,32 +1112,34 @@
       "lines": [
         "补齐边缘"
       ],
-      "used_width": 33.0,
-      "room": 107
+      "used_width": 39,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "2",
       "region": "body",
       "lines": [
-        "举起观测器，辨认三层前沿。圈",
-        "线缺开处值得先检查。",
-        "沿缺口回查密封墙，用可密封的",
-        "方块补齐接缝。收起观测器，轮",
-        "廓便隐去。"
+        "举镜，看三圈前沿。",
+        "红角指向墙的漏口。",
+        "用可密封方块补齐。",
+        "收镜后边线便隐去。"
       ],
-      "used_width": 106.5,
-      "room": 107
+      "used_width": 83,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "2",
       "region": "aside",
       "lines": [
-        "一个缺口，也能从圈外看出来。"
+        "圈外亦可辨漏口。"
       ],
-      "used_width": 102.5,
-      "room": 107
+      "used_width": 70,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
@@ -1061,7 +1149,8 @@
         "3 / 5"
       ],
       "used_width": 20.0,
-      "room": 26
+      "room": 26,
+      "font_height": 8
     },
     {
       "screen": "arcanum_valama",
@@ -1070,19 +1159,21 @@
       "lines": [
         "拨动气候"
       ],
-      "used_width": 33.5,
-      "room": 109
+      "used_width": 40,
+      "room": 109,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "3",
       "region": "caption",
       "lines": [
-        "铜环定下方向，触媒锁住要重",
-        "访的地方。"
+        "选定场地与气候，再放触",
+        "媒。"
       ],
-      "used_width": 101.5,
-      "room": 108
+      "used_width": 102,
+      "room": 108,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
@@ -1091,32 +1182,35 @@
       "lines": [
         "重访花林"
       ],
-      "used_width": 34.0,
-      "room": 107
+      "used_width": 40,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "3",
       "region": "body",
       "lines": [
-        "先选场地，再选当地的气候。留",
-        "空触媒，生态会自然变化。",
-        "高地　温凉·向阳",
-        "粉色郁金香 → 樱花树林"
+        "先选场地，再选气候。",
+        "触媒锁定目标；留空则自然",
+        "变化。",
+        "高地，温凉向阳。",
+        "粉郁金香引向樱林。"
       ],
-      "used_width": 103.0,
-      "room": 107
+      "used_width": 106,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "3",
       "region": "aside",
       "lines": [
-        "触媒不匹配时，先核对当前气",
-        "候。"
+        "不符时核对气候。"
       ],
-      "used_width": 100.5,
-      "room": 107
+      "used_width": 73,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
@@ -1126,7 +1220,8 @@
         "4 / 5"
       ],
       "used_width": 20.0,
-      "room": 26
+      "room": 26,
+      "font_height": 8
     },
     {
       "screen": "arcanum_valama",
@@ -1135,19 +1230,21 @@
       "lines": [
         "收获与转运"
       ],
-      "used_width": 41.5,
-      "room": 109
+      "used_width": 50,
+      "room": 109,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "4",
       "region": "caption",
       "lines": [
-        "留出恢复的间隙，再把产物送往",
-        "仓储。"
+        "留出恢复的间隙，转送产物",
+        "。"
       ],
-      "used_width": 107.5,
-      "room": 108
+      "used_width": 108,
+      "room": 108,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
@@ -1156,33 +1253,35 @@
       "lines": [
         "让土地休息"
       ],
-      "used_width": 42.5,
-      "room": 107
+      "used_width": 50,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "4",
       "region": "body",
       "lines": [
-        "轻薄阵石用来加速或缓行；高",
-        "柱保护范围内的地表。",
-        "样本决定收获物。输出可接漏",
-        "斗或连接棒。生态吃紧时，暂停",
-        "收获，让它恢复。"
+        "阵石加快、减缓或保护生",
+        "态。",
+        "样本决定收获物。",
+        "输出接漏斗或连接棒。",
+        "生态吃紧，暂停收获。"
       ],
-      "used_width": 104.5,
-      "room": 107
+      "used_width": 103,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
       "state": "4",
       "region": "aside",
       "lines": [
-        "查看运行状态，再检查缓存是",
-        "否已满。"
+        "看运行与收获栏。"
       ],
-      "used_width": 104.0,
-      "room": 107
+      "used_width": 73,
+      "room": 107,
+      "font_height": 10
     },
     {
       "screen": "arcanum_valama",
@@ -1192,27 +1291,30 @@
         "5 / 5"
       ],
       "used_width": 20.0,
-      "room": 26
+      "room": 26,
+      "font_height": 8
     },
     {
       "screen": "intuitus_oguna_hud",
       "state": "sealed",
       "region": "condition",
       "lines": [
-        "稳定"
+        "无漏口"
       ],
-      "used_width": 17.0,
-      "room": 33
+      "used_width": 23.0,
+      "room": 33,
+      "font_height": 8
     },
     {
       "screen": "intuitus_oguna_hud",
       "state": "sealed",
       "region": "leaks",
       "lines": [
-        "0"
+        ""
       ],
-      "used_width": 4.0,
-      "room": 17
+      "used_width": 0.0,
+      "room": 17,
+      "font_height": 8
     },
     {
       "screen": "intuitus_oguna_hud",
@@ -1222,7 +1324,8 @@
         "漏口"
       ],
       "used_width": 15.0,
-      "room": 33
+      "room": 33,
+      "font_height": 8
     },
     {
       "screen": "intuitus_oguna_hud",
@@ -1232,7 +1335,52 @@
         "2"
       ],
       "used_width": 4.0,
-      "room": 17
+      "room": 17,
+      "font_height": 8
+    },
+    {
+      "screen": "intuitus_oguna_hud",
+      "state": "leaking",
+      "region": "condition",
+      "lines": [
+        "漏口"
+      ],
+      "used_width": 15.0,
+      "room": 33,
+      "font_height": 8
+    },
+    {
+      "screen": "intuitus_oguna_hud",
+      "state": "leaking",
+      "region": "leaks",
+      "lines": [
+        "2"
+      ],
+      "used_width": 4.0,
+      "room": 17,
+      "font_height": 8
+    },
+    {
+      "screen": "intuitus_oguna_hud",
+      "state": "sealed",
+      "region": "condition",
+      "lines": [
+        "无漏口"
+      ],
+      "used_width": 23.0,
+      "room": 33,
+      "font_height": 8
+    },
+    {
+      "screen": "intuitus_oguna_hud",
+      "state": "sealed",
+      "region": "leaks",
+      "lines": [
+        ""
+      ],
+      "used_width": 0.0,
+      "room": 17,
+      "font_height": 8
     }
   ]
 }

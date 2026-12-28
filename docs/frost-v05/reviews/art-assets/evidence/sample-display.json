@@ -1,0 +1,12 @@
+{
+  "working": {
+    "render_model_sha256": "18ebcef3085eaad2c8f67eb8981e65bb37a496fe38ae502cd05bc8288e02ed48",
+    "exactly_equals_rendered_source": true,
+    "runtime_sample_dynamic": true
+  },
+  "paused": {
+    "render_model_sha256": "a228ae0d4333033d87bf2b42f78fb1a000b13554c10a636cd15facb0bef92552",
+    "exactly_equals_rendered_source": true,
+    "runtime_sample_dynamic": true
+  }
+}

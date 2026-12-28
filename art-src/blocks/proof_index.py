@@ -6,7 +6,7 @@ import numpy as np
 from plates import REP
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def test(root):
-    files=list(root.glob('*.png'));assert len(files)==17,(len(files),[f.name for f in files])
+    files=list(root.glob('*.png'));assert len(files)==18,(len(files),[f.name for f in files])
     s={}
     for p in sorted(files):
         with Image.open(p) as im:

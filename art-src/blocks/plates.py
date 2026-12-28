@@ -65,7 +65,7 @@ def main(r,o,repo):
     for name,keys in MODES.items():
         if len(keys)>1:states(r,o,name,keys)
     states(r,o,'origo_bjorda',['expanding_cold','expanding_temperate','expanding_hot'],'Expansion climates')
-    rotations(r,o);heritage(r,o);material_card(repo,o)
+    rotations(r,o);heritage(r,o);technical=repo/"docs/frost-v05/reviews/art-assets/evidence";technical.mkdir(parents=True,exist_ok=True);material_card(repo,technical)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[2]);args=p.parse_args()
     main(args.raw,args.out,args.repo)

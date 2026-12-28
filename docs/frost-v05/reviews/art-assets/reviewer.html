@@ -4,10 +4,36 @@
 </style><header><h1>雪线 · 图版阅览室</h1><span class="count" id="counter"></span></header><main><div class="tools"><div class="filters"><label for="group">系列</label><select id="group"><option value="">全图册</option><option>方块</option><option>道具与灵体</option><option>界面</option></select></div><nav class="nav" aria-label="翻页"><button id="prev" aria-label="上一张">← 上一张</button><button id="next" aria-label="下一张">下一张 →</button></nav></div><figure><div class="canvas" id="canvas" tabindex="0" aria-label="图版视窗"><img id="art" alt=""></div><figcaption class="bottom"><div><h2 id="title"></h2><p class="sub" id="info"></p></div><div class="controls"><button id="zoom" aria-pressed="false">原始像素</button><a class="control" id="open" target="_blank" rel="noopener">打开原图 ↗</a></div></figcaption></figure><label class="selector" for="choice">跳至图版<select id="choice"></select></label><p id="live" class="status" role="status" aria-live="polite"></p></main><footer>← → 切换图版。原始像素模式可平移大图。按 Home / End 跳到本系列首尾。</footer><noscript>浏览器关闭了脚本。可直接打开文件夹中每张原始图像。</noscript><script>
 const cards=__CARDS__;
 const $=s=>document.getElementById(s);
-let pool=cards,at=0,zoom=false;
+let pool=cards,at=0,zoom=false,paintTicket=0,objectURL=null;
+window.viewerPending=Promise.resolve();
+function loadImage(url){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=url})}
+async function compose(c){
+ if(!c.base)return c.url;
+ const [base,patch]=await Promise.all([loadImage(c.base),loadImage(c.url)]);
+ const canvas=document.createElement('canvas');canvas.width=c.width;canvas.height=c.height;
+ const ctx=canvas.getContext('2d',{alpha:false});ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(base,0,0);ctx.drawImage(patch,c.crop[0],c.crop[1]);
+ // The page still works in asset-only private hosting without external calls.
+ const b=await new Promise(r=>canvas.toBlob(r,'image/png'));
+ if(!b)throw Error('图版合成失败');
+ return URL.createObjectURL(b);
+}
+function picture(c){
+ const ticket=++paintTicket;
+ const img=$('art');img.dataset.id=c.id;
+ const set=url=>{
+  if(ticket!==paintTicket){if(url.startsWith('blob:'))URL.revokeObjectURL(url);return}
+  if(objectURL)URL.revokeObjectURL(objectURL);objectURL=url.startsWith('blob:')?url:null;
+  img.src=url;$('open').href=url;
+  return img.decode().then(()=>{if(ticket===paintTicket)img.dataset.ready=c.id});
+ };
+ if(c.base)window.viewerPending=compose(c).then(set);
+ else window.viewerPending=Promise.resolve(set(c.url));
+ window.viewerPending.catch(e=>{if(ticket===paintTicket)$('live').textContent='图版暂不可读，稍后重试';console.error(e)})
+}
 const count=n=>String(n).padStart(2,'0');
 function setZoom(v){zoom=v;$('zoom').setAttribute('aria-pressed',String(v));$('canvas').classList.toggle('actual',v);$('canvas').scrollTo(0,0)}
-function show(i,write=true){at=(i+pool.length)%pool.length;const c=pool[at];$('art').src=c.url;$('art').alt=c.label;$('art').dataset.id=c.id;$('title').textContent=c.label;$('info').textContent=c.group+' / '+c.width+' × '+c.height+' px';$('counter').textContent=count(at+1)+' / '+count(pool.length);$('open').href=c.url;$('choice').value=c.id;$('live').textContent='图版 '+c.id+'，'+c.label;setZoom(false);if(write){try{history.replaceState(null,'','#'+c.id)}catch(e){}}}
+function show(i,write=true){at=(i+pool.length)%pool.length;const c=pool[at];$('art').alt=c.label;picture(c);$('title').textContent=c.label;$('info').textContent=c.group+' / '+c.width+' × '+c.height+' px';$('counter').textContent=count(at+1)+' / '+count(pool.length);$('choice').value=c.id;$('live').textContent='图版 '+c.id+'，'+c.label;setZoom(false);if(write){try{history.replaceState(null,'','#'+c.id)}catch(e){}}}
 function choices(){let current=pool[at]?.id;pool=cards.filter(c=>!$('group').value||c.group===$('group').value);$('choice').replaceChildren(...pool.map(c=>Object.assign(document.createElement('option'),{value:c.id,textContent:c.id+' '+c.label})));const i=pool.findIndex(c=>c.id===current);show(Math.max(i,0))}
 $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('zoom').onclick=()=>setZoom(!zoom);$('group').onchange=choices;$('choice').onchange=()=>show(pool.findIndex(c=>c.id===$('choice').value));
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;

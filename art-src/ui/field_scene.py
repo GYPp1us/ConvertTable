@@ -7,15 +7,17 @@ import argparse,hashlib,math,random,runpy,sys
 from pathlib import Path
 import bpy
 from mathutils import Vector
-p=argparse.ArgumentParser();p.add_argument('--blocks',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+p=argparse.ArgumentParser();p.add_argument('--blocks',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--survey-only',action='store_true')
 a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
 repo=Path(__file__).resolve().parents[2];sr=a.blocks.resolve();importer=sr/'art-src/blocks/render_blender.py'
-if hashlib.sha256(importer.read_bytes()).hexdigest()!='7d44ba75e804fb40906d554c12f5760b29b3e4be11bd73bbfce6d13d75201af4':raise SystemExit('BLK face importer does not match frozen art')
+if hashlib.sha256(importer.read_bytes()).hexdigest()!='b1ea2b457de728d36ced28918c4705a9800d714a61b4077e0294ead05ea1b18d':raise SystemExit('BLK face importer does not match frozen art')
 sys.argv=['blender','--','--repo',str(sr),'--legacy-repo',str(repo),'--out',str(out),'--only','load-only','--threads','3']
 ns=runpy.run_path(str(importer));sc=ns['sc'];cam=ns['cam'];mesh=ns['mesh'];sky=ns['sky'];track=ns['track']
 ar=sr/'src/main/resources/assets/convert_table'; old=repo/'src/main/resources/assets/convert_table'
 def asset(f,x,y,rotation=0):
     path=(old/'models/block/black_gold.json') if f=='legacy' else ar/'models/block/frost'/(f+'.json')
+    if f=='venatus_vidima/working':
+        path=repo/'docs/frost-v05/reviews/art-assets/evidence/vene-sample-display/working.json'
     ob=mesh(path,old if f=='legacy' else ar);ob.location=(x,y,0);ob.rotation_euler[2]=math.radians(rotation);return ob
 asset('legacy',-2.5,-.7);asset('limen_buvega/ready',-.25,-.6);asset('origo_bjorda/stable',2.1,-.8)
 asset('venatus_vidima/working',4.15,-1);asset('arcanum_valama/open',-1,1.1,-18);asset('lux_liosa/on',-3.75,1)
@@ -72,9 +74,14 @@ for i,v in enumerate(uvs):uv.data[i].uv=v
 for m in mats:me.materials.append(m)
 for pa,mat in zip(me.polygons,mi):pa.material_index=mat
 bpy.context.collection.objects.link(bpy.data.objects.new('Snow shelf',me))
-sc.cycles.samples=20;sc.cycles.use_denoising=False;sc.cycles.max_bounces=3;sc.cycles.adaptive_threshold=.06
+sc.cycles.samples=44;sc.cycles.use_denoising=False;sc.cycles.max_bounces=3;sc.cycles.adaptive_threshold=.035
 sc.render.resolution_x=880;sc.render.resolution_y=500;sc.render.film_transparent=False
 sc.view_settings.view_transform='AgX'
+if a.survey_only:
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from survey_scene import survey
+    survey(sc,cam,track,ns,mats,out)
+    raise SystemExit(0)
 sun=bpy.data.lights.new('Winter sun','SUN');so=bpy.data.objects.new('Winter sun',sun);sc.collection.objects.link(so);sun.angle=math.radians(6)
 for key,loc,target,energy,col,world in [
  ('day',(3.9,6.7,3.6),(.4,-1,.92),2.3,(1,.88,.7),(.49,.66,.83)),
@@ -82,7 +89,7 @@ for key,loc,target,energy,col,world in [
  ('overlook',(6.4,4.1,5.6),(.5,-.3,.15),1.45,(1,.75,.51),(.35,.45,.59))]:
     ns['lights'](key=='night');sky.inputs[0].default_value=(*world,1);sky.inputs[1].default_value=.68 if key!='night' else .32
     sun.energy=energy;sun.color=col;so.rotation_euler=(.45,-.65,-.35) if key!='night' else (.72,.51,-.75)
-    cam.data.type='PERSP';cam.data.lens=30 if key!='overlook' else 33;cam.location=loc;track(cam,target)
+    cam.data.type='PERSP';cam.data.lens=30 if key!='overlook' else 33;cam.location=Vector(target)+(Vector(loc)-Vector(target))*1.20;track(cam,target)
     sc.render.filepath=str(out/(key+'.png'));bpy.ops.render.render(write_still=True)
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from clean_png import clean

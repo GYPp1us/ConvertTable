@@ -11,10 +11,10 @@ B={
  "states-origo_bjorda":"万物复根 · 四种状态","states-origo_bjorda-climates":"万物复根 · 三种气候","states-limen_buvega":"恍惚彼端 · 两种状态",
  "states-litura_andasa":"大地伤痕 · 断面与旋转","states-lux_liosa":"白日照临 · 两种状态","states-recessus_flota":"声形渐远 · 三种状态",
  "states-vallum_herma":"坚石冰寒 · 两种状态","states-venatus_vidima":"逐猎无终 · 三种状态","facing-and-fracture":"朝向与断口","inventory-scale":"物品栏尺度",
- "hotbar-native-1x":"原生像素 · 快捷栏","surface-register":"表面与纹素"}
+ "hotbar-native-1x":"原生像素 · 快捷栏","family-day":"五座旧桌和八件新作 · 日光","family-night":"五座旧桌和八件新作 · 夜色"}
 I={"01-family":"同景 · 道具与旧转换桌","02-held":"手持尺度","03-escort":"灵体 · 日照、夜色与回身","04-hover":"物品说明 · 两例","05-sequences":"粒子序列","06-sight":"观察与举镜","07-inventory":"物品栏 · 深浅底"}
 U={"rite-ready":"雪巅起仪 · 就绪","rite-missing":"雪巅起仪 · 条件不足","climate-healthy":"生态 · 健康","climate-strained":"生态 · 紧张","climate-withering":"生态 · 萎缩","axis-overflow":"气候 · 轴翻页",
- "harvest-working":"自动收获 · 工作","harvest-paused":"自动收获 · 暂停","harvest-full":"自动收获 · 已满","survey-leak":"观测 · 漏口","survey-sealed":"观测 · 密封",
+ "harvest-working":"自动收获 · 工作","harvest-paused":"自动收获 · 暂停","harvest-full":"自动收获 · 已满","survey-leak-stowed":"收镜 · 两处实际缺口","survey-leak":"持镜 · 漏口","survey-leak-raised":"举镜 · 漏口","survey-sealed-stowed":"收镜 · 完整墙面","survey-sealed":"持镜 · 无漏口","survey-sealed-raised":"举镜 · 无漏口",
  **{"book-"+str(i):"羊皮纸图录 · "+v for i,v in enumerate(["雪巅起仪","牵引种核","三圈密封","气候与触媒","阵石与转运"],1)}}
 
 def listing():

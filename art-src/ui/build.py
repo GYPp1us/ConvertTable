@@ -187,17 +187,17 @@ def draw_core():
         text(v,'axis_name_'+str(i),10,y,75,8)
         text(v,'axis_value_'+str(i),23,y+11,44,9)
         for d,x in [('left',9),('right',70)]:v['actions'][f'axis_{i}_{d}']={'box':[x,y+9,12,12],'kind':'button'}
-    text(v,'zone_match',9,82,44,9)
+    text(v,'zone_match',22,82,31,9)
     text(v,'catalyst',89,20,40,8);machine(v,im,'catalyst',101,34,'input','seal')
     v['anchors']['catalyst_badge']=[89,57,10,10];text(v,'lock_state',101,58,31,9)
-    text(v,'target',89,79,76)
+    text(v,'target',89,77,76)
     text(v,'health',135,20,51,8);v['anchors']['health_status']=[135,30,10,10]
     text(v,'health_name',148,31,36,9)
     box(im,135,43,45,6,'slit');v['anchors']['health_fill']=[136,44,43,4]
     v['anchors']['rings']=[133,53,32,22]
     machine(v,im,'condensate',169,54,'extract_only','crystal')
     for i,g in enumerate(('sunstone','slowstone','wardstone','gatherstone')):
-        v['anchors']['stela_'+g]=[140+i*9,89,8,7]
+        v['anchors']['stela_'+g]=[132+i*13,87,8,7]
     text(v,'output_label',168,75,20,8)
     text(v,'inventory',19,99,160,8,'dark');bags(im,v,17,109,167)
     return im,v

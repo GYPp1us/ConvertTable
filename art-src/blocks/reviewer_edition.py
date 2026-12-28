@@ -14,12 +14,16 @@ def main(root,out):
         if p.stem=='hotbar-native-1x':
             (media/p.name).write_bytes(p.read_bytes());images[p.stem]='plates/'+p.name;continue
         im=Image.open(p).convert('RGB');im.thumbnail((2000,1780),Image.Resampling.LANCZOS);name=p.stem+'.webp';im.save(media/name,'WEBP',quality=86,method=5);images[p.stem]='plates/'+name
+    diagnostic=root/'docs/frost-v05/reviews/art-assets/evidence/surface-register.png'
+    tech=out/'technical';tech.mkdir(exist_ok=True)
+    (tech/diagnostic.name).write_bytes(diagnostic.read_bytes())
+    images['surface-register']='technical/'+diagnostic.name
     def fig(k,caption):
         v=images[k];return f'<figure><a href="{v}"><img loading="lazy" src="{v}" alt="{escape(caption)}"></a><figcaption>{escape(caption)}</figcaption></figure>'
     def doc(t,body):
         return '<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+t+'</title><style>'+CSS+'</style>'+body+'</html>'
     b='<header><p>ConvertTable</p><h1>雪巅形录</h1><nav><a href="#light">昼夜</a><a href="#states">形态</a><a href="#faces">朝向</a><a href="materials.html">材质与源文件</a></nav></header><main>'
-    b+=fig('comparison-three-works','Origo Bjorda / Limen Buvega / 原有黑金转换桌。')
+    b+=fig('comparison-three-works','Origo Bjorda / Limen Buvega / 原有黑金转换桌。')+fig('family-day','五座旧桌与八个新作 · 同光同尺度')+fig('family-night','同一相机 · 夜色')
     b+='<h2 id="light">昼夜</h2>'+fig('collection-day','日光')+fig('collection-night','弱光')+'<div class="pair">'+fig('collection-rear','背面')+fig('collection-rake','第二视角')+'</div>'
     b+='<h2 id="states">形态与气候</h2>'
     b+=fig('states-origo_bjorda','Origo Bjorda · 四态')+fig('states-origo_bjorda-climates','Origo Bjorda · 扩张期的三种气候')

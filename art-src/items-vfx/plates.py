@@ -102,7 +102,7 @@ def tooltip(res,base,out,client,uni,world):
             put(slot_image(id),gx+8+18*i,gy+84)
         hx=gx+8+18*selected;hy=gy+84
         trans=Image.new('RGBA',(16,16),(255,255,255,58));put(trans,hx,hy)
-        lines=J.wrap(action,191);width=max(151,int(J.width(clause))+24,max(map(lambda s:int(J.width(s)),lines))+24)
+        lines=[line for part in action.split('；') for line in J.wrap(part,191)] if idx==0 else J.wrap(action,191);width=max(151,int(J.width(clause))+24,max(map(lambda s:int(J.width(s)),lines))+24)
         height=54+len(lines)*10;xx=hx+18;yy=hy-18 if idx==0 else hy-13
         # Both texture layers share the exact same world-to-GUI rectangle; frame has clear centre.
         q=nine(bg,width,height);q.alpha_composite(nine(fg,width,height));put(q,xx,yy)
@@ -113,6 +113,16 @@ def tooltip(res,base,out,client,uni,world):
     sheet=Image.new('RGB',(W*4,H*2+48),'#1d272e');sheet.paste(panels[0],(0,48));sheet.paste(panels[1],(W*2,48))
     slab(sheet,'雪祀寻途',18,(18,9));slab(sheet,'不绝灵智',18,(W*2+18,9));sheet.save(out/'04-hover.png',optimize=True)
 def optics(res,out,world):
+    # The lens is shown in the same real illustrated enclosure with
+    # precisely two omitted wall cells. No static product still in the lens.
+    plates=out.parent/'ui/plates'
+    if (plates/'survey-leak-raised-2x.png').is_file():
+        paths=['survey-leak-stowed-2x.png','survey-leak-2x.png','survey-leak-raised-2x.png']
+        W,H=660,375;img=Image.new('RGB',(W*3,H+46),'#1d272e')
+        for i,(name,caption) in enumerate(zip(paths,['收镜','手持','举起'])):
+            frame=Image.open(plates/name).convert('RGB').resize((W,H),Image.Resampling.LANCZOS)
+            img.paste(frame,(i*W,46));slab(img,caption,16,(i*W+16,8))
+        webp(img,out/'06-sight.webp');return
     W,H=660,402;before=ImageOps.fit(world,(W,H),method=Image.Resampling.LANCZOS).convert('RGBA');after=before.copy()
     overlay=Image.new('RGBA',(W,H),(15,19,24,244));x=(W-H)//2;overlay.paste(Image.open(res/'textures/item/optics/intuitus_oguna_aperture.png').convert('RGBA').resize((H,H),NN),(x,0));after.alpha_composite(overlay)
     img=Image.new('RGB',(W*2,H+46),'#1d272e');img.paste(before,(0,46));img.paste(after,(W,46))

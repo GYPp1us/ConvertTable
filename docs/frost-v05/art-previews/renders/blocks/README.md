@@ -15,6 +15,6 @@
 | Venatus Vidima | [待机 / 运转 / 暂停](states-venatus_vidima.png) · [四方向的样本口](facing-and-fracture.png) |
 | Arcanum Valama | [同一镜头下的四朝向](facing-and-fracture.png) |
 
-[像素大小的快捷栏原图](hotbar-native-1x.png) · [1:1 与整数放大](inventory-scale.png) · [材质通道对照](surface-register.png)
+[像素大小的快捷栏原图](hotbar-native-1x.png) · [1:1 与整数放大](inventory-scale.png) · [材质通道对照](../../../reviews/art-assets/evidence/surface-register.png)
 
 三维图是 Blender Cycles 的离屏对照，不是 Bliss、Photon 或游戏内截图。快捷栏是 26.4.1 原版界面/显示变换与出货模型的 1:1 模拟，末格为现有黑金转换桌。要看资源 ID、复建命令、贴图通道、验证范围，见[源工程说明](../../../../../art-src/blocks/README.md)。

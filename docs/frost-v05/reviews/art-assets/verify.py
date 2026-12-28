@@ -203,6 +203,10 @@ def material_audit(assets):
 
 def plates(root):
     view=root/RENDERS
+    check(not (view/'blocks/surface-register.png').exists(),"engineering sheet in neutral final renders")
+    check((root/'docs/frost-v05/reviews/art-assets/evidence/surface-register.png').is_file(),"missing engineering annex")
+    check(all((view/'blocks'/('family-'+m+'.png')).is_file() for m in ['day','night']),"missing same-camera family")
+    check(all((view/'ui/plates'/('survey-'+state+'-'+mode+suffix+'.png')).is_file() for state in ['leak','sealed'] for mode in ['stowed','raised'] for suffix in ['','-2x']),"missing observation states")
     img=sorted(p for p in view.rglob("*") if p.suffix.lower() in (".png",".webp") and (p.relative_to(view).parts[0] in ("blocks","items","ui")))
     for p in img:
         with Image.open(p) as im:
@@ -213,8 +217,8 @@ def plates(root):
     for p in native:
         with Image.open(p) as a, Image.open(p.with_stem(p.stem+"-2x")) as b:
             check(a.size==(440,250) and b.size==(880,500),"incorrect native/double GUI pair: "+p.name)
-    check(len(native)==16,"GUI plate families")
-    return {"images":len(img),"native_gui_states":len(native),"original_plus_double_gui":2*len(native)}
+    check(len(native)==20 and len(img)==70,"GUI or neutral plate families")
+    return {"images":len(img),"native_gui_states":len(native),"original_plus_double_gui":2*len(native),"world_modes_in_native_gui_pairs":6}
 
 def mutation_controls(assets):
     outcomes={}
@@ -283,6 +287,9 @@ def main():
         check(len(lore)==3 and len(head)==2 and bool(head[0]) and bool(head[1]) and head[0][-1] not in "镜碑坛台核杖卷座石灰" and not head[0].endswith("刻片"),"functional lore presentation")
         check(lore[1]["text"]=="" and len(lore[2]["text"])>=6,"lore spacer and purpose")
     r={"presentation_contract":{"fixture_titles":len(ids),"reader_lines":45,"actual_production_game_bindings_verified":False},"source_integrity":project_paths(root),"resource_graph":graph(a,args.client),"labpbr":material_audit(a),"blind_inputs":plates(root),"negative_controls":mutation_controls(a)}
+    import runpy
+    r["rework_visual_pixels"]=runpy.run_path(str(HERE/"rework-proof.py"))["report"](root)
+    subprocess.run([__import__("sys").executable,str(root/"art-src/blocks/sample_proof.py"),"--out",str(root/"docs/frost-v05/reviews/art-assets/evidence/vene-sample-display"),"--check-only"],check=True,stdout=subprocess.DEVNULL)
     if args.out:args.out.write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(r,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

@@ -2,82 +2,94 @@
   "source_frames": 78,
   "front_day_night_checks": 8,
   "masked_night_to_day_luma_ratio": {
-    "limen_buvega": 0.6173,
+    "limen_buvega": 0.6069,
     "origo_bjorda": 0.5827,
-    "litura_andasa": 0.436,
-    "lux_liosa": 0.7053,
+    "litura_andasa": 0.4586,
+    "lux_liosa": 0.6981,
     "recessus_flota": 0.6125,
     "vallum_herma": 0.6249,
-    "venatus_vidima": 0.5495,
-    "arcanum_valama": 0.6033
+    "venatus_vidima": 0.5448,
+    "arcanum_valama": 0.5987
   },
   "original_black_gold_model_sha256": "09d10c70a09e3bf336b859465a21da5bf5e12a7adf3ff7b0c368e383c3877241",
   "files": {
     "collection-day.png": {
       "width": 2280,
       "height": 1380,
-      "bytes": 1087521,
-      "sha256": "feebd121aecd75efa38df39b414617a788b3640b07a61032fa883f808bf85694"
+      "bytes": 1096348,
+      "sha256": "ed7d08e8b2a0663d8c86edfdbfdcb34e2073c011b5490f9ad584fbe0f8da98cb"
     },
     "collection-night.png": {
       "width": 2280,
       "height": 1380,
-      "bytes": 975743,
-      "sha256": "70e3734061808302a3fb4851499673f67dea0943eb984170c7fdbb46265edd77"
+      "bytes": 982990,
+      "sha256": "e007fa745a898223ce78b81d92be9d75ef217490d89211d71a83e76f4feedb91"
     },
     "collection-rake.png": {
       "width": 2280,
       "height": 1380,
-      "bytes": 980696,
-      "sha256": "72bdc20730783a40c7bec175e7c59586136394cfb2e243b376e3405231c32522"
+      "bytes": 986721,
+      "sha256": "ae24882d29909a7cd76fb6f23f238c659df6c2717d88707cd6570e52c6641de0"
     },
     "collection-rear.png": {
       "width": 2280,
       "height": 1380,
-      "bytes": 1090678,
-      "sha256": "785cd488f82551c4f58394659b38098f373e4500e8bb06219fdcad1ffdd3cf90"
+      "bytes": 1099561,
+      "sha256": "3a28d0713b3264ceff1fb41cd67f3b3eff0489a135272490c6d93a3e7a89c636"
     },
     "comparison-three-works.png": {
       "width": 1720,
       "height": 1792,
-      "bytes": 1450805,
-      "sha256": "3f45a7a615b4c4a3a534a0199322ec436810d12ec5e23e4e5aebbc3eb4ebb45b"
+      "bytes": 1451886,
+      "sha256": "99adf3de6f824437f40e7ec3fa8641ef964a2d5ed3b03e5acaef53ed67ae8837"
     },
     "facing-and-fracture.png": {
       "width": 2230,
       "height": 1750,
-      "bytes": 1015657,
-      "sha256": "293c19179aaf45f795390517cd156b56d65f85c4a67f67182fa20248a2d29584"
+      "bytes": 1042489,
+      "sha256": "0c8a394f3af8d8bc14b5e38be6470f7f835750250702509f17b184fefb2e5284"
+    },
+    "family-day.png": {
+      "width": 1450,
+      "height": 950,
+      "bytes": 1687839,
+      "sha256": "cdba9b8b1392bdfe89346e709760d758732220ecdf9f0b0691ab78c4dce19e83"
+    },
+    "family-night.png": {
+      "width": 1450,
+      "height": 950,
+      "bytes": 1491388,
+      "sha256": "865a6f41900722a8ae67815a194f3ac25c2125247232bdd8cc63ada3544e8c31"
     },
     "hotbar-native-1x.png": {
       "width": 182,
       "height": 22,
-      "bytes": 6390,
-      "sha256": "45cf57ee437eb00e1e8da2f690c3f54dabae8be092eb9e0f8c2689b6969fddf6"
+      "bytes": 6431,
+      "sha256": "3381c2e03959160a502d3b50033603668ddd022c4fdeae1ac857b6ca50aa0313"
     },
     "inventory-scale.png": {
       "width": 1736,
       "height": 480,
-      "bytes": 34588,
-      "sha256": "e649565ed10693fd7bd29d86514d540ad25b7e269e4090d6ef123bc3db74ad1d"
+      "bytes": 34682,
+      "sha256": "33b72bdebb6f122e43e1b24bfcc06bec1cf92dc8bdb23756e434484367b3808d"
     },
     "states-limen_buvega.png": {
       "width": 1310,
       "height": 1400,
-      "bytes": 453166,
-      "sha256": "94c3d244dfd8d7cf5943df044dd6405274d66dc212a80485b5c8e1de4774ba87"
+      "bytes": 361961,
+      "sha256": "40bd814dac6fc08328b07856b3d856885cd1296b8a14f869bf2ccbbae7a0845a"
     },
     "states-litura_andasa.png": {
       "width": 2250,
       "height": 1400,
-      "bytes": 819521,
-      "sha256": "3f6acd2bad361aa953856bfcb850e2a8ed58878fba361c634f6fc9525a8cad82"
+      "bytes": 873676,
+      "sha256": "ff0015aefc9e4540c92a13d478ee0bbb07cf6763c87ca20ebd06d1a73b375267"
     },
     "states-lux_liosa.png": {
       "width": 1310,
       "height": 1400,
-      "bytes": 272918,
-      "sha256": "1f57ed0234cafb1a23ddc135514eb6f4a7c26e0cc6126319732a5f94c51c8763"
+      "bytes": 276523,
+      "sha256": "9f023e98a044f0e80addb91ca2ee4d9207107454a92ae6ddab76906d03635426"
     },
     "states-origo_bjorda-climates.png": {
       "width": 1720,
@@ -88,8 +100,8 @@
     "states-origo_bjorda.png": {
       "width": 2250,
       "height": 1400,
-      "bytes": 888570,
-      "sha256": "0b4be980f8adff60f7d4b6f837d958a430b05ef0b749d013683a741435e0f1ee"
+      "bytes": 894406,
+      "sha256": "79c133da4c74086ba0f54d1addd34594889f6ca0805824ebe8a9e7fdfe333413"
     },
     "states-recessus_flota.png": {
       "width": 1720,
@@ -106,14 +118,8 @@
     "states-venatus_vidima.png": {
       "width": 1720,
       "height": 1400,
-      "bytes": 462122,
-      "sha256": "17a4508031224a5e4090cbbf82210a22d4f17636f4a3c0ac2407b543452eac49"
-    },
-    "surface-register.png": {
-      "width": 1780,
-      "height": 1250,
-      "bytes": 74582,
-      "sha256": "a905c0ac1c398171099452f57a8eb41bf6039d1776a049084aa40613d1724b94"
+      "bytes": 520534,
+      "sha256": "6be846e9beb0d4df2d14eb2db70bb25149447a777be6ac3008acc9c4a96465d9"
     }
   }
 }

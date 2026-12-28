@@ -1,0 +1,376 @@
+{
+  "application": "Blockbench",
+  "version": "5.2.4",
+  "scope": "isolated loopback native project/Java codec; external requests blocked",
+  "tested": 23,
+  "rows": [
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 20,
+        "groups": 2,
+        "textures": 5,
+        "valid_bitmaps": 5,
+        "compiled_elements": 20
+      },
+      "native": {
+        "loaded": 109,
+        "reexported": 109
+      },
+      "id": "arcanum_valama",
+      "state": "open"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 139,
+        "groups": 4,
+        "textures": 7,
+        "valid_bitmaps": 7,
+        "compiled_elements": 139
+      },
+      "native": {
+        "loaded": 340,
+        "reexported": 340
+      },
+      "id": "limen_buvega",
+      "state": "quiet"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 139,
+        "groups": 4,
+        "textures": 8,
+        "valid_bitmaps": 8,
+        "compiled_elements": 139
+      },
+      "native": {
+        "loaded": 340,
+        "reexported": 340
+      },
+      "id": "limen_buvega",
+      "state": "ready"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 1,
+        "groups": 1,
+        "textures": 4,
+        "valid_bitmaps": 4,
+        "compiled_elements": 1
+      },
+      "native": {
+        "loaded": 6,
+        "reexported": 6
+      },
+      "id": "litura_andasa",
+      "state": "0"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 1,
+        "groups": 1,
+        "textures": 4,
+        "valid_bitmaps": 4,
+        "compiled_elements": 1
+      },
+      "native": {
+        "loaded": 6,
+        "reexported": 6
+      },
+      "id": "litura_andasa",
+      "state": "1"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 1,
+        "groups": 1,
+        "textures": 4,
+        "valid_bitmaps": 4,
+        "compiled_elements": 1
+      },
+      "native": {
+        "loaded": 6,
+        "reexported": 6
+      },
+      "id": "litura_andasa",
+      "state": "2"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 1,
+        "groups": 1,
+        "textures": 4,
+        "valid_bitmaps": 4,
+        "compiled_elements": 1
+      },
+      "native": {
+        "loaded": 6,
+        "reexported": 6
+      },
+      "id": "litura_andasa",
+      "state": "3"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 47,
+        "groups": 1,
+        "textures": 5,
+        "valid_bitmaps": 5,
+        "compiled_elements": 47
+      },
+      "native": {
+        "loaded": 111,
+        "reexported": 111
+      },
+      "id": "lux_liosa",
+      "state": "off"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 47,
+        "groups": 1,
+        "textures": 5,
+        "valid_bitmaps": 5,
+        "compiled_elements": 47
+      },
+      "native": {
+        "loaded": 111,
+        "reexported": 111
+      },
+      "id": "lux_liosa",
+      "state": "on"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 180,
+        "groups": 4,
+        "textures": 5,
+        "valid_bitmaps": 5,
+        "compiled_elements": 180
+      },
+      "native": {
+        "loaded": 450,
+        "reexported": 450
+      },
+      "id": "origo_bjorda",
+      "state": "expanding_cold"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 180,
+        "groups": 4,
+        "textures": 5,
+        "valid_bitmaps": 5,
+        "compiled_elements": 180
+      },
+      "native": {
+        "loaded": 450,
+        "reexported": 450
+      },
+      "id": "origo_bjorda",
+      "state": "expanding_hot"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 180,
+        "groups": 4,
+        "textures": 5,
+        "valid_bitmaps": 5,
+        "compiled_elements": 180
+      },
+      "native": {
+        "loaded": 450,
+        "reexported": 450
+      },
+      "id": "origo_bjorda",
+      "state": "expanding_temperate"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 188,
+        "groups": 4,
+        "textures": 5,
+        "valid_bitmaps": 5,
+        "compiled_elements": 188
+      },
+      "native": {
+        "loaded": 467,
+        "reexported": 467
+      },
+      "id": "origo_bjorda",
+      "state": "idle"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 187,
+        "groups": 5,
+        "textures": 6,
+        "valid_bitmaps": 6,
+        "compiled_elements": 187
+      },
+      "native": {
+        "loaded": 483,
+        "reexported": 483
+      },
+      "id": "origo_bjorda",
+      "state": "stable"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 198,
+        "groups": 5,
+        "textures": 7,
+        "valid_bitmaps": 7,
+        "compiled_elements": 198
+      },
+      "native": {
+        "loaded": 515,
+        "reexported": 515
+      },
+      "id": "origo_bjorda",
+      "state": "withering"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 47,
+        "groups": 1,
+        "textures": 4,
+        "valid_bitmaps": 4,
+        "compiled_elements": 47
+      },
+      "native": {
+        "loaded": 112,
+        "reexported": 112
+      },
+      "id": "recessus_flota",
+      "state": "frozen"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 42,
+        "groups": 1,
+        "textures": 3,
+        "valid_bitmaps": 3,
+        "compiled_elements": 42
+      },
+      "native": {
+        "loaded": 98,
+        "reexported": 98
+      },
+      "id": "recessus_flota",
+      "state": "off"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 42,
+        "groups": 1,
+        "textures": 3,
+        "valid_bitmaps": 3,
+        "compiled_elements": 42
+      },
+      "native": {
+        "loaded": 98,
+        "reexported": 98
+      },
+      "id": "recessus_flota",
+      "state": "slow"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 127,
+        "groups": 3,
+        "textures": 7,
+        "valid_bitmaps": 7,
+        "compiled_elements": 127
+      },
+      "native": {
+        "loaded": 323,
+        "reexported": 323
+      },
+      "id": "vallum_herma",
+      "state": "active"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 127,
+        "groups": 3,
+        "textures": 5,
+        "valid_bitmaps": 5,
+        "compiled_elements": 127
+      },
+      "native": {
+        "loaded": 323,
+        "reexported": 323
+      },
+      "id": "vallum_herma",
+      "state": "inactive"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 99,
+        "groups": 4,
+        "textures": 5,
+        "valid_bitmaps": 5,
+        "compiled_elements": 99
+      },
+      "native": {
+        "loaded": 299,
+        "reexported": 299
+      },
+      "id": "venatus_vidima",
+      "state": "idle"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 101,
+        "groups": 5,
+        "textures": 5,
+        "valid_bitmaps": 5,
+        "compiled_elements": 101
+      },
+      "native": {
+        "loaded": 313,
+        "reexported": 313
+      },
+      "id": "venatus_vidima",
+      "state": "paused"
+    },
+    {
+      "src": {
+        "format": "java_block",
+        "elements": 101,
+        "groups": 5,
+        "textures": 6,
+        "valid_bitmaps": 6,
+        "compiled_elements": 101
+      },
+      "native": {
+        "loaded": 311,
+        "reexported": 311
+      },
+      "id": "venatus_vidima",
+      "state": "working"
+    }
+  ]
+}

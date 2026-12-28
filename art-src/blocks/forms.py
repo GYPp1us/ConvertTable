@@ -71,7 +71,7 @@ def limen(phase):
             b(x,8,z,x+2,12,z+2,"bronze")
             b(x,10,z,x+2,13,z+2,"verdigris")
             cx=x+(1 if x<8 else 0);cz=z+(1 if z<8 else 0)
-            b(cx,12,cz,cx+1,14,cz+1,"silver" if phase=="quiet" else "ice")
+            b(cx,12,cz,cx+1,14,cz+1,"silver")
     # Weathered bell loops sit just below the four ledge corners rather than standing
     # above it as four identical lights. Each has daylight through a real opening.
     for x in (1,12):
@@ -81,7 +81,7 @@ def limen(phase):
     for z in (1,14):
         b(4,3,z,7,4,z+1,"shale");b(9,3,z,12,4,z+1,"shale")
     # A cut brass clasp marks the front, unlike the back.
-    b(7,7,0,9,10,1,"bronze");b(7,8,0,9,9,1,"verdigris" if phase=="quiet" else "steady_ice")
+    b(5,7,0,11,10,1,"bronze");b(6,8,0,10,9,1,"socket" if phase=="quiet" else "ice");b(7,9,0,9,10,1,"bronze")
     return s
 
 def origo(phase,climate="cold"):
@@ -111,7 +111,7 @@ def origo(phase,climate="cold"):
     b(6.5,10,6.5,9.5,10.5,9.5,crystal);b(7,10.5,7,9,11.5,9,crystal);b(7.5,11.5,7.5,8.5,12,8.5,crystal)
     s.group="crown"
     if phase=="stable":
-        b(6,13,6.5,10,14,9.5,"silver");b(7,14,7.5,9,14.5,8.5,"steady_ice")
+        b(5.5,14,3.5,10.5,16,4.5,"silver");b(6.5,14.5,3,9.5,15.5,3.5,"indigo",north="steady_ice");b(7,13.5,4,9,14,5,"bronze")
     elif phase=="withering":
         b(4,3,8,6,4,10,"ash");b(5,4,8,6,5,9,"lith_1")
     return s
@@ -159,7 +159,7 @@ def vallum(phase):
     s.oct(6,6,4,15,16,"shale",1);b(7,15,7,9,16,9,"steady_ice" if phase=="active" else "verdigris")
     return s
 
-def venatus(phase):
+def venatus(phase,sample=False):
     s=Sculpture();b=s.box
     s.oct(1,1,14,0,2,"shale",2);s.oct(2,2,12,2,3,"bronze",1);s.oct(2,2,12,3,5,"shale",1)
     s.group="sample_window"
@@ -178,9 +178,15 @@ def venatus(phase):
         b(x,15,z,x+1,17,z+1,"bronze")
     s.group="tell_tales"
     if phase=="working":
-        b(4,7,3,5,10,4,"gold_lit");b(11,7,3,12,10,4,"gold_lit")
+        b(4,7,3,5,9,4,"gold_lit");b(11,7,3,12,9,4,"bronze")
+        if sample:
+            s.group="sample_berry"
+            b(6,6,5,8,8,7,"cinder_ice");b(8,6,6,10,8,8,"cinder_ice");b(7,7,5.5,9,9,7.5,"cinder_ice");b(7.5,9,6.5,8.5,10,7.5,"verdigris");b(8,9,6.5,10,10,7.5,"verdigris")
     elif phase=="paused":
         b(5,9,3,7,10,4,"verdigris");b(9,9,3,11,10,4,"verdigris")
+        if sample:
+            s.group="sample_berry"
+            b(6,6,5,8,8,7,"cinder_ice");b(8,6,6,10,8,8,"cinder_ice");b(7,7,5.5,9,9,7.5,"cinder_ice");b(7.5,9,6.5,8.5,10,7.5,"verdigris");b(8,9,6.5,10,10,7.5,"verdigris")
     return s
 
 def arcanum():

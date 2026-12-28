@@ -1,0 +1,304 @@
+{
+  "paper": [
+    {
+      "chapter": 1,
+      "scale": 1,
+      "old_sample": {
+        "region": [
+          230,
+          72,
+          262,
+          80
+        ],
+        "changed_pixels": 78,
+        "all_above_4_5": true,
+        "strongest": 6.7423
+      },
+      "entire_body": {
+        "ink_pixels": 1202,
+        "worst_contrast": 6.742266812077317
+      }
+    },
+    {
+      "chapter": 1,
+      "scale": 2,
+      "old_sample": {
+        "region": [
+          460,
+          144,
+          524,
+          160
+        ],
+        "changed_pixels": 193,
+        "all_above_4_5": true,
+        "strongest": 6.7423
+      },
+      "entire_body": {
+        "ink_pixels": 3114,
+        "worst_contrast": 6.742266812077317
+      }
+    },
+    {
+      "chapter": 2,
+      "scale": 1,
+      "old_sample": {
+        "region": [
+          230,
+          72,
+          262,
+          80
+        ],
+        "changed_pixels": 104,
+        "all_above_4_5": true,
+        "strongest": 6.7423
+      },
+      "entire_body": {
+        "ink_pixels": 1022,
+        "worst_contrast": 6.742266812077317
+      }
+    },
+    {
+      "chapter": 2,
+      "scale": 2,
+      "old_sample": {
+        "region": [
+          460,
+          144,
+          524,
+          160
+        ],
+        "changed_pixels": 279,
+        "all_above_4_5": true,
+        "strongest": 6.7423
+      },
+      "entire_body": {
+        "ink_pixels": 2684,
+        "worst_contrast": 6.742266812077317
+      }
+    },
+    {
+      "chapter": 3,
+      "scale": 1,
+      "old_sample": {
+        "region": [
+          230,
+          72,
+          262,
+          80
+        ],
+        "changed_pixels": 118,
+        "all_above_4_5": true,
+        "strongest": 6.7423
+      },
+      "entire_body": {
+        "ink_pixels": 1254,
+        "worst_contrast": 6.742266812077317
+      }
+    },
+    {
+      "chapter": 3,
+      "scale": 2,
+      "old_sample": {
+        "region": [
+          460,
+          144,
+          524,
+          160
+        ],
+        "changed_pixels": 345,
+        "all_above_4_5": true,
+        "strongest": 6.7423
+      },
+      "entire_body": {
+        "ink_pixels": 3381,
+        "worst_contrast": 6.742266812077317
+      }
+    },
+    {
+      "chapter": 4,
+      "scale": 1,
+      "old_sample": {
+        "region": [
+          230,
+          72,
+          262,
+          80
+        ],
+        "changed_pixels": 93,
+        "all_above_4_5": true,
+        "strongest": 6.7423
+      },
+      "entire_body": {
+        "ink_pixels": 1450,
+        "worst_contrast": 6.742266812077317
+      }
+    },
+    {
+      "chapter": 4,
+      "scale": 2,
+      "old_sample": {
+        "region": [
+          460,
+          144,
+          524,
+          160
+        ],
+        "changed_pixels": 220,
+        "all_above_4_5": true,
+        "strongest": 6.7423
+      },
+      "entire_body": {
+        "ink_pixels": 3896,
+        "worst_contrast": 6.742266812077317
+      }
+    },
+    {
+      "chapter": 5,
+      "scale": 1,
+      "old_sample": {
+        "region": [
+          230,
+          72,
+          262,
+          80
+        ],
+        "changed_pixels": 96,
+        "all_above_4_5": true,
+        "strongest": 6.7423
+      },
+      "entire_body": {
+        "ink_pixels": 1410,
+        "worst_contrast": 6.742266812077317
+      }
+    },
+    {
+      "chapter": 5,
+      "scale": 2,
+      "old_sample": {
+        "region": [
+          460,
+          144,
+          524,
+          160
+        ],
+        "changed_pixels": 216,
+        "all_above_4_5": true,
+        "strongest": 6.7423
+      },
+      "entire_body": {
+        "ink_pixels": 3760,
+        "worst_contrast": 6.742266812077317
+      }
+    }
+  ],
+  "observation": [
+    {
+      "state": "leaking",
+      "scale": 1,
+      "unobserved_pixels_exact_world": true,
+      "changed_pixels_outside_hud": 944,
+      "physical_missing_cells": 2,
+      "resolved_corner_samples": [
+        {
+          "cell": [
+            -3,
+            3
+          ],
+          "corner_red_pixels": [
+            14,
+            14,
+            14,
+            14
+          ]
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "corner_red_pixels": [
+            14,
+            14,
+            14,
+            14
+          ]
+        }
+      ],
+      "three_visible_frontier_segments": [
+        126,
+        76,
+        50
+      ],
+      "raised_same_camera_with_markers": true
+    },
+    {
+      "state": "leaking",
+      "scale": 2,
+      "unobserved_pixels_exact_world": true,
+      "changed_pixels_outside_hud": 3456,
+      "physical_missing_cells": 2,
+      "resolved_corner_samples": [
+        {
+          "cell": [
+            -3,
+            3
+          ],
+          "corner_red_pixels": [
+            50,
+            50,
+            50,
+            50
+          ]
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "corner_red_pixels": [
+            50,
+            50,
+            50,
+            50
+          ]
+        }
+      ],
+      "three_visible_frontier_segments": [
+        126,
+        76,
+        50
+      ],
+      "raised_same_camera_with_markers": true
+    },
+    {
+      "state": "sealed",
+      "scale": 1,
+      "unobserved_pixels_exact_world": true,
+      "changed_pixels_outside_hud": 562,
+      "physical_missing_cells": 0,
+      "resolved_corner_samples": [],
+      "three_visible_frontier_segments": [
+        126,
+        76,
+        25
+      ],
+      "raised_same_camera_with_markers": true
+    },
+    {
+      "state": "sealed",
+      "scale": 2,
+      "unobserved_pixels_exact_world": true,
+      "changed_pixels_outside_hud": 1957,
+      "physical_missing_cells": 0,
+      "resolved_corner_samples": [],
+      "three_visible_frontier_segments": [
+        126,
+        76,
+        25
+      ],
+      "raised_same_camera_with_markers": true
+    }
+  ],
+  "visible_missing_cell_count_matches_hud": true,
+  "world_is_an_offscreen_illustration": true
+}

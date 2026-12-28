@@ -30,7 +30,7 @@ M = {
     "indigo": mat("424a61 505e79 62748a 849daf 9fb4c0",(197,231),24,0,0),
     "indigo_lit": mat("536782 637c98 8098af 98b6cb b9d8e1",(220,240),24,0,63),
     "gold_lit": mat("90754b ab8e55 c6a56b d7b87d e2c994",(173,209),234,0,63),
-    "ash": mat("121215 161619 1b1b1f 202024 242428",(25,40),4,180),
+    "ash": mat("1c1d21 23262a 2a2e33 33383e 3b4248",(25,40),4,180),
     "ember": mat("382b29 49302b 59382b 6b3c25 7a4224",(26,39),4,168,34),
     # Dry ochre and soot are reserved for the parchment; reflective verdigris is separate.
     "vellum": mat("938063 ad9976 c2ae85 d1bf98 e1d2ab",(63,93),12,68),
@@ -111,7 +111,7 @@ def tiles():
         warmth="gold_lit" if state=="on" else "bronze"
         # One asymmetric rising-sun device, not a border of neon.
         for p in [[(4,10),(6,8),(7,8),(9,6),(11,6)],[(5,12),(7,10),(9,10)],[(6,5),(7,6)],[(9,3),(9,4)],[(11,4),(10,5)]]:
-            line(t,p,warmth,3,0)
+            line(t,p,"bronze" if state=="on" else warmth,1,0);line(t,p,warmth,1,0)
         out["sun_"+state]=t
     for state in ("off","slow","frozen"):
         t=plain("shale");m="indigo" if state=="off" else "indigo_lit"
@@ -132,8 +132,8 @@ def tiles():
         out["lith_"+str(i)]=t
     t=plain("vellum")
     # Paired small star charts; torn/bound margins and intentional breathing room.
-    line(t,[(4,5),(6,7),(5,10)],"ink",3);line(t,[(10,5),(12,6),(10,9)],"ink",3)
-    for x,y in [(4,5),(5,10),(6,7),(10,5),(12,6),(10,9)]:t.put(x,y,"ink",0,-1)
+    line(t,[(3,4),(5,7),(4,10),(6,11),(9,8),(11,5),(12,8),(11,10)],"ink",1)
+    for x,y in [(3,4),(5,7),(4,10),(9,8),(11,5),(11,10)]:t.put(x,y,"ink",0,-1)
     for x,y,n in [(4,11,2),(10,11,3),(10,12,2),(4,3,2)]:
         line(t,[(x,y),(x+n-1,y)],"ink",4)
     out["star_chart"]=t

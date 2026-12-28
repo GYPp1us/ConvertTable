@@ -6,7 +6,7 @@ from mathutils import Vector
 P=argparse.ArgumentParser()
 P.add_argument('--repo',type=Path,required=True);P.add_argument('--legacy-repo',type=Path);P.add_argument('--out',type=Path,required=True)
 P.add_argument('--rotation-studies',action='store_true');P.add_argument('--quick',action='store_true');P.add_argument('--only',default='');P.add_argument('--threads',type=int,default=4)
-arg=P.parse_args(sys.argv[sys.argv.index('--')+1:]);arg.out.mkdir(parents=True,exist_ok=True)
+P.add_argument('--proof-samples',type=Path);arg=P.parse_args(sys.argv[sys.argv.index('--')+1:]);arg.out.mkdir(parents=True,exist_ok=True)
 assets=arg.repo/'src/main/resources/assets/convert_table'
 r_old=(arg.legacy_repo or arg.repo)/'src/main/resources/assets/convert_table'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -107,12 +107,17 @@ def shot(stem,view,angle,night,mid,scale):
     if path.exists():return
     lights(night);aim(angle,mid,scale);sc.render.filepath=str(path);bpy.ops.render.render(write_still=True)
 root=assets/'models/block/frost'
+def proof_model(path):
+    path=Path(path)
+    if arg.proof_samples and path.parent.name=='venatus_vidima' and path.stem in ('working','paused'):
+        return arg.proof_samples.resolve()/path.name
+    return path
 if arg.rotation_studies:
     # Blockstate y increases clockwise viewed from above; front (-Z) turns east.
     for family,mode in (('arcanum_valama','open'),('venatus_vidima','working'),('litura_andasa','weighted')):
         for i,facing in enumerate(('north','east','south','west')):
             k=str(i) if mode=='weighted' else mode
-            ob=mesh(root/family/(k+'.json'),assets);ob.rotation_euler[2]=-i*math.pi/2
+            ob=mesh(proof_model(root/family/(k+'.json')),assets);ob.rotation_euler[2]=-i*math.pi/2
             h={'arcanum_valama':2,'venatus_vidima':20,'litura_andasa':16}[family]/16
             shot('turn--'+family,facing,(32,46) if h<.2 else front,False,(0,0,h*.5),1.75 if h>1 else 1.58)
             bpy.data.objects.remove(ob,do_unlink=True)
@@ -120,7 +125,7 @@ if arg.rotation_studies:
 for name,rep in REP.items():
     if arg.only and name not in arg.only.split(','):continue
     for path in sorted((root/name).glob('*.json')):
-        name2=path.stem;stem=name+'--'+name2;obj=mesh(path,assets)
+        name2=path.stem;stem=name+'--'+name2;obj=mesh(proof_model(path),assets)
         h={'limen_buvega':14,'litura_andasa':16,'origo_bjorda':16,'lux_liosa':3,'recessus_flota':3,'vallum_herma':16,'venatus_vidima':20,'arcanum_valama':2}[name]/16
         mid=(0,0,h*.5);scale=1.66 if h>=.8 else 1.42
         if name=='venatus_vidima':scale=1.76

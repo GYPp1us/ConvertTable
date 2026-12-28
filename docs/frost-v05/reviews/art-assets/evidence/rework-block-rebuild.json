@@ -1,0 +1,5 @@
+{
+  "identical_files": 170,
+  "manifest_sha256": "d82ccd1e0e6a576df42fc84848b2bc5dffdc5a51f1fc490d1285dfaa7dc463bb",
+  "algorithm": "SHA256(sorted POSIX root-relative path, TAB, SHA256(file), LF)"
+}

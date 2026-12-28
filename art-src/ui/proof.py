@@ -31,6 +31,35 @@ class Glyphs:
             if prev and self.width(prev+c)>w:lines.append('')
             lines[-1]+=c
         return lines
+    def bookmask(self,c,height=10):
+        mask,adv=self.one(c)
+        if mask is None:return None,4
+        size=(max(1,round(mask.width*height/16)),height)
+        # Retain whole texels with at least half the native stroke coverage.
+        # The discrete book face has one clear pixel between glyph cells.
+        tiny=mask.resize(size,Image.Resampling.BOX).point([0 if v<112 else 255 for v in range(256)])
+        return tiny,tiny.width+1
+    def bookwidth(self,s):return sum(self.bookmask(c)[1] for c in s)
+    def bookwrap(self,s,w):
+        rows=['']
+        for c in s:
+            if rows[-1] and self.bookwidth(rows[-1]+c)>w:rows.append('')
+            rows[-1]+=c
+        return rows
+    def bookput(self,im,xy,s,col,scale):
+        mask=Image.new('L',(max(1,self.bookwidth(s)*scale),10*scale));x=0
+        for c in s:
+            glyph,adv=self.bookmask(c)
+            if glyph:
+                if scale==2:
+                    # Redraw the source face directly at the 20px display
+                    # grid instead of enlarging the reduced 10px version.
+                    original,_=self.one(c)
+                    glyph=original.resize(((adv-1)*2,20),NN)
+                mask.paste(glyph,(x,0))
+            x+=adv*scale
+        sheet=Image.new('RGBA',mask.size,ImageColor.getrgb(col)+(255,));sheet.putalpha(mask)
+        im.alpha_composite(sheet,tuple(int(k*scale) for k in xy))
     def put(self,im,xy,s,col,scale):
         # One canonical native mask per line; one downsample for a 1x capture.
         src=Image.new('L',(max(1,round(self.width(s)*2)),16))
@@ -39,7 +68,11 @@ class Glyphs:
             mask,adv=self.one(c)
             if mask:src.paste(mask,(x,0))
             x+=adv
-        if scale==1:src=src.resize((max(1,(src.width+1)//2),8),Image.Resampling.BOX)
+        if scale==1:
+            # Minecraft's 8-pixel logical font needs solid ink coverage, not an
+            # averaged 16-pixel mask whose 1px strokes turn translucent.
+            src=src.resize((max(1,(src.width+1)//2),8),Image.Resampling.BOX)
+            src=src.point([0 if a<128 else 255 for a in range(256)])
         sheet=Image.new('RGBA',src.size,ImageColor.getrgb(col)+(255,));sheet.putalpha(src)
         im.alpha_composite(sheet,tuple(int(k*scale) for k in xy))
 class Desk:
@@ -85,11 +118,16 @@ class Desk:
     def text(self,region,strings,style=None,leading=10):
         if isinstance(strings,str):strings=[strings]
         spec=self.v['text'][region];x,y,w,h=spec['box'];lines=[]
-        for s in strings:lines+=self.g.wrap(s,w)
-        if (len(lines)-1)*leading+8>h:raise ValueError((self.id,region,lines,h))
+        book=self.id=='arcanum_valama' and region not in ('page_number',)
+        wrap=self.g.bookwrap if book else self.g.wrap
+        width=self.g.bookwidth if book else self.g.width
+        put=self.g.bookput if book else self.g.put
+        leading=12 if book else leading;height=10 if book else 8
+        for s in strings:lines+=wrap(s,w)
+        if (len(lines)-1)*leading+height>h:raise ValueError((self.id,region,lines,h))
         for n,s in enumerate(lines):
-            self.g.put(self.im,(x,y+leading*n),s,style or spec['rgb'],self.k)
-        if self.k==1:self.log.append({'screen':self.id,'state':self.state,'region':region,'lines':lines,'used_width':max(map(self.g.width,lines)),'room':w})
+            put(self.im,(x,y+leading*n),s,style or spec['rgb'],self.k)
+        if self.k==1:self.log.append({'screen':self.id,'state':self.state,'region':region,'lines':lines,'used_width':max(map(width,lines)),'room':w,'font_height':height})
     def item(self,slot,id):
         item=next(s for s in self.v['slots'] if s['id']==slot)['item']
         self.paste(self.icon(id),item[0],item[1])
@@ -102,7 +140,10 @@ class Desk:
         if id=='limen_buvega_gui':
             ready=state=='ready';self.text('title','雪线仪式');self.text('condition','雪巅已就绪' if ready else '需要天然或人造雪巅')
             self.p('readiness','ready' if ready else 'missing');self.item('left_tablet','boughbound_reverie');self.item('right_tablet','stillwater_palimpsest')
-            if ready:self.item('offering','v:amethyst_shard');self.paste(self.icon('unbroken_cognizance'),148,55)
+            self.item('offering','v:amethyst_shard')
+            if ready:
+                self.paste(self.icon('unbroken_cognizance'),148,55)
+                self.g.put(self.im,(135,59),'→','#cfdfce',self.k)
             self.bags()
         elif id=='origo_bjorda_gui':
             self.text('title','雪巅气候')
@@ -118,7 +159,7 @@ class Desk:
             if extra:
                 for name,d,s in [('page_previous','left','normal'),('page_next','right','disabled')]:
                     x,y,_,_=v['actions']['axis_panel'][name];self.paste(self.sprite('axis_'+d+'_'+s),x,y)
-            self.text('zone_match','第 2 页' if extra else '花甸')
+            self.text('zone_match','第2页' if extra else '花甸')
             self.text('catalyst','触媒');self.text('health','生态');self.text('output_label','产出')
             locked=st=='healthy';self.p('catalyst_badge','locked' if locked else ('mismatch' if st=='strained' else 'unlocked'))
             self.text('lock_state','锁定' if locked else ('不符' if st=='strained' else '未锁'))
@@ -136,7 +177,7 @@ class Desk:
             self.text('title','自动收获');self.text('sample_label','样本');self.text('outputs','收获物')
             self.item('sample','v:sweet_berries');self.p('sample_badge','locked')
             st=state;self.p('operation',st);self.p('load','load')
-            self.text('owner','归属：东坡');self.text('cost','消耗：高' if st=='full' else '消耗：低');self.text('state',{'running':'正在收获','paused':'已暂停','full':'缓存已满'}[st])
+            self.text('owner','归属：东坡');self.text('cost','消耗：高' if st=='full' else '消耗：低');self.text('state',{'running':'正在收获','paused':'已暂停','full':'收获栏已满，取走产物'}[st])
             for i in range({'running':3,'paused':1,'full':9}[st]):self.item('output_'+str(i),'v:sweet_berries')
             self.bags()
         elif id=='arcanum_valama':
@@ -147,15 +188,19 @@ class Desk:
             for j,g in enumerate(['hill','escort','rings','globe','stone']):self.a('chapter_'+str(j+1),'tab_'+g+('_selected' if i==j else '_normal'))
             self.a('previous','page_left_'+('normal' if i else 'disabled'));self.a('next','page_right_'+('normal' if i<4 else 'disabled'))
         else:
-            stable=state=='sealed';self.text('condition','稳定' if stable else '漏口')
-            self.text('leaks','0' if stable else '2')
+            stable=state=='sealed';self.text('condition','无漏口' if stable else '漏口')
+            self.text('leaks','' if stable else '2')
             self.p('condition','healthy' if stable else 'withering');self.p('seams','sealed' if stable else 'leak')
             x,y,w,h=v['anchors']['gauge'];self.paste(self.sprite('bar_'+('healthy' if stable else 'withering')).crop((0,0,24 if stable else 8,h)),x,y)
         return self.im
     def screenshot(self,id,s,slug,bg):
         for k in (1,2):
             im=self.draw(id,s,k);size=(440*k,250*k)
-            field=Image.open(self.out/'field'/(bg+'.png')).convert('RGBA').resize(size,Image.Resampling.BOX)
+            if id=='intuitus_oguna_hud':
+                from survey_overlay import observation
+                field=observation(self.out, 'sealed' if s=='sealed' else 'leaking', 'held', k)
+            else:
+                field=Image.open(self.out/'field'/(bg+'.png')).convert('RGBA').resize(size,Image.Resampling.BOX)
             if id!='intuitus_oguna_hud':
                 field.alpha_composite(Image.new('RGBA',size,(11,15,18,112)));x=(440-self.v['size'][0])//2;y=(250-self.v['size'][1])//2
             else:x,y=7,7
@@ -165,7 +210,7 @@ class Desk:
             rgb=field.convert('RGB');rgb.info.clear();rgb.save(self.out/'plates'/name,optimize=True)
     def make(self):
         (self.out/'plates').mkdir(exist_ok=True);rows=[
-          ('limen_buvega_gui','ready','rite-ready','day'),('limen_buvega_gui','missing','rite-missing','night'),
+          ('limen_buvega_gui','ready','rite-ready','day'),('limen_buvega_gui','missing','rite-missing','day'),
           ('origo_bjorda_gui','healthy','climate-healthy','day'),('origo_bjorda_gui','strained','climate-strained','overlook'),
           ('origo_bjorda_gui','withering','climate-withering','night'),('origo_bjorda_gui','axes_extra','axis-overflow','day'),
           ('venatus_vidima_gui','running','harvest-working','day'),('venatus_vidima_gui','paused','harvest-paused','night'),
@@ -173,6 +218,17 @@ class Desk:
           *[('arcanum_valama',str(i),'book-'+str(i+1),['day','night','overlook','day','night'][i]) for i in range(5)],
           ('intuitus_oguna_hud','sealed','survey-sealed','day'),('intuitus_oguna_hud','leaking','survey-leak','night')]
         for id,state,slug,bg in rows:self.screenshot(id,state,slug,bg)
+        from survey_overlay import observation
+        for state in ('leaking','sealed'):
+            for mode in ('stowed','raised'):
+                for k in (1,2):
+                    field=observation(self.out,state,mode,k)
+                    if mode=='raised':
+                        field.alpha_composite(self.draw('intuitus_oguna_hud',state,k),(7*k,7*k))
+                        # Same world camera. A faint rim of the held optics sits at
+                        # the edge, not over the wall gaps; no screen-sized prompt.
+                    name='survey-'+('leak' if state=='leaking' else 'sealed')+'-'+mode+('' if k==1 else '-2x')+'.png'
+                    field.convert('RGB').save(self.out/'plates'/name,optimize=True)
         (self.out/'typesetting.json').write_text(json.dumps({'captures':[list(row) for row in rows],'measurements':self.log},ensure_ascii=False,indent=2)+'\n')
         print(len(rows),'distinct states;',len(self.log),'measured label placements')
 if __name__=='__main__':

@@ -1,0 +1,195 @@
+{
+  "rows": [
+    {
+      "model": "black_gold",
+      "caption": "Black Gold",
+      "xyz": [
+        -4.06,
+        -2.1,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "end",
+      "caption": "End",
+      "xyz": [
+        -2.03,
+        -2.1,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "sculk",
+      "caption": "Sculk",
+      "xyz": [
+        0.0,
+        -2.1,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "crystal_table",
+      "caption": "Crystal",
+      "xyz": [
+        2.03,
+        -2.1,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "catalyst_pedestal",
+      "caption": "Catalyst",
+      "xyz": [
+        4.06,
+        -2.1,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "frost/limen_buvega/ready",
+      "caption": "Limen Buvega",
+      "xyz": [
+        -3.045,
+        0.0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "frost/origo_bjorda/stable",
+      "caption": "Origo Bjorda",
+      "xyz": [
+        -1.015,
+        0.0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "frost/litura_andasa/0",
+      "caption": "Litura Andasa",
+      "xyz": [
+        1.015,
+        0.0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "frost/arcanum_valama/open",
+      "caption": "Arcanum Valama",
+      "xyz": [
+        3.045,
+        0.0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "frost/lux_liosa/on",
+      "caption": "Lux Liosa",
+      "xyz": [
+        -3.045,
+        2.1,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "frost/recessus_flota/frozen",
+      "caption": "Recessus Flota",
+      "xyz": [
+        -1.015,
+        2.1,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "frost/vallum_herma/active",
+      "caption": "Vallum Herma",
+      "xyz": [
+        1.015,
+        2.1,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "frost/venatus_vidima/working",
+      "caption": "Venatus Vidima",
+      "xyz": [
+        3.045,
+        2.1,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "camera_location": [
+    1.5,
+    11.0,
+    15.0
+  ],
+  "ortho_scale": 12.100000381469727,
+  "light_and_camera_shared_within_each_frame": true,
+  "actual_models": 13,
+  "no_scale_adjustment": true
+}
