@@ -17,6 +17,7 @@ public final class ConvertTable implements ModInitializer {
         GrowthBlocks.initialize();
         GrowthNetwork.initialize();
         CraftMaterials.initialize();
+        com.conval.converttable.biosphere.registry.FrostRegistry.initialize();
         FishingLoot.initialize();
         VersionGate.initialize();
         ConnectionRod.initialize();

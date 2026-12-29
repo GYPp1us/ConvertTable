@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "convert_table:boughbound_reverie",
+    "convert_table:stillwater_palimpsest",
+    "convert_table:unbroken_cognizance",
+    "convert_table:unwrought_facet"
+  ]
+}

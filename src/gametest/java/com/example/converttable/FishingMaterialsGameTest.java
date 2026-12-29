@@ -10,7 +10,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -52,11 +51,13 @@ final class FishingMaterialsGameTest {
             CraftMaterials.UNWROUGHT_FACET,"泥土血肉皆不容，百相映其中");
         for(var item:poetry.keySet()) {
             check(observed.contains(item),"Registered shaping material was unobtainable from fishing: "+item);
-            var tooltip=new java.util.ArrayList<net.minecraft.network.chat.Component>();
-            item.appendHoverText(new ItemStack(item),Item.TooltipContext.of(level),TooltipDisplay.DEFAULT,tooltip::add,TooltipFlag.NORMAL);
-            check(tooltip.size()==2 && tooltip.getFirst().getString().equals(poetry.get(item)),
-                "Relic must preserve the user's exact single poetry line alongside its use hint");
-            check(!tooltip.get(1).getString().isBlank() && !tooltip.get(1).getString().contains("tooltip.convert_table."),
+            var tooltip = new ItemStack(item).getTooltipLines(Item.TooltipContext.of(level), null, TooltipFlag.NORMAL);
+            var lore = new ItemStack(item).get(net.minecraft.core.component.DataComponents.LORE);
+            check(lore != null && lore.lines().size() == 3 && lore.lines().get(1).getString().isEmpty(),
+                "Relic must have verse, a blank line and one usage line");
+            check(tooltip.size() == 4 && tooltip.get(1).getString().endsWith(" · " + poetry.get(item)),
+                "Relic lost its original poem or duplicated the old hover text");
+            check(!tooltip.get(3).getString().isBlank() && !tooltip.get(3).getString().contains("tooltip.convert_table."),
                 "Relic use hint is missing or untranslated");
             check(new ItemStack(item).getHoverName().getString().matches("[A-Za-z ]+"),"Relic name was translated or missing");
         }

@@ -1,0 +1,29 @@
+{
+  "altar_chime": {
+    "subtitle": "subtitles.convert_table.altar_chime",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event"
+      }
+    ]
+  },
+  "spirit_chime": {
+    "subtitle": "subtitles.convert_table.spirit_chime",
+    "sounds": [
+      {
+        "name": "minecraft:entity.allay.ambient_without_item",
+        "type": "event"
+      }
+    ]
+  },
+  "core_settle": {
+    "subtitle": "subtitles.convert_table.core_settle",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.place",
+        "type": "event"
+      }
+    ]
+  }
+}

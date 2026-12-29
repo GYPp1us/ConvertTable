@@ -1,5 +1,6 @@
 package com.example.converttable;
 
+import com.conval.converttable.biosphere.registry.KeyCatalog;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -12,6 +13,8 @@ final class ModItemPresentation {
     private ModItemPresentation() { }
 
     static Item.Properties apply(Item.Properties properties, String path, String nameKey) {
+        var frost = KeyCatalog.find(ConvertTable.id(path));
+        if (frost.isPresent()) return frost.get().present(properties);
         String theme = switch (path) {
             case "black_gold_conversion_table" -> "black_gold";
             case "end_conversion_table" -> "end";

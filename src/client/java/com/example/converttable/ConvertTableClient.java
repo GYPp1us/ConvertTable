@@ -12,6 +12,7 @@ public final class ConvertTableClient implements ClientModInitializer {
 	@SuppressWarnings("unchecked")
 	public void onInitializeClient() {
 		ModItemTooltips.initialize();
+        com.conval.converttable.biosphere.registry.FrostClientRegistry.initialize();
 		ClientRecipeCatalog.initialize();
         ClientVersionGate.initialize();
         GrowthPlacementHint.initialize();

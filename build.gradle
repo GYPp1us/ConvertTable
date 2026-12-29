@@ -30,13 +30,15 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	testImplementation "org.junit.jupiter:junit-jupiter:5.14.1"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.1"
 }
 
 fabricApi {
 	configureTests {
 		createSourceSet = true
 		modId = 'convert_table_test'
-		enableGameTests = false
+		enableGameTests = true
 		enableClientGameTests = true
 	}
 }
@@ -200,3 +202,6 @@ dependencies {
 repositories { maven { url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } } }
 
 configurations.gametestCompileOnly.extendsFrom(configurations.clientCompileOnly)
+
+// Component contracts also run on a headless build, without starting a client.
+tasks.named('test') { useJUnitPlatform() }

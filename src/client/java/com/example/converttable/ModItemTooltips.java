@@ -11,6 +11,7 @@ final class ModItemTooltips {
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
             if (!id.getNamespace().equals(ConvertTable.MOD_ID) || lines.isEmpty()
+                    || com.conval.converttable.biosphere.registry.KeyCatalog.TOOLTIP_STYLE.equals(stack.get(DataComponents.TOOLTIP_STYLE))
                     || stack.has(DataComponents.CUSTOM_NAME)) return;
             int color = switch (id.getPath()) {
                 case "black_gold_conversion_table" -> 0xEAC56D;

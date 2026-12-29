@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ready=false": {
+      "model": "convert_table:block/frost/limen_buvega/quiet"
+    },
+    "ready=true": {
+      "model": "convert_table:block/frost/limen_buvega/ready"
+    }
+  }
+}

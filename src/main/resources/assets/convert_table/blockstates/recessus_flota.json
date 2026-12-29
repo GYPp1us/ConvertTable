@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "phase=off": {
+      "model": "convert_table:block/frost/recessus_flota/off"
+    },
+    "phase=slow": {
+      "model": "convert_table:block/frost/recessus_flota/slow"
+    },
+    "phase=frozen": {
+      "model": "convert_table:block/frost/recessus_flota/frozen"
+    }
+  }
+}

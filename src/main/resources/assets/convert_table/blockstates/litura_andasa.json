@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "convert_table:block/frost/litura_andasa/0",
+        "weight": 1
+      },
+      {
+        "model": "convert_table:block/frost/litura_andasa/1",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "convert_table:block/frost/litura_andasa/2",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "convert_table:block/frost/litura_andasa/3",
+        "y": 270,
+        "weight": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "phase=idle,facing=north": {
+      "model": "convert_table:block/frost/venatus_vidima/idle"
+    },
+    "phase=idle,facing=east": {
+      "model": "convert_table:block/frost/venatus_vidima/idle",
+      "y": 90
+    },
+    "phase=idle,facing=south": {
+      "model": "convert_table:block/frost/venatus_vidima/idle",
+      "y": 180
+    },
+    "phase=idle,facing=west": {
+      "model": "convert_table:block/frost/venatus_vidima/idle",
+      "y": 270
+    },
+    "phase=working,facing=north": {
+      "model": "convert_table:block/frost/venatus_vidima/working"
+    },
+    "phase=working,facing=east": {
+      "model": "convert_table:block/frost/venatus_vidima/working",
+      "y": 90
+    },
+    "phase=working,facing=south": {
+      "model": "convert_table:block/frost/venatus_vidima/working",
+      "y": 180
+    },
+    "phase=working,facing=west": {
+      "model": "convert_table:block/frost/venatus_vidima/working",
+      "y": 270
+    },
+    "phase=paused,facing=north": {
+      "model": "convert_table:block/frost/venatus_vidima/paused"
+    },
+    "phase=paused,facing=east": {
+      "model": "convert_table:block/frost/venatus_vidima/paused",
+      "y": 90
+    },
+    "phase=paused,facing=south": {
+      "model": "convert_table:block/frost/venatus_vidima/paused",
+      "y": 180
+    },
+    "phase=paused,facing=west": {
+      "model": "convert_table:block/frost/venatus_vidima/paused",
+      "y": 270
+    }
+  }
+}
