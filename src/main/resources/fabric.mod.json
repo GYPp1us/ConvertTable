@@ -10,20 +10,26 @@
   "license": "MIT",
   "environment": "*",
   "mixins": [
-    "convert_table.mixins.json"
+    "convert_table.mixins.json",
+    "convert_table.altar.mixins.json"
   ],
   "entrypoints": {
     "main": [
-      "com.example.converttable.ConvertTable"
+      "com.example.converttable.ConvertTable",
+      "com.conval.converttable.biosphere.altar.AltarBindings"
     ],
     "client": [
-      "com.example.converttable.ConvertTableClient"
+      "com.example.converttable.ConvertTableClient",
+      "com.conval.converttable.biosphere.altar.AltarClient"
     ],
     "jei_mod_plugin": [
       "com.example.converttable.compat.ConversionJeiPlugin"
     ],
     "rei_client": [
       "com.example.converttable.compat.ConversionReiPlugin"
+    ],
+    "convert_table:frost_content": [
+      "com.conval.converttable.biosphere.altar.AltarContent"
     ]
   },
   "depends": {
