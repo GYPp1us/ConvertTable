@@ -118,6 +118,13 @@ public final class BiosphereApi {
     return e.ready() ? "OK" : e.waitReason();
   }
 
+  public record TickTimes(
+      long hooks, long prelude, long network, long section, long habitat, long traversal) {}
+
+  public static TickTimes tickTimes() {
+    return EngineModule.detail;
+  }
+
   public static long lastTickNanos() {
     return EngineModule.lastCost;
   }

@@ -56,6 +56,10 @@ final class ClaimSet extends AbstractLongSet {
     }
   }
 
+  long[] words(long section) {
+    return pages.get(section);
+  }
+
   long bytes() {
     return pages.size() * 560L;
   }

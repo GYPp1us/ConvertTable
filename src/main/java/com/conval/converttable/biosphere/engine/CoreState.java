@@ -94,7 +94,44 @@ final class CoreState {
   record Meter(String sample, long seen, long units) {}
 
   final Map<UUID, Meter> meters = new HashMap<>();
-  long lastObserved = -1;
+  long lastObserved = -1, lastClockSample;
+
+  /** Run-length encoded authorization epochs, indexed by an outer 10-distance band. */
+  record Span(int first, int last, long at, long every) {}
+
+  final ArrayList<Span> grants = new ArrayList<>();
+
+  void grant(long now) {
+    int max = limit(0) / 10;
+    if (grants.isEmpty()) grants.add(new Span(0, 0, birth, 0));
+    Span prev = grants.getLast();
+    int n = prev.last + 1;
+    for (; n <= max; n++) {
+      long step = now - (prev.at + (prev.last - prev.first) * prev.every);
+      if (prev.first == prev.last || step == prev.every) {
+        prev = new Span(prev.first, n, prev.at, step);
+        grants.set(grants.size() - 1, prev);
+      } else {
+        prev = new Span(n, n, now, 0);
+        grants.add(prev);
+      }
+    }
+  }
+
+  long arrival(int d) {
+    int at = (int) ((d + 9L) / 10);
+    if (grants.isEmpty()) return d == 0 ? birth : Long.MAX_VALUE;
+    int lo = 0, hi = grants.size() - 1;
+    while (lo <= hi) {
+      int mid = (lo + hi) >>> 1;
+      var g = grants.get(mid);
+      if (at < g.first) hi = mid - 1;
+      else if (at > g.last) lo = mid + 1;
+      else return g.at + (at - g.first) * g.every;
+    }
+    return Long.MAX_VALUE;
+  }
+
   BiosphereApi.Slot keySlot = BiosphereApi.Slot.empty(), outputSlot = BiosphereApi.Slot.empty();
   net.minecraft.world.item.ItemStack lastKey, lastOutput;
 
@@ -165,10 +202,18 @@ final class CoreState {
     return (100 + 15 * lux()) * (stones.containsValue("SLOW") ? 35 : 100);
   }
 
+  interface SavePages {
+    void stage(int ring, long section, long stamp, byte[] contents);
+  }
+
   byte[] encode() throws IOException {
+    return encode(null);
+  }
+
+  byte[] encode(SavePages target) throws IOException {
     var bytes = new ByteArrayOutputStream();
     try (var o = new DataOutputStream(bytes)) {
-      o.writeInt(0x454e4704);
+      o.writeInt(0x454e4705);
       uuid(o, id);
       uuid(o, owner);
       o.writeLong(root);
@@ -202,6 +247,14 @@ final class CoreState {
       claims.write(o);
       o.writeInt(protectedEdits.size());
       for (long v : protectedEdits) o.writeLong(v);
+      o.writeInt(grants.size());
+      for (var g : grants) {
+        o.writeInt(g.first);
+        o.writeInt(g.last);
+        o.writeLong(g.at);
+        o.writeLong(g.every);
+      }
+      o.writeLong(lastClockSample);
       o.writeLong(lastObserved);
       slot(o, keySlot);
       slot(o, outputSlot);
@@ -213,14 +266,21 @@ final class CoreState {
         o.writeLong(e.getValue().units);
       }
       book.write(o);
-      for (var ring : rings) ring.write(o);
+      for (int i = 0; i < rings.length; i++) {
+        final int band = i;
+        rings[i].write(
+            o,
+            target == null
+                ? null
+                : (sec, stamp, contents) -> target.stage(band, sec, stamp, contents));
+      }
     }
     return bytes.toByteArray();
   }
 
   static CoreState decode(byte[] bytes) throws IOException {
     try (var in = new DataInputStream(new ByteArrayInputStream(bytes))) {
-      if (in.readInt() != 0x454e4704) throw new IOException("Unknown core state schema");
+      if (in.readInt() != 0x454e4705) throw new IOException("Unknown core state schema");
       var c = new CoreState(uuid(in), uuid(in), in.readLong(), in.readLong());
       c.rev = in.readLong();
       c.climateRev = in.readLong();
@@ -242,6 +302,16 @@ final class CoreState {
       c.claims.read(in);
       n = Wave.bound(in.readInt(), 8_000_000);
       for (int j = 0; j < n; j++) c.protectedEdits.add(in.readLong());
+      n = Wave.bound(in.readInt(), 2_000_000);
+      int last = -1;
+      for (int j = 0; j < n; j++) {
+        var g = new Span(in.readInt(), in.readInt(), in.readLong(), in.readLong());
+        if (g.first != last + 1 || g.last < g.first || g.every < 0)
+          throw new IOException("invalid effective epoch span");
+        c.grants.add(g);
+        last = g.last;
+      }
+      c.lastClockSample = in.readLong();
       c.lastObserved = in.readLong();
       c.keySlot = slot(in);
       c.outputSlot = slot(in);

@@ -68,13 +68,21 @@ final class Journal implements AutoCloseable {
           "CREATE TABLE IF NOT EXISTS operation(id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL,"
               + " stage TEXT NOT NULL, result TEXT NOT NULL)");
       s.execute(
-          "CREATE TABLE IF NOT EXISTS page(core TEXT NOT NULL, ring INTEGER NOT NULL, revision"
-              + " INTEGER NOT NULL, section INTEGER NOT NULL, payload BLOB NOT NULL, size INTEGER"
-              + " NOT NULL, crc INTEGER NOT NULL, PRIMARY KEY(core,ring,revision,section))");
+          "CREATE TABLE IF NOT EXISTS page(core TEXT NOT NULL,ring INTEGER NOT NULL,revision"
+              + " INTEGER NOT NULL,section INTEGER NOT NULL,stamp INTEGER NOT NULL,payload BLOB NOT"
+              + " NULL,size INTEGER NOT NULL,crc INTEGER NOT NULL,PRIMARY"
+              + " KEY(core,ring,revision,section,stamp))");
       s.execute(
           "CREATE TABLE IF NOT EXISTS witness(chunk INTEGER NOT NULL,pos INTEGER PRIMARY KEY,role"
               + " TEXT NOT NULL,biome TEXT NOT NULL,block TEXT NOT NULL)");
       s.execute("CREATE INDEX IF NOT EXISTS witness_chunk ON witness(chunk)");
+      try (var cols = s.executeQuery("PRAGMA table_info(page)")) {
+        boolean stamped = false;
+        while (cols.next()) stamped |= cols.getString("name").equals("stamp");
+        if (!stamped)
+          throw new IOException(
+              "Unversioned development page table; preserve and migrate the whole world offline");
+      }
       s.execute("PRAGMA user_version=1");
       try (var r = s.executeQuery("PRAGMA quick_check")) {
         if (!r.next() || !r.getString(1).equals("ok"))
@@ -256,46 +264,69 @@ final class Journal implements AutoCloseable {
         });
   }
 
+  record DiskPage(UUID core, int ring, long revision, long section, long stamp, byte[] bytes) {}
+
+  CompletableFuture<Void> storePages(List<DiskPage> rows) {
+    var immutable = List.copyOf(rows);
+    long bytes = 0;
+    for (var r : immutable) bytes += r.bytes.length;
+    return task(
+        bytes,
+        () -> {
+          db.setAutoCommit(false);
+          try (var p = db.prepareStatement("INSERT OR REPLACE INTO page VALUES(?,?,?,?,?,?,?,?)")) {
+            for (var r : immutable) {
+              p.setString(1, r.core.toString());
+              p.setInt(2, r.ring);
+              p.setLong(3, r.revision);
+              p.setLong(4, r.section);
+              p.setLong(5, r.stamp);
+              p.setBytes(6, r.bytes);
+              p.setInt(7, r.bytes.length);
+              p.setLong(8, Wave.crc(r.bytes));
+              p.addBatch();
+            }
+            p.executeBatch();
+            db.commit();
+            return null;
+          } catch (Exception fail) {
+            db.rollback();
+            throw fail;
+          } finally {
+            db.setAutoCommit(true);
+          }
+        });
+  }
+
+  CompletableFuture<Void> barrier() {
+    return task(0, () -> null);
+  }
+
   Wave.Pager pager(UUID id, int ring, long rev) {
     return new Wave.Pager() {
-      private void bind(PreparedStatement p, long section) throws SQLException {
-        p.setString(1, id.toString());
-        p.setInt(2, ring);
-        p.setLong(3, rev);
-        p.setLong(4, section);
+      public CompletableFuture<Void> put(long section, long stamp, byte[] bytes) {
+        return storePages(List.of(new DiskPage(id, ring, rev, section, stamp, bytes)));
       }
 
-      public CompletableFuture<Void> put(long section, byte[] immutable) {
-        return task(
-            immutable.length,
-            () -> {
-              try (var p =
-                  db.prepareStatement("INSERT OR REPLACE INTO page VALUES(?,?,?,?,?,?,?)")) {
-                bind(p, section);
-                p.setBytes(5, immutable);
-                p.setInt(6, immutable.length);
-                p.setLong(7, Wave.crc(immutable));
-                p.executeUpdate();
-                return null;
-              }
-            });
-      }
-
-      public CompletableFuture<byte[]> get(long section) {
+      public CompletableFuture<byte[]> get(long section, long stamp) {
         return task(
             0,
             () -> {
               try (var p =
                   db.prepareStatement(
                       "SELECT payload,size,crc FROM page WHERE core=? AND ring=? AND revision=? AND"
-                          + " section=?")) {
-                bind(p, section);
+                          + " section=? AND stamp=?")) {
+                p.setString(1, id.toString());
+                p.setInt(2, ring);
+                p.setLong(3, rev);
+                p.setLong(4, section);
+                p.setLong(5, stamp);
                 try (var r = p.executeQuery()) {
                   if (!r.next())
-                    throw new IOException("Missing claimed biosphere page: " + section);
+                    throw new IOException("Missing biosphere page " + section + "/" + stamp);
                   var bytes = r.getBytes(1);
                   if (bytes.length != r.getInt(2) || Wave.crc(bytes) != r.getLong(3))
-                    throw new IOException("Biosphere page CRC/length: " + section);
+                    throw new IOException("Biosphere page CRC/length: " + section + "/" + stamp);
                   return bytes;
                 }
               }

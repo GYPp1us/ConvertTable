@@ -44,14 +44,40 @@ final class Ecosystem implements Closure.Space {
   private final Ownership claims = new Ownership();
 
   private final class Ownership {
+    private CoreState[] active = new CoreState[0];
+    private long[][] words = new long[0][];
+    private long section;
+    private boolean valid;
+
     UUID get(long p) {
-      for (var core : cores.values()) if (!core.retired && core.claims.contains(p)) return core.id;
+      long key = Wave.section(p);
+      if (!valid || key != section || active.length != cores.size()) {
+        if (active.length != cores.size()) {
+          active = cores.values().toArray(CoreState[]::new);
+          words = new long[active.length][];
+        }
+        for (int k = 0; k < active.length; k++) words[k] = active[k].claims.words(key);
+        section = key;
+        valid = true;
+      }
+      int i = Wave.local(p);
+      long mask = 1L << (i & 63);
+      for (int k = 0; k < active.length; k++) {
+        var row = words[k];
+        if (!active[k].retired && row != null && (row[i >>> 6] & mask) != 0) return active[k].id;
+      }
       return null;
     }
 
     UUID putIfAbsent(long p, UUID owner) {
       var old = get(p);
-      if (old == null) cores.get(owner).claims.add(p);
+      if (old == null) {
+        var c = cores.get(owner);
+        long key = Wave.section(p);
+        boolean first = c.claims.words(key) == null;
+        c.claims.add(p);
+        if (first) valid = false;
+      }
       return old;
     }
 
@@ -181,8 +207,41 @@ final class Ecosystem implements Closure.Space {
     if (!loaded || broken || cores.isEmpty() || journal.fault != null) return;
     var snapshots = new LinkedHashMap<UUID, byte[]>();
     try {
-      for (var c : cores.values()) snapshots.put(c.id, c.encode());
-      journal.checkpoint(snapshots, Map.copyOf(applied), fence).join();
+      // Immutable page versions are prepared in small writer batches. A single transactional
+      // head update publishes the whole generation; orphaned future pages cannot become visible
+      // to a previous frontier after a crash. Startup reads only headers/frontiers/cold indexes.
+      class Batch {
+        final ArrayList<Journal.DiskPage> rows = new ArrayList<>();
+        int bytes;
+
+        void flush() {
+          if (rows.isEmpty()) return;
+          if (journal.queuedBytes.get() + bytes > Journal.MAX_QUEUE) journal.barrier().join();
+          journal.storePages(rows);
+          rows.clear();
+          bytes = 0;
+        }
+
+        void add(Journal.DiskPage p) {
+          rows.add(p);
+          bytes += p.bytes().length;
+          if (bytes >= 131072) flush();
+        }
+      }
+      var batch = new Batch();
+      for (var c : cores.values()) {
+        snapshots.put(
+            c.id,
+            c.encode(
+                (band, sec, stamp, bytes) ->
+                    batch.add(new Journal.DiskPage(c.id, band, c.sealRev, sec, stamp, bytes))));
+      }
+      batch.flush();
+      long headers = 0;
+      for (var v : snapshots.values()) headers += v.length;
+      if (headers + journal.queuedBytes.get() > Journal.MAX_QUEUE) journal.barrier().join();
+      var receipt = journal.checkpoint(snapshots, Map.copyOf(applied), fence);
+      if (fence) receipt.join();
       if (fence) applied.clear();
     } catch (Exception ex) {
       broken = true;
@@ -238,11 +297,14 @@ final class Ecosystem implements Closure.Space {
             owes = true;
             break;
           }
-        if (!owes && !memoryStopped) {
+        boolean served = c.frontierCommits != c.lastClockSample;
+        c.lastClockSample = c.frontierCommits;
+        if ((!owes || served) && !memoryStopped) {
           c.speedRemainder += tempo;
           c.clock100 += c.speedRemainder / 100;
           c.speedRemainder %= 100;
         }
+        c.grant(level.getGameTime());
         var a = areas.get(c.id);
         if (a != null && !areaDirty && c.closure.state() == Closure.Seal.CLOSED) {
           long prev = c.book.minutes;
@@ -322,7 +384,11 @@ final class Ecosystem implements Closure.Space {
   }
 
   BlockState state(long p) {
-    return chunk(BlockPos.getX(p) >> 4, BlockPos.getZ(p) >> 4).getBlockState(BlockPos.of(p));
+    int x = BlockPos.getX(p), y = BlockPos.getY(p), z = BlockPos.getZ(p);
+    if (level.isOutsideBuildHeight(y)) return Blocks.VOID_AIR.defaultBlockState();
+    return chunk(x >> 4, z >> 4)
+        .getSection(level.getSectionIndex(y))
+        .getBlockState(x & 15, y & 15, z & 15);
   }
 
   @Override
@@ -333,7 +399,9 @@ final class Ecosystem implements Closure.Space {
       return Wave.Cell.UNKNOWN;
     var c = chunk(BlockPos.getX(p) >> 4, BlockPos.getZ(p) >> 4);
     if (c == null) return Wave.Cell.UNKNOWN;
-    return c.getBlockState(BlockPos.of(p)).is(FrostRegistry.SEALS)
+    return c.getSection(level.getSectionIndex(y))
+            .getBlockState(BlockPos.getX(p) & 15, y & 15, BlockPos.getZ(p) & 15)
+            .is(FrostRegistry.SEALS)
         ? Wave.Cell.WALL
         : Wave.Cell.PASS;
   }
@@ -751,13 +819,14 @@ final class Ecosystem implements Closure.Space {
         }
         // Unknown external edits never acquire a bed or mint an ore. Any witnessed edit next to a
         // registered bed invalidates that support.
-        for (int dx = -1; dx <= 1; dx++)
-          for (int dy = -1; dy <= 1; dy++)
-            for (int dz = -1; dz <= 1; dz++)
-              if (c.beds.containsKey(Wave.offset(k, dx, dy, dz))) {
-                if (now.isAir()) c.protectedEdits.remove(k);
-                else c.protectedEdits.add(k);
-              }
+        if (!c.beds.isEmpty())
+          for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+              for (int dz = -1; dz <= 1; dz++)
+                if (c.beds.containsKey(Wave.offset(k, dx, dy, dz))) {
+                  if (now.isAir()) c.protectedEdits.remove(k);
+                  else c.protectedEdits.add(k);
+                }
         if (c.stones.containsKey(k) && old.getBlock() != now.getBlock()) {
           c.stones.remove(k);
           c.seq++;
@@ -892,7 +961,7 @@ final class Ecosystem implements Closure.Space {
 
   private final Map<UUID, Integer> ringTurns = new HashMap<>();
 
-  private boolean step(CoreState c, int ring) {
+  private boolean step(CoreState c, int ring, List<CoreState> live) {
     var w = c.rings[ring];
     int limit = c.limit(ring);
     if (w.head() > limit) return false;
@@ -912,9 +981,11 @@ final class Ecosystem implements Closure.Space {
               if (ring > 0 && (!c.rings[ring - 1].reached(p) || !c.id.equals(claims.get(p))))
                 return false;
               if (ring == 0) {
-                var owner = claims.putIfAbsent(p, c.id);
+                var old = claims.get(p);
+                if (old == null && !canArriveFirst(c, p, d, live)) return false;
+                var owner = old == null ? claims.putIfAbsent(p, c.id) : old;
                 if (owner != null && !owner.equals(c.id)) return false;
-                c.claims.add(p);
+
                 biomes.queue(c, p, target(c).biome());
                 if (c.closure.state() == Closure.Seal.OPEN
                     && !c.testedHoles.contains(p)
@@ -953,107 +1024,137 @@ final class Ecosystem implements Closure.Space {
    * Competition is decided by the least eligible arrival, then true route length, then unsigned
    * UUID; not by RR order.
    */
-  private CoreState firstOuter(List<CoreState> live) {
-    CoreState winner = null;
-    long best = Long.MAX_VALUE;
-    int distance = Integer.MAX_VALUE;
-    for (var q : live) {
-      int d = q.rings[0].head();
-      if (q.tempo() == 0 || d > q.limit(0)) continue;
-      long arrival = q.birth + ((long) d + 9) / 10 * 2;
-      if (winner == null
-          || arrival < best
-          || arrival == best
-              && (d < distance || d == distance && UUID_ORDER.compare(q.id, winner.id) < 0)) {
-        winner = q;
-        best = arrival;
-        distance = d;
-      }
+  static int lowerBound(long root, long p) {
+    int x = Math.abs(BlockPos.getX(root) - BlockPos.getX(p)),
+        y = Math.abs(BlockPos.getY(root) - BlockPos.getY(p)),
+        z = Math.abs(BlockPos.getZ(root) - BlockPos.getZ(p));
+    int lo = Math.min(x, Math.min(y, z)),
+        hi = Math.max(x, Math.max(y, z)),
+        mid = x + y + z - lo - hi;
+    return Math.toIntExact(Math.min(Integer.MAX_VALUE - 1L, 10L * hi + 4L * mid + 3L * lo));
+  }
+
+  private boolean canArriveFirst(CoreState current, long p, int d, List<CoreState> live) {
+    long mine = current.arrival(d);
+    for (int i = 0; i < live.size(); i++) {
+      var other = live.get(i);
+      if (other == current || other.tempo() == 0) continue;
+      if (current.closure.state() == Closure.Seal.CLOSED
+              && current.closure.includes(p)
+              && !current.closure.includes(other.root)
+          || other.closure.state() == Closure.Seal.CLOSED && !other.closure.includes(p)) continue;
+      int head = other.rings[0].head();
+      if (head == Integer.MAX_VALUE || head > other.limit(0)) continue;
+      int min = Math.max(lowerBound(other.root, p), head);
+      if (min > other.limit(0)) continue;
+      long theirs = other.arrival(min);
+      if (theirs < mine
+          || theirs == mine
+              && (min < d || min == d && UUID_ORDER.compare(other.id, current.id) < 0))
+        return false;
     }
-    return winner;
+    return true;
   }
 
   void work(EngineModule.TickBudget b) {
     if (!b.time() || !ready()) return;
+    long t0 = System.nanoTime();
     habitat.publish(b);
+    long t1 = System.nanoTime();
     biomes.network(this, b);
+    long t2 = System.nanoTime();
     biomes.flushOne(this, b);
+    long t3 = System.nanoTime();
+    b.habitatNs += t1 - t0;
+    b.networkNs += t2 - t1;
+    b.sectionNs += t3 - t2;
     var live = cores.values().stream().filter(c -> !c.retired && rootLoaded(c)).toList();
     if (live.isEmpty()) return;
-    for (int n = 0; n < live.size() && b.pop(); n++) {
-      var c = live.get(Math.floorMod(turn + n, live.size()));
-      int max = live.size() == 1 ? 256 : 128, used = 0;
-      habitat.maintain(c, b);
-      int index = ringTurns.getOrDefault(c.id, 0);
-      while (used < max && b.pop()) {
-        if (c.closure.state() == Closure.Seal.OPEN
-            && (c.probe != null || !c.candidates.isEmpty())
-            && ((used & 3) == 2)) {
-          probeLeak(c);
-          b.pops++;
-          used++;
-          continue;
-        }
-        if (areaDirty && ((used & 3) == 0)) {
-          scanOne();
-          b.pops++;
-          used++;
-          continue;
-        }
-        if (c.closure.pending() && ((used & 3) == 1)) {
-          var before = c.closure.state();
-          c.closure.step(this);
-          if (before != c.closure.state()) markAreaDirty();
-          b.pops++;
-          used++;
-          continue;
-        }
-        boolean did = false;
-        for (int j = 0; j < 3; j++) {
-          int ring = Math.floorMod(index++, 3);
-          if (!memoryStopped
-              && c.tempo() > 0
-              && (ring != 0 || firstOuter(live) == c)
-              && step(c, ring)) {
+    int perCore = live.size() == 1 ? 256 : 128;
+    int[] usedBy = new int[live.size()];
+    for (int round = 0; round < 32 && b.pop(); round++) {
+      boolean any = false;
+      for (int n = 0; n < live.size() && b.pop(); n++) {
+        int ci = Math.floorMod(turn + n, live.size());
+        var c = live.get(ci);
+        int max = Math.min(16, perCore - usedBy[ci]), used = 0;
+        if (max <= 0) continue;
+        if (round == 0) habitat.maintain(c, b);
+        int index = ringTurns.getOrDefault(c.id, 0);
+        while (used < max && b.pop()) {
+          if (c.closure.state() == Closure.Seal.OPEN
+              && (c.probe != null || !c.candidates.isEmpty())
+              && ((used & 3) == 2)) {
+            probeLeak(c);
+            b.pops++;
+            used++;
+            continue;
+          }
+          if (areaDirty && ((used & 3) == 0)) {
+            scanOne();
+            b.pops++;
+            used++;
+            continue;
+          }
+          if (c.closure.pending() && ((used & 3) == 1)) {
+            var before = c.closure.state();
+            c.closure.step(this);
+            if (before != c.closure.state()) markAreaDirty();
+            b.pops++;
+            used++;
+            continue;
+          }
+          boolean did = false;
+          for (int j = 0; j < 3; j++) {
+            int ring = Math.floorMod(index++, 3);
+            if (!memoryStopped && c.tempo() > 0 && step(c, ring, live)) {
+              did = true;
+              break;
+            }
+          }
+          if (!did && c.closure.pending()) {
+            c.closure.step(this);
+            if (c.closure.state() != Closure.Seal.UNKNOWN) markAreaDirty();
             did = true;
-            break;
+          }
+          if (!did && areaDirty) {
+            scanOne();
+            did = true;
+          }
+          if (!did
+              && c.closure.state() == Closure.Seal.OPEN
+              && (c.probe != null || !c.candidates.isEmpty())) {
+            probeLeak(c);
+            did = true;
+          }
+          if (!did) break;
+          b.pops++;
+          used++;
+          if ((b.pops & 15) == 0) {
+            memory = 0;
+            for (var q : live) {
+              for (var ring : q.rings) memory += ring.bytes();
+              memory += q.closure.bytes() + q.claims.bytes();
+            }
+            memoryStopped = memory >= 64L * 1024 * 1024 - 65536;
+            if (memoryStopped || journal.queuedBytes.get() >= Journal.MAX_QUEUE) {
+              c.reason = "WAITING_IO";
+              break;
+            }
           }
         }
-        if (!did && c.closure.pending()) {
-          c.closure.step(this);
-          if (c.closure.state() != Closure.Seal.UNKNOWN) markAreaDirty();
-          did = true;
-        }
-        if (!did && areaDirty) {
-          scanOne();
-          did = true;
-        }
-        if (!did
-            && c.closure.state() == Closure.Seal.OPEN
-            && (c.probe != null || !c.candidates.isEmpty())) {
-          probeLeak(c);
-          did = true;
-        }
-        if (!did) break;
-        b.pops++;
-        used++;
-        if ((b.pops & 15) == 0) {
-          memory = 0;
-          for (var q : live) {
-            for (var ring : q.rings) memory += ring.bytes();
-            memory += q.closure.bytes() + q.claims.bytes();
-          }
-          memoryStopped = memory >= 64L * 1024 * 1024 - 65536;
-          if (memoryStopped || journal.queuedBytes.get() >= Journal.MAX_QUEUE) {
-            c.reason = "WAITING_IO";
-            break;
-          }
-        }
+        ringTurns.put(c.id, index);
+        usedBy[ci] += used;
+        any |= used != 0;
       }
-      ringTurns.put(c.id, index);
+      if (!any) break;
     }
     turn++;
-    if (b.time()) biomes.flushOne(this, b);
+    if (b.time()) {
+      long t = System.nanoTime();
+      biomes.flushOne(this, b);
+      b.sectionNs += System.nanoTime() - t;
+    }
     if (b.time())
       for (var c : live) {
         if (!b.time()) break;

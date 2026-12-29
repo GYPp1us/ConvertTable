@@ -318,4 +318,75 @@ final class EngineTest {
     assertEquals(c.outputSlot, r.outputSlot);
     assertEquals(c.meters.get(machine), r.meters.get(machine));
   }
+
+  @Test
+  void durableHeadDoesNotSeeOrphanedFuturePages(@TempDir Path root) throws Exception {
+    var id = UUID.randomUUID();
+    var c = new CoreState(id, UUID.randomUUID(), p(0, 0, 0), 42);
+    var corridor =
+        (Wave.Space)
+            (q ->
+                BlockPos.getY(q) == 0
+                        && BlockPos.getZ(q) == 0
+                        && BlockPos.getX(q) >= 0
+                        && BlockPos.getX(q) < 97
+                    ? Wave.Cell.PASS
+                    : Wave.Cell.WALL);
+    run(c.rings[0], 200, corridor);
+    byte[] committed;
+    try (var j = new Journal(root, "overworld")) {
+      j.initial.join();
+      var pages = new ArrayList<Journal.DiskPage>();
+      committed =
+          c.encode(
+              (ring, sec, stamp, data) ->
+                  pages.add(new Journal.DiskPage(id, ring, c.sealRev, sec, stamp, data)));
+      checkPages(pages);
+      j.storePages(pages).join();
+      j.checkpoint(Map.of(id, committed), Map.of(), true).join();
+      run(c.rings[0], 650, corridor);
+      pages.clear();
+      c.encode(
+          (ring, sec, stamp, data) ->
+              pages.add(new Journal.DiskPage(id, ring, c.sealRev, sec, stamp, data)));
+      checkPages(pages);
+      j.storePages(pages).join();
+    }
+    try (var j = new Journal(root, "overworld")) {
+      var old = CoreState.decode(j.initial.join().cores().get(id));
+      var w = old.rings[0];
+      assertTrue(w.coldCount() >= 2);
+      w.pager = j.pager(id, 0, old.sealRev);
+      for (int n = 0; n < 800 && !w.reached(p(19, 0, 0)); n++) Thread.sleep(1);
+      assertTrue(w.reached(p(19, 0, 0)));
+      assertFalse(
+          w.reached(p(22, 0, 0)), "future prepared page leaked through an older commit head");
+      assertFalse(w.reached(p(55, 0, 0)));
+    }
+  }
+
+  private static void checkPages(java.util.List<Journal.DiskPage> pages) {
+    assertFalse(pages.isEmpty());
+  }
+
+  @Test
+  void localCompetitionUsesWeightedBoundAndActualEligibilityEpochs() throws Exception {
+    long root = p(-16, 4, -16);
+    assertEquals(17, Ecosystem.lowerBound(root, p(-15, 5, -15)));
+    assertEquals(41, Ecosystem.lowerBound(root, p(-13, 6, -15)));
+    var c = new CoreState(UUID.randomUUID(), UUID.randomUUID(), root, 100);
+    c.grant(100);
+    c.clock100 = 200;
+    c.grant(104);
+    c.clock100 = 400;
+    c.grant(106);
+    c.clock100 = 600;
+    c.grant(119);
+    assertEquals(106, c.arrival(15));
+    assertEquals(119, c.arrival(30));
+    assertEquals(Long.MAX_VALUE, c.arrival(40));
+    var re = CoreState.decode(c.encode());
+    assertEquals(104, re.arrival(10));
+    assertEquals(119, re.arrival(30));
+  }
 }

@@ -97,6 +97,13 @@ final class FreshGround {
   }
 
   void edited(long pos) {
+    int x0 = BlockPos.getX(pos) & 15, z0 = BlockPos.getZ(pos) & 15;
+    if (x0 > 0 && x0 < 15 && z0 > 0 && z0 < 15) {
+      var c = loaded.get(chunk(pos));
+      if (c == null) return;
+      if (c.disk != null && c.disk.isDone()) at(pos);
+      if (c.disk == null && c.rows.isEmpty()) return;
+    }
     var hits = new LongArrayList();
     for (int x = -1; x <= 1; x++)
       for (int y = -1; y <= 1; y++)

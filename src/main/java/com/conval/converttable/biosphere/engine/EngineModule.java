@@ -114,6 +114,7 @@ public final class EngineModule implements ModInitializer {
   }
 
   static long lastCost, externalNanos;
+  static BiosphereApi.TickTimes detail = new BiosphereApi.TickTimes(0, 0, 0, 0, 0, 0);
   static boolean measuring;
   static int rr;
 
@@ -134,6 +135,7 @@ public final class EngineModule implements ModInitializer {
           e.suspend(bad);
         }
     }
+    long prelude = System.nanoTime() - started;
     var active =
         LEVELS.values().stream().filter(e -> e.level.getServer() == server && e.active()).toList();
     if (!budget.paused && !active.isEmpty()) {
@@ -148,6 +150,21 @@ public final class EngineModule implements ModInitializer {
       rr++;
     }
     lastCost = System.nanoTime() - started + externalNanos;
+    detail =
+        new BiosphereApi.TickTimes(
+            externalNanos,
+            prelude,
+            budget.networkNs,
+            budget.sectionNs,
+            budget.habitatNs,
+            Math.max(
+                0,
+                lastCost
+                    - externalNanos
+                    - prelude
+                    - budget.networkNs
+                    - budget.sectionNs
+                    - budget.habitatNs));
     externalNanos = 0;
     measuring = false;
   }
@@ -156,7 +173,7 @@ public final class EngineModule implements ModInitializer {
     final long start;
     final boolean paused;
     int pops, writes, sections, columns;
-    long networkBytes;
+    long networkBytes, networkNs, sectionNs, habitatNs;
 
     TickBudget(long start, boolean paused) {
       this.start = start;
@@ -164,7 +181,7 @@ public final class EngineModule implements ModInitializer {
     }
 
     boolean time() {
-      return !paused && System.nanoTime() - start < 750_000;
+      return !paused && System.nanoTime() - start < 660_000;
     }
 
     boolean fits(long estimated) {

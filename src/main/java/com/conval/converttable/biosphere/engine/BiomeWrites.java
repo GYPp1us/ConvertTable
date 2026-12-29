@@ -5,7 +5,6 @@ import it.unimi.dsi.fastutil.shorts.*;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket;
 import net.minecraft.resources.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.*;
@@ -37,11 +36,18 @@ final class BiomeWrites {
 
   private long sequence;
 
+  private final IdentityHashMap<CoreState, Cell> shared = new IdentityHashMap<>();
+
   void queue(CoreState c, long p, String biome) {
+    var cell = shared.get(c);
+    if (cell == null || cell.revision != c.sealRev || !cell.target.equals(biome)) {
+      cell = new Cell(c, c.sealRev, biome);
+      shared.put(c, cell);
+    }
     waiting.putIfAbsent(Wave.section(p), clock);
     pending
         .computeIfAbsent(Wave.section(p), k -> new Short2ObjectOpenHashMap<>())
-        .put(Wave.local(p), new Cell(c, c.sealRev, biome));
+        .put(Wave.local(p), cell);
   }
 
   void reset() {
@@ -49,6 +55,7 @@ final class BiomeWrites {
     waiting.clear();
     staged = null;
     handles.clear();
+    shared.clear();
   }
 
   private record Batch(
@@ -75,6 +82,18 @@ final class BiomeWrites {
     }
   }
 
+  private Holder<Biome> target(Ecosystem e, String key) {
+    Holder<Biome> result = handles.get(key);
+    if (result != null) return result;
+    result =
+        e.level
+            .registryAccess()
+            .lookupOrThrow(Registries.BIOME)
+            .getOrThrow(ResourceKey.create(Registries.BIOME, Identifier.parse(key)));
+    handles.put(key, result);
+    return result;
+  }
+
   private void applyOne(Ecosystem e, EngineModule.TickBudget b) {
     if (b.sections > 0 || !b.time()) return;
     if (staged == null) {
@@ -82,6 +101,18 @@ final class BiomeWrites {
       long sec = pending.firstLongKey();
       var rows = pending.removeFirst();
       stagedSince = waiting.remove(sec);
+      if (rows.size() > 128) {
+        var remaining = rows;
+        rows = new Short2ObjectOpenHashMap<>();
+        var iterator = remaining.short2ObjectEntrySet().fastIterator();
+        while (rows.size() < 128 && iterator.hasNext()) {
+          var row = iterator.next();
+          rows.put(row.getShortKey(), row.getValue());
+          iterator.remove();
+        }
+        pending.put(sec, remaining);
+        waiting.put(sec, stagedSince);
+      }
       int sx = SectionPos.x(sec), sy = SectionPos.y(sec), sz = SectionPos.z(sec);
       var ch = e.level.getChunkSource().getChunkNow(sx, sz);
       if (ch == null) return;
@@ -94,8 +125,7 @@ final class BiomeWrites {
         var cell = rows.get(i);
         if (cell.c.retired || cell.revision != cell.c.sealRev) continue;
         var handle = old.get(i & 15, i >> 8, (i >> 4) & 15);
-        if (handle.is(ResourceKey.create(Registries.BIOME, Identifier.parse(cell.target))))
-          continue;
+        if (handle.equals(target(e, cell.target))) continue;
         expected.put(i, handle);
         digest
             .append('/')
@@ -133,16 +163,7 @@ final class BiomeWrites {
                     || cell.revision != cell.c.sealRev
                     || !cell.c.rings[0].reached(Wave.position(s, i))
                     || !old.get(i & 15, i >> 8, (i >> 4) & 15).equals(v.getValue())) continue;
-                patch.put(
-                    i,
-                    handles.computeIfAbsent(
-                        cell.target,
-                        k ->
-                            e.level
-                                .registryAccess()
-                                .lookupOrThrow(Registries.BIOME)
-                                .getOrThrow(
-                                    ResourceKey.create(Registries.BIOME, Identifier.parse(k)))));
+                patch.put(i, target(e, cell.target));
               }
               if (patch.isEmpty()) return "STALE";
               sec.fillBiome(
@@ -196,8 +217,7 @@ final class BiomeWrites {
         sending.remove(key);
         continue;
       }
-      var data = new ClientboundChunksBiomesPacket.ChunkBiomeData(c);
-      int n = data.buffer().length;
+      int n = com.conval.converttable.biosphere.engine.mixin.BiomePacketSize.snowline$size(c);
       if (n > 2_000_000) {
         throw new IllegalStateException("Biosphere column exceeds native packet size");
       }

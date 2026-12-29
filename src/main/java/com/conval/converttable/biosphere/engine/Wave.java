@@ -73,6 +73,7 @@ final class Wave {
   }
 
   static final class Page {
+    long stamp;
     final Short2IntOpenHashMap best = new Short2IntOpenHashMap();
     final long[] reached = new long[64];
 
@@ -136,9 +137,9 @@ final class Wave {
   private static final int N = 18;
 
   interface Pager {
-    java.util.concurrent.CompletableFuture<Void> put(long section, byte[] bytes);
+    java.util.concurrent.CompletableFuture<Void> put(long section, long stamp, byte[] bytes);
 
-    java.util.concurrent.CompletableFuture<byte[]> get(long section);
+    java.util.concurrent.CompletableFuture<byte[]> get(long section, long stamp);
   }
 
   private final Long2ObjectLinkedOpenHashMap<Page> pages = new Long2ObjectLinkedOpenHashMap<>();
@@ -146,6 +147,12 @@ final class Wave {
   private final Long2ObjectOpenHashMap<java.util.concurrent.CompletableFuture<byte[]>> fetching =
       new Long2ObjectOpenHashMap<>();
   Pager pager;
+  private long serial;
+  private final Long2LongOpenHashMap versions = new Long2LongOpenHashMap();
+
+  interface SavePage {
+    void stage(long section, long stamp, byte[] contents);
+  }
 
   private static byte[] packed(Page page) throws IOException {
     var bytes = new ByteArrayOutputStream();
@@ -178,13 +185,28 @@ final class Wave {
     return page;
   }
 
+  private boolean trackLru;
+
+  private Page working(long s) {
+    return trackLru ? pages.getAndMoveToLast(s) : pages.get(s);
+  }
+
+  private boolean needs(long p, int distance) {
+    long s = section(p);
+    if (!cold.isEmpty() && !resident(s)) return false;
+    var page = working(s);
+    short i = local(p);
+    return page == null || !page.reached(i) && page.best.get(i) > distance;
+  }
+
   private boolean resident(long sec) {
     if (!cold.contains(sec)) return true;
     if (pager == null) throw new IllegalStateException("Cold page has no journal");
-    var f = fetching.computeIfAbsent(sec, pager::get);
+    var f = fetching.computeIfAbsent(sec, k -> pager.get(k, versions.get(k)));
     if (!f.isDone()) return false;
     try {
       var page = unpack(f.join());
+      page.stamp = versions.remove(sec);
       cold.remove(sec);
       fetching.remove(sec);
       pages.putAndMoveToLast(sec, page);
@@ -201,11 +223,15 @@ final class Wave {
 
   boolean spill() {
     if (pager == null || pages.size() < 2) return false;
+    trackLru = true;
     long s = pages.firstLongKey();
     var page = pages.removeFirst();
     try {
-      var bytes = packed(page);
-      pager.put(s, bytes);
+      if (page.stamp == 0) {
+        page.stamp = ++serial;
+        pager.put(s, page.stamp, packed(page));
+      }
+      versions.put(s, page.stamp);
       cold.add(s);
       entries -= page.best.size();
       return true;
@@ -236,7 +262,7 @@ final class Wave {
   private void offer(long pos, int d) {
     long sec = section(pos);
     if (!resident(sec)) throw new IllegalStateException("Page not prefetched");
-    var pg = pages.getAndMoveToLast(sec);
+    var pg = working(sec);
     if (pg == null) {
       pg = new Page();
       pages.put(sec, pg);
@@ -245,6 +271,7 @@ final class Wave {
     int old = pg.best.get(i);
     if (d >= old || pg.reached(i)) return;
     if (old == Integer.MAX_VALUE) entries++;
+    pg.stamp = 0;
     pg.best.put(i, d);
     enqueue(pos, d);
   }
@@ -265,14 +292,14 @@ final class Wave {
   boolean reached(long p) {
     long s = section(p);
     if (!resident(s)) return false;
-    var pg = pages.getAndMoveToLast(s);
+    var pg = working(s);
     return pg != null && pg.reached(local(p));
   }
 
   int distance(long p) {
     long s = section(p);
     if (!resident(s)) return Integer.MAX_VALUE;
-    var pg = pages.getAndMoveToLast(s);
+    var pg = working(s);
     return pg == null ? Integer.MAX_VALUE : pg.best.get(local(p));
   }
 
@@ -309,13 +336,14 @@ final class Wave {
       enqueue(pos, d);
       return -1;
     }
+    pg.stamp = 0;
     pg.mark(i);
     depth = Math.max(depth, d);
     settled++;
     for (Direction dir : DIRECTIONS) {
       long to = offset(pos, dir.x, dir.y, dir.z);
       int nd = d + dir.cost;
-      if (distance(to) <= nd) continue;
+      if (!needs(to, nd)) continue;
       Cell target = world.at(to);
       if (target == Cell.UNKNOWN) {
         park(pos, to);
@@ -351,23 +379,46 @@ final class Wave {
   }
 
   void write(DataOutputStream out) throws IOException {
+    write(out, null);
+  }
+
+  void write(DataOutputStream out, SavePage toDisk) throws IOException {
+    if (toDisk != null)
+      for (var e : pages.long2ObjectEntrySet()) {
+        var page = e.getValue();
+        if (page.stamp == 0) {
+          page.stamp = ++serial;
+          toDisk.stage(e.getLongKey(), page.stamp, packed(page));
+        }
+      }
+
     out.writeInt(depth);
     out.writeInt(settled);
-    out.writeInt(pages.size());
-    for (var e : pages.long2ObjectEntrySet()) {
-      out.writeLong(e.getLongKey());
-      var pg = e.getValue();
-      byte[] bits = pg.bits();
-      out.writeShort(bits.length);
-      out.write(bits);
-      out.writeShort(pg.best.size());
-      for (var v : pg.best.short2IntEntrySet()) {
-        out.writeShort(v.getShortKey());
-        out.writeInt(v.getIntValue());
+    out.writeInt(toDisk == null ? pages.size() : 0);
+    if (toDisk == null)
+      for (var e : pages.long2ObjectEntrySet()) {
+        out.writeLong(e.getLongKey());
+        var pg = e.getValue();
+        byte[] bits = pg.bits();
+        out.writeShort(bits.length);
+        out.write(bits);
+        out.writeShort(pg.best.size());
+        for (var v : pg.best.short2IntEntrySet()) {
+          out.writeShort(v.getShortKey());
+          out.writeInt(v.getIntValue());
+        }
       }
+    out.writeLong(serial);
+    out.writeInt(cold.size() + (toDisk != null ? pages.size() : 0));
+    for (long s : cold) {
+      out.writeLong(s);
+      out.writeLong(versions.get(s));
     }
-    out.writeInt(cold.size());
-    for (long s : cold) out.writeLong(s);
+    if (toDisk != null)
+      for (var e : pages.long2ObjectEntrySet()) {
+        out.writeLong(e.getLongKey());
+        out.writeLong(e.getValue().stamp);
+      }
     out.writeInt(queued);
     for (int i = 0; i < N; i++) {
       int n = nodes[i].size();
@@ -408,8 +459,14 @@ final class Wave {
       w.entries += n;
       w.pages.put(s, p);
     }
+    w.serial = in.readLong();
     int cold = bound(in.readInt(), 8_000_000);
-    for (int i = 0; i < cold; i++) w.cold.add(in.readLong());
+    for (int i = 0; i < cold; i++) {
+      long s = in.readLong(), v = in.readLong();
+      if (v <= 0 || v > w.serial || !w.cold.add(s))
+        throw new IOException("invalid immutable page reference");
+      w.versions.put(s, v);
+    }
     int queued = bound(in.readInt(), 8_000_000);
     for (int j = 0; j < queued; j++)
       w.enqueue(in.readLong(), bound(in.readInt(), Integer.MAX_VALUE));

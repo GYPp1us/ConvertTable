@@ -312,6 +312,17 @@ public class EngineGameTest {
   @GameTest(maxTicks = 240)
   public void nativeFeaturesPlanIntoDetachedChunksOnly(GameTestHelper h) {
     var l = h.getLevel();
+    var trackedChunk = l.getChunkAt(h.absolutePos(new BlockPos(0, 0, 0)));
+    int exact =
+        com.conval.converttable.biosphere.engine.mixin.BiomePacketSize.snowline$size(trackedChunk);
+    check(
+        exact
+            == new net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket.ChunkBiomeData(
+                    trackedChunk)
+                .buffer()
+                .length,
+        "predicted native packet length changed");
+    System.out.println("ENG-native-packet precise bytes=" + exact);
     var gen = l.getChunkSource().getGenerator();
     var fs = l.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.FEATURE);
     var ore =
