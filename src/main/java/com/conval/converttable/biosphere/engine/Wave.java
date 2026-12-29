@@ -11,104 +11,427 @@ import net.minecraft.core.SectionPos;
 
 /** A resumable Dial wave. A step commits ONE pop; no boxed per-voxel frontier or forced loads. */
 final class Wave {
-    enum Cell { PASS, WALL, UNKNOWN, FOREIGN }
-    interface Space { Cell at(long pos); }
-    interface Visit { boolean commit(long pos, int distance); }
-    record Direction(int x,int y,int z,int cost,int[][] intermediates) {}
-    static final Direction[] DIRECTIONS;
-    static {
-        var dirs=new ArrayList<Direction>();
-        for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++) for(int z=-1;z<=1;z++) {
-            int mask=(x!=0?1:0)|(y!=0?2:0)|(z!=0?4:0); if(mask==0) continue;
-            var sub=new ArrayList<int[]>();
-            for(int m=1;m<mask;m++) if((m&mask)==m) sub.add(new int[]{(m&1)!=0?x:0,(m&2)!=0?y:0,(m&4)!=0?z:0});
-            dirs.add(new Direction(x,y,z,new int[]{0,10,14,17}[Integer.bitCount(mask)],sub.toArray(int[][]::new)));
-        }
-        DIRECTIONS=dirs.toArray(Direction[]::new);
-    }
-    static long offset(long p,int x,int y,int z){return BlockPos.asLong(BlockPos.getX(p)+x,BlockPos.getY(p)+y,BlockPos.getZ(p)+z);}
-    static long section(long p){return SectionPos.asLong(BlockPos.getX(p)>>4,BlockPos.getY(p)>>4,BlockPos.getZ(p)>>4);}
-    static short local(long p){return (short)((BlockPos.getX(p)&15)|((BlockPos.getZ(p)&15)<<4)|((BlockPos.getY(p)&15)<<8));}
-    static long position(long sec,int loc){return BlockPos.asLong((SectionPos.x(sec)<<4)+(loc&15),(SectionPos.y(sec)<<4)+(loc>>8),(SectionPos.z(sec)<<4)+((loc>>4)&15));}
-    static final class Page {
-        final Short2IntOpenHashMap best=new Short2IntOpenHashMap(); final long[] reached=new long[64];
-        Page(){best.defaultReturnValue(Integer.MAX_VALUE);}
-        boolean reached(int i){return (reached[i>>>6]&(1L<<(i&63)))!=0;}
-        void mark(int i){reached[i>>>6]|=1L<<(i&63);}
-        byte[] bits() throws IOException {
-            int n=0; for(long word:reached)n+=Long.bitCount(word);
-            var raw=new ByteArrayOutputStream(); var out=new DataOutputStream(raw);
-            if(n==4096)out.writeByte(0);
-            else if(n*2<512){out.writeByte(1); for(int i=0;i<4096;i++)if(reached(i))out.writeShort(i);}
-            else {out.writeByte(2);for(long word:reached)out.writeLong(Long.reverseBytes(word));}
-            return raw.toByteArray();
-        }
-        void decode(byte[] b)throws IOException{
-            if(b.length==0)throw new IOException("empty page payload");Arrays.fill(reached,0);
-            try(var in=new DataInputStream(new ByteArrayInputStream(b))){switch(in.readUnsignedByte()){
-                case 0->{if(b.length!=1)throw new IOException("full page length");Arrays.fill(reached,-1L);}
-                case 1->{if((b.length&1)!=1||b.length>513)throw new IOException("sparse page length");int last=-1;while(in.available()>0){int next=in.readUnsignedShort();if(next<=last||next>=4096)throw new IOException("sparse index");mark(next);last=next;}}
-                case 2->{if(b.length!=513)throw new IOException("raw page length");for(int i=0;i<64;i++)reached[i]=Long.reverseBytes(in.readLong());}
-                default->throw new IOException("unknown page codec");}}
-        }
-    }
-    private static final int N=18;
-    interface Pager {java.util.concurrent.CompletableFuture<Void> put(long section,byte[] bytes);java.util.concurrent.CompletableFuture<byte[]> get(long section);}
-    private final Long2ObjectLinkedOpenHashMap<Page> pages=new Long2ObjectLinkedOpenHashMap<>();
-    private final LongOpenHashSet cold=new LongOpenHashSet();private final Long2ObjectOpenHashMap<java.util.concurrent.CompletableFuture<byte[]>> fetching=new Long2ObjectOpenHashMap<>();Pager pager;
-    private static byte[] packed(Page page)throws IOException{var bytes=new ByteArrayOutputStream();try(var out=new DataOutputStream(bytes)){var bits=page.bits();out.writeShort(bits.length);out.write(bits);out.writeShort(page.best.size());for(var e:page.best.short2IntEntrySet()){out.writeShort(e.getShortKey());out.writeInt(e.getIntValue());}}return bytes.toByteArray();}
-    private static Page unpack(byte[] raw)throws IOException{var in=new DataInputStream(new ByteArrayInputStream(raw));var page=new Page();int length=bound(in.readUnsignedShort(),513);page.decode(in.readNBytes(length));int entries=bound(in.readUnsignedShort(),4096);for(int i=0;i<entries;i++){short cell=in.readShort();if(cell<0||cell>=4096||page.best.containsKey(cell))throw new IOException("Invalid cold cell");page.best.put(cell,bound(in.readInt(),Integer.MAX_VALUE));}if(in.available()!=0)throw new IOException("Trailing cold data");return page;}
-    private boolean resident(long sec){if(!cold.contains(sec))return true;if(pager==null)throw new IllegalStateException("Cold page has no journal");var f=fetching.computeIfAbsent(sec,pager::get);if(!f.isDone())return false;try{var page=unpack(f.join());cold.remove(sec);fetching.remove(sec);pages.putAndMoveToLast(sec,page);entries+=page.best.size();return true;}catch(IOException err){throw new UncheckedIOException(err);}}
-    int coldCount(){return cold.size();}
-    boolean spill(){if(pager==null||pages.size()<2)return false;long s=pages.firstLongKey();var page=pages.removeFirst();try{var bytes=packed(page);pager.put(s,bytes);cold.add(s);entries-=page.best.size();return true;}catch(IOException e){throw new UncheckedIOException(e);}}
+  enum Cell {
+    PASS,
+    WALL,
+    UNKNOWN,
+    FOREIGN
+  }
 
-    private final LongArrayFIFOQueue[] nodes=new LongArrayFIFOQueue[N];
-    private final IntArrayFIFOQueue[] costs=new IntArrayFIFOQueue[N];
-    // An unresolved transition is anchored at its REAL source; the target and all guarded substeps are rechecked.
-    private final Long2ObjectOpenHashMap<LongOpenHashSet> parked=new Long2ObjectOpenHashMap<>();
-    int depth, settled, queued, min, entries;
-    Wave(long root){this();offer(root,0);}
-    private Wave(){for(int i=0;i<N;i++){nodes[i]=new LongArrayFIFOQueue();costs[i]=new IntArrayFIFOQueue();}}
-    private void offer(long pos,int d){
-        long sec=section(pos); if(!resident(sec))throw new IllegalStateException("Page not prefetched");var pg=pages.getAndMoveToLast(sec); if(pg==null){pg=new Page();pages.put(sec,pg);} short i=local(pos);
-        int old=pg.best.get(i); if(d>=old||pg.reached(i))return;
-        if(old==Integer.MAX_VALUE)entries++;pg.best.put(i,d);enqueue(pos,d);
+  interface Space {
+    Cell at(long pos);
+  }
+
+  interface Visit {
+    boolean commit(long pos, int distance);
+  }
+
+  record Direction(int x, int y, int z, int cost, int[][] intermediates) {}
+
+  static final Direction[] DIRECTIONS;
+
+  static {
+    var dirs = new ArrayList<Direction>();
+    for (int x = -1; x <= 1; x++)
+      for (int y = -1; y <= 1; y++)
+        for (int z = -1; z <= 1; z++) {
+          int mask = (x != 0 ? 1 : 0) | (y != 0 ? 2 : 0) | (z != 0 ? 4 : 0);
+          if (mask == 0) continue;
+          var sub = new ArrayList<int[]>();
+          for (int m = 1; m < mask; m++)
+            if ((m & mask) == m)
+              sub.add(new int[] {(m & 1) != 0 ? x : 0, (m & 2) != 0 ? y : 0, (m & 4) != 0 ? z : 0});
+          dirs.add(
+              new Direction(
+                  x,
+                  y,
+                  z,
+                  new int[] {0, 10, 14, 17}[Integer.bitCount(mask)],
+                  sub.toArray(int[][]::new)));
+        }
+    DIRECTIONS = dirs.toArray(Direction[]::new);
+  }
+
+  static long offset(long p, int x, int y, int z) {
+    return BlockPos.asLong(BlockPos.getX(p) + x, BlockPos.getY(p) + y, BlockPos.getZ(p) + z);
+  }
+
+  static long section(long p) {
+    return SectionPos.asLong(BlockPos.getX(p) >> 4, BlockPos.getY(p) >> 4, BlockPos.getZ(p) >> 4);
+  }
+
+  static short local(long p) {
+    return (short)
+        ((BlockPos.getX(p) & 15) | ((BlockPos.getZ(p) & 15) << 4) | ((BlockPos.getY(p) & 15) << 8));
+  }
+
+  static long position(long sec, int loc) {
+    return BlockPos.asLong(
+        (SectionPos.x(sec) << 4) + (loc & 15),
+        (SectionPos.y(sec) << 4) + (loc >> 8),
+        (SectionPos.z(sec) << 4) + ((loc >> 4) & 15));
+  }
+
+  static final class Page {
+    final Short2IntOpenHashMap best = new Short2IntOpenHashMap();
+    final long[] reached = new long[64];
+
+    Page() {
+      best.defaultReturnValue(Integer.MAX_VALUE);
     }
-    private void enqueue(long pos,int d){int b=d%N;nodes[b].enqueue(pos);costs[b].enqueue(d);if(queued++==0||d<min)min=d;}
-    int head(){if(queued==0)return Integer.MAX_VALUE;while(costs[min%N].isEmpty()||costs[min%N].firstInt()!=min)min++;return min;}
-    boolean reached(long p){long s=section(p);if(!resident(s))return false;var pg=pages.getAndMoveToLast(s);return pg!=null&&pg.reached(local(p));}
-    int distance(long p){long s=section(p);if(!resident(s))return Integer.MAX_VALUE;var pg=pages.getAndMoveToLast(s);return pg==null?Integer.MAX_VALUE:pg.best.get(local(p));}
-    long bytes(){return pages.size()*720L+entries*16L+queued*16L+parked.size()*128L;}
-    int parkedSections(){return parked.size();}
-    int step(int maxDistance,Space world,Visit visit){
-        int d=head();if(d==Integer.MAX_VALUE||d>maxDistance)return 0;
-        int b=d%N;long next=nodes[b].firstLong();if(!cold.isEmpty())for(int x:new int[]{-1,1})for(int y:new int[]{-1,1})for(int z:new int[]{-1,1})if(!resident(section(offset(next,x,y,z))))return -1;
-        long pos=nodes[b].dequeueLong();costs[b].dequeueInt();queued--;
-        var pg=pages.get(section(pos));short i=local(pos);if(pg.reached(i)||pg.best.get(i)!=d)return 1;
-        Cell here=world.at(pos);if(here==Cell.UNKNOWN){park(pos,pos);return 1;}if(here!=Cell.PASS)return 1;
-        if(!visit.commit(pos,d)){enqueue(pos,d);return -1;}
-        pg.mark(i);depth=Math.max(depth,d);settled++;
-        for(Direction dir:DIRECTIONS){long to=offset(pos,dir.x,dir.y,dir.z);int nd=d+dir.cost;
-            if(distance(to)<=nd)continue;Cell target=world.at(to);if(target==Cell.UNKNOWN){park(pos,to);continue;}if(target!=Cell.PASS)continue;
-            boolean valid=true;for(int[] middle:dir.intermediates){long mp=offset(pos,middle[0],middle[1],middle[2]);Cell c=world.at(mp);if(c!=Cell.PASS){if(c==Cell.UNKNOWN)park(pos,mp);valid=false;break;}}
-            if(valid)offer(to,nd);
-        }return 1;
+
+    boolean reached(int i) {
+      return (reached[i >>> 6] & (1L << (i & 63))) != 0;
     }
-    private void park(long source,long target){parked.computeIfAbsent(section(target),k->new LongOpenHashSet()).add(source);}
-    // Revisiting a loaded boundary starts a new generation from the root. It cannot revive a cut-off island.
-    boolean touchesChunk(int cx,int cz){for(long s:pages.keySet())if(SectionPos.x(s)==cx&&SectionPos.z(s)==cz)return true;for(long s:cold)if(SectionPos.x(s)==cx&&SectionPos.z(s)==cz)return true;for(long s:parked.keySet())if(SectionPos.x(s)==cx&&SectionPos.z(s)==cz)return true;return false;}
-    void write(DataOutputStream out)throws IOException{
-        out.writeInt(depth);out.writeInt(settled);out.writeInt(pages.size());
-        for(var e:pages.long2ObjectEntrySet()){out.writeLong(e.getLongKey());var pg=e.getValue();byte[] bits=pg.bits();out.writeShort(bits.length);out.write(bits);out.writeShort(pg.best.size());for(var v:pg.best.short2IntEntrySet()){out.writeShort(v.getShortKey());out.writeInt(v.getIntValue());}}
-        out.writeInt(cold.size());for(long s:cold)out.writeLong(s);out.writeInt(queued);for(int i=0;i<N;i++){int n=nodes[i].size();for(int j=0;j<n;j++){long p=nodes[i].dequeueLong();int d=costs[i].dequeueInt();out.writeLong(p);out.writeInt(d);nodes[i].enqueue(p);costs[i].enqueue(d);}}
-        out.writeInt(parked.size());for(var e:parked.long2ObjectEntrySet()){out.writeLong(e.getLongKey());out.writeInt(e.getValue().size());for(long src:e.getValue())out.writeLong(src);}
+
+    void mark(int i) {
+      reached[i >>> 6] |= 1L << (i & 63);
     }
-    static Wave read(DataInputStream in)throws IOException{
-        var w=new Wave();w.depth=bound(in.readInt(),Integer.MAX_VALUE);w.settled=bound(in.readInt(),8_000_000);
-        int pages=bound(in.readInt(),110000);for(int i=0;i<pages;i++){long s=in.readLong();var p=new Page();int len=bound(in.readUnsignedShort(),513);p.decode(in.readNBytes(len));int n=bound(in.readUnsignedShort(),4096);for(int j=0;j<n;j++){short loc=in.readShort();if(loc<0||loc>=4096||p.best.containsKey(loc))throw new IOException("bad page distance");p.best.put(loc,bound(in.readInt(),Integer.MAX_VALUE));}w.entries+=n;w.pages.put(s,p);}
-        int cold=bound(in.readInt(),8_000_000);for(int i=0;i<cold;i++)w.cold.add(in.readLong());int queued=bound(in.readInt(),8_000_000);for(int j=0;j<queued;j++)w.enqueue(in.readLong(),bound(in.readInt(),Integer.MAX_VALUE));
-        int parked=bound(in.readInt(),110000);for(int j=0;j<parked;j++){long s=in.readLong();int n=bound(in.readInt(),8_000_000);var set=new LongOpenHashSet();for(int k=0;k<n;k++)set.add(in.readLong());w.parked.put(s,set);}return w;
+
+    byte[] bits() throws IOException {
+      int n = 0;
+      for (long word : reached) n += Long.bitCount(word);
+      var raw = new ByteArrayOutputStream();
+      var out = new DataOutputStream(raw);
+      if (n == 4096) out.writeByte(0);
+      else if (n * 2 < 512) {
+        out.writeByte(1);
+        for (int i = 0; i < 4096; i++) if (reached(i)) out.writeShort(i);
+      } else {
+        out.writeByte(2);
+        for (long word : reached) out.writeLong(Long.reverseBytes(word));
+      }
+      return raw.toByteArray();
     }
-    static int bound(int n,int max)throws IOException{if(n<0||n>max)throw new IOException("invalid record length: "+n);return n;}
-    static long crc(byte[] bytes){var crc=new CRC32();crc.update(bytes);return crc.getValue();}
+
+    void decode(byte[] b) throws IOException {
+      if (b.length == 0) throw new IOException("empty page payload");
+      Arrays.fill(reached, 0);
+      try (var in = new DataInputStream(new ByteArrayInputStream(b))) {
+        switch (in.readUnsignedByte()) {
+          case 0 -> {
+            if (b.length != 1) throw new IOException("full page length");
+            Arrays.fill(reached, -1L);
+          }
+          case 1 -> {
+            if ((b.length & 1) != 1 || b.length > 513) throw new IOException("sparse page length");
+            int last = -1;
+            while (in.available() > 0) {
+              int next = in.readUnsignedShort();
+              if (next <= last || next >= 4096) throw new IOException("sparse index");
+              mark(next);
+              last = next;
+            }
+          }
+          case 2 -> {
+            if (b.length != 513) throw new IOException("raw page length");
+            for (int i = 0; i < 64; i++) reached[i] = Long.reverseBytes(in.readLong());
+          }
+          default -> throw new IOException("unknown page codec");
+        }
+      }
+    }
+  }
+
+  private static final int N = 18;
+
+  interface Pager {
+    java.util.concurrent.CompletableFuture<Void> put(long section, byte[] bytes);
+
+    java.util.concurrent.CompletableFuture<byte[]> get(long section);
+  }
+
+  private final Long2ObjectLinkedOpenHashMap<Page> pages = new Long2ObjectLinkedOpenHashMap<>();
+  private final LongOpenHashSet cold = new LongOpenHashSet();
+  private final Long2ObjectOpenHashMap<java.util.concurrent.CompletableFuture<byte[]>> fetching =
+      new Long2ObjectOpenHashMap<>();
+  Pager pager;
+
+  private static byte[] packed(Page page) throws IOException {
+    var bytes = new ByteArrayOutputStream();
+    try (var out = new DataOutputStream(bytes)) {
+      var bits = page.bits();
+      out.writeShort(bits.length);
+      out.write(bits);
+      out.writeShort(page.best.size());
+      for (var e : page.best.short2IntEntrySet()) {
+        out.writeShort(e.getShortKey());
+        out.writeInt(e.getIntValue());
+      }
+    }
+    return bytes.toByteArray();
+  }
+
+  private static Page unpack(byte[] raw) throws IOException {
+    var in = new DataInputStream(new ByteArrayInputStream(raw));
+    var page = new Page();
+    int length = bound(in.readUnsignedShort(), 513);
+    page.decode(in.readNBytes(length));
+    int entries = bound(in.readUnsignedShort(), 4096);
+    for (int i = 0; i < entries; i++) {
+      short cell = in.readShort();
+      if (cell < 0 || cell >= 4096 || page.best.containsKey(cell))
+        throw new IOException("Invalid cold cell");
+      page.best.put(cell, bound(in.readInt(), Integer.MAX_VALUE));
+    }
+    if (in.available() != 0) throw new IOException("Trailing cold data");
+    return page;
+  }
+
+  private boolean resident(long sec) {
+    if (!cold.contains(sec)) return true;
+    if (pager == null) throw new IllegalStateException("Cold page has no journal");
+    var f = fetching.computeIfAbsent(sec, pager::get);
+    if (!f.isDone()) return false;
+    try {
+      var page = unpack(f.join());
+      cold.remove(sec);
+      fetching.remove(sec);
+      pages.putAndMoveToLast(sec, page);
+      entries += page.best.size();
+      return true;
+    } catch (IOException err) {
+      throw new UncheckedIOException(err);
+    }
+  }
+
+  int coldCount() {
+    return cold.size();
+  }
+
+  boolean spill() {
+    if (pager == null || pages.size() < 2) return false;
+    long s = pages.firstLongKey();
+    var page = pages.removeFirst();
+    try {
+      var bytes = packed(page);
+      pager.put(s, bytes);
+      cold.add(s);
+      entries -= page.best.size();
+      return true;
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  private final LongArrayFIFOQueue[] nodes = new LongArrayFIFOQueue[N];
+  private final IntArrayFIFOQueue[] costs = new IntArrayFIFOQueue[N];
+  // An unresolved transition is anchored at its REAL source; the target and all guarded substeps
+  // are rechecked.
+  private final Long2ObjectOpenHashMap<LongOpenHashSet> parked = new Long2ObjectOpenHashMap<>();
+  int depth, settled, queued, min, entries;
+
+  Wave(long root) {
+    this();
+    offer(root, 0);
+  }
+
+  private Wave() {
+    for (int i = 0; i < N; i++) {
+      nodes[i] = new LongArrayFIFOQueue();
+      costs[i] = new IntArrayFIFOQueue();
+    }
+  }
+
+  private void offer(long pos, int d) {
+    long sec = section(pos);
+    if (!resident(sec)) throw new IllegalStateException("Page not prefetched");
+    var pg = pages.getAndMoveToLast(sec);
+    if (pg == null) {
+      pg = new Page();
+      pages.put(sec, pg);
+    }
+    short i = local(pos);
+    int old = pg.best.get(i);
+    if (d >= old || pg.reached(i)) return;
+    if (old == Integer.MAX_VALUE) entries++;
+    pg.best.put(i, d);
+    enqueue(pos, d);
+  }
+
+  private void enqueue(long pos, int d) {
+    int b = d % N;
+    nodes[b].enqueue(pos);
+    costs[b].enqueue(d);
+    if (queued++ == 0 || d < min) min = d;
+  }
+
+  int head() {
+    if (queued == 0) return Integer.MAX_VALUE;
+    while (costs[min % N].isEmpty() || costs[min % N].firstInt() != min) min++;
+    return min;
+  }
+
+  boolean reached(long p) {
+    long s = section(p);
+    if (!resident(s)) return false;
+    var pg = pages.getAndMoveToLast(s);
+    return pg != null && pg.reached(local(p));
+  }
+
+  int distance(long p) {
+    long s = section(p);
+    if (!resident(s)) return Integer.MAX_VALUE;
+    var pg = pages.getAndMoveToLast(s);
+    return pg == null ? Integer.MAX_VALUE : pg.best.get(local(p));
+  }
+
+  long bytes() {
+    return pages.size() * 720L + entries * 16L + queued * 16L + parked.size() * 128L;
+  }
+
+  int parkedSections() {
+    return parked.size();
+  }
+
+  int step(int maxDistance, Space world, Visit visit) {
+    int d = head();
+    if (d == Integer.MAX_VALUE || d > maxDistance) return 0;
+    int b = d % N;
+    long next = nodes[b].firstLong();
+    if (!cold.isEmpty())
+      for (int x : new int[] {-1, 1})
+        for (int y : new int[] {-1, 1})
+          for (int z : new int[] {-1, 1}) if (!resident(section(offset(next, x, y, z)))) return -1;
+    long pos = nodes[b].dequeueLong();
+    costs[b].dequeueInt();
+    queued--;
+    var pg = pages.get(section(pos));
+    short i = local(pos);
+    if (pg.reached(i) || pg.best.get(i) != d) return 1;
+    Cell here = world.at(pos);
+    if (here == Cell.UNKNOWN) {
+      park(pos, pos);
+      return 1;
+    }
+    if (here != Cell.PASS) return 1;
+    if (!visit.commit(pos, d)) {
+      enqueue(pos, d);
+      return -1;
+    }
+    pg.mark(i);
+    depth = Math.max(depth, d);
+    settled++;
+    for (Direction dir : DIRECTIONS) {
+      long to = offset(pos, dir.x, dir.y, dir.z);
+      int nd = d + dir.cost;
+      if (distance(to) <= nd) continue;
+      Cell target = world.at(to);
+      if (target == Cell.UNKNOWN) {
+        park(pos, to);
+        continue;
+      }
+      if (target != Cell.PASS) continue;
+      boolean valid = true;
+      for (int[] middle : dir.intermediates) {
+        long mp = offset(pos, middle[0], middle[1], middle[2]);
+        Cell c = world.at(mp);
+        if (c != Cell.PASS) {
+          if (c == Cell.UNKNOWN) park(pos, mp);
+          valid = false;
+          break;
+        }
+      }
+      if (valid) offer(to, nd);
+    }
+    return 1;
+  }
+
+  private void park(long source, long target) {
+    parked.computeIfAbsent(section(target), k -> new LongOpenHashSet()).add(source);
+  }
+
+  // Revisiting a loaded boundary starts a new generation from the root. It cannot revive a cut-off
+  // island.
+  boolean touchesChunk(int cx, int cz) {
+    for (long s : pages.keySet()) if (SectionPos.x(s) == cx && SectionPos.z(s) == cz) return true;
+    for (long s : cold) if (SectionPos.x(s) == cx && SectionPos.z(s) == cz) return true;
+    for (long s : parked.keySet()) if (SectionPos.x(s) == cx && SectionPos.z(s) == cz) return true;
+    return false;
+  }
+
+  void write(DataOutputStream out) throws IOException {
+    out.writeInt(depth);
+    out.writeInt(settled);
+    out.writeInt(pages.size());
+    for (var e : pages.long2ObjectEntrySet()) {
+      out.writeLong(e.getLongKey());
+      var pg = e.getValue();
+      byte[] bits = pg.bits();
+      out.writeShort(bits.length);
+      out.write(bits);
+      out.writeShort(pg.best.size());
+      for (var v : pg.best.short2IntEntrySet()) {
+        out.writeShort(v.getShortKey());
+        out.writeInt(v.getIntValue());
+      }
+    }
+    out.writeInt(cold.size());
+    for (long s : cold) out.writeLong(s);
+    out.writeInt(queued);
+    for (int i = 0; i < N; i++) {
+      int n = nodes[i].size();
+      for (int j = 0; j < n; j++) {
+        long p = nodes[i].dequeueLong();
+        int d = costs[i].dequeueInt();
+        out.writeLong(p);
+        out.writeInt(d);
+        nodes[i].enqueue(p);
+        costs[i].enqueue(d);
+      }
+    }
+    out.writeInt(parked.size());
+    for (var e : parked.long2ObjectEntrySet()) {
+      out.writeLong(e.getLongKey());
+      out.writeInt(e.getValue().size());
+      for (long src : e.getValue()) out.writeLong(src);
+    }
+  }
+
+  static Wave read(DataInputStream in) throws IOException {
+    var w = new Wave();
+    w.depth = bound(in.readInt(), Integer.MAX_VALUE);
+    w.settled = bound(in.readInt(), 8_000_000);
+    int pages = bound(in.readInt(), 110000);
+    for (int i = 0; i < pages; i++) {
+      long s = in.readLong();
+      var p = new Page();
+      int len = bound(in.readUnsignedShort(), 513);
+      p.decode(in.readNBytes(len));
+      int n = bound(in.readUnsignedShort(), 4096);
+      for (int j = 0; j < n; j++) {
+        short loc = in.readShort();
+        if (loc < 0 || loc >= 4096 || p.best.containsKey(loc))
+          throw new IOException("bad page distance");
+        p.best.put(loc, bound(in.readInt(), Integer.MAX_VALUE));
+      }
+      w.entries += n;
+      w.pages.put(s, p);
+    }
+    int cold = bound(in.readInt(), 8_000_000);
+    for (int i = 0; i < cold; i++) w.cold.add(in.readLong());
+    int queued = bound(in.readInt(), 8_000_000);
+    for (int j = 0; j < queued; j++)
+      w.enqueue(in.readLong(), bound(in.readInt(), Integer.MAX_VALUE));
+    int parked = bound(in.readInt(), 110000);
+    for (int j = 0; j < parked; j++) {
+      long s = in.readLong();
+      int n = bound(in.readInt(), 8_000_000);
+      var set = new LongOpenHashSet();
+      for (int k = 0; k < n; k++) set.add(in.readLong());
+      w.parked.put(s, set);
+    }
+    return w;
+  }
+
+  static int bound(int n, int max) throws IOException {
+    if (n < 0 || n > max) throw new IOException("invalid record length: " + n);
+    return n;
+  }
+
+  static long crc(byte[] bytes) {
+    var crc = new CRC32();
+    crc.update(bytes);
+    return crc.getValue();
+  }
 }

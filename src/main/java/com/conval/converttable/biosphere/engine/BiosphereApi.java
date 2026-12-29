@@ -5,35 +5,196 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.*;
 import net.minecraft.world.item.ItemStack;
 
-/** Single common-side entry for maintenance, GUIs, rituals and observations. All calls use the server thread.
- * Actor, inventory, permission, position and capacity are derived from server objects, never a client-supplied balance. */
+/**
+ * Single common-side entry for maintenance, GUIs, rituals and observations. All calls use the
+ * server thread. Actor, inventory, permission, position and capacity are derived from server
+ * objects, never a client-supplied balance.
+ */
 public final class BiosphereApi {
-    public static final String WAITING="WAITING_IO";
-    public record Snapshot(UUID world,String dimension,UUID core,long revision,long climateRevision,long sealRevision,long sequence,long loadedTicks,
-        String phase,String seal,List<Integer> distances,int area,String balance,String stock,String pool,String key,String target,String reason,long frontierCommits){}
-    public record Survey(Snapshot core,Map<BlockPos,Integer> suspectedHoles,int parkedSections){}
-    public enum Stone { LUX, SLOW, FROZEN, WARD, HARVESTER, OFF }
-    public enum Role { SURFACE, SUBSOIL, HOST, DEEP_HOST, CLEARANCE, WATER_BED }
-    public record Consent(BlockPos pos,Role role) {public Consent{pos=pos.immutable();Objects.requireNonNull(role);}}
-    @FunctionalInterface public interface Permission { boolean allows(ServerLevel level,UUID actor,BlockPos pos); }
-    @FunctionalInterface public interface HarvestSink { /** Downstream performs atomic inventory CAS in this call; returns false without changes when full. */ boolean accept(ItemStack exactStack,String operation); }
-    /** Monotonic work counters for read-only profilers and the observation HUD; never grant an edit. */
-    public record Telemetry(long changedBiomes,long packets,long encodedBytes,long hotBytes,long queuedBytes,int parkedSections,boolean waitingOnIo){}
-    public static Telemetry telemetry(ServerLevel level,UUID id){return EngineModule.level(level).telemetry(id);}
-    public static long commits(ServerLevel level,UUID id){var c=EngineModule.level(level).stored(id);return c==null?0:c.frontierCommits;}
-    public static long lastTickNanos(){return EngineModule.lastCost;}
-    private BiosphereApi(){}
-    public static String seed(ServerPlayer actor,UUID operation,UUID escort,BlockPos pos){return EngineModule.level(actor.level()).seed(actor,operation,escort,pos);}
-    public static String dismantle(ServerPlayer actor,UUID operation,BlockPos pos){return EngineModule.level(actor.level()).dismantle(actor,operation,pos);}
-    public static Optional<Snapshot> inspect(ServerLevel level,UUID core){return EngineModule.level(level).inspect(core);}
-    public static Optional<Survey> survey(ServerLevel level,UUID core){return EngineModule.level(level).survey(core);}
-    public static ClimateCatalog catalog(ServerLevel level){return EngineModule.level(level).catalog;}
-    public static String configure(ServerPlayer actor,UUID op,UUID core,long revision,String terrain,String pool){return EngineModule.level(actor.level()).configure(actor,op,core,revision,terrain,pool);}
-    public static String enroll(ServerPlayer actor,UUID operation,UUID core,long revision,List<Consent> cells){return EngineModule.level(actor.level()).enroll(actor,operation,core,revision,cells);}
-    public static String placeStone(ServerPlayer actor,UUID op,UUID core,long rev,BlockPos stone,Stone mode){return EngineModule.level(actor.level()).stone(actor,op,core,rev,stone,mode);}
-    public static String proposePatch(ServerLevel level,UUID core,BlockPos site,long revision){var e=EngineModule.level(level);String r=e.eligibility(core,site,revision);if(r.equals("OK"))e.habitat.touch(e.stored(core),site.asLong());return r;}
-    public static Optional<Survey> survey(ServerPlayer p,UUID core){var e=EngineModule.level(p.level());var c=e.stored(core);if(c==null||!p.getMainHandItem().is(com.conval.converttable.biosphere.registry.FrostRegistry.SURVEY)&&!p.getOffhandItem().is(com.conval.converttable.biosphere.registry.FrostRegistry.SURVEY)||p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(c.root)))>96*96)return Optional.empty();return e.survey(core);}
-    public static String eligibility(ServerLevel level,UUID core,BlockPos pos,long revision){return EngineModule.level(level).eligibility(core,pos,revision);}
-    public static String harvest(ServerLevel level,UUID machine,UUID op,UUID core,BlockPos source,BlockPos machinePos,ItemStack sample,HarvestSink sink){return EngineModule.level(level).harvest(machine,op,core,source,machinePos,sample,sink);}
-    public static void registerPermission(Permission guard){EngineModule.GUARDS.add(Objects.requireNonNull(guard));}
+  public static final String WAITING = "WAITING_IO";
+
+  public record Snapshot(
+      UUID world,
+      String dimension,
+      UUID core,
+      long revision,
+      long climateRevision,
+      long sealRevision,
+      long sequence,
+      long loadedTicks,
+      String phase,
+      String seal,
+      List<Integer> distances,
+      int area,
+      String balance,
+      String stock,
+      String pool,
+      String key,
+      String target,
+      String reason,
+      long frontierCommits,
+      long lastSampleAge,
+      java.util.Map<BlockPos, Stone> appliedStones,
+      Slot keySlot,
+      Slot outputSlot,
+      String landform) {}
+
+  /**
+   * Registry-aware ItemStack JSON contains every component; consumers cannot mutate physical
+   * custody.
+   */
+  public record Slot(String item, int count, String stackJson) {
+    static Slot empty() {
+      return new Slot("", 0, "{}");
+    }
+  }
+
+  public record Survey(Snapshot core, Map<BlockPos, Integer> suspectedHoles, int parkedSections) {}
+
+  public enum Stone {
+    LUX,
+    SLOW,
+    FROZEN,
+    WARD,
+    HARVESTER,
+    OFF
+  }
+
+  public enum Role {
+    SURFACE,
+    SUBSOIL,
+    HOST,
+    DEEP_HOST,
+    CLEARANCE,
+    WATER_BED
+  }
+
+  public record Consent(BlockPos pos, Role role) {
+    public Consent {
+      pos = pos.immutable();
+      Objects.requireNonNull(role);
+    }
+  }
+
+  @FunctionalInterface
+  public interface Permission {
+    boolean allows(ServerLevel level, UUID actor, BlockPos pos);
+  }
+
+  @FunctionalInterface
+  public interface HarvestSink {
+    /**
+     * Downstream performs atomic inventory CAS in this call; returns false without changes when
+     * full.
+     */
+    boolean accept(ItemStack exactStack, String operation);
+  }
+
+  /**
+   * Monotonic work counters for read-only profilers and the observation HUD; never grant an edit.
+   */
+  public record Telemetry(
+      long changedBiomes,
+      long packets,
+      long encodedBytes,
+      long hotBytes,
+      long queuedBytes,
+      int parkedSections,
+      boolean waitingOnIo,
+      long oldestPendingTicks) {}
+
+  public static Telemetry telemetry(ServerLevel level, UUID id) {
+    return EngineModule.level(level).telemetry(id);
+  }
+
+  public static long commits(ServerLevel level, UUID id) {
+    var c = EngineModule.level(level).stored(id);
+    return c == null ? 0 : c.frontierCommits;
+  }
+
+  /** Storage readiness is visible even when a damaged world cannot safely return a core sample. */
+  public static String health(ServerLevel level) {
+    var e = EngineModule.level(level);
+    return e.ready() ? "OK" : e.waitReason();
+  }
+
+  public static long lastTickNanos() {
+    return EngineModule.lastCost;
+  }
+
+  private BiosphereApi() {}
+
+  public static String seed(ServerPlayer actor, UUID operation, UUID escort, BlockPos pos) {
+    return EngineModule.level(actor.level()).seed(actor, operation, escort, pos);
+  }
+
+  public static String dismantle(ServerPlayer actor, UUID operation, BlockPos pos) {
+    return EngineModule.level(actor.level()).dismantle(actor, operation, pos);
+  }
+
+  public static Optional<Snapshot> inspect(ServerLevel level, UUID core) {
+    return EngineModule.level(level).inspect(core);
+  }
+
+  public static Optional<Survey> survey(ServerLevel level, UUID core) {
+    return EngineModule.level(level).survey(core);
+  }
+
+  public static ClimateCatalog catalog(ServerLevel level) {
+    return EngineModule.level(level).catalog;
+  }
+
+  public static String configure(
+      ServerPlayer actor, UUID op, UUID core, long revision, String terrain, String pool) {
+    return EngineModule.level(actor.level()).configure(actor, op, core, revision, terrain, pool);
+  }
+
+  public static String enroll(
+      ServerPlayer actor, UUID operation, UUID core, long revision, List<Consent> cells) {
+    return EngineModule.level(actor.level()).enroll(actor, operation, core, revision, cells);
+  }
+
+  public static String placeStone(
+      ServerPlayer actor, UUID op, UUID core, long rev, BlockPos stone, Stone mode) {
+    return EngineModule.level(actor.level()).stone(actor, op, core, rev, stone, mode);
+  }
+
+  public static String proposePatch(ServerLevel level, UUID core, BlockPos site, long revision) {
+    var e = EngineModule.level(level);
+    String r = e.eligibility(core, site, revision);
+    if (r.equals("OK")) e.habitat.touch(e.stored(core), site.asLong());
+    return r;
+  }
+
+  public static Optional<Survey> survey(ServerPlayer p, UUID core) {
+    var e = EngineModule.level(p.level());
+    var c = e.stored(core);
+    if (c == null
+        || !p.getMainHandItem().is(com.conval.converttable.biosphere.registry.FrostRegistry.SURVEY)
+            && !p.getOffhandItem()
+                .is(com.conval.converttable.biosphere.registry.FrostRegistry.SURVEY)
+        || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(c.root))) > 96 * 96)
+      return Optional.empty();
+    return e.survey(core);
+  }
+
+  public static String eligibility(ServerLevel level, UUID core, BlockPos pos, long revision) {
+    return EngineModule.level(level).eligibility(core, pos, revision);
+  }
+
+  public static String harvest(
+      ServerLevel level,
+      UUID machine,
+      UUID op,
+      UUID core,
+      BlockPos source,
+      BlockPos machinePos,
+      ItemStack sample,
+      HarvestSink sink) {
+    return EngineModule.level(level).harvest(machine, op, core, source, machinePos, sample, sink);
+  }
+
+  public static void registerPermission(Permission guard) {
+    EngineModule.GUARDS.add(Objects.requireNonNull(guard));
+  }
 }

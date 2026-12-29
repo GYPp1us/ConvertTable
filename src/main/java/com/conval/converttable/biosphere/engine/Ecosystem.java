@@ -22,171 +22,1149 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.AABB;
 
-/** The server thread owns the mutable world and its accounting. The worker sees only prepared immutable inputs. */
+/**
+ * The server thread owns the mutable world and its accounting. The worker sees only prepared
+ * immutable inputs.
+ */
 final class Ecosystem implements Closure.Space {
-    static final Comparator<UUID> UUID_ORDER=(a,b)->{int r=Long.compareUnsigned(a.getMostSignificantBits(),b.getMostSignificantBits());return r!=0?r:Long.compareUnsigned(a.getLeastSignificantBits(),b.getLeastSignificantBits());};
-    final ServerLevel level;final Journal journal;UUID world;ClimateCatalog catalog;private boolean loaded,mutating,topologyDirty,areaDirty=true;boolean broken;
-    private final TreeMap<UUID,CoreState> cores=new TreeMap<>(UUID_ORDER);
-    private final Ownership claims=new Ownership();
-    private final class Ownership {
-        UUID get(long p){for(var core:cores.values())if(!core.retired&&core.claims.contains(p))return core.id;return null;}
-        UUID putIfAbsent(long p,UUID owner){var old=get(p);if(old==null)cores.get(owner).claims.add(p);return old;}
-        boolean containsKey(long p){return get(p)!=null;}
+  static final Comparator<UUID> UUID_ORDER =
+      (a, b) -> {
+        int r = Long.compareUnsigned(a.getMostSignificantBits(), b.getMostSignificantBits());
+        return r != 0
+            ? r
+            : Long.compareUnsigned(a.getLeastSignificantBits(), b.getLeastSignificantBits());
+      };
+  final ServerLevel level;
+  final Journal journal;
+  UUID world;
+  ClimateCatalog catalog;
+  private boolean loaded, mutating, topologyDirty, areaDirty = true;
+  boolean broken;
+  private final TreeMap<UUID, CoreState> cores = new TreeMap<>(UUID_ORDER);
+  private final Ownership claims = new Ownership();
+
+  private final class Ownership {
+    UUID get(long p) {
+      for (var core : cores.values()) if (!core.retired && core.claims.contains(p)) return core.id;
+      return null;
     }
-    private final Long2ObjectOpenHashMap<LevelChunk> chunkCache=new Long2ObjectOpenHashMap<>();
-    private final Map<String,Journal.Action> done=new HashMap<>();private final Map<String,String> applied=new LinkedHashMap<>();
-    private final Map<String,CompletableFuture<Journal.Action>> preparing=new HashMap<>();private final Set<String> recovered=new HashSet<>();
-    private final Map<UUID,int[]> areas=new HashMap<>();private final Map<UUID,Integer> ashes=new HashMap<>();private final Map<UUID,ClimateCatalog.Member> targets=new HashMap<>();
-    private record Offer(UUID actor,UUID core,BiosphereApi.Role role,long expires,String source){}
-    private final Long2ObjectOpenHashMap<Offer> offers=new Long2ObjectOpenHashMap<>();private final LongOpenHashSet touchedOffers=new LongOpenHashSet();
-    private record Broken(CoreState core,CoreState.Bed bed,String expected,int cost,long time){}
-    private final Long2ObjectOpenHashMap<Broken> recentlyBroken=new Long2ObjectOpenHashMap<>();
-    final BiomeWrites biomes=new BiomeWrites();final Habitat habitat;private int turn;private long memory;private boolean memoryStopped;private final Long2ObjectOpenHashMap<UUID> colOwner=new Long2ObjectOpenHashMap<>();
-    Ecosystem(ServerLevel level){this.level=level;var root=level.getServer().getWorldPath(LevelResource.ROOT).resolve("data/convert_table/biosphere");journal=new Journal(root,level.dimension().identifier().toString());habitat=new Habitat(this);reload();}
-    void reload(){try(var reader=level.getServer().getResourceManager().openAsReader(ConvertTable.id("biosphere/catalog.json"))){var next=new ClimateCatalog(reader);
-            for(var m:next.biomes().values()){level.registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(ResourceKey.create(Registries.BIOME,Identifier.parse(m.biome())));BuiltInRegistries.ITEM.get(Identifier.parse(m.key())).orElseThrow();}
-            for(var m:next.ores())level.registryAccess().lookupOrThrow(Registries.FEATURE).getOrThrow(ResourceKey.create(Registries.FEATURE,Identifier.parse(m.feature())));
-            if(catalog!=null){topologyDirty=true;for(var c:cores.values()){c.climateRev++;c.rev++;}targets.clear();biomes.reset();habitat.load();}catalog=next;
-        }catch(Exception ex){ConvertTable.LOGGER.error("Invalid biosphere datapack; previous generation retained",ex);if(catalog==null)broken=true;}}
-    boolean ready(){if(broken||journal.fault!=null)return false;if(loaded)return true;if(!journal.initial.isDone())return false;
-        try{var i=journal.initial.join();world=i.world();for(var e:i.cores().entrySet()){var c=CoreState.decode(e.getValue());cores.put(c.id,c);}done.putAll(i.operations());for(var op:done.values())if(!op.state().equals("ACK"))recovered.add(op.id());loaded=true;return true;}
-        catch(Exception ex){broken=true;ConvertTable.LOGGER.error("Biosphere recovery halted; no world writes",ex);return false;}}
-    String waitReason(){return broken||journal.fault!=null?"CORRUPT":"WAITING_IO";}
-    boolean active(){return ready()&&!cores.isEmpty();}
-    void close(){try{if(loaded&&!broken&&journal.fault==null)save(false);}finally{journal.close();habitat.close();}}
-    void save(boolean fence){if(!loaded||broken||cores.isEmpty()||journal.fault!=null)return;var snapshots=new LinkedHashMap<UUID,byte[]>();try{for(var c:cores.values())snapshots.put(c.id,c.encode());journal.checkpoint(snapshots,Map.copyOf(applied),fence).join();if(fence)applied.clear();}catch(Exception ex){broken=true;ConvertTable.LOGGER.error("Biosphere save failed; writes suspended",ex);}}
-    void begin(EngineModule.TickBudget b){chunkCache.clear();if(!ready()||cores.isEmpty())return;
-        recentlyBroken.long2ObjectEntrySet().removeIf(x->x.getValue().time<level.getGameTime());
-        if(level.getGameTime()%100==0)offers.values().removeIf(x->!cores.containsKey(x.core)||x.expires<cores.get(x.core).loadedTick);
-        if(topologyDirty){for(var c:cores.values())if(!c.retired){c.restart();c.sealRev++;c.reason="RECHECKING";}biomes.reset();markAreaDirty();topologyDirty=false;}
-        if(b.paused)return;
-        for(var c:cores.values())for(int i=0;i<3;i++)if(c.rings[i].pager==null)c.rings[i].pager=journal.pager(c.id,i,c.sealRev);
-        if(memory>60L*1024*1024&&journal.queuedBytes.get()<Journal.MAX_QUEUE-65536&&b.time()){Wave biggest=null;for(var c:cores.values())for(var wave:c.rings)if(biggest==null||wave.bytes()>biggest.bytes())biggest=wave;if(biggest!=null){long old=biggest.bytes();if(biggest.spill())memory-=old-biggest.bytes();memoryStopped=memory>=64L*1024*1024-65536;}}
-        for(var c:cores.values())if(!c.retired&&rootLoaded(c)){c.loadedTick++;int tempo=c.tempo();boolean owes=false;for(int n=0;n<3;n++)if(c.rings[n].head()<=c.limit(n)){owes=true;break;}
-            if(!owes&&!memoryStopped){c.speedRemainder+=tempo;c.clock100+=c.speedRemainder/100;c.speedRemainder%=100;}
-            var a=areas.get(c.id);if(a!=null&&!areaDirty&&c.closure.state()==Closure.Seal.CLOSED){long prev=c.book.minutes;c.book.advance(a,ashes.getOrDefault(c.id,0),c.lux(),c.ward());if(c.book.minutes!=prev){var o=habitat.ore(c);c.book.settleCredits(o!=null,o==null?0:o.cost());c.seq++;}}}
+
+    UUID putIfAbsent(long p, UUID owner) {
+      var old = get(p);
+      if (old == null) cores.get(owner).claims.add(p);
+      return old;
     }
-    boolean rootLoaded(CoreState c){long p=c.root;var chunk=chunk(BlockPos.getX(p)>>4,BlockPos.getZ(p)>>4);if(chunk==null)return false;return chunk.getBlockState(BlockPos.of(p)).is(FrostRegistry.CORE);}
-    LevelChunk chunk(int x,int z){long k=ChunkPos.pack(x,z);if(!chunkCache.containsKey(k))chunkCache.put(k,level.getChunkSource().getChunkNow(x,z));return chunkCache.get(k);}
-    boolean isLoaded(long p){return !level.isOutsideBuildHeight(BlockPos.getY(p))&&chunk(BlockPos.getX(p)>>4,BlockPos.getZ(p)>>4)!=null;}
-    BlockState state(long p){return chunk(BlockPos.getX(p)>>4,BlockPos.getZ(p)>>4).getBlockState(BlockPos.of(p));}
-    @Override public Wave.Cell at(long p){int y=BlockPos.getY(p);if(level.isOutsideBuildHeight(y)||!level.getWorldBorder().isWithinBounds(BlockPos.getX(p)+.5,BlockPos.getZ(p)+.5))return Wave.Cell.UNKNOWN;var c=chunk(BlockPos.getX(p)>>4,BlockPos.getZ(p)>>4);if(c==null)return Wave.Cell.UNKNOWN;return c.getBlockState(BlockPos.of(p)).is(FrostRegistry.SEALS)?Wave.Cell.WALL:Wave.Cell.PASS;}
-    @Override public boolean exterior(long p){int x=BlockPos.getX(p),y=BlockPos.getY(p),z=BlockPos.getZ(p);var c=chunk(x>>4,z>>4);return c!=null&&(y>=level.getMaxY()||y<=level.getMinY()||y>c.getHeight(Heightmap.Types.WORLD_SURFACE,x&15,z&15)||!level.getWorldBorder().isWithinBounds(x-1.0,z)||!level.getWorldBorder().isWithinBounds(x+1.0,z)||!level.getWorldBorder().isWithinBounds(x,z-1.0)||!level.getWorldBorder().isWithinBounds(x,z+1.0));}
-    ClimateCatalog.Member target(CoreState c){return targets.computeIfAbsent(c.id,k->catalog.choose(world,c.id,c.pool,c.key,c.cursors.getOrDefault(c.pool,0L)));}
-    String mutate(String id,String fingerprint,Supplier<String> effect){
-        if(!ready())return waitReason();var previous=done.get(id);
-        if(previous!=null){if(!previous.fingerprint().equals(fingerprint))return "CONFLICT";if(recovered.contains(id)&&!previous.state().equals("ACK")&&(previous.result().isEmpty()||previous.result().equals("OK")))return "CONFLICT";if(!previous.result().isEmpty())return previous.result();}
-        else{if(journal.queuedBytes.get()>Journal.MAX_QUEUE)return "WAITING_IO";var f=preparing.computeIfAbsent(id,k->journal.prepare(id,fingerprint));if(!f.isDone())return "WAITING_IO";
-            try{previous=f.join();done.put(id,previous);preparing.remove(id);}catch(CompletionException e){return "CORRUPT";}if(!fingerprint.equals(previous.fingerprint()))return "CONFLICT";}
-        String result=effect.get();if(!result.equals("WAITING_IO")){done.put(id,new Journal.Action(id,fingerprint,"APPLIED",result));applied.put(id,result);}return result;
+
+    boolean containsKey(long p) {
+      return get(p) != null;
     }
-    static UUID deterministic(String material){return UUID.nameUUIDFromBytes(material.getBytes(StandardCharsets.UTF_8));}
-    static String ident(BlockState state){return BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();}
-    String biome(long p){return level.getBiome(BlockPos.of(p)).unwrapKey().orElseThrow().identifier().toString();}
-    boolean perms(UUID owner,BlockPos pos){for(var g:EngineModule.GUARDS)if(!g.allows(level,owner,pos))return false;return true;}
-    boolean actor(ServerPlayer p,BlockPos pos){return p.level()==level&&!p.isSpectator()&&p.mayBuild()&&p.mayInteract(level,pos)&&p.isWithinBlockInteractionRange(pos,1)&&perms(p.getUUID(),pos);}
-    boolean wand(ServerPlayer p){return p.getMainHandItem().is(FrostRegistry.WAND)||p.getOffhandItem().is(FrostRegistry.WAND);}
-    private static String action(ServerPlayer p,UUID op){return p.getUUID()+"/"+op;}
-    String seed(ServerPlayer p,UUID op,UUID escort,BlockPos pos){if(level.dimension()!=Level.OVERWORLD)return "UNSUITABLE_SITE";if(op==null||escort==null||pos==null)return "BAD_INPUT";String id=action(p,op),fp="seed/"+escort+"/"+pos.asLong();
-        if(ready()&&recovered.contains(id)){var prior=done.get(id);if(!fp.equals(prior.fingerprint()))return "CONFLICT";if(!isLoaded(pos.asLong()))return "UNLOADED";
-            UUID key=deterministic(world+"/seed/"+escort);var live=cores.get(key);if(live!=null&&live.retired)return prior.result().isEmpty()?"CONFLICT":prior.result();
-            if(level.getBlockEntity(pos) instanceof CoreEntity be&&id.equals(be.seedReceipt())&&key.equals(be.coreId())&&p.getUUID().equals(be.owner())){if(live==null){cores.put(key,new CoreState(key,p.getUUID(),pos.asLong(),level.getGameTime()));markAreaDirty();}done.put(id,new Journal.Action(id,fp,"APPLIED","OK"));applied.put(id,"OK");recovered.remove(id);return "OK";}return "CONFLICT";}
-        if(ready()&&done.containsKey(id)&&done.get(id).state().equals("ACK")&&done.get(id).result().equals("OK")){var c=cores.get(deterministic(world+"/seed/"+escort));if(c!=null&&!c.retired&&isLoaded(pos.asLong())&&!(level.getBlockEntity(pos) instanceof CoreEntity be&&id.equals(be.seedReceipt())))return "CONFLICT";}
-        return mutate(id,fp,()->{
-        if(!actor(p,pos)||!wand(p))return "DENIED";if(!isLoaded(pos.asLong()))return "UNLOADED";if(!state(pos.asLong()).isAir()||!level.getEntities(null,new AABB(pos)).isEmpty())return "UNSUITABLE_SITE";
-        UUID key=deterministic(world+"/seed/"+escort);if(cores.containsKey(key)||claims.containsKey(pos.asLong()))return "CONFLICT";
-        if(!write(pos,FrostRegistry.CORE.defaultBlockState()))return "CONFLICT";if(!(level.getBlockEntity(pos) instanceof CoreEntity be))throw new IllegalStateException("Core block has no escrow entity");
-        be.bind(key,p.getUUID(),id);var c=new CoreState(key,p.getUUID(),pos.asLong(),level.getGameTime());cores.put(key,c);markAreaDirty();return "OK";});}
-    String dismantle(ServerPlayer p,UUID op,BlockPos pos){if(op==null||pos==null)return "BAD_INPUT";String id=action(p,op);return mutate(id,"dismantle/"+pos.asLong(),()->{
-        if(!actor(p,pos)||!wand(p)||!p.isShiftKeyDown())return "DENIED";if(!isLoaded(pos.asLong()))return "UNLOADED";if(!(level.getBlockEntity(pos) instanceof CoreEntity be)||be.coreId()==null)return "STALE";var c=cores.get(be.coreId());if(c==null||c.retired||!c.owner.equals(p.getUUID()))return "DENIED";
-        var key=be.getItem(0).copy();var out=be.getItem(1).copy();be.clearContent();if(!write(pos,Blocks.AIR.defaultBlockState()))throw new IllegalStateException("Cannot remove confirmed core");
-        // Never mint the core itself; release custody of only the two actual stored stacks.
-        if(!key.isEmpty())Block.popResource(level,pos,key);if(!out.isEmpty())Block.popResource(level,pos,out);
-        c.retired=true;c.rev++;c.seq++;c.claims.clear();c.restart();markAreaDirty();return "OK";});}
-    boolean write(BlockPos pos,BlockState wanted){if(mutating)throw new IllegalStateException("Nested biosphere world edit");mutating=true;try{return level.setBlock(pos,wanted,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE|Block.UPDATE_SUPPRESS_DROPS);}finally{mutating=false;}}
-    String configure(ServerPlayer p,UUID op,UUID id,long rev,String terrain,String pool){if(op==null||id==null||pool==null)return "BAD_INPUT";var c=cores.get(id);if(c==null)return "STALE";return mutate(action(p,op),"configure/"+id+"/"+rev+"/"+terrain+"/"+pool,()->{
-        String reason=control(p,c,rev);if(reason!=null)return reason;var group=catalog.pools().get(pool);if(group==null||!group.terrain().equals(terrain))return "BAD_INPUT";var entity=(CoreEntity)level.getBlockEntity(BlockPos.of(c.root));var item=entity.getItem(0);String key=item.isEmpty()?"":BuiltInRegistries.ITEM.getKey(item.getItem()).toString();if(!key.isEmpty()&&group.members().stream().noneMatch(m->m.key().equals(key)))return "BAD_INPUT";
-        if(!c.pool.equals(pool)||!c.key.equals(key)){c.pool=pool;c.key=key;c.rev++;c.climateRev++;c.sealRev++;c.restart();targets.remove(c.id);markAreaDirty();}return "OK";});}
-    private String control(ServerPlayer p,CoreState c,long rev){if(c.retired||!c.owner.equals(p.getUUID()))return "DENIED";if(c.rev!=rev)return "STALE";if(!rootLoaded(c))return "UNLOADED";return actor(p,BlockPos.of(c.root))?null:"DENIED";}
-    String enroll(ServerPlayer p,UUID op,UUID id,long rev,List<BiosphereApi.Consent> cells){if(op==null||id==null||cells==null||cells.isEmpty()||cells.size()>64)return "BAD_INPUT";var c=cores.get(id);if(c==null)return "STALE";
-        var list=List.copyOf(cells);return mutate(action(p,op),"enroll/"+id+"/"+rev+"/"+list,()->{String reason=control(p,c,rev);if(reason!=null)return reason;var unique=new LongOpenHashSet();
-            for(var cell:list){long k=cell.pos().asLong();if(!unique.add(k)||offers.containsKey(k)||c.beds.containsKey(k))return "CONFLICT";if(!isLoaded(k))return "UNLOADED";if(!actor(p,cell.pos())||!wand(p))return "DENIED";if(!state(k).isAir()||!level.getEntities(null,new AABB(cell.pos())).isEmpty()||specialNear(c,k,cell.role()==BiosphereApi.Role.WATER_BED))return "UNSUITABLE_SITE";}
-            for(var cell:list){long k=cell.pos().asLong();String original=biome(k);if(cell.role()==BiosphereApi.Role.CLEARANCE){c.beds.put(k,new CoreState.Bed("clearance",original,"minecraft:air",CoreState.Origin.ENROLLED,true));c.protectedEdits.remove(k);}else{offers.put(k,new Offer(p.getUUID(),id,cell.role(),c.loadedTick+1200,original));touchedOffers.remove(k);}}
-            c.rev++;c.seq++;markAreaDirty();return "OK";});}
-    void placed(ServerPlayer player,BlockPos pos,BlockState actual){long k=pos.asLong();var o=offers.remove(k);if(o==null||!touchedOffers.remove(k)||!o.actor.equals(player.getUUID())||!actor(player,pos))return;var c=cores.get(o.core);if(c==null||c.retired||c.loadedTick>o.expires||!isLoaded(k)||state(k)!=actual)return;
-        if(!(actual.is(Blocks.STONE)||actual.is(Blocks.DIRT)||actual.is(Blocks.COBBLESTONE)||actual.is(Blocks.DIORITE)||actual.is(Blocks.DEEPSLATE)))return;
-        c.protectedEdits.remove(k);var bed=new CoreState.Bed(o.role.name().toLowerCase(Locale.ROOT),o.source,ident(actual),CoreState.Origin.ENROLLED,false);bed.slate=target(c).slate();c.beds.put(k,bed);c.seq++;markAreaDirty();}
-    boolean specialNear(CoreState c,long p){return specialNear(c,p,c.beds.get(p)!=null&&c.beds.get(p).role.equals("water_bed"));}
-    boolean specialNear(CoreState c,long p,boolean ownWaterEdge){
-        for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){long n=Wave.offset(p,x,y,z);if(!isLoaded(n))return true;var s=state(n);var b=s.getBlock();
-            if(s.hasBlockEntity()||s.is(FrostRegistry.SEALS)||s.isSignalSource()||s.hasAnalogOutputSignal()||b instanceof CraftingTableBlock||b instanceof net.minecraft.world.level.block.piston.PistonBaseBlock||b instanceof FallingBlock||s.is(Blocks.REDSTONE_WIRE)||b instanceof LiquidBlock&&!ownWaterEdge||s.is(Blocks.MOVING_PISTON)||s.is(Blocks.PISTON_HEAD)||!s.getFluidState().isEmpty()&&!ownWaterEdge)return true;
-            if(c.protectedEdits.contains(n)||!perms(c.owner,BlockPos.of(n)))return true;
-        }return false;}
-    boolean eligible(CoreState c,long p,boolean paid){var b=c.beds.get(p);return b!=null&&!c.retired&&isLoaded(p)&&!topologyDirty&&c.id.equals(claims.get(p))&&c.rings[1].reached(p)&&(!paid||c.rings[2].reached(p)&&c.closure.includes(p))&&b.origin!=CoreState.Origin.PLAYER&&b.origin!=CoreState.Origin.UNKNOWN&&b.state.equals(ident(state(p)))&&!specialNear(c,p)&&level.getEntities(null,new AABB(BlockPos.of(p))).isEmpty();}
-    String eligibility(UUID id,BlockPos p,long rev){var c=cores.get(id);if(c==null||rev!=c.rev)return "STALE";if(!isLoaded(p.asLong()))return "UNLOADED";if(c.closure.state()!=Closure.Seal.CLOSED)return "UNSEALED";return eligible(c,p.asLong(),true)?"OK":"UNSUITABLE_SITE";}
-    String stone(ServerPlayer p,UUID op,UUID id,long rev,BlockPos pos,BiosphereApi.Stone mode){var c=cores.get(id);if(c==null||op==null||pos==null||mode==null)return "BAD_INPUT";return mutate(action(p,op),"stone/"+id+"/"+rev+"/"+pos.asLong()+"/"+mode,()->{
-        if(c.retired||!p.getUUID().equals(c.owner)||!actor(p,pos))return "DENIED";if(rev!=c.rev)return "STALE";long k=pos.asLong();if(!isLoaded(k))return "UNLOADED";if(!c.id.equals(claims.get(k))||!c.rings[0].reached(k))return "UNSUITABLE_SITE";
-        var required=switch(mode){case LUX->FrostRegistry.HASTE;case SLOW,FROZEN->FrostRegistry.BRAKE;case WARD->FrostRegistry.WARD;case HARVESTER->FrostRegistry.HARVESTER;case OFF->null;};if(required!=null&&!state(k).is(required))return "UNSUITABLE_SITE";
-        if(mode==BiosphereApi.Stone.OFF)c.stones.remove(k);else c.stones.put(k,mode.name());c.rev++;c.seq++;return "OK";});}
-    void changed(BlockPos pos,BlockState old,BlockState now){if(mutating||old==now)return;long k=pos.asLong();ground.edited(k);if(!loaded||cores.isEmpty())return;if(offers.containsKey(k)){if(!old.isAir()||!touchedOffers.add(k)){offers.remove(k);touchedOffers.remove(k);}}
-        boolean oldSeal=old.is(FrostRegistry.SEALS),newSeal=now.is(FrostRegistry.SEALS);for(var c:cores.values())if(!c.retired){if(oldSeal!=newSeal){if(oldSeal&&c.closure.state()==Closure.Seal.CLOSED)c.candidates.add(k);if(newSeal)c.candidates.remove(k);topologyDirty=true;}
-            var b=c.beds.get(k);if(b!=null){if(b.cost>0&&b.state.equals(ident(old))&&now.isAir())recentlyBroken.put(k,new Broken(c,b,b.state,b.cost,level.getGameTime()));b.revision++;b.origin=CoreState.Origin.PLAYER;b.ash=false;b.cost=0;b.state=ident(now);c.seq++;markAreaDirty();}
-            // Unknown external edits never acquire a bed or mint an ore. Any witnessed edit next to a registered bed invalidates that support.
-            for(int dx=-1;dx<=1;dx++)for(int dy=-1;dy<=1;dy++)for(int dz=-1;dz<=1;dz++)if(c.beds.containsKey(Wave.offset(k,dx,dy,dz))){if(now.isAir())c.protectedEdits.remove(k);else c.protectedEdits.add(k);}
-            if(c.stones.containsKey(k)&&old.getBlock()!=now.getBlock()){c.stones.remove(k);c.seq++;}
-        }}
-    void playerHarvest(BlockPos pos,BlockState old){var t=recentlyBroken.remove(pos.asLong());if(t==null||!t.expected.equals(ident(old)))return;var b=t.bed;b.origin=CoreState.Origin.HARVEST_VOID;b.state="minecraft:air";b.revision++;t.core.book.harvested(t.cost);t.core.seq++;markAreaDirty();}
-    void chunkChanged(int x,int z){chunkCache.remove(ChunkPos.pack(x,z));if(!loaded||cores.isEmpty())return;for(var c:cores.values())if(!c.retired&&(c.rings[0].touchesChunk(x,z)||!c.beds.isEmpty()&&c.closure.state()==Closure.Seal.CLOSED)){topologyDirty=true;break;}}
-    private final FreshGround ground=new FreshGround(this);
-    void chunkLoaded(LevelChunk chunk,boolean fresh){chunkChanged(chunk.getPos().x(),chunk.getPos().z());ground.load(chunk,fresh);}
-    void chunkUnloaded(int x,int z){ground.unload(ChunkPos.pack(x,z));chunkChanged(x,z);}
-    boolean topologyPending(){return topologyDirty;}
-    void probeLeak(CoreState c){if(c.probe==null){var it=c.candidates.iterator();if(!it.hasNext())return;long p=it.nextLong();it.remove();if(!c.testedHoles.add(p))return;c.probe=new Closure.Aperture(c.root,p,this,4096);}c.probe.step();if(c.probe.done){if(c.probe.area>0)c.leaks.put(c.probe.opening,c.probe.area);c.probe=null;}}
-    private void markAreaDirty(){areaDirty=true;scan=null;}
-    private final class Scan {
-        final Map<UUID,int[]> counts=new HashMap<>();final Map<UUID,Integer> ash=new HashMap<>();final Long2ObjectOpenHashMap<UUID> columns=new Long2ObjectOpenHashMap<>();
-        final Iterator<CoreState> cs=cores.values().iterator();CoreState c;LongIterator beds;final Long2LongOpenHashMap chosen=new Long2LongOpenHashMap();
-        boolean step(){while(beds==null||!beds.hasNext()){if(!cs.hasNext())return false;c=cs.next();if(c.retired||c.closure.state()!=Closure.Seal.CLOSED){beds=null;continue;}beds=c.beds.keySet().iterator();counts.put(c.id,new int[4]);}
-            long p=beds.nextLong();var bed=c.beds.get(p);if(bed.clear||bed.origin==CoreState.Origin.PLAYER||bed.origin==CoreState.Origin.UNKNOWN||!c.rings[2].reached(p)||!c.closure.includes(p)||!isLoaded(p)||!bed.state.equals(ident(state(p))))return true;
-            long col=ChunkPos.pack(BlockPos.getX(p),BlockPos.getZ(p));UUID owner=columns.get(col);if(owner!=null&&!owner.equals(c.id))return true;
-            if(owner!=null){long other=chosen.get(col);if(BlockPos.getY(other)>=BlockPos.getY(p))return true;var prev=c.beds.get(other);counts.get(c.id)[Book.FAMILIES.indexOf(prev.slate)]--;if(prev.ash)ash.merge(c.id,-1,Integer::sum);}
-            columns.put(col,c.id);chosen.put(col,p);counts.get(c.id)[Book.FAMILIES.indexOf(bed.slate)]++;if(bed.ash)ash.merge(c.id,1,Integer::sum);return true;}
+  }
+
+  private final Long2ObjectOpenHashMap<LevelChunk> chunkCache = new Long2ObjectOpenHashMap<>();
+  private final Map<String, Journal.Action> done = new HashMap<>();
+  private final Map<String, String> applied = new LinkedHashMap<>();
+  private final Map<String, CompletableFuture<Journal.Action>> preparing = new HashMap<>();
+  private final Set<String> recovered = new HashSet<>();
+  private final Map<UUID, int[]> areas = new HashMap<>();
+  private final Map<UUID, Integer> ashes = new HashMap<>();
+  private final Map<UUID, ClimateCatalog.Member> targets = new HashMap<>();
+
+  private record Offer(
+      UUID actor, UUID core, BiosphereApi.Role role, long expires, String source) {}
+
+  private final Long2ObjectOpenHashMap<Offer> offers = new Long2ObjectOpenHashMap<>();
+  private final LongOpenHashSet touchedOffers = new LongOpenHashSet();
+
+  private record Broken(CoreState core, CoreState.Bed bed, String expected, int cost, long time) {}
+
+  private final Long2ObjectOpenHashMap<Broken> recentlyBroken = new Long2ObjectOpenHashMap<>();
+  final BiomeWrites biomes = new BiomeWrites();
+  final Habitat habitat;
+  private int turn;
+  private long memory;
+  private boolean memoryStopped;
+  private final Long2ObjectOpenHashMap<UUID> colOwner = new Long2ObjectOpenHashMap<>();
+
+  Ecosystem(ServerLevel level) {
+    this.level = level;
+    var root =
+        level.getServer().getWorldPath(LevelResource.ROOT).resolve("data/convert_table/biosphere");
+    journal = new Journal(root, level.dimension().identifier().toString());
+    habitat = new Habitat(this);
+    reload();
+  }
+
+  void reload() {
+    try (var reader =
+        level
+            .getServer()
+            .getResourceManager()
+            .openAsReader(ConvertTable.id("biosphere/catalog.json"))) {
+      var next = new ClimateCatalog(reader);
+      for (var m : next.biomes().values()) {
+        level
+            .registryAccess()
+            .lookupOrThrow(Registries.BIOME)
+            .getOrThrow(ResourceKey.create(Registries.BIOME, Identifier.parse(m.biome())));
+        BuiltInRegistries.ITEM.get(Identifier.parse(m.key())).orElseThrow();
+      }
+      for (var m : next.ores())
+        level
+            .registryAccess()
+            .lookupOrThrow(Registries.FEATURE)
+            .getOrThrow(ResourceKey.create(Registries.FEATURE, Identifier.parse(m.feature())));
+      if (catalog != null) {
+        topologyDirty = true;
+        for (var c : cores.values()) {
+          c.climateRev++;
+          c.rev++;
+        }
+        targets.clear();
+        biomes.reset();
+        habitat.load();
+      }
+      catalog = next;
+    } catch (Exception ex) {
+      ConvertTable.LOGGER.error("Invalid biosphere datapack; previous generation retained", ex);
+      if (catalog == null) broken = true;
     }
-    private Scan scan;
-    private void scanOne(){if(scan==null)scan=new Scan();if(!scan.step()){areas.clear();areas.putAll(scan.counts);ashes.clear();ashes.putAll(scan.ash);colOwner.clear();colOwner.putAll(scan.columns);areaDirty=false;scan=null;}}
-    private final Map<UUID,Integer> ringTurns=new HashMap<>();
-    private boolean step(CoreState c,int ring){var w=c.rings[ring];int limit=c.limit(ring);if(w.head()>limit)return false;
-        var space=(Wave.Space)(p->{var x=at(p);if(x!=Wave.Cell.PASS)return x;var claim=claims.get(p);return claim==null||claim.equals(c.id)?x:Wave.Cell.FOREIGN;});
-        int r=w.step(limit,space,(p,d)->{if(ring>0&&(!c.rings[ring-1].reached(p)||!c.id.equals(claims.get(p))))return false;
-            if(ring==0){var owner=claims.putIfAbsent(p,c.id);if(owner!=null&&!owner.equals(c.id))return false;c.claims.add(p);biomes.queue(c,p,target(c).biome());if(c.closure.state()==Closure.Seal.OPEN&&!c.testedHoles.contains(p)&&c.candidates.size()<32&&Closure.neck(p,this))c.candidates.add(p);}
-            if(ring>=1&&!c.beds.containsKey(p)){var w=ground.at(p);if(w!=null&&w.block().equals(ident(state(p)))&&!specialNear(c,p)){var bed=new CoreState.Bed(w.role(),w.biome(),w.block(),CoreState.Origin.WORLDGEN,false);bed.slate=target(c).slate();c.beds.put(p,bed);markAreaDirty();}}
-            if(c.beds.containsKey(p)){if(ring==2)markAreaDirty();if(ring>=1)habitat.touch(c,p);}
-            c.frontierCommits++;c.seq++;return true;});return r>0;}
-    /** Competition is decided by the least eligible arrival, then true route length, then unsigned UUID; not by RR order. */
-    private CoreState firstOuter(List<CoreState> live){CoreState winner=null;long best=Long.MAX_VALUE;int distance=Integer.MAX_VALUE;for(var q:live){int d=q.rings[0].head();if(q.tempo()==0||d>q.limit(0))continue;long arrival=q.birth+((long)d+9)/10*2;if(winner==null||arrival<best||arrival==best&&(d<distance||d==distance&&UUID_ORDER.compare(q.id,winner.id)<0)){winner=q;best=arrival;distance=d;}}return winner;}
-    void work(EngineModule.TickBudget b){if(!b.time()||!ready())return;
-        habitat.publish(b);biomes.network(this,b);biomes.flushOne(this,b);
-        var live=cores.values().stream().filter(c->!c.retired&&rootLoaded(c)).toList();if(live.isEmpty())return;
-        for(int n=0;n<live.size()&&b.pop();n++){var c=live.get(Math.floorMod(turn+n,live.size()));int max=live.size()==1?256:128,used=0;
-            habitat.maintain(c,b);int index=ringTurns.getOrDefault(c.id,0);while(used<max&&b.pop()){
-                if(c.closure.state()==Closure.Seal.OPEN&&(c.probe!=null||!c.candidates.isEmpty())&&((used&3)==2)){probeLeak(c);b.pops++;used++;continue;}
-                if(areaDirty&&((used&3)==0)){scanOne();b.pops++;used++;continue;}
-                if(c.closure.pending()&&((used&3)==1)){var before=c.closure.state();c.closure.step(this);if(before!=c.closure.state())markAreaDirty();b.pops++;used++;continue;}
-                boolean did=false;for(int j=0;j<3;j++){int ring=Math.floorMod(index++,3);if(!memoryStopped&&c.tempo()>0&&(ring!=0||firstOuter(live)==c)&&step(c,ring)){did=true;break;}}
-                if(!did&&c.closure.pending()){c.closure.step(this);if(c.closure.state()!=Closure.Seal.UNKNOWN)markAreaDirty();did=true;}
-                if(!did&&areaDirty){scanOne();did=true;}if(!did&&c.closure.state()==Closure.Seal.OPEN&&(c.probe!=null||!c.candidates.isEmpty())){probeLeak(c);did=true;}if(!did)break;b.pops++;used++;
-                if((b.pops&15)==0){memory=0;for(var q:live){for(var ring:q.rings)memory+=ring.bytes();memory+=q.closure.bytes()+q.claims.bytes();}
-                    memoryStopped=memory>=64L*1024*1024-65536;if(memoryStopped||journal.queuedBytes.get()>=Journal.MAX_QUEUE){c.reason="WAITING_IO";break;}}
-            }ringTurns.put(c.id,index);}
-        turn++;if(b.time())biomes.flushOne(this,b);
-        if(b.time())for(var c:live){if(!b.time())break;habitat.maintain(c,b);}
+  }
+
+  boolean ready() {
+    if (broken || journal.fault != null) return false;
+    if (loaded) return true;
+    if (!journal.initial.isDone()) return false;
+    try {
+      var i = journal.initial.join();
+      world = i.world();
+      for (var e : i.cores().entrySet()) {
+        var c = CoreState.decode(e.getValue());
+        cores.put(c.id, c);
+      }
+      done.putAll(i.operations());
+      for (var op : done.values()) if (!op.state().equals("ACK")) recovered.add(op.id());
+      loaded = true;
+      return true;
+    } catch (Exception ex) {
+      broken = true;
+      ConvertTable.LOGGER.error("Biosphere recovery halted; no world writes", ex);
+      return false;
     }
-    BiosphereApi.Telemetry telemetry(UUID id){var c=cores.get(id);return new BiosphereApi.Telemetry(biomes.changed,biomes.sent,biomes.bytes,memory,journal.queuedBytes.get(),c==null?0:Arrays.stream(c.rings).mapToInt(Wave::parkedSections).sum(),memoryStopped||journal.queuedBytes.get()>=Journal.MAX_QUEUE);}
-    CoreState stored(UUID id){return cores.get(id);}
-    Optional<BiosphereApi.Snapshot> inspect(UUID id){if(!ready())return Optional.empty();var c=cores.get(id);if(c==null)return Optional.empty();boolean live=rootLoaded(c);int a=areaDirty?0:Arrays.stream(areas.getOrDefault(id,new int[4])).sum();String phase=c.retired?"RETIRED":!live?"SUSPENDED":c.book.dormant?"DORMANT":c.book.capacity.signum()==0?"SPROUTING":c.book.balance.compareTo(c.book.capacity.multiply(new BigDecimal("0.70")))<0?"STRAINED":"HEALTHY";
-        return Optional.of(new BiosphereApi.Snapshot(world,level.dimension().identifier().toString(),id,c.rev,c.climateRev,c.sealRev,c.seq,c.loadedTick,phase,topologyDirty?"UNKNOWN":c.closure.state().name(),List.of(c.rings[0].depth,c.rings[1].depth,c.rings[2].depth),a,c.book.balance.toPlainString(),c.book.stock.toPlainString(),c.pool,c.key,target(c).biome(),live?c.reason:"UNLOADED",c.frontierCommits));}
-    Optional<BiosphereApi.Survey> survey(UUID id){return inspect(id).map(view->{var c=cores.get(id);var holes=new HashMap<BlockPos,Integer>();for(var it:c.leaks.long2IntEntrySet())holes.put(BlockPos.of(it.getLongKey()),it.getIntValue());return new BiosphereApi.Survey(view,Map.copyOf(holes),Arrays.stream(c.rings).mapToInt(Wave::parkedSections).sum());});}
-    void changedHabitat(CoreState c,CoreState.Bed bed,String family){bed.slate=family;c.seq++;markAreaDirty();}
-    void funded(CoreState c){if(c.key.isEmpty()){c.cursors.merge(c.pool,1L,Long::sum);targets.remove(c.id);}}
-    String harvest(UUID machine,UUID op,UUID core,BlockPos src,BlockPos device,ItemStack sample,BiosphereApi.HarvestSink sink){return habitat.harvest(cores.get(core),machine,op,src,device,sample,sink);}
+  }
+
+  void suspend(Throwable cause) {
+    if (!broken) {
+      broken = true;
+      ConvertTable.LOGGER.error(
+          "Biosphere suspended this dimension; no new writes until storage is reconciled", cause);
+    }
+  }
+
+  String waitReason() {
+    return broken || journal.fault != null ? "CORRUPT" : "WAITING_IO";
+  }
+
+  boolean active() {
+    return ready() && !cores.isEmpty();
+  }
+
+  void close() {
+    try {
+      if (loaded && !broken && journal.fault == null) save(false);
+    } finally {
+      journal.close();
+      habitat.close();
+    }
+  }
+
+  void save(boolean fence) {
+    if (!loaded || broken || cores.isEmpty() || journal.fault != null) return;
+    var snapshots = new LinkedHashMap<UUID, byte[]>();
+    try {
+      for (var c : cores.values()) snapshots.put(c.id, c.encode());
+      journal.checkpoint(snapshots, Map.copyOf(applied), fence).join();
+      if (fence) applied.clear();
+    } catch (Exception ex) {
+      broken = true;
+      ConvertTable.LOGGER.error("Biosphere save failed; writes suspended", ex);
+    }
+  }
+
+  void begin(EngineModule.TickBudget b) {
+    biomes.clock = level.getGameTime();
+    chunkCache.clear();
+    if (!ready() || cores.isEmpty()) return;
+    recentlyBroken.long2ObjectEntrySet().removeIf(x -> x.getValue().time < level.getGameTime());
+    if (level.getGameTime() % 100 == 0)
+      offers
+          .values()
+          .removeIf(x -> !cores.containsKey(x.core) || x.expires < cores.get(x.core).loadedTick);
+    if (topologyDirty) {
+      for (var c : cores.values())
+        if (!c.retired) {
+          c.restart();
+          c.sealRev++;
+          c.reason = "RECHECKING";
+        }
+      biomes.reset();
+      markAreaDirty();
+      topologyDirty = false;
+    }
+    if (b.paused) return;
+    for (var c : cores.values())
+      for (int i = 0; i < 3; i++)
+        if (c.rings[i].pager == null) c.rings[i].pager = journal.pager(c.id, i, c.sealRev);
+    if (memory > 60L * 1024 * 1024
+        && journal.queuedBytes.get() < Journal.MAX_QUEUE - 65536
+        && b.time()) {
+      Wave biggest = null;
+      for (var c : cores.values())
+        for (var wave : c.rings)
+          if (biggest == null || wave.bytes() > biggest.bytes()) biggest = wave;
+      if (biggest != null) {
+        long old = biggest.bytes();
+        if (biggest.spill()) memory -= old - biggest.bytes();
+        memoryStopped = memory >= 64L * 1024 * 1024 - 65536;
+      }
+    }
+    for (var c : cores.values())
+      if (!c.retired && rootLoaded(c)) {
+        sample(c);
+        c.loadedTick++;
+        int tempo = c.tempo();
+        boolean owes = false;
+        for (int n = 0; n < 3; n++)
+          if (c.rings[n].head() <= c.limit(n)) {
+            owes = true;
+            break;
+          }
+        if (!owes && !memoryStopped) {
+          c.speedRemainder += tempo;
+          c.clock100 += c.speedRemainder / 100;
+          c.speedRemainder %= 100;
+        }
+        var a = areas.get(c.id);
+        if (a != null && !areaDirty && c.closure.state() == Closure.Seal.CLOSED) {
+          long prev = c.book.minutes;
+          c.book.advance(a, ashes.getOrDefault(c.id, 0), c.lux(), c.ward());
+          if (c.book.minutes != prev) {
+            var o = habitat.ore(c);
+            c.book.settleCredits(o != null, o == null ? 0 : o.cost());
+            c.seq++;
+          }
+        }
+      }
+  }
+
+  private BiosphereApi.Slot capture(ItemStack stack) {
+    if (stack.isEmpty()) return BiosphereApi.Slot.empty();
+    var ops =
+        level
+            .registryAccess()
+            .createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+    return new BiosphereApi.Slot(
+        BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
+        stack.getCount(),
+        ItemStack.CODEC.encodeStart(ops, stack).getOrThrow().toString());
+  }
+
+  private static boolean same(ItemStack a, ItemStack b) {
+    return a != null && a.getCount() == b.getCount() && ItemStack.isSameItemSameComponents(a, b);
+  }
+
+  private void sample(CoreState c) {
+    var entity = level.getBlockEntity(BlockPos.of(c.root));
+    if (!(entity instanceof CoreEntity box)) return;
+    c.lastObserved = level.getGameTime();
+    var key = box.getItem(0);
+    var out = box.getItem(1);
+    if (!same(c.lastKey, key)) {
+      c.lastKey = key.copy();
+      c.keySlot = capture(key);
+      String held = c.keySlot.item();
+      if (!held.equals(c.key)
+          && (held.isEmpty()
+              || catalog.pools().get(c.pool).members().stream()
+                  .anyMatch(m -> m.key().equals(held)))) {
+        c.key = held;
+        c.rev++;
+        c.climateRev++;
+        c.sealRev++;
+        c.restart();
+        targets.remove(c.id);
+        markAreaDirty();
+      }
+      c.seq++;
+    }
+    if (!same(c.lastOutput, out)) {
+      c.lastOutput = out.copy();
+      c.outputSlot = capture(out);
+      c.seq++;
+    }
+  }
+
+  boolean rootLoaded(CoreState c) {
+    long p = c.root;
+    var chunk = chunk(BlockPos.getX(p) >> 4, BlockPos.getZ(p) >> 4);
+    if (chunk == null) return false;
+    return chunk.getBlockState(BlockPos.of(p)).is(FrostRegistry.CORE);
+  }
+
+  LevelChunk chunk(int x, int z) {
+    long k = ChunkPos.pack(x, z);
+    if (!chunkCache.containsKey(k)) chunkCache.put(k, level.getChunkSource().getChunkNow(x, z));
+    return chunkCache.get(k);
+  }
+
+  boolean isLoaded(long p) {
+    return !level.isOutsideBuildHeight(BlockPos.getY(p))
+        && chunk(BlockPos.getX(p) >> 4, BlockPos.getZ(p) >> 4) != null;
+  }
+
+  BlockState state(long p) {
+    return chunk(BlockPos.getX(p) >> 4, BlockPos.getZ(p) >> 4).getBlockState(BlockPos.of(p));
+  }
+
+  @Override
+  public Wave.Cell at(long p) {
+    int y = BlockPos.getY(p);
+    if (level.isOutsideBuildHeight(y)
+        || !level.getWorldBorder().isWithinBounds(BlockPos.getX(p) + .5, BlockPos.getZ(p) + .5))
+      return Wave.Cell.UNKNOWN;
+    var c = chunk(BlockPos.getX(p) >> 4, BlockPos.getZ(p) >> 4);
+    if (c == null) return Wave.Cell.UNKNOWN;
+    return c.getBlockState(BlockPos.of(p)).is(FrostRegistry.SEALS)
+        ? Wave.Cell.WALL
+        : Wave.Cell.PASS;
+  }
+
+  @Override
+  public boolean exterior(long p) {
+    int x = BlockPos.getX(p), y = BlockPos.getY(p), z = BlockPos.getZ(p);
+    var c = chunk(x >> 4, z >> 4);
+    return c != null
+        && (y >= level.getMaxY()
+            || y <= level.getMinY()
+            || y > c.getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15)
+            || !level.getWorldBorder().isWithinBounds(x - 1.0, z)
+            || !level.getWorldBorder().isWithinBounds(x + 1.0, z)
+            || !level.getWorldBorder().isWithinBounds(x, z - 1.0)
+            || !level.getWorldBorder().isWithinBounds(x, z + 1.0));
+  }
+
+  ClimateCatalog.Member target(CoreState c) {
+    return targets.computeIfAbsent(
+        c.id, k -> catalog.choose(world, c.id, c.pool, c.key, c.cursors.getOrDefault(c.pool, 0L)));
+  }
+
+  String mutate(String id, String fingerprint, Supplier<String> effect) {
+    if (!ready()) return waitReason();
+    var previous = done.get(id);
+    if (previous != null) {
+      if (!previous.fingerprint().equals(fingerprint)) return "CONFLICT";
+      if (recovered.contains(id)
+          && !previous.state().equals("ACK")
+          && (previous.result().isEmpty() || previous.result().equals("OK"))) return "CONFLICT";
+      if (!previous.result().isEmpty()) return previous.result();
+    } else {
+      if (journal.queuedBytes.get() > Journal.MAX_QUEUE) return "WAITING_IO";
+      var f = preparing.computeIfAbsent(id, k -> journal.prepare(id, fingerprint));
+      if (!f.isDone()) return "WAITING_IO";
+      try {
+        previous = f.join();
+        done.put(id, previous);
+        preparing.remove(id);
+      } catch (CompletionException e) {
+        return "CORRUPT";
+      }
+      if (!fingerprint.equals(previous.fingerprint())) return "CONFLICT";
+    }
+    String result = effect.get();
+    if (!Set.of("WAITING_IO", "OVER_CAP", "UNLOADED", "OUTPUT_FULL", "UNSEALED").contains(result)) {
+      done.put(id, new Journal.Action(id, fingerprint, "APPLIED", result));
+      applied.put(id, result);
+    }
+    return result;
+  }
+
+  static UUID deterministic(String material) {
+    return UUID.nameUUIDFromBytes(material.getBytes(StandardCharsets.UTF_8));
+  }
+
+  static String ident(BlockState state) {
+    return BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+  }
+
+  String biome(long p) {
+    return level.getBiome(BlockPos.of(p)).unwrapKey().orElseThrow().identifier().toString();
+  }
+
+  boolean perms(UUID owner, BlockPos pos) {
+    for (var g : EngineModule.GUARDS) if (!g.allows(level, owner, pos)) return false;
+    return true;
+  }
+
+  boolean actor(ServerPlayer p, BlockPos pos) {
+    return p.level() == level
+        && !p.isSpectator()
+        && p.mayBuild()
+        && p.mayInteract(level, pos)
+        && p.isWithinBlockInteractionRange(pos, 1)
+        && perms(p.getUUID(), pos);
+  }
+
+  boolean wand(ServerPlayer p) {
+    return p.getMainHandItem().is(FrostRegistry.WAND) || p.getOffhandItem().is(FrostRegistry.WAND);
+  }
+
+  private static String action(ServerPlayer p, UUID op) {
+    return p.getUUID() + "/" + op;
+  }
+
+  String seed(ServerPlayer p, UUID op, UUID escort, BlockPos pos) {
+    if (level.dimension() != Level.OVERWORLD) return "UNSUITABLE_SITE";
+    if (op == null || escort == null || pos == null) return "BAD_INPUT";
+    String id = action(p, op), fp = "seed/" + escort + "/" + pos.asLong();
+    if (ready() && recovered.contains(id)) {
+      var prior = done.get(id);
+      if (!fp.equals(prior.fingerprint())) return "CONFLICT";
+      if (!isLoaded(pos.asLong())) return "UNLOADED";
+      UUID key = deterministic(world + "/seed/" + escort);
+      var live = cores.get(key);
+      if (live != null && live.retired)
+        return prior.result().isEmpty() ? "CONFLICT" : prior.result();
+      if (level.getBlockEntity(pos) instanceof CoreEntity be
+          && id.equals(be.seedReceipt())
+          && key.equals(be.coreId())
+          && p.getUUID().equals(be.owner())) {
+        if (live == null) {
+          cores.put(key, new CoreState(key, p.getUUID(), pos.asLong(), level.getGameTime()));
+          markAreaDirty();
+        }
+        done.put(id, new Journal.Action(id, fp, "APPLIED", "OK"));
+        applied.put(id, "OK");
+        recovered.remove(id);
+        return "OK";
+      }
+      return "CONFLICT";
+    }
+    if (ready()
+        && done.containsKey(id)
+        && done.get(id).state().equals("ACK")
+        && done.get(id).result().equals("OK")) {
+      var c = cores.get(deterministic(world + "/seed/" + escort));
+      if (c != null
+          && !c.retired
+          && isLoaded(pos.asLong())
+          && !(level.getBlockEntity(pos) instanceof CoreEntity be && id.equals(be.seedReceipt())))
+        return "CONFLICT";
+    }
+    return mutate(
+        id,
+        fp,
+        () -> {
+          if (!actor(p, pos) || !wand(p)) return "DENIED";
+          if (!isLoaded(pos.asLong())) return "UNLOADED";
+          if (!state(pos.asLong()).isAir() || !level.getEntities(null, new AABB(pos)).isEmpty())
+            return "UNSUITABLE_SITE";
+          UUID key = deterministic(world + "/seed/" + escort);
+          if (cores.containsKey(key) || claims.containsKey(pos.asLong())) return "CONFLICT";
+          if (!write(pos, FrostRegistry.CORE.defaultBlockState())) return "CONFLICT";
+          if (!(level.getBlockEntity(pos) instanceof CoreEntity be))
+            throw new IllegalStateException("Core block has no escrow entity");
+          be.bind(key, p.getUUID(), id);
+          var c = new CoreState(key, p.getUUID(), pos.asLong(), level.getGameTime());
+          cores.put(key, c);
+          markAreaDirty();
+          return "OK";
+        });
+  }
+
+  String dismantle(ServerPlayer p, UUID op, BlockPos pos) {
+    if (op == null || pos == null) return "BAD_INPUT";
+    String id = action(p, op);
+    return mutate(
+        id,
+        "dismantle/" + pos.asLong(),
+        () -> {
+          if (!actor(p, pos) || !wand(p) || !p.isShiftKeyDown()) return "DENIED";
+          if (!isLoaded(pos.asLong())) return "UNLOADED";
+          if (!(level.getBlockEntity(pos) instanceof CoreEntity be) || be.coreId() == null)
+            return "STALE";
+          var c = cores.get(be.coreId());
+          if (c == null || c.retired || !c.owner.equals(p.getUUID())) return "DENIED";
+          var key = be.getItem(0).copy();
+          var out = be.getItem(1).copy();
+          be.clearContent();
+          if (!write(pos, Blocks.AIR.defaultBlockState()))
+            throw new IllegalStateException("Cannot remove confirmed core");
+          // Never mint the core itself; release custody of only the two actual stored stacks.
+          if (!key.isEmpty()) Block.popResource(level, pos, key);
+          if (!out.isEmpty()) Block.popResource(level, pos, out);
+          c.retired = true;
+          c.rev++;
+          c.seq++;
+          c.claims.clear();
+          c.restart();
+          markAreaDirty();
+          return "OK";
+        });
+  }
+
+  boolean write(BlockPos pos, BlockState wanted) {
+    if (mutating) throw new IllegalStateException("Nested biosphere world edit");
+    mutating = true;
+    try {
+      return level.setBlock(
+          pos,
+          wanted,
+          Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS);
+    } finally {
+      mutating = false;
+    }
+  }
+
+  String configure(ServerPlayer p, UUID op, UUID id, long rev, String terrain, String pool) {
+    if (op == null || id == null || pool == null) return "BAD_INPUT";
+    var c = cores.get(id);
+    if (c == null) return "STALE";
+    return mutate(
+        action(p, op),
+        "configure/" + id + "/" + rev + "/" + terrain + "/" + pool,
+        () -> {
+          String reason = control(p, c, rev);
+          if (reason != null) return reason;
+          var group = catalog.pools().get(pool);
+          if (group == null || !group.terrain().equals(terrain)) return "BAD_INPUT";
+          var entity = (CoreEntity) level.getBlockEntity(BlockPos.of(c.root));
+          var item = entity.getItem(0);
+          String key =
+              item.isEmpty() ? "" : BuiltInRegistries.ITEM.getKey(item.getItem()).toString();
+          if (!key.isEmpty() && group.members().stream().noneMatch(m -> m.key().equals(key)))
+            return "BAD_INPUT";
+          if (!c.pool.equals(pool) || !c.key.equals(key)) {
+            c.pool = pool;
+            c.key = key;
+            c.rev++;
+            c.climateRev++;
+            c.sealRev++;
+            c.restart();
+            targets.remove(c.id);
+            markAreaDirty();
+          }
+          return "OK";
+        });
+  }
+
+  private String control(ServerPlayer p, CoreState c, long rev) {
+    if (c.retired || !c.owner.equals(p.getUUID())) return "DENIED";
+    if (c.rev != rev) return "STALE";
+    if (!rootLoaded(c)) return "UNLOADED";
+    return actor(p, BlockPos.of(c.root)) ? null : "DENIED";
+  }
+
+  String enroll(ServerPlayer p, UUID op, UUID id, long rev, List<BiosphereApi.Consent> cells) {
+    if (op == null || id == null || cells == null || cells.isEmpty() || cells.size() > 64)
+      return "BAD_INPUT";
+    var c = cores.get(id);
+    if (c == null) return "STALE";
+    var list = List.copyOf(cells);
+    return mutate(
+        action(p, op),
+        "enroll/" + id + "/" + rev + "/" + list,
+        () -> {
+          String reason = control(p, c, rev);
+          if (reason != null) return reason;
+          var unique = new LongOpenHashSet();
+          for (var cell : list) {
+            long k = cell.pos().asLong();
+            if (!unique.add(k) || offers.containsKey(k) || c.beds.containsKey(k)) return "CONFLICT";
+            if (!isLoaded(k)) return "UNLOADED";
+            if (!actor(p, cell.pos()) || !wand(p)) return "DENIED";
+            if (!state(k).isAir()
+                || !level.getEntities(null, new AABB(cell.pos())).isEmpty()
+                || specialNear(c, k, cell.role() == BiosphereApi.Role.WATER_BED))
+              return "UNSUITABLE_SITE";
+          }
+          for (var cell : list) {
+            long k = cell.pos().asLong();
+            String original = biome(k);
+            if (cell.role() == BiosphereApi.Role.CLEARANCE) {
+              c.beds.put(
+                  k,
+                  new CoreState.Bed(
+                      "clearance", original, "minecraft:air", CoreState.Origin.ENROLLED, true));
+              c.protectedEdits.remove(k);
+            } else {
+              offers.put(k, new Offer(p.getUUID(), id, cell.role(), c.loadedTick + 1200, original));
+              touchedOffers.remove(k);
+            }
+          }
+          c.rev++;
+          c.seq++;
+          markAreaDirty();
+          return "OK";
+        });
+  }
+
+  void placed(ServerPlayer player, BlockPos pos, BlockState actual) {
+    long k = pos.asLong();
+    var o = offers.remove(k);
+    if (o == null
+        || !touchedOffers.remove(k)
+        || !o.actor.equals(player.getUUID())
+        || !actor(player, pos)) return;
+    var c = cores.get(o.core);
+    if (c == null || c.retired || c.loadedTick > o.expires || !isLoaded(k) || state(k) != actual)
+      return;
+    if (!(actual.is(Blocks.STONE)
+        || actual.is(Blocks.DIRT)
+        || actual.is(Blocks.COBBLESTONE)
+        || actual.is(Blocks.DIORITE)
+        || actual.is(Blocks.DEEPSLATE))) return;
+    c.protectedEdits.remove(k);
+    var bed =
+        new CoreState.Bed(
+            o.role.name().toLowerCase(Locale.ROOT),
+            o.source,
+            ident(actual),
+            CoreState.Origin.ENROLLED,
+            false);
+    bed.slate = target(c).slate();
+    c.beds.put(k, bed);
+    c.seq++;
+    markAreaDirty();
+  }
+
+  boolean specialNear(CoreState c, long p) {
+    return specialNear(c, p, c.beds.get(p) != null && c.beds.get(p).role.equals("water_bed"));
+  }
+
+  boolean specialNear(CoreState c, long p, boolean ownWaterEdge) {
+    for (int x = -1; x <= 1; x++)
+      for (int y = -1; y <= 1; y++)
+        for (int z = -1; z <= 1; z++) {
+          long n = Wave.offset(p, x, y, z);
+          if (!isLoaded(n)) return true;
+          var s = state(n);
+          var b = s.getBlock();
+          if (s.hasBlockEntity()
+              || s.is(FrostRegistry.SEALS)
+              || s.isSignalSource()
+              || s.hasAnalogOutputSignal()
+              || b instanceof CraftingTableBlock
+              || b instanceof net.minecraft.world.level.block.piston.PistonBaseBlock
+              || b instanceof FallingBlock
+              || s.is(Blocks.REDSTONE_WIRE)
+              || b instanceof LiquidBlock && !ownWaterEdge
+              || s.is(Blocks.MOVING_PISTON)
+              || s.is(Blocks.PISTON_HEAD)
+              || !s.getFluidState().isEmpty() && !ownWaterEdge) return true;
+          if (c.protectedEdits.contains(n) || !perms(c.owner, BlockPos.of(n))) return true;
+        }
+    return false;
+  }
+
+  boolean eligible(CoreState c, long p, boolean paid) {
+    var b = c.beds.get(p);
+    return b != null
+        && !c.retired
+        && isLoaded(p)
+        && !topologyDirty
+        && c.id.equals(claims.get(p))
+        && c.rings[1].reached(p)
+        && (!paid || c.rings[2].reached(p) && c.closure.includes(p))
+        && b.origin != CoreState.Origin.PLAYER
+        && b.origin != CoreState.Origin.UNKNOWN
+        && b.state.equals(ident(state(p)))
+        && !specialNear(c, p)
+        && level.getEntities(null, new AABB(BlockPos.of(p))).isEmpty();
+  }
+
+  String eligibility(UUID id, BlockPos p, long rev) {
+    var c = cores.get(id);
+    if (c == null || rev != c.rev) return "STALE";
+    if (!isLoaded(p.asLong())) return "UNLOADED";
+    if (c.closure.state() != Closure.Seal.CLOSED) return "UNSEALED";
+    return eligible(c, p.asLong(), true) ? "OK" : "UNSUITABLE_SITE";
+  }
+
+  String stone(ServerPlayer p, UUID op, UUID id, long rev, BlockPos pos, BiosphereApi.Stone mode) {
+    var c = cores.get(id);
+    if (c == null || op == null || pos == null || mode == null) return "BAD_INPUT";
+    return mutate(
+        action(p, op),
+        "stone/" + id + "/" + rev + "/" + pos.asLong() + "/" + mode,
+        () -> {
+          if (c.retired || !p.getUUID().equals(c.owner) || !actor(p, pos)) return "DENIED";
+          if (rev != c.rev) return "STALE";
+          long k = pos.asLong();
+          if (!isLoaded(k)) return "UNLOADED";
+          if (!c.id.equals(claims.get(k)) || !c.rings[0].reached(k)) return "UNSUITABLE_SITE";
+          var required =
+              switch (mode) {
+                case LUX -> FrostRegistry.HASTE;
+                case SLOW, FROZEN -> FrostRegistry.BRAKE;
+                case WARD -> FrostRegistry.WARD;
+                case HARVESTER -> FrostRegistry.HARVESTER;
+                case OFF -> null;
+              };
+          if (required != null && !state(k).is(required)) return "UNSUITABLE_SITE";
+          if (mode == BiosphereApi.Stone.OFF) c.stones.remove(k);
+          else c.stones.put(k, mode.name());
+          c.rev++;
+          c.seq++;
+          return "OK";
+        });
+  }
+
+  void changed(BlockPos pos, BlockState old, BlockState now) {
+    if (mutating || old == now) return;
+    long k = pos.asLong();
+    ground.edited(k);
+    if (!loaded || cores.isEmpty()) return;
+    if (offers.containsKey(k)) {
+      if (!old.isAir() || !touchedOffers.add(k)) {
+        offers.remove(k);
+        touchedOffers.remove(k);
+      }
+    }
+    boolean oldSeal = old.is(FrostRegistry.SEALS), newSeal = now.is(FrostRegistry.SEALS);
+    for (var c : cores.values())
+      if (!c.retired) {
+        if (oldSeal != newSeal) {
+          if (oldSeal && c.closure.state() == Closure.Seal.CLOSED) c.candidates.add(k);
+          if (newSeal) c.candidates.remove(k);
+          topologyDirty = true;
+        }
+        var b = c.beds.get(k);
+        if (b != null) {
+          if (b.cost > 0 && b.state.equals(ident(old)) && now.isAir())
+            recentlyBroken.put(k, new Broken(c, b, b.state, b.cost, level.getGameTime()));
+          b.revision++;
+          b.origin = CoreState.Origin.PLAYER;
+          b.ash = false;
+          b.cost = 0;
+          b.state = ident(now);
+          c.seq++;
+          markAreaDirty();
+        }
+        // Unknown external edits never acquire a bed or mint an ore. Any witnessed edit next to a
+        // registered bed invalidates that support.
+        for (int dx = -1; dx <= 1; dx++)
+          for (int dy = -1; dy <= 1; dy++)
+            for (int dz = -1; dz <= 1; dz++)
+              if (c.beds.containsKey(Wave.offset(k, dx, dy, dz))) {
+                if (now.isAir()) c.protectedEdits.remove(k);
+                else c.protectedEdits.add(k);
+              }
+        if (c.stones.containsKey(k) && old.getBlock() != now.getBlock()) {
+          c.stones.remove(k);
+          c.seq++;
+        }
+      }
+  }
+
+  void playerHarvest(BlockPos pos, BlockState old) {
+    var t = recentlyBroken.remove(pos.asLong());
+    if (t == null || !t.expected.equals(ident(old))) return;
+    var b = t.bed;
+    b.origin = CoreState.Origin.HARVEST_VOID;
+    b.state = "minecraft:air";
+    b.revision++;
+    t.core.book.harvested(t.cost);
+    t.core.seq++;
+    markAreaDirty();
+  }
+
+  void chunkChanged(int x, int z) {
+    chunkCache.remove(ChunkPos.pack(x, z));
+    if (!loaded || cores.isEmpty()) return;
+    for (var c : cores.values())
+      if (!c.retired
+          && (c.rings[0].touchesChunk(x, z)
+              || !c.beds.isEmpty() && c.closure.state() == Closure.Seal.CLOSED)) {
+        topologyDirty = true;
+        break;
+      }
+  }
+
+  private final FreshGround ground = new FreshGround(this);
+
+  void chunkLoaded(LevelChunk chunk, boolean fresh) {
+    chunkChanged(chunk.getPos().x(), chunk.getPos().z());
+    ground.load(chunk, fresh);
+  }
+
+  void chunkUnloaded(int x, int z) {
+    ground.unload(ChunkPos.pack(x, z));
+    chunkChanged(x, z);
+  }
+
+  boolean topologyPending() {
+    return topologyDirty;
+  }
+
+  void probeLeak(CoreState c) {
+    if (c.probe == null) {
+      var it = c.candidates.iterator();
+      if (!it.hasNext()) return;
+      long p = it.nextLong();
+      it.remove();
+      if (!c.testedHoles.add(p)) return;
+      c.probe = new Closure.Aperture(c.root, p, this, 4096);
+    }
+    c.probe.step();
+    if (c.probe.done) {
+      if (c.probe.area > 0) c.leaks.put(c.probe.opening, c.probe.area);
+      c.probe = null;
+    }
+  }
+
+  private void markAreaDirty() {
+    areaDirty = true;
+    scan = null;
+  }
+
+  private final class Scan {
+    final Map<UUID, int[]> counts = new HashMap<>();
+    final Map<UUID, Integer> ash = new HashMap<>();
+    final Long2ObjectOpenHashMap<UUID> columns = new Long2ObjectOpenHashMap<>();
+    final Iterator<CoreState> cs = cores.values().iterator();
+    CoreState c;
+    LongIterator beds;
+    final Long2LongOpenHashMap chosen = new Long2LongOpenHashMap();
+
+    boolean step() {
+      while (beds == null || !beds.hasNext()) {
+        if (!cs.hasNext()) return false;
+        c = cs.next();
+        if (c.retired || c.closure.state() != Closure.Seal.CLOSED) {
+          beds = null;
+          continue;
+        }
+        beds = c.beds.keySet().iterator();
+        counts.put(c.id, new int[4]);
+      }
+      long p = beds.nextLong();
+      var bed = c.beds.get(p);
+      if (bed.clear
+          || bed.origin == CoreState.Origin.PLAYER
+          || bed.origin == CoreState.Origin.UNKNOWN
+          || !c.rings[2].reached(p)
+          || !c.closure.includes(p)
+          || !isLoaded(p)
+          || !bed.state.equals(ident(state(p)))
+          || specialNear(c, p)) return true;
+      long col = ChunkPos.pack(BlockPos.getX(p), BlockPos.getZ(p));
+      UUID owner = columns.get(col);
+      if (owner != null && !owner.equals(c.id)) return true;
+      if (owner != null) {
+        long other = chosen.get(col);
+        if (BlockPos.getY(other) >= BlockPos.getY(p)) return true;
+        var prev = c.beds.get(other);
+        counts.get(c.id)[Book.FAMILIES.indexOf(prev.slate)]--;
+        if (prev.ash) ash.merge(c.id, -1, Integer::sum);
+      }
+      columns.put(col, c.id);
+      chosen.put(col, p);
+      counts.get(c.id)[Book.FAMILIES.indexOf(bed.slate)]++;
+      if (bed.ash) ash.merge(c.id, 1, Integer::sum);
+      return true;
+    }
+  }
+
+  private Scan scan;
+
+  private void scanOne() {
+    if (scan == null) scan = new Scan();
+    if (!scan.step()) {
+      areas.clear();
+      areas.putAll(scan.counts);
+      ashes.clear();
+      ashes.putAll(scan.ash);
+      colOwner.clear();
+      colOwner.putAll(scan.columns);
+      areaDirty = false;
+      scan = null;
+    }
+  }
+
+  private final Map<UUID, Integer> ringTurns = new HashMap<>();
+
+  private boolean step(CoreState c, int ring) {
+    var w = c.rings[ring];
+    int limit = c.limit(ring);
+    if (w.head() > limit) return false;
+    var space =
+        (Wave.Space)
+            (p -> {
+              var x = at(p);
+              if (x != Wave.Cell.PASS) return x;
+              var claim = claims.get(p);
+              return claim == null || claim.equals(c.id) ? x : Wave.Cell.FOREIGN;
+            });
+    int r =
+        w.step(
+            limit,
+            space,
+            (p, d) -> {
+              if (ring > 0 && (!c.rings[ring - 1].reached(p) || !c.id.equals(claims.get(p))))
+                return false;
+              if (ring == 0) {
+                var owner = claims.putIfAbsent(p, c.id);
+                if (owner != null && !owner.equals(c.id)) return false;
+                c.claims.add(p);
+                biomes.queue(c, p, target(c).biome());
+                if (c.closure.state() == Closure.Seal.OPEN
+                    && !c.testedHoles.contains(p)
+                    && c.candidates.size() < 32
+                    && Closure.neck(p, this)) c.candidates.add(p);
+              }
+              if (ring >= 1 && !c.beds.containsKey(p)) {
+                var witness = ground.at(p);
+                if (witness != null
+                    && witness.block().equals(ident(state(p)))
+                    && !specialNear(c, p)) {
+                  var bed =
+                      new CoreState.Bed(
+                          witness.role(),
+                          witness.biome(),
+                          witness.block(),
+                          CoreState.Origin.WORLDGEN,
+                          false);
+                  bed.slate = target(c).slate();
+                  c.beds.put(p, bed);
+                  markAreaDirty();
+                }
+              }
+              if (c.beds.containsKey(p)) {
+                if (ring == 2) markAreaDirty();
+                if (ring >= 1) habitat.touch(c, p);
+              }
+              c.frontierCommits++;
+              c.seq++;
+              return true;
+            });
+    return r > 0;
+  }
+
+  /**
+   * Competition is decided by the least eligible arrival, then true route length, then unsigned
+   * UUID; not by RR order.
+   */
+  private CoreState firstOuter(List<CoreState> live) {
+    CoreState winner = null;
+    long best = Long.MAX_VALUE;
+    int distance = Integer.MAX_VALUE;
+    for (var q : live) {
+      int d = q.rings[0].head();
+      if (q.tempo() == 0 || d > q.limit(0)) continue;
+      long arrival = q.birth + ((long) d + 9) / 10 * 2;
+      if (winner == null
+          || arrival < best
+          || arrival == best
+              && (d < distance || d == distance && UUID_ORDER.compare(q.id, winner.id) < 0)) {
+        winner = q;
+        best = arrival;
+        distance = d;
+      }
+    }
+    return winner;
+  }
+
+  void work(EngineModule.TickBudget b) {
+    if (!b.time() || !ready()) return;
+    habitat.publish(b);
+    biomes.network(this, b);
+    biomes.flushOne(this, b);
+    var live = cores.values().stream().filter(c -> !c.retired && rootLoaded(c)).toList();
+    if (live.isEmpty()) return;
+    for (int n = 0; n < live.size() && b.pop(); n++) {
+      var c = live.get(Math.floorMod(turn + n, live.size()));
+      int max = live.size() == 1 ? 256 : 128, used = 0;
+      habitat.maintain(c, b);
+      int index = ringTurns.getOrDefault(c.id, 0);
+      while (used < max && b.pop()) {
+        if (c.closure.state() == Closure.Seal.OPEN
+            && (c.probe != null || !c.candidates.isEmpty())
+            && ((used & 3) == 2)) {
+          probeLeak(c);
+          b.pops++;
+          used++;
+          continue;
+        }
+        if (areaDirty && ((used & 3) == 0)) {
+          scanOne();
+          b.pops++;
+          used++;
+          continue;
+        }
+        if (c.closure.pending() && ((used & 3) == 1)) {
+          var before = c.closure.state();
+          c.closure.step(this);
+          if (before != c.closure.state()) markAreaDirty();
+          b.pops++;
+          used++;
+          continue;
+        }
+        boolean did = false;
+        for (int j = 0; j < 3; j++) {
+          int ring = Math.floorMod(index++, 3);
+          if (!memoryStopped
+              && c.tempo() > 0
+              && (ring != 0 || firstOuter(live) == c)
+              && step(c, ring)) {
+            did = true;
+            break;
+          }
+        }
+        if (!did && c.closure.pending()) {
+          c.closure.step(this);
+          if (c.closure.state() != Closure.Seal.UNKNOWN) markAreaDirty();
+          did = true;
+        }
+        if (!did && areaDirty) {
+          scanOne();
+          did = true;
+        }
+        if (!did
+            && c.closure.state() == Closure.Seal.OPEN
+            && (c.probe != null || !c.candidates.isEmpty())) {
+          probeLeak(c);
+          did = true;
+        }
+        if (!did) break;
+        b.pops++;
+        used++;
+        if ((b.pops & 15) == 0) {
+          memory = 0;
+          for (var q : live) {
+            for (var ring : q.rings) memory += ring.bytes();
+            memory += q.closure.bytes() + q.claims.bytes();
+          }
+          memoryStopped = memory >= 64L * 1024 * 1024 - 65536;
+          if (memoryStopped || journal.queuedBytes.get() >= Journal.MAX_QUEUE) {
+            c.reason = "WAITING_IO";
+            break;
+          }
+        }
+      }
+      ringTurns.put(c.id, index);
+    }
+    turn++;
+    if (b.time()) biomes.flushOne(this, b);
+    if (b.time())
+      for (var c : live) {
+        if (!b.time()) break;
+        habitat.maintain(c, b);
+      }
+  }
+
+  BiosphereApi.Telemetry telemetry(UUID id) {
+    var c = cores.get(id);
+    return new BiosphereApi.Telemetry(
+        biomes.changed,
+        biomes.sent,
+        biomes.bytes,
+        memory,
+        journal.queuedBytes.get(),
+        c == null ? 0 : Arrays.stream(c.rings).mapToInt(Wave::parkedSections).sum(),
+        memoryStopped || journal.queuedBytes.get() >= Journal.MAX_QUEUE,
+        biomes.oldest());
+  }
+
+  CoreState stored(UUID id) {
+    return cores.get(id);
+  }
+
+  Optional<BiosphereApi.Snapshot> inspect(UUID id) {
+    if (!ready()) return Optional.empty();
+    var c = cores.get(id);
+    if (c == null) return Optional.empty();
+    boolean live = rootLoaded(c);
+    int a = areaDirty ? 0 : Arrays.stream(areas.getOrDefault(id, new int[4])).sum();
+    String phase =
+        c.retired
+            ? "RETIRED"
+            : !live
+                ? "SUSPENDED"
+                : c.book.dormant
+                    ? "DORMANT"
+                    : c.book.capacity.signum() == 0
+                        ? "SPROUTING"
+                        : c.book.balance.compareTo(c.book.capacity.multiply(new BigDecimal("0.70")))
+                                < 0
+                            ? "STRAINED"
+                            : "HEALTHY";
+    return Optional.of(
+        new BiosphereApi.Snapshot(
+            world,
+            level.dimension().identifier().toString(),
+            id,
+            c.rev,
+            c.climateRev,
+            c.sealRev,
+            c.seq,
+            c.loadedTick,
+            phase,
+            topologyDirty ? "UNKNOWN" : c.closure.state().name(),
+            List.of(c.rings[0].depth, c.rings[1].depth, c.rings[2].depth),
+            a,
+            c.book.balance.toPlainString(),
+            c.book.stock.toPlainString(),
+            c.pool,
+            c.key,
+            target(c).biome(),
+            live ? c.reason : "UNLOADED",
+            c.frontierCommits,
+            c.lastObserved < 0 ? -1 : Math.max(0, level.getGameTime() - c.lastObserved),
+            c.stones.long2ObjectEntrySet().stream()
+                .collect(
+                    java.util.stream.Collectors.toUnmodifiableMap(
+                        x -> BlockPos.of(x.getLongKey()),
+                        x -> BiosphereApi.Stone.valueOf(x.getValue()))),
+            c.keySlot,
+            c.outputSlot,
+            catalog.pools().get(c.pool).terrain()));
+  }
+
+  Optional<BiosphereApi.Survey> survey(UUID id) {
+    return inspect(id)
+        .map(
+            view -> {
+              var c = cores.get(id);
+              var holes = new HashMap<BlockPos, Integer>();
+              for (var it : c.leaks.long2IntEntrySet())
+                holes.put(BlockPos.of(it.getLongKey()), it.getIntValue());
+              return new BiosphereApi.Survey(
+                  view,
+                  Map.copyOf(holes),
+                  Arrays.stream(c.rings).mapToInt(Wave::parkedSections).sum());
+            });
+  }
+
+  void changedHabitat(CoreState c, CoreState.Bed bed, String family) {
+    bed.slate = family;
+    c.seq++;
+    markAreaDirty();
+  }
+
+  void funded(CoreState c) {
+    if (c.key.isEmpty()) {
+      c.cursors.merge(c.pool, 1L, Long::sum);
+      targets.remove(c.id);
+    }
+  }
+
+  String harvest(
+      UUID machine,
+      UUID op,
+      UUID core,
+      BlockPos src,
+      BlockPos device,
+      ItemStack sample,
+      BiosphereApi.HarvestSink sink) {
+    return habitat.harvest(cores.get(core), machine, op, src, device, sample, sink);
+  }
 }
