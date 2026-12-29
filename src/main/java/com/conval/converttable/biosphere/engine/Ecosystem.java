@@ -397,7 +397,7 @@ final class Ecosystem implements Closure.Space {
         // A serviced micro-slice is not permission to age thousands of unvisited shells. The next
         // grant stays within one actual pending distance band; otherwise an adjacent, slower front
         // could reserve remote cells by old wall time while still far short of reaching them.
-        int head = c.rings[0].head();
+        int head = c.rings[0].ordinaryHead();
         boolean withinOneBand = head == Integer.MAX_VALUE || c.limit(0) <= head + 10L;
         if (tempo > 0 && (!owes || served && withinOneBand) && !memoryStopped) c.earn(tempo);
         var a = areas.get(c.id);
@@ -1152,7 +1152,8 @@ final class Ecosystem implements Closure.Space {
   private boolean step(CoreState c, int ring, List<CoreState> live) {
     var w = c.rings[ring];
     int limit = c.limit(ring);
-    if (w.head() > limit || everColdClaims && !claims.neighborhood(w.nextPosition())) return false;
+    if (w.head() > limit || everColdClaims && !claims.neighborhood(w.nextPosition(limit)))
+      return false;
     workingCore = c;
     workingRing = ring;
     workingPeers = live;

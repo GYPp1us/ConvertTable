@@ -13,6 +13,33 @@ import net.minecraft.world.item.ItemStack;
 public final class BiosphereApi {
   public static final String WAITING = "WAITING_IO";
 
+  /**
+   * Live, read-only work reasons: ordinary pending distance, genuinely contested cells and missing
+   * chunk sections for each ring.
+   */
+  public record FrontierQueues(
+      List<Integer> ordinaryHeads,
+      List<Integer> heldCells,
+      List<Integer> missingSections,
+      long effectiveEpoch) {}
+
+  public static Optional<FrontierQueues> frontierQueues(ServerLevel level, UUID core) {
+    var e = EngineModule.level(level);
+    if (!e.ready()) return Optional.empty();
+    var c = e.stored(core);
+    if (c == null || c.retired) return Optional.empty();
+    var a = new java.util.ArrayList<Integer>();
+    var b = new java.util.ArrayList<Integer>();
+    var d = new java.util.ArrayList<Integer>();
+    for (var ring : c.rings) {
+      a.add(ring.ordinaryHead() == Integer.MAX_VALUE ? -1 : ring.ordinaryHead());
+      b.add(ring.deferredCount());
+      d.add(ring.parkedSections());
+    }
+    return Optional.of(
+        new FrontierQueues(List.copyOf(a), List.copyOf(b), List.copyOf(d), c.effectiveEpoch));
+  }
+
   public record Snapshot(
       UUID world,
       String dimension,

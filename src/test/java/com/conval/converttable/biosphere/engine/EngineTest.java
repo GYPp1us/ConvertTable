@@ -601,4 +601,63 @@ final class EngineTest {
     assertEquals(10, c.distanceByEpoch(10000));
     assertEquals(10, c.limit(0));
   }
+
+  @Test
+  void contestedWestCannotHeadOfLineBlockUnrelatedEastAndSurvivesStorage() throws Exception {
+    long origin = p(-16, 81, -16), lock = Wave.offset(origin, -1, 0, 0);
+    Wave.Space line =
+        q ->
+            BlockPos.getY(q) == 81
+                    && BlockPos.getZ(q) == -16
+                    && Math.abs(BlockPos.getX(q) + 16) <= 26
+                ? Wave.Cell.PASS
+                : Wave.Cell.WALL;
+    var w = new Wave(origin);
+    for (int n = 0; n < 380; n++) w.step(240, line, (q, d) -> q != lock);
+    assertTrue(
+        w.reached(Wave.offset(origin, 24, 0, 0)),
+        "east must keep really committing with west unresolved");
+    assertFalse(w.reached(Wave.offset(origin, -2, 0, 0)));
+    assertTrue(w.deferredCount() > 0);
+    var saved = Wave.read(new DataInputStream(new ByteArrayInputStream(snapshot(w))));
+    assertEquals(w.deferredCount(), saved.deferredCount());
+    run(saved, 260, line);
+    for (int x = -26; x <= 26; x++) {
+      long q = Wave.offset(origin, x, 0, 0);
+      assertTrue(saved.reached(q));
+      assertEquals(Math.abs(x) * 10, saved.distance(q));
+    }
+  }
+
+  @Test
+  void reopeningAnUnresolvedShortcutNeverLeavesASettledLongDetour() throws Exception {
+    long origin = p(-16, 13, -32),
+        lock = Wave.offset(origin, 1, 0, 0),
+        target = Wave.offset(origin, 9, 0, 0);
+    Wave.Space graph =
+        q -> {
+          int x = BlockPos.getX(q) + 16, z = BlockPos.getZ(q) + 32;
+          boolean floor =
+              z == 0 && x >= -10 && x <= 10
+                  || z == 3 && x >= 0 && x <= 10
+                  || (x == 0 || x == 10) && z >= 0 && z <= 3;
+          return BlockPos.getY(q) == 13 && floor ? Wave.Cell.PASS : Wave.Cell.WALL;
+        };
+    var w = new Wave(origin);
+    for (int n = 0; n < 850; n++) w.step(210, graph, (q, d) -> q != lock);
+    assertTrue(w.reached(Wave.offset(origin, -10, 0, 0)));
+    assertFalse(
+        w.reached(target), "a proposed detour must wait if the postponed shortcut could beat it");
+    var restored = Wave.read(new DataInputStream(new ByteArrayInputStream(snapshot(w))));
+    var gold = new Wave(origin);
+    run(gold, 210, graph);
+    run(restored, 210, graph);
+    for (int x = -10; x <= 10; x++)
+      for (int z = 0; z <= 3; z++) {
+        long q = Wave.offset(origin, x, 0, z);
+        assertEquals(gold.reached(q), restored.reached(q));
+        assertEquals(gold.distance(q), restored.distance(q));
+      }
+    assertEquals(90, restored.distance(target));
+  }
 }

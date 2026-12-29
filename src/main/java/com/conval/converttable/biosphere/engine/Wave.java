@@ -1,6 +1,6 @@
 package com.conval.converttable.biosphere.engine;
 
-import it.unimi.dsi.fastutil.ints.IntArrayFIFOQueue;
+import it.unimi.dsi.fastutil.ints.*;
 import it.unimi.dsi.fastutil.longs.*;
 import it.unimi.dsi.fastutil.shorts.Short2IntOpenHashMap;
 import java.io.*;
@@ -285,8 +285,21 @@ final class Wave {
     }
   }
 
-  private final LongArrayFIFOQueue[] nodes = new LongArrayFIFOQueue[N];
-  private final IntArrayFIFOQueue[] costs = new IntArrayFIFOQueue[N];
+  // Normal Dial ring is 18 slots. Distinct absolute-cost overflow lanes let an old
+  // externally blocked band return after a distant independent branch advanced.
+  private final LongArrayFIFOQueue[] lanes = new LongArrayFIFOQueue[N];
+  private final int[] laneCost = new int[N];
+  private final Int2ObjectAVLTreeMap<LongArrayFIFOQueue> bands = new Int2ObjectAVLTreeMap<>();
+  private final Long2IntLinkedOpenHashMap holds = new Long2IntLinkedOpenHashMap();
+  private final Int2IntAVLTreeMap holdCosts = new Int2IntAVLTreeMap();
+
+  private static final class HoldPage {
+    final Short2IntOpenHashMap points = new Short2IntOpenHashMap();
+    int low = Integer.MAX_VALUE;
+  }
+
+  private final Long2ObjectOpenHashMap<HoldPage> heldPages = new Long2ObjectOpenHashMap<>();
+  int serviceCycle;
   // An unresolved transition is anchored at its REAL source; the target and all guarded substeps
   // are rechecked.
   private final Long2ObjectOpenHashMap<LongOpenHashSet> parked = new Long2ObjectOpenHashMap<>();
@@ -310,10 +323,9 @@ final class Wave {
   }
 
   private Wave() {
-    for (int i = 0; i < N; i++) {
-      nodes[i] = new LongArrayFIFOQueue();
-      costs[i] = new IntArrayFIFOQueue();
-    }
+    Arrays.fill(laneCost, -1);
+    holds.defaultReturnValue(Integer.MAX_VALUE);
+    min = Integer.MAX_VALUE;
   }
 
   private void offer(long pos, int d) {
@@ -334,25 +346,116 @@ final class Wave {
     enqueue(pos, d);
   }
 
-  private void enqueue(long pos, int d) {
-    int b = d % N;
-    FrontPage front = frontierSections.computeIfAbsent(section(pos), k -> new FrontPage());
-    int loc = local(pos);
-    front.pending[loc >>> 6] |= 1L << (loc & 63);
-    front.records++;
-    nodes[b].enqueue(pos);
-    costs[b].enqueue(d);
-    if (queued++ == 0 || d < min) min = d;
+  private void track(long pos) {
+    var f = frontierSections.computeIfAbsent(section(pos), k -> new FrontPage());
+    int i = local(pos);
+    f.pending[i >>> 6] |= 1L << (i & 63);
+    f.records++;
   }
 
-  long nextPosition() {
-    return nodes[head() % N].firstLong();
+  private void enqueue(long pos, int d) {
+    int slot = d % N;
+    LongArrayFIFOQueue bucket = lanes[slot];
+    if (bucket == null || laneCost[slot] != d) {
+      bucket = bands.get(d);
+      if (bucket == null) {
+        bucket = new LongArrayFIFOQueue();
+        bands.put(d, bucket);
+      }
+      lanes[slot] = bucket;
+      laneCost[slot] = d;
+    }
+    track(pos);
+    bucket.enqueue(pos);
+    queued++;
+    if (d < min) min = d;
+  }
+
+  private void hold(long pos, int d) {
+    int old = holds.get(pos);
+    if (old != Integer.MAX_VALUE) {
+      if (old <= d) return;
+      removeHeld(pos, old);
+      var fr = frontierSections.get(section(pos));
+      if (--fr.records == 0) frontierSections.remove(section(pos));
+    }
+    holds.put(pos, d);
+    holdCosts.addTo(d, 1);
+    var hp = heldPages.computeIfAbsent(section(pos), k -> new HoldPage());
+    hp.points.put(local(pos), d);
+    hp.low = Math.min(hp.low, d);
+    track(pos);
+  }
+
+  private void removeHeld(long pos, int d) {
+    holds.remove(pos);
+    if (holdCosts.addTo(d, -1) == 1) holdCosts.remove(d);
+    long sec = section(pos);
+    var hp = heldPages.get(sec);
+    hp.points.remove(local(pos));
+    if (hp.points.isEmpty()) heldPages.remove(sec);
+  }
+
+  int ordinaryHead() {
+    return min;
+  }
+
+  int deferredCount() {
+    return holds.size();
   }
 
   int head() {
-    if (queued == 0) return Integer.MAX_VALUE;
-    while (costs[min % N].isEmpty() || costs[min % N].firstInt() != min) min++;
-    return min;
+    return holdCosts.isEmpty() ? min : Math.min(min, holdCosts.firstIntKey());
+  }
+
+  private boolean preferHeld(int limit) {
+    return !holds.isEmpty()
+        && (min > limit || ((serviceCycle & 7) == 0))
+        && holds.get(holds.firstLongKey()) <= limit;
+  }
+
+  long nextPosition(int limit) {
+    if (preferHeld(limit)) return holds.firstLongKey();
+    if (min <= limit) return bands.get(min).firstLong();
+    // Only relevant to a caller lowering a limit without issuing a new generation.
+    for (var it = holds.long2IntEntrySet().fastIterator(); it.hasNext(); ) {
+      var e = it.next();
+      if (e.getIntValue() <= limit) return e.getLongKey();
+    }
+    throw new NoSuchElementException("no eligible position");
+  }
+
+  private static int boxDistance(long section, long p) {
+    int x = SectionPos.x(section) << 4,
+        y = SectionPos.y(section) << 4,
+        z = SectionPos.z(section) << 4;
+    return Ecosystem.lowerBound(
+        p,
+        BlockPos.asLong(
+            Math.clamp(BlockPos.getX(p), x, x + 15),
+            Math.clamp(BlockPos.getY(p), y, y + 15),
+            Math.clamp(BlockPos.getZ(p), z, z + 15)));
+  }
+
+  // If any unresolved path could strictly shorten the proposed cost, wait. Tests
+  // compare every final cell with a settled-from-scratch oracle after the gate opens.
+  private boolean heldCanShorten(long pos, int d) {
+    if (holds.isEmpty() || holdCosts.firstIntKey() >= d) return false;
+    int fuel = 160;
+    for (var it = heldPages.long2ObjectEntrySet().fastIterator(); it.hasNext(); ) {
+      var e = it.next();
+      long sec = e.getLongKey();
+      var hp = e.getValue();
+      if ((long) hp.low + boxDistance(sec, pos) >= d) continue;
+      for (var it2 = hp.points.short2IntEntrySet().fastIterator(); it2.hasNext(); ) {
+        if (--fuel < 0) return true;
+        var f = it2.next();
+        int cost = f.getIntValue();
+        if (cost < d && (long) cost + Ecosystem.lowerBound(position(sec, f.getShortKey()), pos) < d)
+          return true;
+      }
+    }
+    return false;
   }
 
   /**
@@ -470,6 +573,9 @@ final class Wave {
         + entries * 16L
         + queued * 16L
         + frontierSections.size() * 600L
+        + holds.size() * 48L
+        + heldPages.size() * 144L
+        + bands.size() * 96L
         + parked.size() * 128L;
   }
 
@@ -478,17 +584,29 @@ final class Wave {
   }
 
   int step(int maxDistance, Space world, Visit visit) {
-    int d = head();
-    if (d == Integer.MAX_VALUE || d > maxDistance) return 0;
-    int b = d % N;
-    long next = nodes[b].firstLong();
+    if (head() > maxDistance || head() == Integer.MAX_VALUE) return 0;
+    long pos = nextPosition(maxDistance);
+    boolean delayed = preferHeld(maxDistance) || min > maxDistance;
+    int d = delayed ? holds.get(pos) : min;
     if (!cold.isEmpty())
       for (int x : new int[] {-1, 1})
         for (int y : new int[] {-1, 1})
-          for (int z : new int[] {-1, 1}) if (!resident(section(offset(next, x, y, z)))) return -2;
-    long pos = nodes[b].dequeueLong();
-    costs[b].dequeueInt();
-    queued--;
+          for (int z : new int[] {-1, 1}) if (!resident(section(offset(pos, x, y, z)))) return -2;
+    serviceCycle++;
+    if (delayed) removeHeld(pos, d);
+    else {
+      var queue = bands.get(d);
+      queue.dequeueLong();
+      queued--;
+      if (queue.isEmpty()) {
+        bands.remove(d);
+        if (laneCost[d % N] == d) {
+          laneCost[d % N] = -1;
+          lanes[d % N] = null;
+        }
+        min = bands.isEmpty() ? Integer.MAX_VALUE : bands.firstIntKey();
+      }
+    }
     var section = section(pos);
     var front = frontierSections.get(section);
     if (--front.records == 0) frontierSections.remove(section);
@@ -497,14 +615,20 @@ final class Wave {
     if (pg.reached(i) || pg.best(i) != d) return 1;
     front.pending[i >>> 6] &=
         ~(1L << (i & 63)); // stale entries for other costs cannot resurrect an old candidate
+    // Resumed expensive candidates re-enter their exact ordinary band behind any
+    // cheaper runnable records; an under-explored ordinary lane cannot be bypassed.
+    if (delayed && min < d) {
+      enqueue(pos, d);
+      return -1;
+    }
     Cell here = world.at(pos);
     if (here == Cell.UNKNOWN) {
       park(pos, pos);
       return 1;
     }
     if (here != Cell.PASS) return 1;
-    if (!visit.commit(pos, d)) {
-      enqueue(pos, d);
+    if (heldCanShorten(pos, d) || !visit.commit(pos, d)) {
+      hold(pos, d);
       return -1;
     }
     pg.stamp = 0;
@@ -596,18 +720,24 @@ final class Wave {
         slot,
         out,
         section -> {
-          section.writeInt(queued);
-          for (int i = 0; i < N; i++) {
-            int n = nodes[i].size();
-            for (int j = 0; j < n; j++) {
-              long p = nodes[i].dequeueLong();
-              int d = costs[i].dequeueInt();
+          section.writeInt(~queued);
+          for (var e : bands.int2ObjectEntrySet()) {
+            var bucket = e.getValue();
+            int n = bucket.size();
+            for (int k = 0; k < n; k++) {
+              long p = bucket.dequeueLong();
               section.writeLong(p);
-              section.writeInt(d);
-              nodes[i].enqueue(p);
-              costs[i].enqueue(d);
+              section.writeInt(e.getIntKey());
+              bucket.enqueue(p);
             }
           }
+          section.writeInt(holds.size());
+          for (var it = holds.long2IntEntrySet().fastIterator(); it.hasNext(); ) {
+            var e = it.next();
+            section.writeLong(e.getLongKey());
+            section.writeInt(e.getIntValue());
+          }
+          section.writeInt(serviceCycle);
         });
     StateParts.write(
         parts,
@@ -657,9 +787,21 @@ final class Wave {
       w.versions.put(s, v);
     }
     var frontierIn = StateParts.read(parts, "frontier", slot, in);
-    int queued = bound(frontierIn.readInt(), 8_000_000);
+    int token = frontierIn.readInt();
+    boolean parkedContest = token < 0;
+    int queued = bound(parkedContest ? ~token : token, 8_000_000);
     for (int j = 0; j < queued; j++)
-      w.enqueue(frontierIn.readLong(), bound(frontierIn.readInt(), Integer.MAX_VALUE));
+      w.enqueue(frontierIn.readLong(), bound(frontierIn.readInt(), Integer.MAX_VALUE - 1));
+    if (parkedContest) {
+      int count = bound(frontierIn.readInt(), 8_000_000 - queued);
+      for (int j = 0; j < count; j++) {
+        long pos = frontierIn.readLong();
+        int distance = bound(frontierIn.readInt(), Integer.MAX_VALUE - 1);
+        if (w.holds.containsKey(pos)) throw new IOException("duplicate deferred cell");
+        w.hold(pos, distance);
+      }
+      w.serviceCycle = frontierIn.readInt();
+    }
     StateParts.consumed(parts, frontierIn);
     var parkedIn = StateParts.read(parts, "parked", slot, in);
     int parked = bound(parkedIn.readInt(), 110000);
