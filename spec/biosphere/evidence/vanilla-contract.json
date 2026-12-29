@@ -1,0 +1,14 @@
+{
+  "server_sha256": "ca9ff6a1b27e603d4abb3660eb00884019675471f8cfe99a4f4659d2c79ffa96",
+  "version": "26.4.1",
+  "positive_seal_blocks": 74,
+  "true_nonseals": 5,
+  "server_readback": [
+    "FREEZE_OUTSIDE_5_PASS",
+    "FREEZE_WALL_74_PASS"
+  ],
+  "shaped_recipes": 3,
+  "mirror_translation_positive_assemblies": 12,
+  "missing_or_wrong_ingredient_negative": 24,
+  "scope": "Real blocks/registry tags in a new vanilla game world. Actual official shaped codec, CraftingInput, matcher and assembly in a second pinned JVM, using three vanilla result sentinels for future custom IDs. No claim of client UI or physical Crafter automation."
+}

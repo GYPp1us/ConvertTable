@@ -1,0 +1,688 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>雪线协议 · 雪巅人工生态规格冻结</title><style>
+*{box-sizing:border-box}html{background:#f7f5ed;color:#183631;font:16px/1.6 system-ui,-apple-system,"Noto Sans CJK SC",sans-serif}body{margin:0}a{color:#155f51;text-underline-offset:.2em}.wrap{max-width:1130px;padding:0 clamp(16px,5vw,70px);margin:auto}header{background:#153d39;color:#f6f4de;border-bottom:5px solid #bedfc5}nav{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid #56847a;gap:12px;font-size:.79rem;letter-spacing:.03em}nav span{color:#cce0d3}nav a{color:inherit}header .hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:20px;padding:32px 0 35px}header h1{font-family:Georgia,"Noto Serif CJK SC",serif;font-size:clamp(2.6rem,7vw,4.8rem);font-weight:500;letter-spacing:.06em;line-height:1.08;margin:0 0 14px}header p{color:#d4e7dc;margin:.3em 0;max-width:42ch}header svg{width:100%;display:block}.ruler{font:11px ui-monospace,monospace;color:#bbd9c4;letter-spacing:.12em;margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #9cafa2;padding:20px 0;gap:15px}.stats b{font:600 1.6rem/1.2 ui-monospace,monospace;display:block;color:#185044}.stats span{font-size:.82rem}main h2{font:600 clamp(1.5rem,3.7vw,2.3rem)/1.25 Georgia,"Noto Serif CJK SC",serif;margin:0 0 10px}.sec{padding:35px 0 6px}h3{margin-bottom:.3em}p{margin:.55em 0}.caption{color:#4e655f;font-size:.94rem;max-width:77ch}.find{display:grid;grid-template-columns:1fr 12em;gap:12px;margin:16px 0 6px}.find label,.calc label{display:block;font-size:.85rem;font-weight:600}input,select{display:block;width:100%;padding:10px 12px;border:1px solid #899e94;border-radius:4px;background:#fffdf6;color:#183631;font:inherit}#count{font-size:.85rem;color:#465f57}table{width:100%;border-collapse:collapse;background:#fbfaf4;font-size:.88rem}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid #c9d3c7;vertical-align:top}th{background:#e1e9dc}small{display:block;line-height:1.35;color:#4c645b;font-size:.8rem}code,pre{font-family:ui-monospace,monospace}code{font-size:.90em;overflow-wrap:anywhere}.crop{max-width:32ch;overflow-wrap:anywhere}#index td:first-child{min-width:130px}.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:end;padding:20px;background:#e4eada;border-left:3px solid #557c60}.calc output{display:block;font:600 1.65rem/1.2 ui-monospace,monospace}.chapter{border-top:1px solid #a9b9aa}.chapter:last-child{border-bottom:1px solid #a9b9aa}.chapter summary{padding:13px 2px;cursor:pointer}.chapter summary b{margin-right:1em}.chapter summary span{color:#52655b;font-size:.87rem}.chapter article{background:#fbfaf4;padding:4px clamp(8px,3vw,28px) 18px;overflow-wrap:anywhere}.chapter article h1{font-size:1.6em}.chapter article h2{font-size:1.22em;margin:1.3em 0 .3em}.chapter article table{display:block;overflow:auto}.chapter article pre{background:#e7ece1;max-height:500px;overflow:auto;padding:12px}.chapter li{margin:.4em 0}.evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.evidence section{border-top:3px solid #72947a;padding:8px 0}.evidence h3{font-size:1rem;margin:0}.evidence p{font-size:.88rem}.foot{padding:32px 0 40px;color:#53665b;font-size:.83rem}.skip{position:absolute;left:-999px}.skip:focus{position:static}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b66a36;outline-offset:2px}@media(max-width:720px){header .hero{grid-template-columns:1fr;gap:3px;padding:20px 0 12px}header svg{max-height:145px}nav{padding:11px 0}header h1{font-size:2.6rem}.stats{gap:7px;padding:14px 0}.stats b{font-size:1.18rem;white-space:nowrap}.stats>div:last-child b{font-size:1.01rem}.stats span{font-size:.75rem}.find{grid-template-columns:1fr 8em;gap:8px}.calc{grid-template-columns:1fr 1fr;gap:10px}.calc div{grid-column:1/-1}.evidence{grid-template-columns:1fr;gap:7px}#index table,#index tbody,#index tr,#index td{display:block}#index thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}#index tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #a0b3a4;padding:6px}#index tr[hidden]{display:none}#index td{padding:3px 4px;border:0;min-width:0}#index .crop{max-width:none}td code{word-break:break-word}.sec{padding-top:26px}}@media print{header{print-color-adjust:exact}.find,.calc input,.calc select{display:none}body{font-size:90%}}
+</style><body><a class="skip" href="#lookup">跳到群系查找</a><header><div class="wrap"><nav><b>ConvertTable / FIELD NOTES</b><span>26.4.1 · <a href="#contracts">工程契约</a></span></nav><div class="hero"><div><div class="ruler">FROST BIOSPHERE / REVISION 01</div><h1>雪线协议</h1><p>一座由玩家亲手封闭的穹顶，可以养出陌生群系的第一株植物。它只为真正维护的土地付一次账。</p></div><svg viewBox="0 0 480 265" role="img" aria-labelledby="svgt"><title id="svgt">三圈生态剖面示意：外圈改群系，中圈适应基底，内圈生成可维护资源</title><g fill="none" stroke="#6aa396" opacity=".38"><path d="M15 212L226 104 451 215M14 225L226 118 452 229M34 231L241 126M72 241L265 142M112 249L297 158M162 254L332 172M212 254L373 184M258 254L410 200"/></g><path d="M37 207 157 73 215 109 246 67 442 207 241 251Z" fill="#335b57"/><path d="M157 73 215 109 246 67 391 172 346 161 306 125 286 144 249 111 219 137 198 125 161 153 138 141 89 165Z" fill="#d9e6d8"/><path d="m37 207 124-54 39-29 19 13 30-26 36 34 21-20 44 39 43 10 49 33-201 44Z" fill="#678b75"/><path d="M59 205q153-159 338 0" fill="none" stroke="#ddedd0" stroke-width="3" stroke-dasharray="3 6"/><path d="M95 213q127-126 257 0" fill="none" stroke="#a6dac7" stroke-width="4"/><path d="M141 220q88-83 167 0" fill="none" stroke="#e7ba76" stroke-width="4"/><path d="M218 210l10-7 11 7-11 6z" fill="#f1c487"/><path d="M218 210l10 6v11l-10-6z" fill="#c48752"/><path d="m228 216 11-6v11l-11 6z" fill="#e1a666"/><g fill="none" stroke="#c9d6c6"><path d="m329 116 21-33h66M314 158l45-27h66M300 191l66-14h59"/></g><g font-family="sans-serif" font-size="12" fill="#f1f2de"><text x="357" y="77">01 / 群系</text><text x="365" y="125">02 / 同源</text><text x="369" y="172">03 / 再生</text></g></svg></div></div></header><main class="wrap"><div class="stats"><div><b>57</b><span>主世界群系</span></div><div><b>171 / 171</b><span>独立触媒路径</span></div><div><b>1,440 → 23</b><span>同列合并群系包</span></div></div><section class="sec" id="lookup"><h2>从想要的东西查起</h2><p class="caption">选地貌和当地气候，空槽就能轮到这些群系；要固定目的地，再放一件触媒。最后一列列出适地条件满足时的采收机会，不是直接进背包的奖励。</p><div class="find"><label>查群系、触媒或物产<input id="query" type="search" placeholder="例如：樱花、pink_tulip、钻石或 diamond" autocomplete="off"></label><label>地貌<select id="zone"><option value="">全部地貌</option><option value="low">地表</option><option value="high">高地</option><option value="water">水岸</option><option value="cave">地下</option></select></label></div><p id="count" role="status">57 个群系</p><div id="index"><table><thead><tr><th>目的地</th><th>选择气候</th><th>放什么</th><th>石板 / 主要物产</th></tr></thead><tbody><tr data-zone="low" data-search="地表 meadow 温和 · 向阳 平原 plains wheat_seeds 禾种指向开阔草原 不绝灵智 wheat_seeds · dandelion · oxeye_daisy · oak_sapling · dirt"><td><strong>平原</strong><small>plains</small></td><td>温和 · 向阳<small>地表</small></td><td><code>wheat_seeds</code><small>禾种指向开阔草原</small></td><td>不绝灵智<small class="crop">wheat_seeds · dandelion · oxeye_daisy · oak_sapling · dirt</small></td></tr><tr data-zone="low" data-search="地表 meadow 温和 · 向阳 向日葵平原 sunflower_plains yellow_dye 葵花追逐明黄的太阳 不绝灵智 sunflower · dandelion · wheat_seeds"><td><strong>向日葵平原</strong><small>sunflower_plains</small></td><td>温和 · 向阳<small>地表</small></td><td><code>yellow_dye</code><small>葵花追逐明黄的太阳</small></td><td>不绝灵智<small class="crop">sunflower · dandelion · wheat_seeds</small></td></tr><tr data-zone="low" data-search="地表 meadow 温和 · 向阳 繁花森林 flower_forest oxeye_daisy 一朵雏菊引出成片花林 不绝灵智 pink_tulip · orange_tulip · lily_of_the_valley · oxeye_daisy · cornflower · allium"><td><strong>繁花森林</strong><small>flower_forest</small></td><td>温和 · 向阳<small>地表</small></td><td><code>oxeye_daisy</code><small>一朵雏菊引出成片花林</small></td><td>不绝灵智<small class="crop">pink_tulip · orange_tulip · lily_of_the_valley · oxeye_daisy · cornflower · allium</small></td></tr><tr data-zone="low" data-search="地表 broadleaf 温润 · 阔叶 森林 forest oak_sapling 橡苗召来林冠 枝间沉梦 oak_sapling · birch_sapling · oak_log · brown_mushroom"><td><strong>森林</strong><small>forest</small></td><td>温润 · 阔叶<small>地表</small></td><td><code>oak_sapling</code><small>橡苗召来林冠</small></td><td>枝间沉梦<small class="crop">oak_sapling · birch_sapling · oak_log · brown_mushroom</small></td></tr><tr data-zone="low" data-search="地表 broadleaf 温润 · 阔叶 桦木森林 birch_forest birch_sapling 白桦的幼株 枝间沉梦 birch_sapling · birch_log"><td><strong>桦木森林</strong><small>birch_forest</small></td><td>温润 · 阔叶<small>地表</small></td><td><code>birch_sapling</code><small>白桦的幼株</small></td><td>枝间沉梦<small class="crop">birch_sapling · birch_log</small></td></tr><tr data-zone="low" data-search="地表 broadleaf 温润 · 阔叶 原始桦木林 old_growth_birch_forest birch_log 粗壮桦木对应成熟高桦 枝间沉梦 birch_log · birch_sapling"><td><strong>原始桦木林</strong><small>old_growth_birch_forest</small></td><td>温润 · 阔叶<small>地表</small></td><td><code>birch_log</code><small>粗壮桦木对应成熟高桦</small></td><td>枝间沉梦<small class="crop">birch_log · birch_sapling</small></td></tr><tr data-zone="low" data-search="地表 broadleaf 温润 · 阔叶 黑森林 dark_forest brown_mushroom 耐阴蘑菇提示幽暗林下 枝间沉梦 dark_oak_sapling · brown_mushroom · red_mushroom"><td><strong>黑森林</strong><small>dark_forest</small></td><td>温润 · 阔叶<small>地表</small></td><td><code>brown_mushroom</code><small>耐阴蘑菇提示幽暗林下</small></td><td>枝间沉梦<small class="crop">dark_oak_sapling · brown_mushroom · red_mushroom</small></td></tr><tr data-zone="low" data-search="地表 broadleaf 温润 · 阔叶 苍白之园 pale_garden lily_of_the_valley 铃兰的苍白色映出静谧林冠 枝间沉梦 pale_oak_sapling · pale_moss_block · closed_eyeblossom · pale_hanging_moss"><td><strong>苍白之园</strong><small>pale_garden</small></td><td>温润 · 阔叶<small>地表</small></td><td><code>lily_of_the_valley</code><small>铃兰的苍白色映出静谧林冠</small></td><td>枝间沉梦<small class="crop">pale_oak_sapling · pale_moss_block · closed_eyeblossom · pale_hanging_moss</small></td></tr><tr data-zone="low" data-search="地表 broadleaf 温润 · 阔叶 斑驳森林 dappled_forest orange_tulip 橘瓣映照斑驳的秋叶 枝间沉梦 poplar_sapling · red_shrub · shelf_mushroom"><td><strong>斑驳森林</strong><small>dappled_forest</small></td><td>温润 · 阔叶<small>地表</small></td><td><code>orange_tulip</code><small>橘瓣映照斑驳的秋叶</small></td><td>枝间沉梦<small class="crop">poplar_sapling · red_shrub · shelf_mushroom</small></td></tr><tr data-zone="low" data-search="地表 taiga 凉湿 · 针叶 针叶林 taiga spruce_sapling 云杉幼苗与针叶林 枝间沉梦 spruce_sapling · spruce_log · sweet_berries · fern"><td><strong>针叶林</strong><small>taiga</small></td><td>凉湿 · 针叶<small>地表</small></td><td><code>spruce_sapling</code><small>云杉幼苗与针叶林</small></td><td>枝间沉梦<small class="crop">spruce_sapling · spruce_log · sweet_berries · fern</small></td></tr><tr data-zone="low" data-search="地表 taiga 凉湿 · 针叶 积雪针叶林 snowy_taiga snow_block 积雪落在针叶林冠 枝间沉梦 spruce_sapling · sweet_berries · snowball"><td><strong>积雪针叶林</strong><small>snowy_taiga</small></td><td>凉湿 · 针叶<small>地表</small></td><td><code>snow_block</code><small>积雪落在针叶林冠</small></td><td>枝间沉梦<small class="crop">spruce_sapling · sweet_berries · snowball</small></td></tr><tr data-zone="low" data-search="地表 taiga 凉湿 · 针叶 原始松木针叶林 old_growth_pine_taiga mossy_cobblestone 苔石标记古松林床 枝间沉梦 mossy_cobblestone · coarse_dirt · spruce_log · sweet_berries"><td><strong>原始松木针叶林</strong><small>old_growth_pine_taiga</small></td><td>凉湿 · 针叶<small>地表</small></td><td><code>mossy_cobblestone</code><small>苔石标记古松林床</small></td><td>枝间沉梦<small class="crop">mossy_cobblestone · coarse_dirt · spruce_log · sweet_berries</small></td></tr><tr data-zone="low" data-search="地表 taiga 凉湿 · 针叶 原始云杉针叶林 old_growth_spruce_taiga spruce_log 成熟云杉林的粗干 枝间沉梦 mossy_cobblestone · coarse_dirt · spruce_log · sweet_berries"><td><strong>原始云杉针叶林</strong><small>old_growth_spruce_taiga</small></td><td>凉湿 · 针叶<small>地表</small></td><td><code>spruce_log</code><small>成熟云杉林的粗干</small></td><td>枝间沉梦<small class="crop">mossy_cobblestone · coarse_dirt · spruce_log · sweet_berries</small></td></tr><tr data-zone="low" data-search="地表 rainforest 湿热 · 雨林 丛林 jungle vine 藤条指示潮热浓密林冠 枝间沉梦 jungle_sapling · cocoa_beans · bamboo · vine · melon_slice"><td><strong>丛林</strong><small>jungle</small></td><td>湿热 · 雨林<small>地表</small></td><td><code>vine</code><small>藤条指示潮热浓密林冠</small></td><td>枝间沉梦<small class="crop">jungle_sapling · cocoa_beans · bamboo · vine · melon_slice</small></td></tr><tr data-zone="low" data-search="地表 rainforest 湿热 · 雨林 稀疏丛林 sparse_jungle melon_slice 喜光瓜田提示热林空地 枝间沉梦 jungle_sapling · melon_slice · vine"><td><strong>稀疏丛林</strong><small>sparse_jungle</small></td><td>湿热 · 雨林<small>地表</small></td><td><code>melon_slice</code><small>喜光瓜田提示热林空地</small></td><td>枝间沉梦<small class="crop">jungle_sapling · melon_slice · vine</small></td></tr><tr data-zone="low" data-search="地表 rainforest 湿热 · 雨林 竹林 bamboo_jungle bamboo 竹节锁定连片竹海 枝间沉梦 bamboo · jungle_sapling · cocoa_beans"><td><strong>竹林</strong><small>bamboo_jungle</small></td><td>湿热 · 雨林<small>地表</small></td><td><code>bamboo</code><small>竹节锁定连片竹海</small></td><td>枝间沉梦<small class="crop">bamboo · jungle_sapling · cocoa_beans</small></td></tr><tr data-zone="low" data-search="地表 dryland 炎热 · 沙砾 沙漠 desert cactus 仙人掌与沙漠 未琢之相 cactus · sand · dead_bush · short_dry_grass"><td><strong>沙漠</strong><small>desert</small></td><td>炎热 · 沙砾<small>地表</small></td><td><code>cactus</code><small>仙人掌与沙漠</small></td><td>未琢之相<small class="crop">cactus · sand · dead_bush · short_dry_grass</small></td></tr><tr data-zone="low" data-search="地表 dryland 炎热 · 沙砾 恶地 badlands terracotta 陶土指向条带台地 未琢之相 terracotta · red_sand · cactus · raw_gold (8w)"><td><strong>恶地</strong><small>badlands</small></td><td>炎热 · 沙砾<small>地表</small></td><td><code>terracotta</code><small>陶土指向条带台地</small></td><td>未琢之相<small class="crop">terracotta · red_sand · cactus · raw_gold (8W)</small></td></tr><tr data-zone="low" data-search="地表 dryland 炎热 · 沙砾 风蚀恶地 eroded_badlands red_sand 风蚀红色岩柱留下红砂 未琢之相 terracotta · red_sand"><td><strong>风蚀恶地</strong><small>eroded_badlands</small></td><td>炎热 · 沙砾<small>地表</small></td><td><code>red_sand</code><small>风蚀红色岩柱留下红砂</small></td><td>未琢之相<small class="crop">terracotta · red_sand</small></td></tr><tr data-zone="low" data-search="地表 dryland 炎热 · 沙砾 疏林恶地 wooded_badlands dead_bush 台地耐旱木本的气候信号 未琢之相 terracotta · red_sand · oak_log · dead_bush"><td><strong>疏林恶地</strong><small>wooded_badlands</small></td><td>炎热 · 沙砾<small>地表</small></td><td><code>dead_bush</code><small>台地耐旱木本的气候信号</small></td><td>未琢之相<small class="crop">terracotta · red_sand · oak_log · dead_bush</small></td></tr><tr data-zone="low" data-search="地表 savanna 暖干 · 疏树 热带草原 savanna acacia_sapling 金合欢与稀树草地 不绝灵智 acacia_sapling · acacia_log · wheat_seeds"><td><strong>热带草原</strong><small>savanna</small></td><td>暖干 · 疏树<small>地表</small></td><td><code>acacia_sapling</code><small>金合欢与稀树草地</small></td><td>不绝灵智<small class="crop">acacia_sapling · acacia_log · wheat_seeds</small></td></tr><tr data-zone="low" data-search="地表 savanna 暖干 · 疏树 热带高原 savanna_plateau acacia_log 粗干承托高出平地的林冠 不绝灵智 acacia_log · acacia_sapling · coarse_dirt"><td><strong>热带高原</strong><small>savanna_plateau</small></td><td>暖干 · 疏树<small>地表</small></td><td><code>acacia_log</code><small>粗干承托高出平地的林冠</small></td><td>不绝灵智<small class="crop">acacia_log · acacia_sapling · coarse_dirt</small></td></tr><tr data-zone="low" data-search="地表 savanna 暖干 · 疏树 风袭热带草原 windswept_savanna coarse_dirt 风蚀露出的粗土 不绝灵智 acacia_sapling · coarse_dirt · cobblestone"><td><strong>风袭热带草原</strong><small>windswept_savanna</small></td><td>暖干 · 疏树<small>地表</small></td><td><code>coarse_dirt</code><small>风蚀露出的粗土</small></td><td>不绝灵智<small class="crop">acacia_sapling · coarse_dirt · cobblestone</small></td></tr><tr data-zone="low" data-search="地表 snowfield 寒冷 · 旷野 积雪平原 snowy_plains snowball 雪团与宽阔雪面 不绝灵智 snowball · spruce_sapling"><td><strong>积雪平原</strong><small>snowy_plains</small></td><td>寒冷 · 旷野<small>地表</small></td><td><code>snowball</code><small>雪团与宽阔雪面</small></td><td>不绝灵智<small class="crop">snowball · spruce_sapling</small></td></tr><tr data-zone="low" data-search="地表 snowfield 寒冷 · 旷野 冰刺平原 ice_spikes icicle 洞里拾得的尖冰锥，指向地表冲起的冰刺 未琢之相 packed_ice · ice · snowball"><td><strong>冰刺平原</strong><small>ice_spikes</small></td><td>寒冷 · 旷野<small>地表</small></td><td><code>icicle</code><small>洞里拾得的尖冰锥，指向地表冲起的冰刺</small></td><td>未琢之相<small class="crop">packed_ice · ice · snowball</small></td></tr><tr data-zone="high" data-search="高地 ridge 凉干 · 风口 风袭丘陵 windswept_hills cobblestone 裸露灰岩指向风口丘陵 未琢之相 cobblestone · gravel · emerald (24w) · andesite (1w)"><td><strong>风袭丘陵</strong><small>windswept_hills</small></td><td>凉干 · 风口<small>高地</small></td><td><code>cobblestone</code><small>裸露灰岩指向风口丘陵</small></td><td>未琢之相<small class="crop">cobblestone · gravel · emerald (24W) · andesite (1W)</small></td></tr><tr data-zone="high" data-search="高地 ridge 凉干 · 风口 风袭沙砾丘陵 windswept_gravelly_hills gravel 碎砾堆积的风坡 未琢之相 gravel · flint · cobblestone"><td><strong>风袭沙砾丘陵</strong><small>windswept_gravelly_hills</small></td><td>凉干 · 风口<small>高地</small></td><td><code>gravel</code><small>碎砾堆积的风坡</small></td><td>未琢之相<small class="crop">gravel · flint · cobblestone</small></td></tr><tr data-zone="high" data-search="高地 ridge 凉干 · 风口 风袭森林 windswept_forest fern 山坡林缘耐风的蕨 枝间沉梦 spruce_sapling · oak_sapling · fern"><td><strong>风袭森林</strong><small>windswept_forest</small></td><td>凉干 · 风口<small>高地</small></td><td><code>fern</code><small>山坡林缘耐风的蕨</small></td><td>枝间沉梦<small class="crop">spruce_sapling · oak_sapling · fern</small></td></tr><tr data-zone="high" data-search="高地 ridge 凉干 · 风口 裸石山峰 stony_peaks calcite 方解石带是暖石峰的路标 未琢之相 cobblestone · andesite · coal (2w)"><td><strong>裸石山峰</strong><small>stony_peaks</small></td><td>凉干 · 风口<small>高地</small></td><td><code>calcite</code><small>方解石带是暖石峰的路标</small></td><td>未琢之相<small class="crop">cobblestone · andesite · coal (2W)</small></td></tr><tr data-zone="high" data-search="高地 summit 高寒 · 脊线 雪林 grove sweet_berries 寒凉山坳中的针叶林 枝间沉梦 spruce_sapling · snowball · spruce_log"><td><strong>雪林</strong><small>grove</small></td><td>高寒 · 脊线<small>高地</small></td><td><code>sweet_berries</code><small>寒凉山坳中的针叶林</small></td><td>枝间沉梦<small class="crop">spruce_sapling · snowball · spruce_log</small></td></tr><tr data-zone="high" data-search="高地 summit 高寒 · 脊线 积雪山坡 snowy_slopes white_wool 白色软层暗示厚雪坡 未琢之相 snowball"><td><strong>积雪山坡</strong><small>snowy_slopes</small></td><td>高寒 · 脊线<small>高地</small></td><td><code>white_wool</code><small>白色软层暗示厚雪坡</small></td><td>未琢之相<small class="crop">snowball</small></td></tr><tr data-zone="high" data-search="高地 summit 高寒 · 脊线 尖峭山峰 jagged_peaks flint 尖刃轮廓像参差山脊 未琢之相 cobblestone · snowball"><td><strong>尖峭山峰</strong><small>jagged_peaks</small></td><td>高寒 · 脊线<small>高地</small></td><td><code>flint</code><small>尖刃轮廓像参差山脊</small></td><td>未琢之相<small class="crop">cobblestone · snowball</small></td></tr><tr data-zone="high" data-search="高地 summit 高寒 · 脊线 冰封山峰 frozen_peaks snow_block 压实的雪块提示封冻峰顶 未琢之相 packed_ice · ice · snowball"><td><strong>冰封山峰</strong><small>frozen_peaks</small></td><td>高寒 · 脊线<small>高地</small></td><td><code>snow_block</code><small>压实的雪块提示封冻峰顶</small></td><td>未琢之相<small class="crop">packed_ice · ice · snowball</small></td></tr><tr data-zone="high" data-search="高地 bloom 温凉 · 向阳 草甸 meadow cornflower 矢车菊色的山间花甸 不绝灵智 dandelion · cornflower · oxeye_daisy · wheat_seeds"><td><strong>草甸</strong><small>meadow</small></td><td>温凉 · 向阳<small>高地</small></td><td><code>cornflower</code><small>矢车菊色的山间花甸</small></td><td>不绝灵智<small class="crop">dandelion · cornflower · oxeye_daisy · wheat_seeds</small></td></tr><tr data-zone="high" data-search="高地 bloom 温凉 · 向阳 樱花树林 cherry_grove pink_tulip 先在花林采一朵粉花即能定向樱林 不绝灵智 cherry_sapling · pink_petals · cherry_log"><td><strong>樱花树林</strong><small>cherry_grove</small></td><td>温凉 · 向阳<small>高地</small></td><td><code>pink_tulip</code><small>先在花林采一朵粉花即能定向樱林</small></td><td>不绝灵智<small class="crop">cherry_sapling · pink_petals · cherry_log</small></td></tr><tr data-zone="water" data-search="水岸 wetland 内陆 · 缓流 河流 river sugar_cane 芦岸标记流动淡水 止水重书 sugar_cane · clay_ball · gravel"><td><strong>河流</strong><small>river</small></td><td>内陆 · 缓流<small>水岸</small></td><td><code>sugar_cane</code><small>芦岸标记流动淡水</small></td><td>止水重书<small class="crop">sugar_cane · clay_ball · gravel</small></td></tr><tr data-zone="water" data-search="水岸 wetland 内陆 · 缓流 沼泽 swamp lily_pad 浮叶指示静水浅滩 止水重书 lily_pad · vine · clay_ball · blue_orchid"><td><strong>沼泽</strong><small>swamp</small></td><td>内陆 · 缓流<small>水岸</small></td><td><code>lily_pad</code><small>浮叶指示静水浅滩</small></td><td>止水重书<small class="crop">lily_pad · vine · clay_ball · blue_orchid</small></td></tr><tr data-zone="water" data-search="水岸 wetland 内陆 · 缓流 红树林沼泽 mangrove_swamp mud 泥滩才是红树的根床 止水重书 mangrove_propagule · mangrove_roots · mud · vine · clay_ball"><td><strong>红树林沼泽</strong><small>mangrove_swamp</small></td><td>内陆 · 缓流<small>水岸</small></td><td><code>mud</code><small>泥滩才是红树的根床</small></td><td>止水重书<small class="crop">mangrove_propagule · mangrove_roots · mud · vine · clay_ball</small></td></tr><tr data-zone="water" data-search="水岸 polarwater 寒流 · 冰缘 冻河 frozen_river snow 薄薄的水岸雪层 止水重书 snowball · ice · clay_ball"><td><strong>冻河</strong><small>frozen_river</small></td><td>寒流 · 冰缘<small>水岸</small></td><td><code>snow</code><small>薄薄的水岸雪层</small></td><td>止水重书<small class="crop">snowball · ice · clay_ball</small></td></tr><tr data-zone="water" data-search="水岸 polarwater 寒流 · 冰缘 冻洋 frozen_ocean snow_block 大块积雪提示寒海上的块状浮冰 止水重书 ice · packed_ice · blue_ice"><td><strong>冻洋</strong><small>frozen_ocean</small></td><td>寒流 · 冰缘<small>水岸</small></td><td><code>snow_block</code><small>大块积雪提示寒海上的块状浮冰</small></td><td>止水重书<small class="crop">ice · packed_ice · blue_ice</small></td></tr><tr data-zone="water" data-search="水岸 polarwater 寒流 · 冰缘 深冻洋 deep_frozen_ocean ice_crystal 深冰晶体指示海冰下的深水 止水重书 ice · packed_ice · blue_ice"><td><strong>深冻洋</strong><small>deep_frozen_ocean</small></td><td>寒流 · 冰缘<small>水岸</small></td><td><code>ice_crystal</code><small>深冰晶体指示海冰下的深水</small></td><td>止水重书<small class="crop">ice · packed_ice · blue_ice</small></td></tr><tr data-zone="water" data-search="水岸 polarwater 寒流 · 冰缘 冷水海洋 cold_ocean kelp 寒流海带场 止水重书 kelp · seagrass · gravel"><td><strong>冷水海洋</strong><small>cold_ocean</small></td><td>寒流 · 冰缘<small>水岸</small></td><td><code>kelp</code><small>寒流海带场</small></td><td>止水重书<small class="crop">kelp · seagrass · gravel</small></td></tr><tr data-zone="water" data-search="水岸 polarwater 寒流 · 冰缘 冷水深海 deep_cold_ocean dried_kelp 老熟海带色暗标志深冷海盆 止水重书 kelp · gravel · seagrass"><td><strong>冷水深海</strong><small>deep_cold_ocean</small></td><td>寒流 · 冰缘<small>水岸</small></td><td><code>dried_kelp</code><small>老熟海带色暗标志深冷海盆</small></td><td>止水重书<small class="crop">kelp · gravel · seagrass</small></td></tr><tr data-zone="water" data-search="水岸 shelf 温流 · 海盆 海洋 ocean seagrass 海草浅水场 止水重书 seagrass · kelp · sand"><td><strong>海洋</strong><small>ocean</small></td><td>温流 · 海盆<small>水岸</small></td><td><code>seagrass</code><small>海草浅水场</small></td><td>止水重书<small class="crop">seagrass · kelp · sand</small></td></tr><tr data-zone="water" data-search="水岸 shelf 温流 · 海盆 深海 deep_ocean ink_sac 墨色指向深水盆地 止水重书 kelp · gravel · seagrass · magma_block"><td><strong>深海</strong><small>deep_ocean</small></td><td>温流 · 海盆<small>水岸</small></td><td><code>ink_sac</code><small>墨色指向深水盆地</small></td><td>止水重书<small class="crop">kelp · gravel · seagrass · magma_block</small></td></tr><tr data-zone="water" data-search="水岸 shelf 温流 · 海盆 温水海洋 lukewarm_ocean sand 温水浅陆架的沙床 止水重书 sand · seagrass · kelp · pufferfish · magma_block"><td><strong>温水海洋</strong><small>lukewarm_ocean</small></td><td>温流 · 海盆<small>水岸</small></td><td><code>sand</code><small>温水浅陆架的沙床</small></td><td>止水重书<small class="crop">sand · seagrass · kelp · pufferfish · magma_block</small></td></tr><tr data-zone="water" data-search="水岸 shelf 温流 · 海盆 温水深海 deep_lukewarm_ocean clay_ball 细沉积物提示较深温水陆架 止水重书 sand · seagrass · kelp"><td><strong>温水深海</strong><small>deep_lukewarm_ocean</small></td><td>温流 · 海盆<small>水岸</small></td><td><code>clay_ball</code><small>细沉积物提示较深温水陆架</small></td><td>止水重书<small class="crop">sand · seagrass · kelp</small></td></tr><tr data-zone="water" data-search="水岸 shelf 温流 · 海盆 暖水海洋 warm_ocean pufferfish 可在别处钓到的河豚指向热带珊瑚礁 止水重书 sea_pickle · tube_coral_block · brain_coral_block · bubble_coral_block · fire_coral_block · horn_coral_block"><td><strong>暖水海洋</strong><small>warm_ocean</small></td><td>温流 · 海盆<small>水岸</small></td><td><code>pufferfish</code><small>可在别处钓到的河豚指向热带珊瑚礁</small></td><td>止水重书<small class="crop">sea_pickle · tube_coral_block · brain_coral_block · bubble_coral_block · fire_coral_block · horn_coral_block</small></td></tr><tr data-zone="water" data-search="水岸 island 潮边 · 露滩 沙滩 beach sandstone 海岸沉积的沙岩 止水重书 sand · sugar_cane · sandstone"><td><strong>沙滩</strong><small>beach</small></td><td>潮边 · 露滩<small>水岸</small></td><td><code>sandstone</code><small>海岸沉积的沙岩</small></td><td>止水重书<small class="crop">sand · sugar_cane · sandstone</small></td></tr><tr data-zone="water" data-search="水岸 island 潮边 · 露滩 积雪沙滩 snowy_beach snowball 岸线上覆雪 止水重书 sand · snowball · ice"><td><strong>积雪沙滩</strong><small>snowy_beach</small></td><td>潮边 · 露滩<small>水岸</small></td><td><code>snowball</code><small>岸线上覆雪</small></td><td>止水重书<small class="crop">sand · snowball · ice</small></td></tr><tr data-zone="water" data-search="水岸 island 潮边 · 露滩 石岸 stony_shore andesite 裸露的岩岸 未琢之相 cobblestone · gravel · andesite"><td><strong>石岸</strong><small>stony_shore</small></td><td>潮边 · 露滩<small>水岸</small></td><td><code>andesite</code><small>裸露的岩岸</small></td><td>未琢之相<small class="crop">cobblestone · gravel · andesite</small></td></tr><tr data-zone="water" data-search="水岸 island 潮边 · 露滩 蘑菇岛 mushroom_fields red_mushroom 森林里的红菇也能引来蘑菇岛 未琢之相 red_mushroom · brown_mushroom · mycelium"><td><strong>蘑菇岛</strong><small>mushroom_fields</small></td><td>潮边 · 露滩<small>水岸</small></td><td><code>red_mushroom</code><small>森林里的红菇也能引来蘑菇岛</small></td><td>未琢之相<small class="crop">red_mushroom · brown_mushroom · mycelium</small></td></tr><tr data-zone="cave" data-search="地下 seep 渗水 · 有光 繁茂洞穴 lush_caves vine 地表湿林藤蔓提示明亮绿洞 止水重书 moss_block · glow_berries · azalea · small_dripleaf · spore_blossom · amethyst_shard (8w)"><td><strong>繁茂洞穴</strong><small>lush_caves</small></td><td>渗水 · 有光<small>地下</small></td><td><code>vine</code><small>地表湿林藤蔓提示明亮绿洞</small></td><td>止水重书<small class="crop">moss_block · glow_berries · azalea · small_dripleaf · spore_blossom · amethyst_shard (8W)</small></td></tr><tr data-zone="cave" data-search="地下 seep 渗水 · 有光 溶洞 dripstone_caves water_bucket 岩顶滴水、石笋相接 未琢之相 pointed_dripstone · dripstone_block · glow_lichen · raw_copper (4w) · raw_iron (4w) · lapis_lazuli (6w) · calcite (1w) · diorite (1w)"><td><strong>溶洞</strong><small>dripstone_caves</small></td><td>渗水 · 有光<small>地下</small></td><td><code>water_bucket</code><small>岩顶滴水、石笋相接</small></td><td>未琢之相<small class="crop">pointed_dripstone · dripstone_block · glow_lichen · raw_copper (4W) · raw_iron (4W) · lapis_lazuli (6W) · calcite (1W) · diorite (1W)</small></td></tr><tr data-zone="cave" data-search="地下 chasm 深部 · 复合矿带 硫磺洞穴 sulfur_caves magma_block 地热口提示硫磺洞 未琢之相 sulfur · sulfur_spike · cinnabar"><td><strong>硫磺洞穴</strong><small>sulfur_caves</small></td><td>深部 · 复合矿带<small>地下</small></td><td><code>magma_block</code><small>地热口提示硫磺洞</small></td><td>未琢之相<small class="crop">sulfur · sulfur_spike · cinnabar</small></td></tr><tr data-zone="cave" data-search="地下 chasm 深部 · 复合矿带 冰晶洞穴 ice_caves snowball 雪团把地下气候拨向结冰的洞窟 未琢之相 ice_crystal · icicle · packed_ice"><td><strong>冰晶洞穴</strong><small>ice_caves</small></td><td>深部 · 复合矿带<small>地下</small></td><td><code>snowball</code><small>雪团把地下气候拨向结冰的洞窟</small></td><td>未琢之相<small class="crop">ice_crystal · icicle · packed_ice</small></td></tr><tr data-zone="cave" data-search="地下 chasm 深部 · 复合矿带 深暗之域 deep_dark cobbled_deepslate 深层板岩指示无光深域 未琢之相 sculk · sculk_vein · glow_lichen · redstone (4w) · diamond (32w) · tuff (1w)"><td><strong>深暗之域</strong><small>deep_dark</small></td><td>深部 · 复合矿带<small>地下</small></td><td><code>cobbled_deepslate</code><small>深层板岩指示无光深域</small></td><td>未琢之相<small class="crop">sculk · sculk_vein · glow_lichen · redstone (4W) · diamond (32W) · tuff (1W)</small></td></tr></tbody></table></div><noscript><p>浏览器未启用脚本，完整 57 个群系仍可阅读；可使用页面内查找。</p></noscript></section><section class="sec"><h2>一枚石板，要养多大一块地？</h2><p class="caption">下表按一整块健康成熟、同族、可出货的地计算。叠楼不添面积，打开缺口就暂停；刚种下、正在修灰或输出满都可能更慢。</p><div class="calc"><label>密闭有效水平列<input id="area" type="number" min="1" max="1000000" value="256"></label><label>生效加速阵石<select id="lux"><option>0</option><option>1</option><option>2</option><option>3</option></select></label><div><output id="time" aria-live="polite">12.50 分钟</output><small>从零板信用起算的名义值</small></div></div></section><section id="contracts" class="sec"><h2>实现者阅读区</h2><p class="caption">四份正文加上面这份气候矩阵，就是此次冻结。先看自己的接口，再查相邻模块。正文可展开阅读。</p><details class="chapter" id="architecture"><summary><b>传播与预算</b><span>跨墙、停机与播报</span></summary><article><h1
+id="方块能到哪里世界才在那里改变">方块能到哪里，世界才在那里改变</h1>
+<p><strong>裁决 v1 · MC 26.4.1 / Loader 0.20.1 / Fabric API
+0.170.0+26.4.1 / Java
+25</strong>。这是实现线唯一的冻结规格，不是已上线功能。术语：前沿 =
+可达的空间；可写 = 另经来源保护许可；可产出 =
+另有密封面积及已支付账。三者不可混用。配置和经济分别见 <a
+href="climate_biomes.json">气候表</a>、<a
+href="regen_and_wither.md">再生</a>；<a
+href="java_contracts.md">接口</a>列各卡的边界。</p>
+<h2 id="有距离的洪泛不画球穿墙">有距离的洪泛，不画球穿墙</h2>
+<p>一个核心持久化一个随机
+UUID，每圈有独立已达页、分桶前沿、待加载边界、调度进度。每格六个共享面决定<strong>拓扑</strong>；开阔空间为了保持球形，允许
+26 个邻接方向作为等效捷径，面/棱/角距离为
+10/14/17。斜移时，移动超立方体内所有非空真子步均须已加载、可通、无异主拒占（两轴验两个面；三轴验三面三棱）；从玻璃对角或双墙缝不能偷穿。整数距离递增的循环桶（绝对距离防环绕；桶中原生整数
+FIFO，过期项跳过），按需 16³ 位页；拒绝每格装箱、全世界预分配，以及 Java
+BigInteger 波面。相同输入、不同 CPU
+切片或保存/恢复不得改变最终结果。</p>
+<ul>
+<li>正常逻辑刻 t 从种核开始。外圈 t=0 从根出芽；中/内分别在 t=10/20
+出芽。费率每 2/2/5 个<strong>有效逻辑刻</strong>增加 10
+距离单位，实际半径≤额度、按通路而非直线；根本身不做材质写入。开阔无阻时第
+80 刻轴向为 40/35/12。名义 R−5、R−10
+指启动时外圈领先的通路格数，不表示恒定壳厚；永久固定壳厚与独立
+2.5×速度不能同时满足。阵石以公平分数时钟乘速；验证无预算时冻结逻辑时代，不按已经流逝的墙钟补债。慢/冻结只控制新面，已成田维护继续。</li>
+<li>同一逻辑代按（最先到达的有效刻、累计路长、核心 UUID
+无符号网络序）确定归属，与线程/HashMap
+顺序无关。先前确定的活归属保留；同一格的中、内只能为已有相同外圈所有者工作，内圈效果还需中圈已到；超前候选暂停而非抢所有权。核心唯一拥有某维度体素；经济另按水平列去重。停用、拆核、标签变化、换目标生成新的
+revision，不通过换核或读 UI
+夺走他人已有承诺。存档重放可复现给定的加载/施工事件序列，不要求两个不同玩家行为顺序结果相同。</li>
+<li>雪坛外观、种核、换气候不代替实际连通。检测到封墙放置时立即令在途认领/维护证书失效，重查此格邻域；补洞后<strong>之前落地的群系与地形保留</strong>，不回滚居民住所。与根断开的旧外溢片段不再对外扩张、产出或修复；在分片重证前处于暂停。开洞只激活已到达的邻面，重新连通才继续。不强载区块；未载源与目标均以真实源坐标、面、距离和修订挂起，加载后双端再验。高度/世界边界之外不可进入，未载/预算不足绝不算密封。</li>
+</ul>
+<h2 id="哪块面积可以付款">哪块面积可以付款</h2>
+<p>从核心连接的可通体素按六面进行<strong>完整封闭证书</strong>核验：只有边上每一条离开该连通分量的边都由当前标签墙封死，同时没有未载/未知页、未检查的出边，才记
+CLOSED。连到已证实的外部锚（室外可向天界贯通或世界边界）为
+OPEN；墙形/额度/未载无法证明为
+UNKNOWN。任一阶段只读已加载格，不能以“填满调试包围盒”当证书。按区段分片，可停续；全服共用时间预算。在整个认证片待查或外溢时继续视觉传播，停止其经济授信。密闭腔中的作物/岩床、而不是空气体积、才计面积。
+A 是当前完整内圈、有效证书、已登记可维护床、已加载的水平 (dimension,x,z)
+并集；上下重叠只记一列。一列不同核心或多个纵向床，先取已登记且仍合格的
+columnOwner；同时初占以核心 UUID，再以最高合格成熟床 y
+排序；锁定该报告期活跃床与对应石板。替换/拆分跨核时全局唯一键
+CAS，不给同一列同一期记两笔账。无合格列 A=0
+时暂停，休眠恢复仍以未毁的已封登记地板（包括已经灰化的床）计面积。不能把稠密立体空间、外泄的新土地或临时脚手架换成矿物。</p>
+<p><strong>当镜提示的是疑似漏口，不是读心。</strong>
+手持观测工具时，射线/首次跨墙事件寻找被封墙限定的轴向小孔（1–9
+格），预算内虚拟填孔再用六邻复核根侧与已证明的室外侧；成立显示位置、面积、文字“疑似漏口”及红框。原地标记为通风口仅改提示，不堵流。多孔、有旁路、不能判定内外、局部扫描满
+4096
+次出队均为未知/可能另有出口；平地不显示漫天红框。只读观察与正式闭合证明是两种操作。</p>
+<h2 id="存档与崩溃协议">存档与崩溃协议</h2>
+<p>世界保存目录内每维度一份 SQLite v3
+WAL（schema_version=1，单后台写者、事务同步 FULL，备份用 online backup +
+版本清单，不复制运行中主文件当备份）。一张位页 512 B；局部索引
+(x&amp;15) + 16*(z&amp;15) + 256*(y&amp;15)，节坐标一律
+floorDiv，负坐标正确。字节 i/8 从低位至高位；编码
+0=全满、1=非空位索引按大端 uint16 升序、2=原始 512
+B，取最短；全空以无记录表示。每页存厚度之外的独立
+min-distance/frontier，且 payload 有长度/CRC32；未知
+schema/坏校验非“空地”，冻结该维度操作并报告。不要使用 Python
+对象序列化。</p>
+<ul>
+<li>meta(worldUUID,dimension,schema,commitGeneration)；core(coreUUID,root,owner,life,stateRev,climateRev,ringClocks,samples,slateRemainders)；page(coreUUID,ring,sx,sy,sz,kind,revision,payload)；frontier(coreUUID,ring,absoluteBucket,compactPos,bestDistance,claimGeneration)；parked(sourcePos,targetPos,reason,revisions)；column(x,z,owner,bedY,lastPeriod,habitat,sealRev)；provenance(pos,origin,stateRev,bedOwner)；operation(id,expected,desired,stage,effects,receipt)；book(period,balances,stock,ash,quiet,outputReserved)。主键均含维度命名空间；同代、同操作与同列周期有唯一约束。</li>
+<li>热开机只读
+core/活跃前沿/挂起摘要；归属页/修订页按需读，邻接预读。后台 I/O
+决定页何时可用，不决定谁胜出；未就绪只挂起，不阻塞游戏线程。每个完整代一个事务，准备/确认分开保存；同一世界备份包括原版存档与账本，迁移须停服或取得同一存档
+fence。库不可写则熔断写入，不能悄悄退回无日志模式。</li>
+<li>有副作用前先持久化有稳定 operationId 的 PREPARED
+意图。主线程在同个短临界段核对真实
+Level/库存/位置代/玩家权限；已带本操作回执→不再交付，仍是精准前态→执行一次，第三种→冲突隔离而非补发。块实体/保管输出持久化回执；只在世界写盘
+fence 得到确认后将操作标记 ACK。对已经被另一独立库存或第三方 hopper
+取出的物品，MC
+不提供跨存档事务：恢复无法证明交付与否时保留待对账、禁止自动刷出副本。下游必须实测跨区块掉电、区块较
+SQLite 落后/领先以及背包丢确认，不宣称 SQLite 自动替原版存档实现
+ACID。</li>
+</ul>
+<h2 id="写最终群系限制广播">写最终群系，限制广播</h2>
+<p>MC 26.4.1 最终群系 16³/节，不能沿用旧 4³ quart / noise-biome
+接口。按列/节合并已批准变更，在主线程对真实已加载
+LevelChunkSection.fillBiome(resolver, sectionOriginBlockX,Y,Z)
+一次替换，未改位回读旧容器；markUnsaved。一个 apply 回执后服务端
+getBiome 必须立即返回新值。网络脏集合以列和修订去重，经原生
+chunkMap.resendBiomesForChunks 只通知真实追踪者；4
+刻一次，无追踪者免发；新追踪走原版区块全态。按最老脏列优先；发送快照后仅当修订仍相同才清脏，不重新发全区块带光照代替群系更新。一个大列可独占本窗口但不可突破原版单包上限，积压保持脏标和年龄。</p>
+<h2 id="全服共享的上线硬门">全服共享的上线硬门</h2>
+<p>下列是<strong>验收上限与降级动作</strong>，不是对任意
+JVM/硬件作每刻实时承诺。统计工作开销包含前沿、回写、闭合、同步组包、保护重验；计入同一额度，禁止每核/每维度另开预算。</p>
+<ul>
+<li>每游戏刻先取上一完整 tick 的总 MSPT；≥45ms
+时暂停新扩张、付费生成和非紧急发包，保留最小一致性回执/失效标记。运行配额
+0.75ms，每 ≤16 次 primitive pop
+或单次主线程提交二者先到检查单调时钟；预估下一原子操作会越过 1.0ms
+时不启动它。新任务硬数量上限 256 pops、1 个 4096 格最终群系节重建、64
+个已验证自然块写入/刻；树等整组超过 64
+直接不调度该候选，不部分写。预算耗尽存游标、核心按 deficit round
+robin，优先保护/结算，禁止刷时钟追赶。单个原生调用或 GC
+可超时，计入尾延迟；不能仅凭“每16格查钟”承诺硬实时。</li>
+<li>传播热页总上限 64 MiB 原始 staging，待持久化工作队列 8
+MiB；超过停止收新边界，排空后再续。网络目标 4 刻，最多 8
+列/窗口，按实际编码正文×追踪人数计，上限 128
+KiB/窗口，超大单列在无欠账窗口独发，其超额转后续窗口；群系更新不受理未知硬包尺寸。单核心最多用一轮的
+1/2，只有一个活核时可使用全部。</li>
+<li>发布测：固定同一保存世界、种子、JDK/硬件，4
+核心（闭壳/单孔/未载边/重叠）× 至少 2 真追踪客户端；两次独立 JVM，各
+6000 稳定刻（另 1200 热身），同负载关模组对照且对照
+P95≤40ms。游戏线程本模块 P95≤1ms、P99≤2ms，整服 P95≤45ms、P99≤50ms，持续
+60 秒不得因模块赶工低于 19
+TPS；报告最大、积压年龄/公平、停机恢复。没有咬合的真实整合不准放行，不能靠大幅减少实际推进量“达标”：同负载
+4 核至少每 200
+个非暂停刻各有一次真实有预算前沿提交，无冷页无限等待。挂起原因须可观察。</li>
+<li>实据：<a
+href="https://github.com/GYPp1us/ConvertTable/blob/4db69ea56b101b8cd291f50b061239f61ece886d/docs/frost-v05/explorations/mycelial-bfs/RESULTS.md">MYC
+的 2 轮原生结果</a>原生 FIFO 稀疏节页 P95 0.926/0.531ms，BigInteger
+6.371/4.940；同列 1440→23 包。六面等距 40 半径的体对角只到
+22.52，10/14/17 到 39.84，故选择加权且有面保护。本站<a
+href="evidence/weighted-jvm.json">独立 Java 25
+计时/留出</a>是纯计算，不是游戏服 MSPT；<a
+href="evidence/native.json">本次三线原生复跑</a>也未把完整 v0.5
+或多人压测当已通过。</li>
+</ul>
+</article></details><details class="chapter" id="regen_and_wither"><summary><b>地形与经济</b><span>为什么不能只拦 setBlock</span></summary><article><h1 id="床灰与账温和再生的边界">床、灰与账：温和再生的边界</h1>
+<p><strong>冻结 1。</strong>
+改群系、改地形、发货是三个独立权限。以下是游戏资源与数值，不是对原版世界生成的全局修改。标签与物品必须为
+26.4.1 真实 ID。</p>
+<h2 id="5同源不做世界翻新">−5：同源，不做世界翻新</h2>
+<ol type="1">
+<li>要求同核中圈&amp;外圈已达，稳定所有权、已加载目标及 26
+邻格、当前生境修订。将自然方块依注册的角色分类：surface（grass_block/podzol/moss_block/snow_block；原生床标识优先）、subsoil（dirt/rooted_dirt/mud/clay）、host（stone/andesite/diorite/sandstone/terracotta）、deep_host（deepslate/tuff）。角色应来自来源账最初床层；相同
+ID
+多角色时保留记录的角色，不从当前位置猜。表外自然和未知块默认不动。命名空间
+minecraft:。</li>
+<li><a href="climate_biomes.json">群系表</a>每个群系显式指定
+family，包含冷热/干湿/基底三组离散 band
+和四角色目标。原始群系未知、modded
+未登记或角色不明→跳过，不能重建为“天然”。目标状态相同→跳过（即使带差异）；不同且同角色映射存在、三
+band 中差异≤1→替换为指定同源状态；差异≥2 或无对应角色→原位转不可采
+Litura Andasa，零掉落。未认证面积只允许外圈实际 ID
+与低价值/不可采的过渡，禁任何付费特产、矿、可变现处的无账转换。更精确地说，区外不落任何可掉落新材质：合格的差异位置最多转灰，其余原状。</li>
+<li>黑灰票含（原位、原状态、原来源与版本、coreUUID、claimRev、climateRev、原因、产生的加载刻、最后操作）。两完整加载分钟后、内圈实际到达、票仍然有效且同位置仍是该票的灰，才可消耗恢复预算重塑。黑灰无方块物品与精准采集掉落，生存挖掉也不返还原石/矿；人为移除优先于重建。</li>
+</ol>
+<h2
+id="10只在隔离世界提出不在存档试错">−10：只在隔离世界提出，不在存档试错</h2>
+<p>以世界种子、维度、绝对候选网格坐标、冻结配置标识派生稳定 feature
+seed；同一资源不因换核、开关
+UI、拆装阵石、读序或重复提交重抽。用当前发布的 RandomState /
+NoiseBasedChunkGenerator.getBaseColumn 做源形采样。以绝对 48×48
+地块中心为锚（floorDiv x,z，负坐标等价），半径 r 为到锚水平欧氏距离。若
+r&gt;24 保留底床；其余令 t=clamp((24−r)/6,0,1)，目标顶为 min(roof−2, bed
++
+roundEven(clamp((native−nativeAtAnchor)/2,−2,2)×t))。同时要求基础有效净空，若低顶会迫使偏移超出
+±2
+则跳过。边界两侧斜率/支撑重验，生成不削去玩家承重材。这个方案不拿原版海平面生硬贴在室内，也不把
+FixedBiomeSource 当成多噪声地形重算器。NRG
+两种子、578列、两处输出14–17；固定除数6过平被否。</p>
+<ul>
+<li>地物用真实已注册配置，先在<strong>不能取得真实 Level
+的沙盘</strong>提案，捕获对区段的直接写、方块/流体
+tick、支撑与副作用；绝不直接对真实 chunk 运行 OreFeature/整区
+buildTerrain。保留审过的普通安全副作用（例如最终叶距检查）并在实际提交后登记，未知方块实体、实体生成、流体扩散、未加载邻界、无界读写整组拒绝。配置中的
+anchor 是生境证据，不是许可直接执行该地物（比如潜在熔岩、sulfur/hot
+spring 场景只生受控固态样本，不启动原版喷泉）。超过 64
+个实际写入的整株候选跳过，轮转到能真实安置的先锋样本；不得把被拒品种默算已出现。每个表内群系都须有至少一个有支付/合法宿主的
+≤64
+格可提交先锋实现（如一株有真实支撑的树苗或适地生长块），不得只绑定一个永远超过预算的参天树模板。若只有某种矿位缺床，继续同池合格普通植物；若整个池都不合适则暂停，显示缺水/缺空间/缺床而非消耗卡组。</li>
+<li>检查“来源 + 显式可写床 + 现状/expected revision + 归属 + 数据包版 +
+26 邻域 + 实体空隙 + 权限 +
+余额”。玩家建筑、普通石墙、容器、红石、五旧机器、密封块、工作台、移动/重力/流体及支持它们的邻格硬拒。箱子方块
+ID
+黑名单不够；相同石材可为承重墙。玩家挖掉的地下室保留空气；只有已付费管理床上的已登记采收洞可再生。外部编辑/活塞/爆炸/拒绝事件等让旧许可作废，来源不可证即为
+UNKNOWN。远超一格的联动设施用登记禁区扩大缓冲；不得将未受支持保护整合视作同意。</li>
+<li><strong>旧世界也能起步</strong>：无来源的世界不追认自然。经核心 GUI
+的“建设生态床”模式，由持杖有领地编辑权的玩家先明确选择小片已加载空置地面，预览范围/用途；只有其随后在已声明位置新放置的候选普通填料（stone/dirt/cobblestone/diorite/deepslate）及逐格显式授权的<strong>原为空、仍为空、无人、无保护邻域</strong>净空可登记为自愿建设床。旧方块绝不批量认领。认领绑定建造者、精确坐标/状态/版本和核心，撤回、外部放置或新保护标记优先。水池的水只由玩家放，给邻接水床单独类型，绝不把所有邻水/创造出的空气当可改；付费采样不会自动挖房。</li>
+<li><strong>矿与树</strong>：矿只在表中适配原生合法
+Y、岩床、合格宿主与保护缓冲上，先验整个脉形；安全可用 &lt;70%
+则拒全形，其余只取原生相邻项的有序、已付费切片，逐格再次
+CAS，当前格越界则直接放弃该小项且不扣款。树/多方块植被严格整株（含根与支撑）不裁碎；任一条件失败整组无写/无付款。矿与普通材料为<strong>方块再生</strong>而非直接向背包吐成品；采收按合法掉落/工具，幸运附魔的额外物品不能重复计入新获取的自然许可。钻石成本按已生成矿位，不按点击。地球化学不泛化到任意扩展模组。</li>
+</ul>
+<h2 id="一张以-w-为单位的账">一张以 W 为单位的账</h2>
+<p>时间=连续/累计 <strong>1200 个各位置有效加载 tick</strong>（20TPS
+nominal），严禁离线补偿。全服唯一有效列见
+architecture；按当前加载的合格列对面积积分（新床到达/卸载/开启漏口分段，以列·tick/1200
+为面积等价量，不得仅在结算前一刻搭大台刷回报）。分账用确定性有理数或逐运算同等的固定点余数；不要让浮点舍入或分拆核心产生免费整板，非整单元累加直至可结算。未取得现金的
+fractional reservation 不可在别的出口同时领取。</p>
+<ul>
+<li>R=A/16 W/min；物理库存当量上限 Smax=16R，不是自动赠品。新核
+B=K、S=0、没有矿/板/灰；未付费自然矿不登记作可反复再生货。K=(8+4·guard)R。L=min(3,生效
+Lux 数)；净 T=R(1+0.10L)，扩张毛速乘 (1+0.15L)。健康 H=B/K，A=0
+不做除法/补发；列/阵减少时按原 H 比例重标缓冲并夹范围，S
+上限下调时超额已有实物不删除，冻结新的补货直到低于上限。一个完整期间内每列只归一家。</li>
+<li>人工和自动实际采收 W 分别按下一表，先从实际存在的已登记资源扣
+d，自动另受真实样本匹配/输出可容纳/速率限制。仅挥镐、预览、无空间、同一票重播不算
+d；手工真实破坏已登记资源即记采伐压力，无掉物也不刷回复。修前活地比例
+f=clamp(1−ash/A,0,1)。非休眠：S←max(0,S−d)；幼芽损耗
+j=min(d,0.9R)·max(0,1−S/(0.30 Smax))；B←clamp(B+Tf−d−j,0,K)。若
+B≤.25K，进入休眠，不生产，灰增加 min(A−ash, R×(guard?.75:1.5))。</li>
+<li><strong>休眠</strong>：仍有实际采收则 B 减
+d、灰以同一上限扩；无采时每期补 0.35T，灰当期不扩。H≥.60 且连续 6
+个有效分钟 d=0，下一期才能恢复。健康态先拨 repair=min(.25T,ash)
+给有票黑灰；可分配 U=min(T−repair,Tf)。灰满仍能用密封几何 R
+修复；不是零活地永久死锁，且未真实落地的修复预算不算消灰。B≥.70K、S≥.25
+Smax 后，才从 U 扣 8% 到石板分账；否则给材料。普通真实落账不超
+min(Smax−S,
+U−boardCredit)，未能安置的预算不在其他账户重复使用，无收益时不攒无限突发。</li>
+<li><strong>成熟节奏</strong>：从零库存建设起步，先付费开床才成熟；已认证的最少
+1 列随时间可生长，不设每分钟的向下取整下限。石板每 16W
+成一件，四家等价；按本期四类<strong>有效活列的时长</strong>拆分同一个 8%
+池。只在登记斑块成功时才改变该列生境；同一分钟不能把森林切到河后各领完整额度。四家各存余数，产出槽只能抽取（槽满/异种占据时整额最多为一枚待交付/族，未兑现的剩余拒绝预订而不是囤货；扣一次，不自动换种）。选择木/水/花/岩哪个池都不会额外跑一套
+2400-cell 时钟。例如满健康 A=256 无阵：R=16，分给石板
+1.28W/min，约每12.5有效分钟1枚；A=512
+是6.25分，不是4倍；这是假定可维护成熟面积和畅通出货的名义值，不是游玩时间保证。</li>
+<li><strong>价表</strong>：普通再生石材、植被、小型生物样本
+1W/可收获位；鱼项仅约束原版适配水域与钓取，不生成免费掉落物/重复钓鱼回执。按
+<a href="climate_biomes.json">geology</a> 的 per_site_cost_W：coal
+2、铁铜红石 4、青金 6、金/成熟紫晶 8、绿宝石 24、钻石
+32、方解石/闪长岩/安山岩/凝灰岩1。以每个已安置矿位/晶簇为计量；无需把裸
+block 强制设成成品物品。总矿预算最多占余生产 W 的
+25%；每有合法、可负担的稀矿排程即积该项专账至对应单格价，最高为一个待处理矿位的价，不能全体低价矿耗尽预算使钻石永不产生。各合格种轮转，单一真正占用、其他不提前扣。修复、板、矿、植物合计不超
+T。稀矿价、上限与人工冷启动属于裁决参数，非上游全部矿价实测。</li>
+</ul>
+<h2 id="四块阵石行为不互借">四块阵石，行为不互借</h2>
+<table>
+<thead>
+<tr class="header">
+<th>阵石</th>
+<th>归属与叠加</th>
+<th>结算</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lux Liosa</td>
+<td>生效前三座；同类顺序为中心到石的有路距离、位置词典序</td>
+<td>三层毛扩张 +45%，扣持续开销后净再生 +30%，不增长有效面积。</td>
+</tr>
+<tr class="even">
+<td>Recessus Flota</td>
+<td>圈内属同一核心；多个取最慢：冻结0、缓行0.35、无1</td>
+<td>只减新前沿，既有床健康与恢复照旧。</td>
+</tr>
+<tr class="odd">
+<td>Vallum Herma</td>
+<td>每核最多1生效，同序取一；其余标冗余</td>
+<td>K 从8R到12R，灰每分钟上限从1.5R到.75R；稳态产出不加倍。</td>
+</tr>
+<tr class="even">
+<td>Venatus Vidima</td>
+<td>每台 1 个不消耗样本＋3×3成品缓存，预算与同核手采共用</td>
+<td>每台4W/min 上限；高于4W的单件从该台实际加载时间 accum，封顶为
+max(4,当前合法目标价)，失败/满仓不扣、换样本不转移高价专账、最多一件待交付。缓存向漏斗与原连接棒导出，不允许漏斗写入样本。支付→移走生态物→写本地缓冲三者同票，导出属于另一笔操作，不在接货箱导出时再扣账。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>证据与界线。</strong> <a
+href="https://github.com/GYPp1us/ConvertTable/blob/c340aa4e33fe0dc9d6a84a599d7765ffed05a15a/docs/frost-v05/explorations/biome-noise-regen/DESIGN.md">NRG
+原生地物与经济反例</a>：40 个混建样本，ID 黑/白名单分别误覆
+360，来源方案 0；6 份原生证据本次字节相同，真实岩脉确实绕过普通
+setBlock。第19分复产、43分灰清零是固定 A=256
+的压力恢复夹具，不是所有服务器保证。<a
+href="https://github.com/GYPp1us/ConvertTable/tree/2739d2f2e2cad264ec30e7a4d82daa32418f6ec6/docs/frost-v05/explorations/climate-matrix">CLM</a>提供独立分族、条件与适地掉落；否决其额外按体素结算的板公式。未在完整生产世界验证玩家建筑保护、多人/崩溃、附魔或光影，须经真实发布门。</p>
+</article></details><details class="chapter" id="recipes_and_tags"><summary><b>入口与物料</b><span>没有雪的第一座雪巅</span></summary><article><h1 id="从第一本图录到第一座阵石">从第一本图录到第一座阵石</h1>
+<p><strong>冻结 1 · Minecraft 26.4.1</strong>　此处是配方唯一真源，下面
+JSON 可机器读取。三个工作台配方均
+shaped，可按原版规则平移/左右镜像，产出 1。表中物料短 ID 为
+minecraft:，新物件短 ID 为
+convert_table:。不向旧五台注入任何入口配方、改动既有钓鱼权重或改造旧槽位。</p>
+<table>
+<thead>
+<tr class="header">
+<th>从哪里开始</th>
+<th>玩家实际投入</th>
+<th>为什么这样选</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>图录</td>
+<td>一白羊毛、两线、一木棍</td>
+<td>无书、皮革、纸或甘蔗前置。白羊毛可用线合成。</td>
+</tr>
+<tr class="even">
+<td>雪坛</td>
+<td>五圆石、两铁锭</td>
+<td>不需进雪地、去下界、开晶洞或先有钓鱼石板。</td>
+</tr>
+<tr class="odd">
+<td>雪祀杖</td>
+<td>两木棍、一铁锭、一线</td>
+<td>与图录、祭坛配方无歧义。只校验持握，不消耗。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="雪巅三条路">雪巅，三条路</h2>
+<p>仅主世界；以祭坛<strong>方块 Y</strong>、维度
+[minY,maxY)、发生地海平面为准。不需要下雨或夜晚。实时重新验证，断服不加进度。向玩家分别指出“再搭高几格”“打开上方”“还差几处覆雪”，不要显示内部阈值代码。</p>
+<ol type="1">
+<li><strong>天然</strong>：祭坛上方露天；原始生成群系有降水且定义的基础温度
+&lt; 0.15 即通过。读取自然群系而非玩家刚刷的最终群系 ID；普通平原提高 Y
+不自动冒充天然雪山。</li>
+<li><strong>自带冰雪</strong>：minY+8 ≤ Y &lt; maxY−2 且 Y ≥
+min(sea+64,maxY−12)（标准海平面 63 → Y127）。以坛中心 7×7 范围，对 y−1
+固定层上的指定冰雪（薄雪可放在下层坚实支撑上）检查露天与横向四邻连通。至少一组含
+25 列、X/Z 各跨 ≥5 个坐标，最近列到中心切比雪夫距
+≤1。坛下中心可做底座但有坛遮挡，不计露天；如普通对称布局，可用 5×5
+面再外延一格补回中心。堆高一柱、25 格散点、室内铺白羊毛均不算。</li>
+<li><strong>完全没有雪</strong>：同上高度，未启动且槽空的坛，脚下 y−1
+的八邻环是八个<strong>普通闪长岩</strong>，上方对应位置为露天空气。玩家持一水桶主动给坛供水，扣水、退空桶，开始一次绑定覆霜。每满
+200 有效加载刻，按（相对 z、相对
+x）升序在未用冷床点亮一处，八处全亮即形成另一种合格人造雪巅。绑定覆霜是该祭坛的可见状态，不改地形、无物品、不可挖取。拆掉/遮掉一个垫就失效；未消耗点等待条件恢复。已消耗点被拆则本轮不补发，清空待行仪式并再付一桶水可重起。八垫完整时可长期使用，无逐仪式付水；拆坛清除绑定。读取快照和显示不能反复取水桶。<strong>不要求先取得冰、雪球、雪人或合适天气</strong>。否决固定
+Y192（矮维度不可造）、必须找自然雪、大量用可采雪层刷免费雪球。</li>
+</ol>
+<p><strong>冷启动边界。</strong>
+平原可砍树；沙漠用本地可及矿井木材；海岛可用本地沉船木材。都允许地下原石/铁、可重复取水、可得线或自带基础工具、可建高度与合法施工空间。没有木头/结构/初始工具的全空地图不是“原版单群系可玩起点”。没有自然砂时，用下述普通铁块密封，不把还没创建的生态当作冷启动输入。获三块板＋一紫水晶块时，64
+种三板序列都有一条两种不同板路线。只有 AA
+即使有晶块也不够：重铸后只剩一枚。紫晶碎片从基线开放水域宝藏或可及晶洞取得；普通投竿次数没有最坏上界。</p>
+<h2 id="三槽仪式石板-a--中央物--石板-b">三槽仪式：石板 A / 中央物 / 石板
+B</h2>
+<p>左右不分次序；每次从所需的左右槽各扣
+<strong>1</strong>，多叠无额外奖励；one_any
+恰一侧为任一石板，另一侧为空。中心数量是最低数量，扣表定量，任何额外种类或含不兼容组件的替代材料不匹配。触发前同时检查雪巅、手持杖、权限、输入修订、产出空间/实体落点；唤灵额外检查玩家没有另一只待护送灵体。失败不收料。同板＋一紫晶块→均匀从另三种抽一，先固定该笔结果，再结算；恢复、重复点击或开关
+GUI 不重抽。树＋岩两种板＋中央 <strong>4 钻石块（36 钻）</strong> 的
+Venatus，仅一座，兼容真正单群系和自身矿床，不以去下界找远古残骸为前提。拒绝单一漏斗/1
+钻等低价自动机。一次只认一项规则，无“先命中者”，配置出现重叠则拒载。</p>
+<h2 id="密封标签">密封标签</h2>
+<p>data/convert_table/tags/block/biosphere_seals.json 的基础
+replace:false、values 逐项等于下表；数据包可按 ID
+扩展。<strong>这是方块标签，不是物品、颜色或名称匹配</strong>。整块/玻璃板均按该体素完全阻断，本版不模拟玻璃板形状微孔。所有
+16
+色硬化混凝土入列，粉末、矿石本身、楼梯、切制铜、普通石、容器及未声明方块不因材质近似被加入。红石块等作为墙时仍受更严的红石与邻域保护。数据包
+reload 原子更换标签世代，重查受影响前沿与密封证书；缺失基线或无效 ID
+报错、继续使用上一套有效书；不可默认“所有空气都密封”。</p>
+<!-- recipe-contract -->
+
+<pre class="json"><code>{
+  &quot;workbench&quot;: [
+    {
+      &quot;out&quot;: &quot;arcanum_valama&quot;,
+      &quot;pattern&quot;: [
+        &quot;WS&quot;,
+        &quot;ST&quot;
+      ],
+      &quot;keys&quot;: {
+        &quot;W&quot;: &quot;white_wool&quot;,
+        &quot;S&quot;: &quot;string&quot;,
+        &quot;T&quot;: &quot;stick&quot;
+      }
+    },
+    {
+      &quot;out&quot;: &quot;limen_buvega&quot;,
+      &quot;pattern&quot;: [
+        &quot;I I&quot;,
+        &quot;CCC&quot;,
+        &quot;C C&quot;
+      ],
+      &quot;keys&quot;: {
+        &quot;I&quot;: &quot;iron_ingot&quot;,
+        &quot;C&quot;: &quot;cobblestone&quot;
+      }
+    },
+    {
+      &quot;out&quot;: &quot;quaestio_kytiai&quot;,
+      &quot;pattern&quot;: [
+        &quot; IS&quot;,
+        &quot; T &quot;,
+        &quot;T  &quot;
+      ],
+      &quot;keys&quot;: {
+        &quot;I&quot;: &quot;iron_ingot&quot;,
+        &quot;S&quot;: &quot;string&quot;,
+        &quot;T&quot;: &quot;stick&quot;
+      }
+    }
+  ],
+  &quot;altar&quot;: [
+    {
+      &quot;out&quot;: &quot;adventus_faeda&quot;,
+      &quot;slates&quot;: &quot;different&quot;,
+      &quot;center&quot;: null,
+      &quot;count&quot;: 0
+    },
+    {
+      &quot;out&quot;: &quot;different_slate&quot;,
+      &quot;slates&quot;: &quot;equal&quot;,
+      &quot;center&quot;: &quot;amethyst_block&quot;,
+      &quot;count&quot;: 1
+    },
+    {
+      &quot;out&quot;: &quot;intuitus_oguna&quot;,
+      &quot;slates&quot;: &quot;one_any&quot;,
+      &quot;center&quot;: &quot;spyglass&quot;,
+      &quot;count&quot;: 1
+    },
+    {
+      &quot;out&quot;: &quot;lux_liosa&quot;,
+      &quot;slates&quot;: &quot;one_any&quot;,
+      &quot;center&quot;: &quot;gold_block&quot;,
+      &quot;count&quot;: 1
+    },
+    {
+      &quot;out&quot;: &quot;recessus_flota&quot;,
+      &quot;slates&quot;: &quot;one_any&quot;,
+      &quot;center&quot;: &quot;clock&quot;,
+      &quot;count&quot;: 1
+    },
+    {
+      &quot;out&quot;: &quot;vallum_herma&quot;,
+      &quot;slates&quot;: &quot;different&quot;,
+      &quot;center&quot;: &quot;iron_block&quot;,
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;out&quot;: &quot;venatus_vidima&quot;,
+      &quot;slates&quot;: &quot;wood_and_rock&quot;,
+      &quot;center&quot;: &quot;diamond_block&quot;,
+      &quot;count&quot;: 4
+    }
+  ],
+  &quot;summit&quot;: {
+    &quot;floor_from_min&quot;: 8,
+    &quot;headroom_exclusive&quot;: 2,
+    &quot;sea_delta&quot;: 64,
+    &quot;near_ceiling_delta&quot;: 12,
+    &quot;natural_temperature_lt&quot;: 0.15,
+    &quot;snow_apron_half&quot;: 3,
+    &quot;snow_connected_columns&quot;: 25,
+    &quot;snow_span_xz&quot;: [
+      5,
+      5
+    ],
+    &quot;snow_nearest_chebyshev&quot;: 1,
+    &quot;bound_substrate&quot;: &quot;diorite&quot;,
+    &quot;bound_neighbors&quot;: 8,
+    &quot;loaded_ticks_per_pad&quot;: 200,
+    &quot;one_water_bucket_per_priming&quot;: 1,
+    &quot;ordinary_snow_tag&quot;: [
+      &quot;snow&quot;,
+      &quot;snow_block&quot;,
+      &quot;ice&quot;,
+      &quot;packed_ice&quot;,
+      &quot;blue_ice&quot;,
+      &quot;frosted_ice&quot;
+    ]
+  },
+  &quot;seal_tag&quot;: &quot;convert_table:biosphere_seals&quot;,
+  &quot;seal_values&quot;: [
+    &quot;minecraft:glass&quot;,
+    &quot;minecraft:glass_pane&quot;,
+    &quot;minecraft:tinted_glass&quot;,
+    &quot;minecraft:reinforced_deepslate&quot;,
+    &quot;minecraft:bedrock&quot;,
+    &quot;minecraft:white_stained_glass&quot;,
+    &quot;minecraft:white_stained_glass_pane&quot;,
+    &quot;minecraft:white_concrete&quot;,
+    &quot;minecraft:orange_stained_glass&quot;,
+    &quot;minecraft:orange_stained_glass_pane&quot;,
+    &quot;minecraft:orange_concrete&quot;,
+    &quot;minecraft:magenta_stained_glass&quot;,
+    &quot;minecraft:magenta_stained_glass_pane&quot;,
+    &quot;minecraft:magenta_concrete&quot;,
+    &quot;minecraft:light_blue_stained_glass&quot;,
+    &quot;minecraft:light_blue_stained_glass_pane&quot;,
+    &quot;minecraft:light_blue_concrete&quot;,
+    &quot;minecraft:yellow_stained_glass&quot;,
+    &quot;minecraft:yellow_stained_glass_pane&quot;,
+    &quot;minecraft:yellow_concrete&quot;,
+    &quot;minecraft:lime_stained_glass&quot;,
+    &quot;minecraft:lime_stained_glass_pane&quot;,
+    &quot;minecraft:lime_concrete&quot;,
+    &quot;minecraft:pink_stained_glass&quot;,
+    &quot;minecraft:pink_stained_glass_pane&quot;,
+    &quot;minecraft:pink_concrete&quot;,
+    &quot;minecraft:gray_stained_glass&quot;,
+    &quot;minecraft:gray_stained_glass_pane&quot;,
+    &quot;minecraft:gray_concrete&quot;,
+    &quot;minecraft:light_gray_stained_glass&quot;,
+    &quot;minecraft:light_gray_stained_glass_pane&quot;,
+    &quot;minecraft:light_gray_concrete&quot;,
+    &quot;minecraft:cyan_stained_glass&quot;,
+    &quot;minecraft:cyan_stained_glass_pane&quot;,
+    &quot;minecraft:cyan_concrete&quot;,
+    &quot;minecraft:purple_stained_glass&quot;,
+    &quot;minecraft:purple_stained_glass_pane&quot;,
+    &quot;minecraft:purple_concrete&quot;,
+    &quot;minecraft:blue_stained_glass&quot;,
+    &quot;minecraft:blue_stained_glass_pane&quot;,
+    &quot;minecraft:blue_concrete&quot;,
+    &quot;minecraft:brown_stained_glass&quot;,
+    &quot;minecraft:brown_stained_glass_pane&quot;,
+    &quot;minecraft:brown_concrete&quot;,
+    &quot;minecraft:green_stained_glass&quot;,
+    &quot;minecraft:green_stained_glass_pane&quot;,
+    &quot;minecraft:green_concrete&quot;,
+    &quot;minecraft:red_stained_glass&quot;,
+    &quot;minecraft:red_stained_glass_pane&quot;,
+    &quot;minecraft:red_concrete&quot;,
+    &quot;minecraft:black_stained_glass&quot;,
+    &quot;minecraft:black_stained_glass_pane&quot;,
+    &quot;minecraft:black_concrete&quot;,
+    &quot;minecraft:coal_block&quot;,
+    &quot;minecraft:iron_block&quot;,
+    &quot;minecraft:gold_block&quot;,
+    &quot;minecraft:diamond_block&quot;,
+    &quot;minecraft:emerald_block&quot;,
+    &quot;minecraft:redstone_block&quot;,
+    &quot;minecraft:lapis_block&quot;,
+    &quot;minecraft:quartz_block&quot;,
+    &quot;minecraft:amethyst_block&quot;,
+    &quot;minecraft:netherite_block&quot;,
+    &quot;minecraft:raw_iron_block&quot;,
+    &quot;minecraft:raw_gold_block&quot;,
+    &quot;minecraft:raw_copper_block&quot;,
+    &quot;minecraft:copper_block&quot;,
+    &quot;minecraft:exposed_copper&quot;,
+    &quot;minecraft:weathered_copper&quot;,
+    &quot;minecraft:oxidized_copper&quot;,
+    &quot;minecraft:waxed_copper_block&quot;,
+    &quot;minecraft:waxed_exposed_copper&quot;,
+    &quot;minecraft:waxed_weathered_copper&quot;,
+    &quot;minecraft:waxed_oxidized_copper&quot;
+  ]
+}</code></pre>
+<!-- end-recipe-contract -->
+
+<p><strong>来源与否决。</strong> <a
+href="https://github.com/GYPp1us/ConvertTable/tree/2739d2f2e2cad264ec30e7a4d82daa32418f6ec6/docs/frost-v05/explorations/climate-matrix">CLM</a>
+已验证八垫无雪与三次同板数量；<a
+href="https://github.com/GYPp1us/ConvertTable/tree/c340aa4e33fe0dc9d6a84a599d7765ffed05a15a/docs/frost-v05/explorations/biome-noise-regen">NRG</a>
+验证相对海平面及25列形态；本版将两条可见人工路线在同一相对阈值汇合。具体
+200 刻、材料数量和终局价是本次平衡决策，不是已实装掉率；<a
+href="verify.py">验证器</a>按实际表重跑冷启动、配方互斥与负控。</p>
+</article></details><details class="chapter" id="java_contracts"><summary><b>实现接口</b><span>七条实现线的握手</span></summary><article><h1 id="实现线握手协议--revision-1">实现线握手协议 / revision 1</h1>
+<p>目标：在相同版本下能把一条真实请求从祭坛推进到世界上一个安全斑块和一次石板交付，而不是七套互相猜测的对象模型。新模块文件依各卡实际独占目录
+com/conval/converttable/biosphere/{registry,altar,escort,engine,core,arrays,survey,guide}
+放置，Java 包名与目录一致。现有基线公共类在
+com.example.converttable，跨包显式 import
+或由整合卡添加窄适配；不要批量改名或复制旧五台。以下均是 <strong>v0.5
+新接口契约</strong>，不是声称基线里已经存在这些类；与 MC 签名交界处以
+26.4.1
+真实映射为准。模块不直接修改别人的实体内部状态。现有五套工作台交互与现有配置均保留。</p>
+<h2 id="单一责任与调用方向">单一责任与调用方向</h2>
+<table>
+<thead>
+<tr class="header">
+<th>卡/唯一实现归属</th>
+<th>产出</th>
+<th>依赖的协议，禁止替代的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>core-naming-tooltips</td>
+<td>现役4板+新11项的注册键、拉丁 alt 名称、三段式 Lore；一份只读
+KeyCatalog、三件工作台入口配方与基础标签（唯一写者）</td>
+<td>读正式15项语义与既有 CraftMaterials，绝不注册第二套旧板。真实 ID 是
+convert_table:unwrought_facet，展示名 The Unwrought
+Facet。纯实体/不可采块的 Game ID 可存在但不能因此发可搬物。</td>
+</tr>
+<tr class="even">
+<td>core-altar-and-escort</td>
+<td>消费三入口配方，独占三槽祭坛
+Menu/Screen、雪巅预检、仪式令牌、只属于玩家的随行实体、一次种核/安全解体</td>
+<td>消费键表、recipes_and_tags；只请求 Engine.seed /
+dismantle，不自行启动隐形核心。持杖主动随行、收杖悬停，无倒计时/短暂掉线惩罚；重新举杖继续。种核必须持杖、有交互权、合法空位且一次；解体须潜行+杖，弹出已存触媒/已交付石板，不掉核心。</td>
+</tr>
+<tr class="odd">
+<td>core-biosphere-engine</td>
+<td>本契约数据类型、配置加载器、真实前沿/最终
+ID、来源账、闭合证明、床、经济、掉电恢复、按列同步</td>
+<td>其他卡只通过接口，唯一运行时进度/账本作者。配置加载一次供
+GUI/图录读取；不能 GUI 中另写一张气候表。</td>
+</tr>
+<tr class="even">
+<td>core-climate-gui</td>
+<td>核心经典容器与四态浑天仪
+BER，气候、适配触媒、健康和本地出板库存；在建设模式显示确切拟登记床</td>
+<td>送带期望修订的命令，消费真实只读 Snapshot，不以客户端预测记账。</td>
+</tr>
+<tr class="odd">
+<td>feat-arrays-and-harvester</td>
+<td>四阵石、归属/模式/生效提示、样本与输出缓存、漏斗/连接棒适配</td>
+<td>登记/查询工程石，提交唯一
+HarvestIntent，成品只按返回的真实回执；不自算第二套面积与资金。</td>
+</tr>
+<tr class="even">
+<td>feat-survey-and-parchment</td>
+<td>仅持有镜时的显示与可读漏口提示、同份数据生成五章图录、手持/桌上共用页码</td>
+<td>只读 Survey /
+Catalog；查询不领预约、不触发刷新、不加载区块、不写进度。此卡同时维护实际成就触发及
+JEI/REI 可选接入。</td>
+</tr>
+<tr class="odd">
+<td>art-* 与两门禁</td>
+<td>独立材质/动效/图录布局资产与复验</td>
+<td>按注册键/中性 UI 状态联结，与业务写入隔离；int-biosphere-e2e /
+rev-biosphere-release 使用相同边界和证据。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="必须相互兼容的值与索引">必须相互兼容的值与索引</h2>
+<ul>
+<li>CoreRef=(worldUUID,dimensionId,coreUUID)，不可用方块位置代替身份。Pos=(dimensionId,int
+x,int y,int z)，所有序列化 ResourceLocation 用规范 namespace:path，UUID
+小写标准带连字；排序用无符号字节。环枚举
+OUTER/MIDDLE/INNER；Seal=CLOSED/OPEN/UNKNOWN，Origin=WORLDGEN/ENROLLED/ECO/HARVEST_VOID/PLAYER/UNKNOWN，Phase=SPROUTING/HEALTHY/STRAINED/DORMANT/SUSPENDED/RETIRED。账用
+W，物品要求完整 ItemStack 组件、真实槽位与数量。</li>
+<li>Command=(sessionNonce,actionCounter,expectedStateRev,coreRef?,payload)，服务端由已认证连接取实际
+playerUUID/维度/手/权限，不能信来自 payload
+的角色/模型。opId=(worldUUID,真正 actor-or-machine
+UUID,persistedSessionNonce,unsigned counter)；后台提案另含 absolute site
+id、epoch、expected provenance rev。重放同 ID 同负载回原回执；同 ID
+异负载→CONFLICT；错误分类 BAD_INPUT / DENIED / STALE / UNLOADED /
+UNSUITABLE_SITE / UNSEALED / OVER_CAP / OUTPUT_FULL / WAITING_IO /
+CONFLICT /
+CORRUPT；拒绝和挂起均不改变游标或收费。客户端用人话翻译，不能显示枚举/版本信息。</li>
+<li>Snapshot=(coreRef,sourceSeq,stateRev,climateRev,sealRev,loadedTick,phase,seal,lastSampleAge,reach[3],A,appliedStones,setting,keySlot,outputSlot,reason)。reach
+为真实已承诺的轴向/加权范围和“仍在生长/等待”状态，绝不把拟算半径当作已长到。只读未加载→上次观测及年龄，绝不伪装实时。气候
+UI 两级选择 landform→该类下
+preset；空槽继续该池自然轮次，匹配的一件物品锁定单一成员且不消耗；换大类与留在槽里的触媒不匹配→保持旧状态、物品不丢，直到玩家取出/换为适配。</li>
+</ul>
+<p>接口是 Java
+风格规范签名；实际包内构造器可等价，字段含义、唯一作者、失败/重放含义与顺序不可各自改写：</p>
+<pre class="java"><code>interface Catalog {
+  CatalogView get(String schema);                       // immutable, includes stamps and habitat rows
+}
+interface Altar {
+  Preview preview(AltarRef altar, PlayerRef actor);
+  Receipt evoke(Command cmd, AltarRef altar, Intent intent);
+  EscortState escort(PlayerRef actor);                  // NONE, HOVERING, FOLLOWING, SEEDED
+}
+interface Biosphere {
+  Receipt seed(Command cmd, EscortRef escort, Pos root);
+  Receipt dismantle(Command cmd, CoreRef core);
+  Snapshot inspect(CoreRef core);
+  Receipt configure(Command cmd, CoreRef core, TerrainId landform, PoolId pool, SlotRev heldKey);
+  Receipt enroll(Command cmd, CoreRef core, List&lt;BedConsent&gt; exactlyTheseCells);
+  Receipt placeStone(Command cmd, CoreRef core, StoneRef stone, StoneMode mode);
+  Eligibility eligibility(CoreRef core, Pos p, Ring ring, Epoch expected);
+  Receipt proposePatch(PatchIntent patch);               // immutable read-set + payment + write-set
+  Receipt harvest(HarvestIntent harvest, OutputRef buffer);
+  Survey survey(PlayerRef player, CoreRef core, SurveyQuery nearby);
+}</code></pre>
+<p>所有 mutation 先解析
+KeyCatalog/数据包世代；拿实际玩家接触/方块实体与合法距离复核。GUI=只读投影+显式动作，客户不能提交面积、付款金额、闭合证明或物品清单。后台纯计算只持不可变副本，严禁持
+Level、BlockEntity、ItemStack
+可变引用。服务线程处理同一世代注册及已经准备好≤64块的短事务，随后向追踪者暴露修订；磁盘/全图/沙盘工作后台执行，尚未持久化意图只能显示“等待”。</p>
+<p>配置变更应先生成新代：暂停旧目标签发，保留已付且已完成的结果；尚未提交的旧票作废。以新的中/内圈次序渐变，不整片重置、不追认新目标生境、不把显示不同步当作实物完成。四态
+BER 映射：DORMANT 优先显示萎缩，SUSPENDED/RETIRED 显示待机；SPROUTING
+或有真实待推进且已获预算的前沿显示扩张；其余有效 HEALTHY/STRAINED
+显示稳态，紧张可用色温/人话单独告知。状态修订单调，客户端只插值视觉，不改变服务器状态。</p>
+<h2 id="槽位库存网络">槽位、库存、网络</h2>
+<ul>
+<li>祭坛旧接口之外新容器：后端固定
+0左板、1中央、2右板；预览是虚拟物，不能抽。触发结果留独立一次性交付邮箱或真实产出实体，只有可确认落地时扣款。杖只用作触发，不作为中心原料。灵体暂停后不攻击/刷怪，不用“像素模型方块柱”代替实体。</li>
+<li>核心：0 单个定标物（仅人手、最多1、非消耗），1
+成品出口（只出不进；可侧/底抽）。阵座：0
+玩家样本，仅一件，不通过漏斗连线写入；1–9 为 3×3
+成品，供合法面漏斗/连接棒抽出。解绑不会吞库存。自动操作保留目标输入组件并按目标实际掉落，拒绝不完整交易；未取得、容器锁定或外部重复投递不发奖励。用基线
+ContainerLinks.RADIUS=16、LIMIT=8（输入输出合计）/去重双箱/连接面/权限检查；阵座只接受输出链接，接口改造附加分派，原五台与连接棒其他输入规则不变。ContainerLinks.OutputPlan
+在副本上计划但没有跨 tick
+乐观并发保证，应用前在同一主线程临界段重新核对容量/期望槽内容。不得在轮询链接时挖取生态物。</li>
+<li>服务端读回：真实 Level.getBiome 与世界变化是事实；客户端接受新
+Snapshot 仅在相同 core、sourceSeq
+更大时，新打开容器初始全量。原生群系更新走独立原生包，不把自定义 HUD
+数据当作换群系。HUD
+持镜/追踪/距离适配；普通游玩、换手和切维度立即隐藏。统一“休养”“缺口未封”“样本不适合此地”“库存已满”等人话；持久化
+active cursor 用于续接，不暴露给普通 HUD。</li>
+</ul>
+<h2 id="集成契约测试向量">集成契约测试向量</h2>
+<ol type="1">
+<li>空槽 meadow
+的下一目标以规范排序种子生成；单次预览/重开/无床/同票重放均零推进。放精锁→生成→撤回，回到原空槽游标，不跳抽。</li>
+<li>同刻两核争同一负 X 区块，切片顺序互换最终归属不变；纸图查询不出现
+chunk
+ticket。一格洞流出、补洞冻结已断片，旧外侧群系不倒回；上下两层只能领一列。</li>
+<li>天然&amp;两种人工雪巅，八垫未满/遮掉一垫/水桶重放/AAA
+重铸；持杖→收杖→重连→种核、重复落地零核心。普通玩家只有“结果已就绪”不够，要核对真实方块/实体与物品。</li>
+<li>整株提案准备完之后玩家放普通石墙、容器或红石，或卸载任一依赖区：整株拒绝、差分物品=0。原生矿写不能绕开沙盘；同一退款/提交多次只影响一次账。</li>
+<li>过采→萎缩→休养→复产；同笔 Venatus
+送满库存失败后腾出空间只产一次。挖掉核心不返本体，吐完现有触媒及未取板；成功
+ticket
+不得在重进时再成立。领域实服最后验跨区块崩溃、原生多人追踪、实际掉落及真实限制。此冻结不代替实现/后续验收。</li>
+</ol>
+</article></details></section><section class="sec"><h2>证据的边界</h2><div class="evidence"><section><h3>真游戏 · 固定版本</h3><p>Linux 上独立重跑：57 群系、108 物品、20 掉落检查；另一次 Fabric 实测整节 4,096 格回读、玻璃留原色、单格孔跨区块通断。含服务器计时，不是双客户端发布测。</p></section><section><h3>独立运算 · 留出与负控</h3><p>148,955 个加权传播距离与另一种求解器一致。三层各100格只给100个水平列付费；未知旧石墙和满仓不会变成免费货。</p></section><section><h3>尚须端到端验收</h3><p>生产端真实玩家放墙、多个追踪者、断电与库存回执，以及三种世界的实际生存流程，都归后续实现与门禁。此页是规格，不是发布公告。</p></section></div></section><footer class="foot">Minecraft 26.4.1 · Fabric Loader 0.20.1 · Fabric API 0.170.0+26.4.1 · 基线 ac95bc8<br><a href="climate_biomes.json">读取原始气候表</a>　<a href="evidence/native.json">原生回执</a>　<a href="evidence/contract-results.json">契约复跑</a></footer></main><script>
+const query=document.querySelector('#query'),zone=document.querySelector('#zone'),rows=Array.from(document.querySelectorAll('tr[data-search]'));
+function filter(){let q=query.value.trim().toLowerCase().replaceAll('钻石','diamond'),n=0;for(const row of rows){const yes=(!zone.value||row.dataset.zone===zone.value)&&(!q||row.dataset.search.includes(q));row.hidden=!yes;if(yes)n++}document.querySelector('#count').textContent=n?n+' 个群系':'没有匹配项。试试其他关键词或清除地貌筛选。'}
+query.addEventListener('input',filter);zone.addEventListener('change',filter);
+function price(){const a=Number(document.querySelector('#area').value),l=Number(document.querySelector('#lux').value),o=document.querySelector('#time');o.textContent=Number.isInteger(a)&&a>0&&a<=1000000?(3200/(a*(1+.1*l))).toFixed(2)+' 分钟':'请输入 1–1,000,000 的水平列数';}
+document.querySelector('#area').addEventListener('input',price);document.querySelector('#lux').addEventListener('change',price);
+</script></body></html>

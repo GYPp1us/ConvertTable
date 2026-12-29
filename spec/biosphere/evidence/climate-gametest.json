@@ -1,0 +1,16 @@
+{
+  "server_sha1": "20079a472e74225dc17f924ae69eb7710b372f58",
+  "version": "26.4.1",
+  "biome_set_readback": 57,
+  "vanilla_item_stack_readback": 108,
+  "negative_mismatches": 2,
+  "mine_loot_probes": 20,
+  "mine_loot_negative": 3,
+  "observed_lines": [
+    "[06:03:45] [Server thread/INFO]: [Not Secure] [Server] CLM_BIOMES_57_PASS",
+    "[06:03:45] [Server thread/INFO]: [Not Secure] [Server] CLM_ITEMS_108_PASS",
+    "[06:03:45] [Server thread/INFO]: [Not Secure] [Server] CLM_NEGATIVE_2_PASS",
+    "[06:03:45] [Server thread/INFO]: [Not Secure] [Server] CLM_LOOT_20_PASS"
+  ],
+  "launcher_returned": 0
+}
