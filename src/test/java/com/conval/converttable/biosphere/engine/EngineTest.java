@@ -127,6 +127,66 @@ final class EngineTest {
     assertEquals(Closure.Seal.UNKNOWN, seal(r));
   }
 
+  @Test
+  void certificateHasAnIndependentLoadedAndColdChunkWitness() {
+    long origin = p(-16, 0, 0);
+    Closure q = new Closure(origin);
+    Closure.Space space =
+        new Closure.Space() {
+          public Wave.Cell at(long k) {
+            int x = BlockPos.getX(k), y = BlockPos.getY(k), z = BlockPos.getZ(k);
+            if (x == -17 && y == 0 && z == 0) return Wave.Cell.UNKNOWN;
+            return y == 0 && z == 0 && x >= -16 && x < -13 ? Wave.Cell.PASS : Wave.Cell.WALL;
+          }
+
+          public boolean exterior(long k) {
+            return false;
+          }
+        };
+    while (q.pending()) q.step(space);
+    assertEquals(3, q.popped());
+    assertEquals(0, q.queued());
+    assertEquals(1, q.missingColumns());
+    assertEquals(Closure.Seal.UNKNOWN, q.state());
+    assertTrue(q.touchesChunk(-2, 0));
+    assertTrue(q.touchesChunk(-1, 0));
+    assertFalse(q.touchesChunk(0, 0));
+  }
+
+  @Test
+  void denseHeldSpatialBoundsMatchAnExhaustiveOracleAfterExactDeletions() {
+    var origin = p(-13, 112, -3);
+    var index = new HeldDistances();
+    var pts = new java.util.HashMap<Long, Integer>();
+    for (int y = -7; y < 8; y++)
+      for (int x = -9; x <= 9; x++)
+        for (int z = -8; z <= 8; z++) {
+          long pos = p(-13 + x, 112 + y, -3 + z);
+          int cost = Ecosystem.lowerBound(origin, pos) + (x == 1 && y == 0 ? 47 : 0);
+          index.put(pos, cost);
+          pts.put(pos, cost);
+        }
+    for (int phase = 0; phase < 2; phase++) {
+      if (phase == 1)
+        for (var it = pts.entrySet().iterator(); it.hasNext(); ) {
+          var e = it.next();
+          if ((BlockPos.getX(e.getKey()) & 3) != 0) continue;
+          index.remove(e.getKey(), e.getValue());
+          it.remove();
+        }
+      int global = java.util.Collections.min(pts.values());
+      for (int j = 0; j < 79; j++) {
+        long pos = p(-26 + j % 28, 107 + j % 13, -12 + (j * 7) % 22);
+        int lower = Ecosystem.lowerBound(origin, pos);
+        int exact = Integer.MAX_VALUE;
+        for (var e : pts.entrySet())
+          exact = Math.min(exact, e.getValue() + Ecosystem.lowerBound(e.getKey(), pos));
+        for (int query : new int[] {lower, exact - 1, exact, exact + 1, exact + 30})
+          assertEquals(exact < query, index.earlier(pos, query, global));
+      }
+    }
+  }
+
   static void minute(Book b, int area, int ash) {
     for (int i = 0; i < 1200; i++) b.advance(new int[] {area, 0, 0, 0}, ash, 0, false);
     b.settleCredits(false, 0);

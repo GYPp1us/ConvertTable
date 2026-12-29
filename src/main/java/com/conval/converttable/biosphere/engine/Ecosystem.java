@@ -74,7 +74,7 @@ final class Ecosystem implements Closure.Space {
     }
 
     private CoreState[] active = new CoreState[0];
-    private static final int SETS = 32;
+    private static final int SETS = CACHE;
     private final long[] keys = new long[SETS], ages = new long[SETS];
     private final long[][][] references = new long[SETS][][];
     private long age = 1;
@@ -397,7 +397,7 @@ final class Ecosystem implements Closure.Space {
         // A serviced micro-slice is not permission to age thousands of unvisited shells. The next
         // grant stays within one actual pending distance band; otherwise an adjacent, slower front
         // could reserve remote cells by old wall time while still far short of reaching them.
-        int head = c.rings[0].ordinaryHead();
+        int head = c.rings[0].witnessedGrantHorizon();
         boolean withinOneBand = head == Integer.MAX_VALUE || c.limit(0) <= head + 10L;
         if (tempo > 0 && (!owes || served && withinOneBand) && !memoryStopped) c.earn(tempo);
         var a = areas.get(c.id);
@@ -490,7 +490,8 @@ final class Ecosystem implements Closure.Space {
   // Small, direct-mapped section cache. Native palette predicates can prove a whole loaded
   // section contains no seals; individual physical edits, unload or tag reload revoke that proof
   // immediately.
-  private static final int CACHE = 128;
+  // A direct 8x8x8 torus: adjacent positive or negative physical sections cannot alias.
+  private static final int CACHE = 512;
   private static final java.util.function.Predicate<BlockState> SEAL_PREDICATE =
       q -> q.is(FrostRegistry.SEALS);
 
@@ -506,7 +507,9 @@ final class Ecosystem implements Closure.Space {
   private long gridTick;
 
   private static int readIndex(long key) {
-    return ((int) (key ^ (key >>> 24) ^ (key >>> 42))) & (CACHE - 1);
+    return ((SectionPos.x(key) & 7) << 6)
+        | ((SectionPos.z(key) & 7) << 3)
+        | (SectionPos.y(key) & 7);
   }
 
   private void clearGeometry() {
@@ -1034,6 +1037,7 @@ final class Ecosystem implements Closure.Space {
     for (var c : cores.values())
       if (!c.retired
           && (c.rings[0].touchesChunk(x, z)
+              || c.closure.touchesChunk(x, z)
               || !c.beds.isEmpty() && c.closure.state() == Closure.Seal.CLOSED)) {
         topologyDirty = true;
         break;
@@ -1276,6 +1280,24 @@ final class Ecosystem implements Closure.Space {
     if (live.isEmpty()) return;
     int perCore = live.size() == 1 ? 256 : 128;
     int[] usedBy = new int[live.size()];
+    // Partition a small, actual charged share for certifying loaded habitat. The only proof
+    // still consists of SIX checked real faces per dequeue. Its work is bounded by the same
+    // deadline, 256-pop ceiling and per-core deficit as the ordinary expansion.
+    for (int k = 0; k < live.size() && !memoryStopped && b.pop(); k++) {
+      int ci = Math.floorMod(turn + k, live.size());
+      var c = live.get(ci);
+      int slices = 0;
+      while (slices < 32 && c.closure.pending() && b.pop()) {
+        c.closure.step(this);
+        usedBy[ci]++;
+        b.pops++;
+        slices++;
+      }
+      if (slices > 0 && c.closure.state() != Closure.Seal.UNKNOWN) {
+        if (c.reason.equals("RECHECKING")) c.reason = "OK";
+        markAreaDirty();
+      }
+    }
     for (int round = 0; round < 32 && b.pop(); round++) {
       boolean any = false;
       for (int n = 0; n < live.size() && b.pop(); n++) {

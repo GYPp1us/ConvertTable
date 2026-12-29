@@ -293,12 +293,7 @@ final class Wave {
   private final Long2IntLinkedOpenHashMap holds = new Long2IntLinkedOpenHashMap();
   private final Int2IntAVLTreeMap holdCosts = new Int2IntAVLTreeMap();
 
-  private static final class HoldPage {
-    final Short2IntOpenHashMap points = new Short2IntOpenHashMap();
-    int low = Integer.MAX_VALUE;
-  }
-
-  private final Long2ObjectOpenHashMap<HoldPage> heldPages = new Long2ObjectOpenHashMap<>();
+  private final HeldDistances heldIndex = new HeldDistances();
   int serviceCycle;
   // An unresolved transition is anchored at its REAL source; the target and all guarded substeps
   // are rechecked.
@@ -381,23 +376,22 @@ final class Wave {
     }
     holds.put(pos, d);
     holdCosts.addTo(d, 1);
-    var hp = heldPages.computeIfAbsent(section(pos), k -> new HoldPage());
-    hp.points.put(local(pos), d);
-    hp.low = Math.min(hp.low, d);
+    heldIndex.put(pos, d);
     track(pos);
   }
 
   private void removeHeld(long pos, int d) {
     holds.remove(pos);
     if (holdCosts.addTo(d, -1) == 1) holdCosts.remove(d);
-    long sec = section(pos);
-    var hp = heldPages.get(sec);
-    hp.points.remove(local(pos));
-    if (hp.points.isEmpty()) heldPages.remove(sec);
+    heldIndex.remove(pos, d);
   }
 
   int ordinaryHead() {
     return min;
+  }
+
+  int witnessedGrantHorizon() {
+    return min == Integer.MAX_VALUE && !holdCosts.isEmpty() ? holdCosts.lastIntKey() : min;
   }
 
   int deferredCount() {
@@ -425,37 +419,8 @@ final class Wave {
     throw new NoSuchElementException("no eligible position");
   }
 
-  private static int boxDistance(long section, long p) {
-    int x = SectionPos.x(section) << 4,
-        y = SectionPos.y(section) << 4,
-        z = SectionPos.z(section) << 4;
-    return Ecosystem.lowerBound(
-        p,
-        BlockPos.asLong(
-            Math.clamp(BlockPos.getX(p), x, x + 15),
-            Math.clamp(BlockPos.getY(p), y, y + 15),
-            Math.clamp(BlockPos.getZ(p), z, z + 15)));
-  }
-
-  // If any unresolved path could strictly shorten the proposed cost, wait. Tests
-  // compare every final cell with a settled-from-scratch oracle after the gate opens.
   private boolean heldCanShorten(long pos, int d) {
-    if (holds.isEmpty() || holdCosts.firstIntKey() >= d) return false;
-    int fuel = 160;
-    for (var it = heldPages.long2ObjectEntrySet().fastIterator(); it.hasNext(); ) {
-      var e = it.next();
-      long sec = e.getLongKey();
-      var hp = e.getValue();
-      if ((long) hp.low + boxDistance(sec, pos) >= d) continue;
-      for (var it2 = hp.points.short2IntEntrySet().fastIterator(); it2.hasNext(); ) {
-        if (--fuel < 0) return true;
-        var f = it2.next();
-        int cost = f.getIntValue();
-        if (cost < d && (long) cost + Ecosystem.lowerBound(position(sec, f.getShortKey()), pos) < d)
-          return true;
-      }
-    }
-    return false;
+    return !holdCosts.isEmpty() && heldIndex.earlier(pos, d, holdCosts.firstIntKey());
   }
 
   /**
@@ -573,8 +538,8 @@ final class Wave {
         + entries * 16L
         + queued * 16L
         + frontierSections.size() * 600L
-        + holds.size() * 48L
-        + heldPages.size() * 144L
+        + holds.size() * 64L
+        + heldIndex.bytes()
         + bands.size() * 96L
         + parked.size() * 128L;
   }

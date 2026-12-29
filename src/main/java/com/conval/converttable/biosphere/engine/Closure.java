@@ -20,7 +20,39 @@ final class Closure {
   };
   private final LongArrayFIFOQueue queue = new LongArrayFIFOQueue();
   private final ClaimSet seen = new ClaimSet();
+  // Unknown regions are witnessed as actual chunk keys so a later chunk event re-certifies
+  // the enclosure even if the visible advancing wave hasn't reached this far.
+  private final LongOpenHashSet missingColumns = new LongOpenHashSet(),
+      observedColumns = new LongOpenHashSet();
+  private long lastObservedColumn = Long.MIN_VALUE;
+  private int popped;
   private boolean missing;
+
+  private void missing(long pos) {
+    missing = true;
+    missingColumns.add(
+        net.minecraft.world.level.ChunkPos.pack(
+            net.minecraft.core.BlockPos.getX(pos) >> 4,
+            net.minecraft.core.BlockPos.getZ(pos) >> 4));
+  }
+
+  boolean touchesChunk(int x, int z) {
+    return missingColumns.contains(net.minecraft.world.level.ChunkPos.pack(x, z))
+        || observedColumns.contains(net.minecraft.world.level.ChunkPos.pack(x, z));
+  }
+
+  int popped() {
+    return popped;
+  }
+
+  int queued() {
+    return queue.size();
+  }
+
+  int missingColumns() {
+    return missingColumns.size();
+  }
+
   private Seal state = Seal.UNKNOWN;
 
   Closure(long root) {
@@ -37,7 +69,9 @@ final class Closure {
   }
 
   long bytes() {
-    return seen.bytes() + queue.size() * 12L;
+    return seen.bytes()
+        + queue.size() * 12L
+        + (missingColumns.size() + observedColumns.size()) * 24L;
   }
 
   boolean includes(long p) {
@@ -47,9 +81,18 @@ final class Closure {
   int step(Space space) {
     if (!pending()) return 0;
     long here = queue.dequeueLong();
+    popped++;
+    long column =
+        net.minecraft.world.level.ChunkPos.pack(
+            net.minecraft.core.BlockPos.getX(here) >> 4,
+            net.minecraft.core.BlockPos.getZ(here) >> 4);
+    if (lastObservedColumn != column) {
+      lastObservedColumn = column;
+      observedColumns.add(column);
+    }
     var c = space.at(here);
     if (c == Wave.Cell.UNKNOWN) {
-      missing = true;
+      missing(here);
     } else if (c != Wave.Cell.WALL) {
       if (space.exterior(here)) {
         state = Seal.OPEN;
@@ -62,7 +105,7 @@ final class Closure {
         if (seen.contains(next)) continue;
         var n = space.at(next);
         if (n == Wave.Cell.UNKNOWN) {
-          missing = true;
+          missing(next);
           continue;
         }
         // A foreign core does not constitute a physical barrier.

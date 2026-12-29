@@ -186,6 +186,15 @@ public final class BiosphereApi {
     return EngineModule.level(actor.level()).dismantle(actor, operation, pos);
   }
 
+  public record SealWork(String state, int dequeued, int scheduled, int awaitingChunks) {}
+
+  public static Optional<SealWork> sealWork(ServerLevel level, UUID core) {
+    var c = EngineModule.level(level).stored(core);
+    if (c == null || c.retired) return Optional.empty();
+    var q = c.closure;
+    return Optional.of(new SealWork(q.state().name(), q.popped(), q.queued(), q.missingColumns()));
+  }
+
   public static Optional<Snapshot> inspect(ServerLevel level, UUID core) {
     return EngineModule.level(level).inspect(core);
   }
