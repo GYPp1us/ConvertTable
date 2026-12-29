@@ -9,7 +9,8 @@
   ],
   "entrypoints": {
     "fabric-client-gametest": [
-      "com.example.converttable.ConversionTableClientGameTest"
+      "com.example.converttable.ConversionTableClientGameTest",
+      "com.conval.converttable.biosphere.altar.SpiritAtlasGameTest"
     ],
     "fabric-gametest": [
       "com.conval.converttable.biosphere.registry.FrostRegistryGameTest",
