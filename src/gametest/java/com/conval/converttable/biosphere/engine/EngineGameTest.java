@@ -67,6 +67,7 @@ public class EngineGameTest {
           int minutes, waitCredit;
           boolean mined, sawDormant, produced, paid, started;
           long matured;
+          long configureRevision = -1, meadowRevision = -1;
         };
     h.onEachTick(
         () -> {
@@ -120,14 +121,20 @@ public class EngineGameTest {
             return;
           }
           if (state.step == 2) {
+            // Physical slot edits are sampled by the server. Pin the exact request the player
+            // signs;
+            // retrying one operation id with a different revision correctly yields CONFLICT.
+            if (!view.keySlot().item().equals(dry ? "minecraft:cactus" : "minecraft:wheat_seeds"))
+              return;
+            if (state.configureRevision < 0) state.configureRevision = view.revision();
             String r =
                 BiosphereApi.configure(
-                    player, id(tag + "climate"), state.core, view.revision(), "high", pool);
+                    player, id(tag + "climate"), state.core, state.configureRevision, "high", pool);
             if (r.equals("WAITING_IO")) return;
             check(r.equals("BAD_INPUT"), "wrong terrain must reject: " + r);
             String good =
                 BiosphereApi.configure(
-                    player, id(tag + "proper"), state.core, view.revision(), "low", pool);
+                    player, id(tag + "proper"), state.core, state.configureRevision, "low", pool);
             if (good.equals("WAITING_IO")) return;
             check(good.equals("OK"), "configure=" + good);
             state.step++;
@@ -173,9 +180,11 @@ public class EngineGameTest {
           if (state.step == 6) {
             var physical = (CoreEntity) level.getBlockEntity(root);
             physical.setItem(0, new ItemStack(Items.WHEAT_SEEDS));
+            if (!view.keySlot().item().equals("minecraft:wheat_seeds")) return;
+            if (state.meadowRevision < 0) state.meadowRevision = view.revision();
             String r =
                 BiosphereApi.configure(
-                    player, id(tag + "meadow"), state.core, view.revision(), "low", "meadow");
+                    player, id(tag + "meadow"), state.core, state.meadowRevision, "low", "meadow");
             if (r.equals("WAITING_IO")) return;
             check(r.equals("OK"), "configure meadow=" + r);
             state.step++;

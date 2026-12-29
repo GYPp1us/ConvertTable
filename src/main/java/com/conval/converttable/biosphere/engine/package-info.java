@@ -7,5 +7,11 @@
  * material edits additionally need trustworthy provenance and a safe unchanged neighborhood;
  * production needs the inner wave, a complete six-face enclosure, a unique bed column and a payable
  * server ledger. A newly discovered hole suspends production, not player construction.
+ *
+ * <p>A candidate that might lose a contested cell is checked against the other wave's actual
+ * pending sites within its authorized range, not against an imaginary unlocked sphere. Each path
+ * must cross that real frontier before it could reach the cell. A cold or uncertain proof stays
+ * conservative. Escrow also remembers four physical payout ordinals, so a hopper cannot make an old
+ * ledger backup mint a second slate.
  */
 package com.conval.converttable.biosphere.engine;

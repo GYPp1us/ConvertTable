@@ -74,20 +74,30 @@ final class Ecosystem implements Closure.Space {
     }
 
     private CoreState[] active = new CoreState[0];
-    private long[][] words = new long[0][];
-    private long section;
+    private static final int SETS = 32;
+    private final long[] keys = new long[SETS], ages = new long[SETS];
+    private final long[][][] references = new long[SETS][][];
+    private long age = 1;
     private boolean valid;
 
     UUID get(long p) {
       long key = Wave.section(p);
-      if (!valid || key != section || active.length != cores.size()) {
-        if (active.length != cores.size()) {
-          active = cores.values().toArray(CoreState[]::new);
-          words = new long[active.length][];
-        }
-        for (int k = 0; k < active.length; k++) words[k] = active[k].claims.words(key);
-        section = key;
+      boolean different = active.length != cores.size();
+      if (!valid || different) {
         valid = true;
+        age++;
+        if (different) {
+          active = cores.values().toArray(CoreState[]::new);
+          Arrays.fill(references, null);
+        }
+      }
+      int slot = readIndex(key) & (SETS - 1);
+      long[][] words = references[slot];
+      if (words == null || ages[slot] != age || keys[slot] != key) {
+        if (words == null) references[slot] = words = new long[active.length][];
+        for (int k = 0; k < active.length; k++) words[k] = active[k].claims.words(key);
+        ages[slot] = age;
+        keys[slot] = key;
       }
       int i = Wave.local(p);
       long mask = 1L << (i & 63);
@@ -1139,7 +1149,9 @@ final class Ecosystem implements Closure.Space {
     workingRing = ring;
     workingPeers = live;
     int r = w.step(limit, openForCurrent, commitForCurrent);
-    return r > 0;
+    // A competing site was rotated; account for that attempt, try another record. No fake frontier
+    // commit.
+    return r != 0 && r != -2;
   }
 
   // The scheduler is single-threaded. Reuse these capture-free hot delegates for every primitive
@@ -1223,8 +1235,17 @@ final class Ecosystem implements Closure.Space {
       long theirs = other.arrival(min);
       if (theirs < mine
           || theirs == mine
-              && (min < d || min == d && UUID_ORDER.compare(other.id, current.id) < 0))
-        return false;
+              && (min < d || min == d && UUID_ORDER.compare(other.id, current.id) < 0)) {
+        // A spherical lower bound alone cannot prove a contender near a closed wall or a long
+        // shaft.
+        min = Math.max(min, other.rings[0].contenderBound(p, head, other.limit(0)));
+        if (min > other.limit(0)) continue;
+        theirs = other.arrival(min);
+        if (theirs < mine
+            || theirs == mine
+                && (min < d || min == d && UUID_ORDER.compare(other.id, current.id) < 0))
+          return false;
+      }
     }
     return true;
   }

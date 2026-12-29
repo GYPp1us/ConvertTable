@@ -474,4 +474,80 @@ final class EngineTest {
       assertNotNull(j.fault);
     }
   }
+
+  @Test
+  void actualPendingSitesBoundContendersAcrossSignedSeams() throws Exception {
+    long root = p(-1, 0, -16);
+    var w = new Wave(root);
+    assertEquals(0, w.contenderBound(root, 0, 20));
+    assertEquals(14, w.contenderBound(p(0, 1, -16), 0, 20));
+    assertTrue(w.contenderBound(p(32, 0, -16), 0, 20) > 20);
+    Wave.Space tunnel =
+        pos ->
+            BlockPos.getY(pos) == 0 && BlockPos.getZ(pos) == -16 && BlockPos.getX(pos) >= -1
+                ? Wave.Cell.PASS
+                : Wave.Cell.WALL;
+    run(w, 100, tunnel);
+    assertEquals(110, w.head());
+    assertEquals(110, w.contenderBound(p(10, 0, -16), 110, 130));
+    assertEquals(120, w.contenderBound(p(11, 0, -16), 110, 130));
+    assertTrue(w.contenderBound(p(-1, 0, -16), 110, 130) > 130);
+    var re = Wave.read(new DataInputStream(new ByteArrayInputStream(snapshot(w))));
+    assertEquals(
+        w.contenderBound(p(11, 0, -16), 110, 130), re.contenderBound(p(11, 0, -16), 110, 130));
+    assertEquals(-1, w.step(130, tunnel, (pos, d) -> false));
+    assertEquals(110, w.head());
+  }
+
+  @Test
+  void denseTentativeDistancesCostNoAdditionalScratchPages() throws Exception {
+    var page = new Wave.Page();
+    for (short i = 0; i < 2000; i++) page.put(i, (i * 7) % 501);
+    page.put((short) 28, 4);
+    var raw = new ByteArrayOutputStream();
+    page.writeDistances(new DataOutputStream(raw));
+    assertEquals(2 + 2000 * 6, raw.size());
+    assertEquals(Integer.MAX_VALUE, page.best((short) 2000));
+    try (var input = new DataInputStream(new ByteArrayInputStream(raw.toByteArray()))) {
+      assertEquals(2000, input.readUnsignedShort());
+      for (short i = 0; i < 2000; i++) {
+        assertEquals(i, input.readShort());
+        assertEquals(i == 28 ? 4 : (i * 7) % 501, input.readInt());
+      }
+      assertEquals(0, input.available());
+    }
+  }
+
+  @Test
+  void spatialFrontierBoundNeverExcludesAnActualPendingRoute() {
+    Wave w = new Wave(p(-16, 0, -16));
+    Wave.Space room =
+        q -> {
+          int x = BlockPos.getX(q) + 16, z = BlockPos.getZ(q) + 16;
+          return BlockPos.getY(q) == 0 && Math.abs(x) <= 6 && Math.abs(z) <= 6 && !(x == 1 && z < 3)
+              ? Wave.Cell.PASS
+              : Wave.Cell.WALL;
+        };
+    for (int stage = 0; stage < 12; stage++) {
+      int floor = w.head();
+      assertNotEquals(Integer.MAX_VALUE, floor);
+      int cap = floor + 20;
+      for (int tx = -6; tx <= 6; tx++)
+        for (int tz = -6; tz <= 6; tz++) {
+          long target = p(-16 + tx, 0, -16 + tz);
+          int exact = Integer.MAX_VALUE;
+          for (int x = -6; x <= 6; x++)
+            for (int z = -6; z <= 6; z++) {
+              long at = p(-16 + x, 0, -16 + z);
+              int known = w.distance(at);
+              if (!w.reached(at) && known != Integer.MAX_VALUE)
+                exact = Math.min(exact, known + Ecosystem.lowerBound(at, target));
+            }
+          int lower = w.contenderBound(target, floor, cap);
+          if (exact <= cap)
+            assertTrue(lower <= exact, "a reachable pending contender was excluded");
+        }
+      for (int n = 0; n < 10; n++) w.step(900, room, (q, d) -> true);
+    }
+  }
 }

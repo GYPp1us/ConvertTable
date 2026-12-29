@@ -74,11 +74,54 @@ final class Wave {
 
   static final class Page {
     long stamp;
-    final Short2IntOpenHashMap best = new Short2IntOpenHashMap();
+    private Short2IntOpenHashMap sparse = new Short2IntOpenHashMap();
+    private int[] dense; // 0 = absent; live path cost is always < INT_MAX-17
+    private int count;
     final long[] reached = new long[64];
 
     Page() {
-      best.defaultReturnValue(Integer.MAX_VALUE);
+      sparse.defaultReturnValue(Integer.MAX_VALUE);
+    }
+
+    int best(short ix) {
+      if (dense == null) return sparse.get(ix);
+      int v = dense[ix];
+      return v == 0 ? Integer.MAX_VALUE : v - 1;
+    }
+
+    void put(short ix, int value) {
+      if (value == Integer.MAX_VALUE)
+        throw new IllegalArgumentException("unfinished path cannot be offered");
+      if (dense != null) {
+        if (dense[ix] == 0) count++;
+        dense[ix] = value + 1;
+      } else {
+        if (sparse.put(ix, value) == Integer.MAX_VALUE) count++;
+        if (count == 1024) {
+          dense = new int[4096];
+          for (var it = sparse.short2IntEntrySet().fastIterator(); it.hasNext(); ) {
+            var e = it.next();
+            dense[e.getShortKey()] = e.getIntValue() + 1;
+          }
+          sparse = null;
+        }
+      }
+    }
+
+    void writeDistances(DataOutput out) throws IOException {
+      out.writeShort(count);
+      if (dense != null) {
+        for (short i = 0; i < 4096; i++)
+          if (dense[i] != 0) {
+            out.writeShort(i);
+            out.writeInt(dense[i] - 1);
+          }
+      } else
+        for (var it = sparse.short2IntEntrySet().fastIterator(); it.hasNext(); ) {
+          var e = it.next();
+          out.writeShort(e.getShortKey());
+          out.writeInt(e.getIntValue());
+        }
     }
 
     boolean reached(int i) {
@@ -160,11 +203,7 @@ final class Wave {
       var bits = page.bits();
       out.writeShort(bits.length);
       out.write(bits);
-      out.writeShort(page.best.size());
-      for (var e : page.best.short2IntEntrySet()) {
-        out.writeShort(e.getShortKey());
-        out.writeInt(e.getIntValue());
-      }
+      page.writeDistances(out);
     }
     return bytes.toByteArray();
   }
@@ -177,9 +216,9 @@ final class Wave {
     int entries = bound(in.readUnsignedShort(), 4096);
     for (int i = 0; i < entries; i++) {
       short cell = in.readShort();
-      if (cell < 0 || cell >= 4096 || page.best.containsKey(cell))
+      if (cell < 0 || cell >= 4096 || page.best(cell) != Integer.MAX_VALUE)
         throw new IOException("Invalid cold cell");
-      page.best.put(cell, bound(in.readInt(), Integer.MAX_VALUE));
+      page.put(cell, bound(in.readInt(), Integer.MAX_VALUE - 1));
     }
     if (in.available() != 0) throw new IOException("Trailing cold data");
     return page;
@@ -201,7 +240,7 @@ final class Wave {
     if (!cold.isEmpty() && !resident(s)) return false;
     var page = working(s);
     short i = local(p);
-    return page == null || !page.reached(i) && page.best.get(i) > distance;
+    return page == null || !page.reached(i) && page.best(i) > distance;
   }
 
   private boolean resident(long sec) {
@@ -216,7 +255,7 @@ final class Wave {
       fetching.remove(sec);
       pages.putAndMoveToLast(sec, page);
       if (recentSection == sec) recentPage = page;
-      entries += page.best.size();
+      entries += page.count;
       return true;
     } catch (IOException err) {
       throw new UncheckedIOException(err);
@@ -239,7 +278,7 @@ final class Wave {
       }
       versions.put(s, page.stamp);
       cold.add(s);
-      entries -= page.best.size();
+      entries -= page.count;
       return true;
     } catch (IOException e) {
       throw new UncheckedIOException(e);
@@ -252,6 +291,18 @@ final class Wave {
   // are rechecked.
   private final Long2ObjectOpenHashMap<LongOpenHashSet> parked = new Long2ObjectOpenHashMap<>();
   int depth, settled, queued, min, entries;
+
+  // Counts actual pending records (including harmless stale duplicates), rebuildable from the FIFO.
+  private static final class FrontPage {
+    final long[] pending = new long[64];
+    int records;
+
+    boolean has(int loc) {
+      return (pending[loc >>> 6] & (1L << (loc & 63))) != 0;
+    }
+  }
+
+  private final Long2ObjectOpenHashMap<FrontPage> frontierSections = new Long2ObjectOpenHashMap<>();
 
   Wave(long root) {
     this();
@@ -275,16 +326,20 @@ final class Wave {
       if (recentSection == sec) recentPage = pg;
     }
     short i = local(pos);
-    int old = pg.best.get(i);
+    int old = pg.best(i);
     if (d >= old || pg.reached(i)) return;
     if (old == Integer.MAX_VALUE) entries++;
     pg.stamp = 0;
-    pg.best.put(i, d);
+    pg.put(i, d);
     enqueue(pos, d);
   }
 
   private void enqueue(long pos, int d) {
     int b = d % N;
+    FrontPage front = frontierSections.computeIfAbsent(section(pos), k -> new FrontPage());
+    int loc = local(pos);
+    front.pending[loc >>> 6] |= 1L << (loc & 63);
+    front.records++;
     nodes[b].enqueue(pos);
     costs[b].enqueue(d);
     if (queued++ == 0 || d < min) min = d;
@@ -300,6 +355,52 @@ final class Wave {
     return min;
   }
 
+  /**
+   * Every still admissible path has a first not-yet-settled site on the current Dial frontier. The
+   * route still needs at least the 10/14/17 metric from there to the contested target. Search only
+   * the small authorized band; cold pages or an unusually large band stay conservative. No
+   * synchronous reads or world scans.
+   */
+  int contenderBound(long target, int floor, int cap) {
+    if (floor > cap) return Integer.MAX_VALUE;
+    int radius = Math.min(2, (cap - floor) / 10);
+    int cutoff = (int) Math.min(cap, (long) floor + radius * 10 + 9);
+    int px = BlockPos.getX(target), py = BlockPos.getY(target), pz = BlockPos.getZ(target);
+    int result = cutoff == Integer.MAX_VALUE ? Integer.MAX_VALUE : cutoff + 1;
+    for (int sx = (px - radius) >> 4; sx <= (px + radius) >> 4; sx++)
+      for (int sy = (py - radius) >> 4; sy <= (py + radius) >> 4; sy++)
+        for (int sz = (pz - radius) >> 4; sz <= (pz + radius) >> 4; sz++) {
+          long key = SectionPos.asLong(sx, sy, sz);
+          FrontPage front = frontierSections.get(key);
+          if (front == null) continue;
+          if (cold.contains(key)) return floor;
+          Page pg = pages.get(key);
+          if (pg == null) return floor;
+          for (int x = Math.max(px - radius, sx << 4);
+              x <= Math.min(px + radius, (sx << 4) + 15);
+              x++)
+            for (int y = Math.max(py - radius, sy << 4);
+                y <= Math.min(py + radius, (sy << 4) + 15);
+                y++)
+              for (int z = Math.max(pz - radius, sz << 4);
+                  z <= Math.min(pz + radius, (sz << 4) + 15);
+                  z++) {
+                int local = (x & 15) | ((z & 15) << 4) | ((y & 15) << 8);
+                if (!front.has(local) || pg.reached(local)) continue;
+                int d = pg.best((short) local);
+                if (d == Integer.MAX_VALUE) continue;
+                long q = BlockPos.asLong(x, y, z);
+                long dist = (long) Math.max(floor, d) + Ecosystem.lowerBound(q, target);
+                if (dist < result) {
+                  result = (int) dist;
+                  if (result == floor) return result;
+                }
+              }
+        }
+    // Unexamined sites lie at Chebyshev radius+1 or farther, costing >= 10*(radius+1).
+    return result;
+  }
+
   boolean reached(long p) {
     long s = section(p);
     if (!resident(s)) return false;
@@ -311,11 +412,15 @@ final class Wave {
     long s = section(p);
     if (!resident(s)) return Integer.MAX_VALUE;
     var pg = working(s);
-    return pg == null ? Integer.MAX_VALUE : pg.best.get(local(p));
+    return pg == null ? Integer.MAX_VALUE : pg.best(local(p));
   }
 
   long bytes() {
-    return pages.size() * 720L + entries * 16L + queued * 16L + parked.size() * 128L;
+    return pages.size() * 720L
+        + entries * 16L
+        + queued * 16L
+        + frontierSections.size() * 600L
+        + parked.size() * 128L;
   }
 
   int parkedSections() {
@@ -330,13 +435,18 @@ final class Wave {
     if (!cold.isEmpty())
       for (int x : new int[] {-1, 1})
         for (int y : new int[] {-1, 1})
-          for (int z : new int[] {-1, 1}) if (!resident(section(offset(next, x, y, z)))) return -1;
+          for (int z : new int[] {-1, 1}) if (!resident(section(offset(next, x, y, z)))) return -2;
     long pos = nodes[b].dequeueLong();
     costs[b].dequeueInt();
     queued--;
+    var section = section(pos);
+    var front = frontierSections.get(section);
+    if (--front.records == 0) frontierSections.remove(section);
     var pg = pages.get(section(pos));
     short i = local(pos);
-    if (pg.reached(i) || pg.best.get(i) != d) return 1;
+    if (pg.reached(i) || pg.best(i) != d) return 1;
+    front.pending[i >>> 6] &=
+        ~(1L << (i & 63)); // stale entries for other costs cannot resurrect an old candidate
     Cell here = world.at(pos);
     if (here == Cell.UNKNOWN) {
       park(pos, pos);
@@ -417,11 +527,7 @@ final class Wave {
         byte[] bits = pg.bits();
         out.writeShort(bits.length);
         out.write(bits);
-        out.writeShort(pg.best.size());
-        for (var v : pg.best.short2IntEntrySet()) {
-          out.writeShort(v.getShortKey());
-          out.writeInt(v.getIntValue());
-        }
+        pg.writeDistances(out);
       }
     out.writeLong(serial);
     out.writeInt(cold.size() + (toDisk != null ? pages.size() : 0));
@@ -485,9 +591,9 @@ final class Wave {
       int n = bound(in.readUnsignedShort(), 4096);
       for (int j = 0; j < n; j++) {
         short loc = in.readShort();
-        if (loc < 0 || loc >= 4096 || p.best.containsKey(loc))
+        if (loc < 0 || loc >= 4096 || p.best(loc) != Integer.MAX_VALUE)
           throw new IOException("bad page distance");
-        p.best.put(loc, bound(in.readInt(), Integer.MAX_VALUE));
+        p.put(loc, bound(in.readInt(), Integer.MAX_VALUE - 1));
       }
       w.entries += n;
       w.pages.put(s, p);

@@ -97,6 +97,7 @@ public final class EngineEconomyGameTest {
             return;
           }
           if (st.phase == 2) {
+            if (!view.keySlot().item().equals("minecraft:wheat_seeds")) return;
             if (waitFor(
                 BiosphereApi.configure(
                     player, id(tag + "lock"), c.id, view.revision(), "low", "meadow"))) return;

@@ -17,6 +17,23 @@ public final class CoreEntity extends BlockEntity implements WorldlyContainer {
   private NonNullList<ItemStack> slots = NonNullList.withSize(2, ItemStack.EMPTY);
   private UUID core, owner;
   private String seedReceipt = "", outputReceipt = "";
+  // Family-local monotonically issued slate ordinals live with the physical hopper-facing escrow.
+  // Restoring an older WAL cannot mint an earlier ticket even after several later families paid.
+  private final long[] nextSlate = new long[4];
+
+  private record SlateOrdinal(int family, long sequence) {}
+
+  private SlateOrdinal ordinal(String op) {
+    if (core == null || !op.startsWith("slate/")) return null;
+    String[] fields = op.split("/", -1);
+    if (fields.length != 4 || !fields[1].equals(core.toString()))
+      throw new IllegalArgumentException("wrong slate owner");
+    int f = Integer.parseInt(fields[2]);
+    long n = Long.parseLong(fields[3]);
+    if (f < 0 || f >= nextSlate.length || n < 0 || n == Long.MAX_VALUE)
+      throw new IllegalArgumentException("invalid slate ordinal");
+    return new SlateOrdinal(f, n);
+  }
 
   CoreEntity(BlockPos p, BlockState s) {
     super(EngineModule.CORE_TYPE, p, s);
@@ -46,6 +63,12 @@ public final class CoreEntity extends BlockEntity implements WorldlyContainer {
   }
 
   boolean issue(ItemStack stack, String operation) {
+    SlateOrdinal t = ordinal(operation);
+    if (t != null) {
+      if (t.sequence < nextSlate[t.family]) return true;
+      // Missing ordinal is not an invitation to mint an unproven transfer.
+      if (t.sequence != nextSlate[t.family]) return false;
+    }
     if (outputReceipt.equals(operation)) return true;
     var old = slots.get(1);
     if (!old.isEmpty()
@@ -54,6 +77,7 @@ public final class CoreEntity extends BlockEntity implements WorldlyContainer {
     if (old.isEmpty()) slots.set(1, stack.copy());
     else old.grow(stack.getCount());
     outputReceipt = operation;
+    if (t != null) nextSlate[t.family] = t.sequence + 1;
     setChanged();
     return true;
   }
@@ -138,6 +162,7 @@ public final class CoreEntity extends BlockEntity implements WorldlyContainer {
     }
     out.putString("SeedReceipt", seedReceipt);
     out.putString("OutputReceipt", outputReceipt);
+    for (int i = 0; i < nextSlate.length; i++) out.putLong("NextSlate" + i, nextSlate[i]);
   }
 
   @Override
@@ -149,5 +174,11 @@ public final class CoreEntity extends BlockEntity implements WorldlyContainer {
     owner = in.getString("Owner").map(UUID::fromString).orElse(null);
     seedReceipt = in.getStringOr("SeedReceipt", "");
     outputReceipt = in.getStringOr("OutputReceipt", "");
+    for (int i = 0; i < nextSlate.length; i++)
+      nextSlate[i] = Math.max(0, in.getLongOr("NextSlate" + i, 0L));
+    if (outputReceipt.startsWith("slate/")) {
+      var t = ordinal(outputReceipt);
+      if (t != null) nextSlate[t.family] = Math.max(nextSlate[t.family], t.sequence + 1);
+    }
   }
 }
