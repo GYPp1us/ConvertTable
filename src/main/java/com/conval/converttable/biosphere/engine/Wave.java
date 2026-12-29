@@ -398,6 +398,56 @@ final class Wave {
               }
         }
     // Unexamined sites lie at Chebyshev radius+1 or farther, costing >= 10*(radius+1).
+    if (cap - floor > 29) {
+      // Slower rival, wider virtual horizon: bound the unfinished path by sections on its
+      // ACTUAL frontier. A small allocation-free bit scan tightens close boxes. On cold or
+      // crowded pages the whole box remains a conservative witness, not an invented claim.
+      int broad = cap == Integer.MAX_VALUE ? Integer.MAX_VALUE : cap + 1, inspect = 80;
+      for (var iterator = frontierSections.long2ObjectEntrySet().fastIterator();
+          iterator.hasNext(); ) {
+        var e = iterator.next();
+        long section = e.getLongKey();
+        var f = e.getValue();
+        int x0 = SectionPos.x(section) << 4,
+            y0 = SectionPos.y(section) << 4,
+            z0 = SectionPos.z(section) << 4;
+        long near =
+            BlockPos.asLong(
+                Math.max(x0, Math.min(x0 + 15, px)),
+                Math.max(y0, Math.min(y0 + 15, py)),
+                Math.max(z0, Math.min(z0 + 15, pz)));
+        int base =
+            (int) Math.min(Integer.MAX_VALUE, (long) floor + Ecosystem.lowerBound(near, target));
+        if (base >= broad) continue;
+        var pg = pages.get(section);
+        if (inspect <= 0 || cold.contains(section) || pg == null) {
+          broad = base;
+          continue;
+        }
+        int localBest = broad;
+        for (int word = 0; word < 64; word++) {
+          long bits = f.pending[word];
+          while (bits != 0) {
+            if (--inspect < 0) {
+              localBest = base;
+              break;
+            }
+            int index = word * 64 + Long.numberOfTrailingZeros(bits);
+            bits &= bits - 1;
+            if (pg.reached(index)) continue;
+            int at = pg.best((short) index);
+            if (at == Integer.MAX_VALUE) continue;
+            long v =
+                (long) Math.max(floor, at) + Ecosystem.lowerBound(position(section, index), target);
+            if (v < localBest) localBest = (int) v;
+          }
+          if (inspect < 0 || localBest == base) break;
+        }
+        broad = Math.min(broad, localBest);
+        if (broad == floor) break;
+      }
+      result = Math.max(result, broad);
+    }
     return result;
   }
 

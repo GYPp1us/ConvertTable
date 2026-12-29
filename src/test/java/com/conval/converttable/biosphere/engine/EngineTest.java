@@ -550,4 +550,55 @@ final class EngineTest {
       for (int n = 0; n < 10; n++) w.step(900, room, (q, d) -> true);
     }
   }
+
+  @Test
+  void cpuDelayCannotTurnARealTiedFrontIntoAnEarlierGrant() throws Exception {
+    var a = new CoreState(UUID.randomUUID(), UUID.randomUUID(), p(-19, 112, -16), 90);
+    var b = new CoreState(UUID.randomUUID(), UUID.randomUUID(), p(-13, 112, -16), 90);
+    // Two very different physical service schedules; only actual eligible steps are counted.
+    for (int wall = 1; wall <= 180; wall++) {
+      if (wall % 3 == 0 && a.clock100 < 1200) a.earn(a.tempo());
+      if (wall % 11 == 0 && b.clock100 < 1200) b.earn(b.tempo());
+      for (int d : new int[] {0, 10, 14, 17, 20, 30, 40, 60}) {
+        long at = 90 + 2 * ((d + 9) / 10);
+        assertEquals(at, a.prospectiveArrival(d));
+        assertEquals(at, b.prospectiveArrival(d));
+        assertTrue(a.distanceByEpoch(at) >= d && b.distanceByEpoch(at) >= d);
+        if (d > 0) {
+          assertTrue(a.distanceByEpoch(at - 1) < d);
+          assertTrue(b.distanceByEpoch(at - 1) < d);
+        }
+      }
+    }
+    assertEquals(96, a.arrival(30));
+    assertEquals(a.arrival(30), b.arrival(30));
+    a.externalEvent(1000);
+    assertEquals(96, a.prospectiveArrival(30));
+    assertEquals(1002, a.prospectiveArrival(70));
+    a.earn(a.tempo());
+    a.earn(a.tempo());
+    assertEquals(1002, a.arrival(70));
+    var re = CoreState.decode(a.encode());
+    assertEquals(a.effectiveEpoch, re.effectiveEpoch);
+    assertEquals(1002, re.arrival(70));
+  }
+
+  @Test
+  void slowGearProjectsOnlyItsActualFutureRateAndNeverGrantsAWrite() {
+    var c = new CoreState(UUID.randomUUID(), UUID.randomUUID(), p(0, 0, 0), 200);
+    c.stones.put(101, "SLOW");
+    long projected = c.prospectiveArrival(10);
+    assertEquals(206, projected);
+    assertEquals(-1, c.distanceByEpoch(199));
+    assertEquals(0, c.distanceByEpoch(205));
+    assertEquals(10, c.distanceByEpoch(206));
+    assertEquals(0, c.limit(0));
+    for (int k = 0; k < 6; k++) c.earn(c.tempo());
+    assertEquals(206, c.arrival(10));
+    c.stones.put(102, "FROZEN");
+    c.externalEvent(240);
+    assertEquals(Long.MAX_VALUE, c.prospectiveArrival(20));
+    assertEquals(10, c.distanceByEpoch(10000));
+    assertEquals(10, c.limit(0));
+  }
 }

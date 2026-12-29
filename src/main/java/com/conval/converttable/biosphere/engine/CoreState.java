@@ -75,7 +75,56 @@ final class CoreState {
 
   final UUID id, owner;
   final long root, birth;
-  long speedRemainder;
+  long speedRemainder, effectiveEpoch;
+
+  // CPU dispatch delay is not a world event. Only earned logical ticks age this coordinate.
+  void externalEvent(long at) {
+    effectiveEpoch = Math.max(effectiveEpoch, at);
+  }
+
+  void earn(int rate) {
+    if (rate <= 0) return;
+    effectiveEpoch++;
+    speedRemainder += rate;
+    clock100 += speedRemainder / 100;
+    speedRemainder %= 100;
+    grant(effectiveEpoch);
+  }
+
+  long prospectiveArrival(int distance) {
+    long earned = arrival(distance);
+    if (earned != Long.MAX_VALUE) return earned;
+    int rate = tempo();
+    if (rate <= 0) return Long.MAX_VALUE;
+    long need = ((distance + 9L) / 10) * 20000L - (clock100 * 100L + speedRemainder);
+    long ticks = Math.max(0, (need + rate - 1) / rate);
+    return effectiveEpoch > Long.MAX_VALUE - ticks ? Long.MAX_VALUE : effectiveEpoch + ticks;
+  }
+
+  int distanceByEpoch(long t) {
+    if (t < birth) return -1;
+    if (t >= effectiveEpoch) {
+      long delta = Math.min(1_000_000_000L, t - effectiveEpoch);
+      long raw = clock100 * 100L + speedRemainder + delta * tempo();
+      return (int) Math.min(Integer.MAX_VALUE - 18L, Math.max(0, raw / 20000) * 10);
+    }
+    int lo = 0, hi = grants.size() - 1, band = 0;
+    while (lo <= hi) {
+      int mid = (lo + hi) >>> 1;
+      Span span = grants.get(mid);
+      if (span.at > t) hi = mid - 1;
+      else {
+        band =
+            span.every == 0
+                ? span.last
+                : span.first
+                    + (int) Math.min((long) span.last - span.first, (t - span.at) / span.every);
+        lo = mid + 1;
+      }
+    }
+    return (int) Math.min(Integer.MAX_VALUE - 18L, 10L * band);
+  }
+
   long rev = 1, climateRev = 1, sealRev = 1, loadedTick, clock100, frontierCommits, seq = 1;
   boolean retired;
   String pool = "meadow", key = "";
@@ -167,6 +216,7 @@ final class CoreState {
     this.owner = owner;
     this.root = root;
     this.birth = birth;
+    this.effectiveEpoch = birth;
     restart();
   }
 
@@ -217,7 +267,7 @@ final class CoreState {
   byte[] encode(SavePages target, StateParts parts) throws IOException {
     var bytes = new ByteArrayOutputStream();
     try (var o = new DataOutputStream(bytes)) {
-      o.writeInt(0x454e4706);
+      o.writeInt(0x454e4707);
       o.writeBoolean(parts != null);
       uuid(o, id);
       uuid(o, owner);
@@ -229,6 +279,7 @@ final class CoreState {
       o.writeLong(loadedTick);
       o.writeLong(clock100);
       o.writeLong(speedRemainder);
+      o.writeLong(effectiveEpoch);
       o.writeLong(frontierCommits);
       o.writeLong(seq);
       o.writeBoolean(retired);
@@ -299,7 +350,9 @@ final class CoreState {
 
   static CoreState decode(byte[] bytes, StateParts parts) throws IOException {
     try (var in = new DataInputStream(new ByteArrayInputStream(bytes))) {
-      if (in.readInt() != 0x454e4706) throw new IOException("Unknown core state schema");
+      int schema = in.readInt();
+      if (schema != 0x454e4706 && schema != 0x454e4707)
+        throw new IOException("Unknown core state schema");
       boolean split = in.readBoolean();
       if (split != (parts != null)) throw new IOException("Incomplete or mismatched head parts");
       var c = new CoreState(uuid(in), uuid(in), in.readLong(), in.readLong());
@@ -309,6 +362,10 @@ final class CoreState {
       c.loadedTick = in.readLong();
       c.clock100 = in.readLong();
       c.speedRemainder = in.readLong();
+      if (schema == 0x454e4707) {
+        c.effectiveEpoch = in.readLong();
+        if (c.effectiveEpoch < c.birth) throw new IOException("invalid effective epoch");
+      }
       c.frontierCommits = in.readLong();
       c.seq = in.readLong();
       c.retired = in.readBoolean();
@@ -333,6 +390,10 @@ final class CoreState {
           throw new IOException("invalid effective epoch span");
         c.grants.add(g);
         last = g.last;
+      }
+      if (schema == 0x454e4706 && !c.grants.isEmpty()) {
+        var g = c.grants.getLast();
+        c.effectiveEpoch = Math.max(c.birth, g.at + (g.last - g.first) * g.every);
       }
       c.lastClockSample = in.readLong();
       c.lastObserved = in.readLong();

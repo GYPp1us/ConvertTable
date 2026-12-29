@@ -342,6 +342,7 @@ final class Ecosystem implements Closure.Space {
           .values()
           .removeIf(x -> !cores.containsKey(x.core) || x.expires < cores.get(x.core).loadedTick);
     if (topologyDirty) {
+      causalEvent();
       for (var c : cores.values())
         if (!c.retired) {
           c.restart();
@@ -398,12 +399,7 @@ final class Ecosystem implements Closure.Space {
         // could reserve remote cells by old wall time while still far short of reaching them.
         int head = c.rings[0].head();
         boolean withinOneBand = head == Integer.MAX_VALUE || c.limit(0) <= head + 10L;
-        if ((!owes || served && withinOneBand) && !memoryStopped) {
-          c.speedRemainder += tempo;
-          c.clock100 += c.speedRemainder / 100;
-          c.speedRemainder %= 100;
-        }
-        c.grant(level.getGameTime());
+        if (tempo > 0 && (!owes || served && withinOneBand) && !memoryStopped) c.earn(tempo);
         var a = areas.get(c.id);
         if (a != null && !areaDirty && c.closure.state() == Closure.Seal.CLOSED) {
           long prev = c.book.minutes;
@@ -447,6 +443,7 @@ final class Ecosystem implements Closure.Space {
           && (held.isEmpty()
               || catalog.pools().get(c.pool).members().stream()
                   .anyMatch(m -> m.key().equals(held)))) {
+        causalEvent();
         c.key = held;
         c.rev++;
         c.climateRev++;
@@ -675,6 +672,7 @@ final class Ecosystem implements Closure.Space {
           && p.getUUID().equals(be.owner())) {
         if (live == null) {
           cores.put(key, new CoreState(key, p.getUUID(), pos.asLong(), level.getGameTime()));
+          causalEvent();
           markAreaDirty();
         }
         done.put(id, new Journal.Action(id, fp, "APPLIED", "OK"));
@@ -712,6 +710,7 @@ final class Ecosystem implements Closure.Space {
           be.bind(key, p.getUUID(), id);
           var c = new CoreState(key, p.getUUID(), pos.asLong(), level.getGameTime());
           cores.put(key, c);
+          causalEvent();
           markAreaDirty();
           return "OK";
         });
@@ -738,6 +737,7 @@ final class Ecosystem implements Closure.Space {
           // Never mint the core itself; release custody of only the two actual stored stacks.
           if (!key.isEmpty()) Block.popResource(level, pos, key);
           if (!out.isEmpty()) Block.popResource(level, pos, out);
+          causalEvent();
           c.retired = true;
           c.rev++;
           c.seq++;
@@ -762,6 +762,12 @@ final class Ecosystem implements Closure.Space {
     }
   }
 
+  // No unearned route may be backdated across a real player/geometry event.
+  private void causalEvent() {
+    long now = level.getGameTime();
+    for (var c : cores.values()) if (!c.retired) c.externalEvent(now);
+  }
+
   String configure(ServerPlayer p, UUID op, UUID id, long rev, String terrain, String pool) {
     if (op == null || id == null || pool == null) return "BAD_INPUT";
     var c = cores.get(id);
@@ -781,6 +787,7 @@ final class Ecosystem implements Closure.Space {
           if (!key.isEmpty() && group.members().stream().noneMatch(m -> m.key().equals(key)))
             return "BAD_INPUT";
           if (!c.pool.equals(pool) || !c.key.equals(key)) {
+            causalEvent();
             c.pool = pool;
             c.key = key;
             c.rev++;
@@ -951,6 +958,7 @@ final class Ecosystem implements Closure.Space {
                 case OFF -> null;
               };
           if (required != null && !state(k).is(required)) return "UNSUITABLE_SITE";
+          causalEvent();
           if (mode == BiosphereApi.Stone.OFF) c.stones.remove(k);
           else c.stones.put(k, mode.name());
           c.rev++;
@@ -1175,7 +1183,7 @@ final class Ecosystem implements Closure.Space {
     if (ring > 0 && (!c.rings[ring - 1].reached(p) || !c.id.equals(claims.get(p)))) return false;
     if (ring == 0) {
       var old = claims.get(p);
-      if (old == null && !canArriveFirst(c, p, d, live)) return false;
+      if (old == null && p != c.root && !canArriveFirst(c, p, d, live)) return false;
       var owner = old == null ? claims.putIfAbsent(p, c.id) : old;
       if (owner != null && !owner.equals(c.id)) return false;
 
@@ -1229,18 +1237,19 @@ final class Ecosystem implements Closure.Space {
               && !current.closure.includes(other.root)
           || other.closure.state() == Closure.Seal.CLOSED && !other.closure.includes(p)) continue;
       int head = other.rings[0].head();
-      if (head == Integer.MAX_VALUE || head > other.limit(0)) continue;
+      if (head == Integer.MAX_VALUE) continue;
       int min = Math.max(lowerBound(other.root, p), head);
-      if (min > other.limit(0)) continue;
-      long theirs = other.arrival(min);
+      long theirs = other.prospectiveArrival(min);
       if (theirs < mine
           || theirs == mine
               && (min < d || min == d && UUID_ORDER.compare(other.id, current.id) < 0)) {
-        // A spherical lower bound alone cannot prove a contender near a closed wall or a long
-        // shaft.
-        min = Math.max(min, other.rings[0].contenderBound(p, head, other.limit(0)));
-        if (min > other.limit(0)) continue;
-        theirs = other.arrival(min);
+        // A slower CPU slice is not proof that a real competing path lost. Projection can
+        // only DELAY a disputed site; it never authorizes this other root to write a cell.
+        int cap = other.distanceByEpoch(mine);
+        if (min > cap) continue;
+        min = Math.max(min, other.rings[0].contenderBound(p, head, cap));
+        if (min > cap) continue;
+        theirs = other.prospectiveArrival(min);
         if (theirs < mine
             || theirs == mine
                 && (min < d || min == d && UUID_ORDER.compare(other.id, current.id) < 0))
