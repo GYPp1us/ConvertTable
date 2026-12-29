@@ -211,9 +211,14 @@ final class CoreState {
   }
 
   byte[] encode(SavePages target) throws IOException {
+    return encode(target, null);
+  }
+
+  byte[] encode(SavePages target, StateParts parts) throws IOException {
     var bytes = new ByteArrayOutputStream();
     try (var o = new DataOutputStream(bytes)) {
-      o.writeInt(0x454e4705);
+      o.writeInt(0x454e4706);
+      o.writeBoolean(parts != null);
       uuid(o, id);
       uuid(o, owner);
       o.writeLong(root);
@@ -234,17 +239,25 @@ final class CoreState {
         o.writeUTF(e.getKey());
         o.writeLong(e.getValue());
       }
-      o.writeInt(beds.size());
-      for (var e : beds.long2ObjectEntrySet()) {
-        o.writeLong(e.getLongKey());
-        e.getValue().write(o);
-      }
+      StateParts.write(
+          parts,
+          "habitat_bed",
+          0,
+          o,
+          part -> {
+            part.writeInt(beds.size());
+            for (var e : beds.long2ObjectEntrySet()) {
+              part.writeLong(e.getLongKey());
+              e.getValue().write(part);
+            }
+          });
       o.writeInt(stones.size());
       for (var e : stones.long2ObjectEntrySet()) {
         o.writeLong(e.getLongKey());
         o.writeUTF(e.getValue());
       }
-      claims.write(o);
+      claims.write(
+          o, target == null ? null : (sec, stamp, data) -> target.stage(3, sec, stamp, data));
       o.writeInt(protectedEdits.size());
       for (long v : protectedEdits) o.writeLong(v);
       o.writeInt(grants.size());
@@ -265,22 +278,30 @@ final class CoreState {
         o.writeLong(e.getValue().seen);
         o.writeLong(e.getValue().units);
       }
-      book.write(o);
+      StateParts.write(parts, "book", 0, o, book::write);
       for (int i = 0; i < rings.length; i++) {
         final int band = i;
         rings[i].write(
             o,
             target == null
                 ? null
-                : (sec, stamp, contents) -> target.stage(band, sec, stamp, contents));
+                : (sec, stamp, contents) -> target.stage(band, sec, stamp, contents),
+            parts,
+            i);
       }
     }
     return bytes.toByteArray();
   }
 
   static CoreState decode(byte[] bytes) throws IOException {
+    return decode(bytes, null);
+  }
+
+  static CoreState decode(byte[] bytes, StateParts parts) throws IOException {
     try (var in = new DataInputStream(new ByteArrayInputStream(bytes))) {
-      if (in.readInt() != 0x454e4705) throw new IOException("Unknown core state schema");
+      if (in.readInt() != 0x454e4706) throw new IOException("Unknown core state schema");
+      boolean split = in.readBoolean();
+      if (split != (parts != null)) throw new IOException("Incomplete or mismatched head parts");
       var c = new CoreState(uuid(in), uuid(in), in.readLong(), in.readLong());
       c.rev = in.readLong();
       c.climateRev = in.readLong();
@@ -295,8 +316,10 @@ final class CoreState {
       c.key = in.readUTF();
       int deck = Wave.bound(in.readInt(), 1 << 15);
       for (int i = 0; i < deck; i++) c.cursors.put(in.readUTF(), in.readLong());
-      int n = Wave.bound(in.readInt(), 2_000_000);
-      for (int i = 0; i < n; i++) c.beds.put(in.readLong(), Bed.read(in));
+      var bedStream = StateParts.read(parts, "habitat_bed", 0, in);
+      int n = Wave.bound(bedStream.readInt(), 2_000_000);
+      for (int i = 0; i < n; i++) c.beds.put(bedStream.readLong(), Bed.read(bedStream));
+      StateParts.consumed(parts, bedStream);
       n = Wave.bound(in.readInt(), 1 << 18);
       for (int i = 0; i < n; i++) c.stones.put(in.readLong(), in.readUTF());
       c.claims.read(in);
@@ -318,8 +341,10 @@ final class CoreState {
       n = Wave.bound(in.readInt(), 1 << 20);
       for (int k = 0; k < n; k++)
         c.meters.put(uuid(in), new Meter(large(in), in.readLong(), in.readLong()));
-      c.book = Book.read(in);
-      for (int i = 0; i < 3; i++) c.rings[i] = Wave.read(in);
+      var bi = StateParts.read(parts, "book", 0, in);
+      c.book = Book.read(bi);
+      StateParts.consumed(parts, bi);
+      for (int i = 0; i < 3; i++) c.rings[i] = Wave.read(in, parts, i);
       if (in.available() != 0) throw new IOException("Trailing core data");
       return c;
     }

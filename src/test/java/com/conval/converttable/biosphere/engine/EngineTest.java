@@ -210,7 +210,8 @@ final class EngineTest {
       j.checkpoint(Map.of(), Map.of("ticket", "OK"), true).join();
     }
     try (var j = new Journal(root, "minecraft:overworld")) {
-      assertEquals("ACK", j.initial.join().operations().get("ticket").state());
+      assertFalse(j.initial.join().operations().containsKey("ticket"));
+      assertEquals("ACK", j.prepare("ticket", "one").join().state());
     }
     try (var db =
             DriverManager.getConnection(
@@ -388,5 +389,89 @@ final class EngineTest {
     var re = CoreState.decode(c.encode());
     assertEquals(104, re.arrival(10));
     assertEquals(119, re.arrival(30));
+  }
+
+  @Test
+  void normalizedColdClaimsAndOldReceiptsAreFetchedOnDemand(@TempDir Path root) throws Exception {
+    UUID id = UUID.randomUUID();
+    var c = new CoreState(id, UUID.randomUUID(), p(-17, 80, -1), 1);
+    long old = p(-17, 80, -1), later = p(-18, 80, -1);
+    c.claims.add(old);
+    try (var j = new Journal(root, "minecraft:overworld")) {
+      j.initial.join();
+      var rows = new ArrayList<Journal.DiskPage>();
+      byte[] head =
+          c.encode(
+              (band, sec, stamp, bytes) ->
+                  rows.add(
+                      new Journal.DiskPage(
+                          id, band, band == 3 ? 0 : c.sealRev, sec, stamp, bytes)));
+      assertTrue(rows.stream().anyMatch(r -> r.ring() == 3));
+      j.storePages(rows).join();
+      j.prepare("persisted", "do-not-redeliver").join();
+      j.checkpoint(Map.of(id, head), Map.of("persisted", "OK"), true).join();
+      c.claims.add(later);
+      rows.clear();
+      c.encode(
+          (band, sec, stamp, bytes) ->
+              rows.add(
+                  new Journal.DiskPage(id, band, band == 3 ? 0 : c.sealRev, sec, stamp, bytes)));
+      j.storePages(rows).join();
+    }
+    try (var j = new Journal(root, "minecraft:overworld")) {
+      var prev = j.initial.join();
+      assertFalse(prev.operations().containsKey("persisted"));
+      assertEquals("ACK", j.prepare("persisted", "do-not-redeliver").join().state());
+      var d = CoreState.decode(prev.cores().get(id));
+      assertTrue(d.claims.anyCold());
+      assertNull(d.claims.words(Wave.section(old)));
+      d.claims.pager = j.pager(id, 3, 0);
+      for (int k = 0; k < 1500 && d.claims.pending(Wave.section(old)); k++) Thread.sleep(1);
+      assertTrue(d.claims.contains(old));
+      assertFalse(d.claims.contains(later), "unpublished future ownership must not leak");
+    }
+  }
+
+  @Test
+  void typedHeadAndUniqueEconomicColumnRoundtrip(@TempDir Path path) throws Exception {
+    var id = UUID.randomUUID();
+    var c = new CoreState(id, UUID.randomUUID(), p(-17, 2, -1), 42);
+    var parts = new StateParts();
+    long key = net.minecraft.world.level.ChunkPos.pack(-17, -1);
+    c.book.stock = java.math.BigDecimal.valueOf(3);
+    try (var j = new Journal(path, "test:world")) {
+      j.initial.join();
+      var pages = new ArrayList<Journal.DiskPage>();
+      byte[] head =
+          c.encode(
+              (kind, sec, stamp, b) ->
+                  pages.add(
+                      new Journal.DiskPage(id, kind, kind == 3 ? 0 : c.sealRev, sec, stamp, b)),
+              parts);
+      assertEquals(8, parts.rows.size());
+      j.storePages(pages).join();
+      j.checkpoint(
+              Map.of(id, head),
+              Map.of(),
+              true,
+              Map.of(id, parts),
+              List.of(new Journal.Column(key, id, 19, 8, "sand", 2)))
+          .join();
+    }
+    try (var j = new Journal(path, "test:world")) {
+      var i = j.initial.join();
+      var recovered = CoreState.decode(i.cores().get(id), i.parts().get(id));
+      assertEquals(0, recovered.book.stock.compareTo(java.math.BigDecimal.valueOf(3)));
+      assertEquals(19, j.column(key).join().orElseThrow().bedY());
+      assertTrue(j.column(key + 1).join().isEmpty());
+    }
+    try (var db = DriverManager.getConnection("jdbc:sqlite:" + path.resolve("test_world.sqlite"));
+        var st = db.createStatement()) {
+      st.executeUpdate("UPDATE frontier SET crc=crc+1 WHERE slot=0");
+    }
+    try (var j = new Journal(path, "test:world")) {
+      assertThrows(java.util.concurrent.CompletionException.class, j.initial::join);
+      assertNotNull(j.fault);
+    }
   }
 }

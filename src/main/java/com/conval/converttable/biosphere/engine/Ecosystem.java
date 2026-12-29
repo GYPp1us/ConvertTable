@@ -43,7 +43,36 @@ final class Ecosystem implements Closure.Space {
   private final TreeMap<UUID, CoreState> cores = new TreeMap<>(UUID_ORDER);
   private final Ownership claims = new Ownership();
 
+  private boolean everColdClaims;
+
   private final class Ownership {
+    boolean readySection(long sec) {
+      if (!everColdClaims) return true;
+      boolean ok = true;
+      for (var c : cores.values())
+        if (!c.retired && c.claims.anyCold()) {
+          long old = c.claims.cacheGeneration;
+          if (c.claims.pending(sec)) ok = false;
+          if (old != c.claims.cacheGeneration) valid = false;
+        }
+      return ok;
+    }
+
+    boolean ready(long p) {
+      return readySection(Wave.section(p));
+    }
+
+    boolean neighborhood(long p) {
+      if (!everColdClaims) return true;
+      int x = BlockPos.getX(p), y = BlockPos.getY(p), z = BlockPos.getZ(p);
+      boolean ok = true;
+      for (int cx = (x - 1) >> 4; cx <= (x + 1) >> 4; cx++)
+        for (int cy = (y - 1) >> 4; cy <= (y + 1) >> 4; cy++)
+          for (int cz = (z - 1) >> 4; cz <= (z + 1) >> 4; cz++)
+            if (!readySection(SectionPos.asLong(cx, cy, cz))) ok = false;
+      return ok;
+    }
+
     private CoreState[] active = new CoreState[0];
     private long[][] words = new long[0][];
     private long section;
@@ -109,6 +138,7 @@ final class Ecosystem implements Closure.Space {
   private int turn;
   private long memory;
   private boolean memoryStopped;
+  private final Long2LongOpenHashMap certifiedBeds = new Long2LongOpenHashMap();
   private final Long2ObjectOpenHashMap<UUID> colOwner = new Long2ObjectOpenHashMap<>();
 
   Ecosystem(ServerLevel level) {
@@ -121,6 +151,7 @@ final class Ecosystem implements Closure.Space {
   }
 
   void reload() {
+    clearGeometry();
     try (var reader =
         level
             .getServer()
@@ -164,7 +195,9 @@ final class Ecosystem implements Closure.Space {
       var i = journal.initial.join();
       world = i.world();
       for (var e : i.cores().entrySet()) {
-        var c = CoreState.decode(e.getValue());
+        var c = CoreState.decode(e.getValue(), i.parts().get(e.getKey()));
+        c.claims.pager = journal.pager(c.id, 3, 0);
+        everColdClaims |= c.claims.anyCold();
         cores.put(c.id, c);
       }
       done.putAll(i.operations());
@@ -206,6 +239,7 @@ final class Ecosystem implements Closure.Space {
   void save(boolean fence) {
     if (!loaded || broken || cores.isEmpty() || journal.fault != null) return;
     var snapshots = new LinkedHashMap<UUID, byte[]>();
+    var parts = new LinkedHashMap<UUID, StateParts>();
     try {
       // Immutable page versions are prepared in small writer batches. A single transactional
       // head update publishes the whole generation; orphaned future pages cannot become visible
@@ -230,19 +264,57 @@ final class Ecosystem implements Closure.Space {
       }
       var batch = new Batch();
       for (var c : cores.values()) {
+        var fields = new StateParts();
+        parts.put(c.id, fields);
         snapshots.put(
             c.id,
             c.encode(
                 (band, sec, stamp, bytes) ->
-                    batch.add(new Journal.DiskPage(c.id, band, c.sealRev, sec, stamp, bytes))));
+                    batch.add(
+                        new Journal.DiskPage(
+                            c.id, band, band == 3 ? 0 : c.sealRev, sec, stamp, bytes)),
+                fields));
       }
       batch.flush();
       long headers = 0;
       for (var v : snapshots.values()) headers += v.length;
+      for (var fields : parts.values()) headers += fields.size();
+      ArrayList<Journal.Column> columns = null;
+      if (!areaDirty) {
+        columns = new ArrayList<>();
+        for (var row : colOwner.long2ObjectEntrySet()) {
+          var c = cores.get(row.getValue());
+          if (c == null || c.retired) continue;
+          long pos = certifiedBeds.get(row.getLongKey());
+          var bed = c.beds.get(pos);
+          if (bed != null)
+            columns.add(
+                new Journal.Column(
+                    row.getLongKey(),
+                    c.id,
+                    BlockPos.getY(pos),
+                    c.book.minutes,
+                    bed.slate,
+                    c.sealRev));
+        }
+      }
+      headers += columns == null ? 0 : columns.size() * 88L;
       if (headers + journal.queuedBytes.get() > Journal.MAX_QUEUE) journal.barrier().join();
-      var receipt = journal.checkpoint(snapshots, Map.copyOf(applied), fence);
+      var receipt =
+          journal.checkpoint(
+              snapshots,
+              Map.copyOf(applied),
+              fence,
+              parts,
+              columns == null ? null : List.copyOf(columns));
       if (fence) receipt.join();
-      if (fence) applied.clear();
+      if (fence) {
+        for (String id : applied.keySet()) {
+          done.remove(id);
+          recovered.remove(id);
+        }
+        applied.clear();
+      }
     } catch (Exception ex) {
       broken = true;
       ConvertTable.LOGGER.error("Biosphere save failed; writes suspended", ex);
@@ -252,6 +324,7 @@ final class Ecosystem implements Closure.Space {
   void begin(EngineModule.TickBudget b) {
     biomes.clock = level.getGameTime();
     chunkCache.clear();
+    gridTick++;
     if (!ready() || cores.isEmpty()) return;
     recentlyBroken.long2ObjectEntrySet().removeIf(x -> x.getValue().time < level.getGameTime());
     if (level.getGameTime() % 100 == 0)
@@ -280,14 +353,25 @@ final class Ecosystem implements Closure.Space {
       for (var c : cores.values())
         for (var wave : c.rings)
           if (biggest == null || wave.bytes() > biggest.bytes()) biggest = wave;
-      if (biggest != null) {
+      CoreState claimHeavy = null;
+      for (var c : cores.values())
+        if (claimHeavy == null || c.claims.bytes() > claimHeavy.claims.bytes()) claimHeavy = c;
+      if (claimHeavy != null && (biggest == null || claimHeavy.claims.bytes() > biggest.bytes())) {
+        long old = claimHeavy.claims.bytes();
+        if (claimHeavy.claims.spill()) {
+          everColdClaims = true;
+          claims.valid = false;
+          memory -= old - claimHeavy.claims.bytes();
+        }
+      } else if (biggest != null) {
         long old = biggest.bytes();
         if (biggest.spill()) memory -= old - biggest.bytes();
-        memoryStopped = memory >= 64L * 1024 * 1024 - 65536;
       }
+      memoryStopped = memory >= 64L * 1024 * 1024 - 65536;
     }
     for (var c : cores.values())
       if (!c.retired && rootLoaded(c)) {
+        if (c.claims.pager == null) c.claims.pager = journal.pager(c.id, 3, 0);
         sample(c);
         c.loadedTick++;
         int tempo = c.tempo();
@@ -299,7 +383,12 @@ final class Ecosystem implements Closure.Space {
           }
         boolean served = c.frontierCommits != c.lastClockSample;
         c.lastClockSample = c.frontierCommits;
-        if ((!owes || served) && !memoryStopped) {
+        // A serviced micro-slice is not permission to age thousands of unvisited shells. The next
+        // grant stays within one actual pending distance band; otherwise an adjacent, slower front
+        // could reserve remote cells by old wall time while still far short of reaching them.
+        int head = c.rings[0].head();
+        boolean withinOneBand = head == Integer.MAX_VALUE || c.limit(0) <= head + 10L;
+        if ((!owes || served && withinOneBand) && !memoryStopped) {
           c.speedRemainder += tempo;
           c.clock100 += c.speedRemainder / 100;
           c.speedRemainder %= 100;
@@ -391,62 +480,128 @@ final class Ecosystem implements Closure.Space {
         .getBlockState(x & 15, y & 15, z & 15);
   }
 
+  // Small, direct-mapped section cache. Native palette predicates can prove a whole loaded
+  // section contains no seals; individual physical edits, unload or tag reload revoke that proof
+  // immediately.
+  private static final int CACHE = 128;
+  private static final java.util.function.Predicate<BlockState> SEAL_PREDICATE =
+      q -> q.is(FrostRegistry.SEALS);
+
+  private static final class SectionRead {
+    long key;
+    boolean valid, inside, noSeals;
+    LevelChunk chunk;
+    LevelChunkSection sec;
+    long borderTick = Long.MIN_VALUE;
+  }
+
+  private final SectionRead[] reads = new SectionRead[CACHE];
+  private long gridTick;
+
+  private static int readIndex(long key) {
+    return ((int) (key ^ (key >>> 24) ^ (key >>> 42))) & (CACHE - 1);
+  }
+
+  private void clearGeometry() {
+    for (var r : reads) if (r != null) r.valid = false;
+  }
+
+  private void changedGeometry(BlockPos pos) {
+    long key = Wave.section(pos.asLong());
+    var a = reads[readIndex(key)];
+    if (a != null && a.key == key) a.valid = false;
+  }
+
+  private SectionRead geometry(long p) {
+    long key = Wave.section(p);
+    int i = readIndex(key);
+    var a = reads[i];
+    if (a == null) reads[i] = a = new SectionRead();
+    int x = BlockPos.getX(p), y = BlockPos.getY(p), z = BlockPos.getZ(p);
+    if (!a.valid || a.key != key) {
+      a.key = key;
+      a.valid = true;
+      a.borderTick = Long.MIN_VALUE;
+      a.chunk = chunk(x >> 4, z >> 4);
+      a.sec = a.chunk == null ? null : a.chunk.getSection(level.getSectionIndex(y));
+      a.noSeals = a.sec != null && !a.sec.maybeHas(SEAL_PREDICATE);
+    }
+    if (a.borderTick != gridTick) {
+      a.borderTick = gridTick;
+      int x0 = x & ~15, z0 = z & ~15;
+      var border = level.getWorldBorder();
+      a.inside =
+          border.isWithinBounds((double) x0 - 1, z0 - 1)
+              && border.isWithinBounds((double) x0 + 16, z0 + 16);
+    }
+    return a;
+  }
+
   @Override
   public Wave.Cell at(long p) {
-    int y = BlockPos.getY(p);
-    if (level.isOutsideBuildHeight(y)
-        || !level.getWorldBorder().isWithinBounds(BlockPos.getX(p) + .5, BlockPos.getZ(p) + .5))
+    int x = BlockPos.getX(p), y = BlockPos.getY(p), z = BlockPos.getZ(p);
+    if (y < level.getMinY() || y > level.getMaxY()) return Wave.Cell.UNKNOWN;
+    var a = geometry(p);
+    if (a.sec == null || !a.inside && !level.getWorldBorder().isWithinBounds(x + .5, z + .5))
       return Wave.Cell.UNKNOWN;
-    var c = chunk(BlockPos.getX(p) >> 4, BlockPos.getZ(p) >> 4);
-    if (c == null) return Wave.Cell.UNKNOWN;
-    return c.getSection(level.getSectionIndex(y))
-            .getBlockState(BlockPos.getX(p) & 15, y & 15, BlockPos.getZ(p) & 15)
-            .is(FrostRegistry.SEALS)
-        ? Wave.Cell.WALL
-        : Wave.Cell.PASS;
+    return a.noSeals || !a.sec.getBlockState(x & 15, y & 15, z & 15).is(FrostRegistry.SEALS)
+        ? Wave.Cell.PASS
+        : Wave.Cell.WALL;
   }
 
   @Override
   public boolean exterior(long p) {
     int x = BlockPos.getX(p), y = BlockPos.getY(p), z = BlockPos.getZ(p);
-    var c = chunk(x >> 4, z >> 4);
-    return c != null
+    var a = geometry(p);
+    return a.chunk != null
         && (y >= level.getMaxY()
             || y <= level.getMinY()
-            || y > c.getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15)
-            || !level.getWorldBorder().isWithinBounds(x - 1.0, z)
-            || !level.getWorldBorder().isWithinBounds(x + 1.0, z)
-            || !level.getWorldBorder().isWithinBounds(x, z - 1.0)
-            || !level.getWorldBorder().isWithinBounds(x, z + 1.0));
+            || y > a.chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15)
+            || !a.inside
+                && (!level.getWorldBorder().isWithinBounds(x - 1.0, z)
+                    || !level.getWorldBorder().isWithinBounds(x + 1.0, z)
+                    || !level.getWorldBorder().isWithinBounds(x, z - 1.0)
+                    || !level.getWorldBorder().isWithinBounds(x, z + 1.0)));
   }
 
   ClimateCatalog.Member target(CoreState c) {
-    return targets.computeIfAbsent(
-        c.id, k -> catalog.choose(world, c.id, c.pool, c.key, c.cursors.getOrDefault(c.pool, 0L)));
+    var current = targets.get(c.id);
+    if (current != null) return current;
+    current = catalog.choose(world, c.id, c.pool, c.key, c.cursors.getOrDefault(c.pool, 0L));
+    targets.put(c.id, current);
+    return current;
   }
 
-  String mutate(String id, String fingerprint, Supplier<String> effect) {
-    if (!ready()) return waitReason();
+  /**
+   * Lookup-or-prepare is asynchronous even when a receipt is many saves old. Never turn an old ACK
+   * into an effect.
+   */
+  private String observeOperation(String id, String fingerprint) {
     var previous = done.get(id);
-    if (previous != null) {
-      if (!previous.fingerprint().equals(fingerprint)) return "CONFLICT";
-      if (recovered.contains(id)
-          && !previous.state().equals("ACK")
-          && (previous.result().isEmpty() || previous.result().equals("OK"))) return "CONFLICT";
-      if (!previous.result().isEmpty()) return previous.result();
-    } else {
-      if (journal.queuedBytes.get() > Journal.MAX_QUEUE) return "WAITING_IO";
+    if (previous == null) {
+      if (journal.queuedBytes.get() >= Journal.MAX_QUEUE) return "WAITING_IO";
       var f = preparing.computeIfAbsent(id, k -> journal.prepare(id, fingerprint));
       if (!f.isDone()) return "WAITING_IO";
       try {
         previous = f.join();
         done.put(id, previous);
         preparing.remove(id);
-      } catch (CompletionException e) {
+      } catch (CompletionException bad) {
         return "CORRUPT";
       }
-      if (!fingerprint.equals(previous.fingerprint())) return "CONFLICT";
     }
+    return fingerprint.equals(previous.fingerprint()) ? null : "CONFLICT";
+  }
+
+  String mutate(String id, String fingerprint, Supplier<String> effect) {
+    if (!ready()) return waitReason();
+    String pending = observeOperation(id, fingerprint);
+    if (pending != null) return pending;
+    var previous = done.get(id);
+    if (recovered.contains(id)
+        && !previous.state().equals("ACK")
+        && (previous.result().isEmpty() || previous.result().equals("OK"))) return "CONFLICT";
+    if (!previous.result().isEmpty()) return previous.result();
     String result = effect.get();
     if (!Set.of("WAITING_IO", "OVER_CAP", "UNLOADED", "OUTPUT_FULL", "UNSEALED").contains(result)) {
       done.put(id, new Journal.Action(id, fingerprint, "APPLIED", result));
@@ -493,7 +648,10 @@ final class Ecosystem implements Closure.Space {
     if (level.dimension() != Level.OVERWORLD) return "UNSUITABLE_SITE";
     if (op == null || escort == null || pos == null) return "BAD_INPUT";
     String id = action(p, op), fp = "seed/" + escort + "/" + pos.asLong();
-    if (ready() && recovered.contains(id)) {
+    if (!ready()) return waitReason();
+    String lookup = observeOperation(id, fp);
+    if (lookup != null) return lookup;
+    if (recovered.contains(id)) {
       var prior = done.get(id);
       if (!fp.equals(prior.fingerprint())) return "CONFLICT";
       if (!isLoaded(pos.asLong())) return "UNLOADED";
@@ -536,6 +694,7 @@ final class Ecosystem implements Closure.Space {
           if (!state(pos.asLong()).isAir() || !level.getEntities(null, new AABB(pos)).isEmpty())
             return "UNSUITABLE_SITE";
           UUID key = deterministic(world + "/seed/" + escort);
+          if (!claims.ready(pos.asLong())) return "WAITING_IO";
           if (cores.containsKey(key) || claims.containsKey(pos.asLong())) return "CONFLICT";
           if (!write(pos, FrostRegistry.CORE.defaultBlockState())) return "CONFLICT";
           if (!(level.getBlockEntity(pos) instanceof CoreEntity be))
@@ -573,6 +732,7 @@ final class Ecosystem implements Closure.Space {
           c.rev++;
           c.seq++;
           c.claims.clear();
+          claims.valid = false;
           c.restart();
           markAreaDirty();
           return "OK";
@@ -739,6 +899,7 @@ final class Ecosystem implements Closure.Space {
         && !c.retired
         && isLoaded(p)
         && !topologyDirty
+        && claims.ready(p)
         && c.id.equals(claims.get(p))
         && c.rings[1].reached(p)
         && (!paid || c.rings[2].reached(p) && c.closure.includes(p))
@@ -754,6 +915,7 @@ final class Ecosystem implements Closure.Space {
     if (c == null || rev != c.rev) return "STALE";
     if (!isLoaded(p.asLong())) return "UNLOADED";
     if (c.closure.state() != Closure.Seal.CLOSED) return "UNSEALED";
+    if (!claims.ready(p.asLong())) return "WAITING_IO";
     return eligible(c, p.asLong(), true) ? "OK" : "UNSUITABLE_SITE";
   }
 
@@ -768,6 +930,7 @@ final class Ecosystem implements Closure.Space {
           if (rev != c.rev) return "STALE";
           long k = pos.asLong();
           if (!isLoaded(k)) return "UNLOADED";
+          if (!claims.ready(k)) return "WAITING_IO";
           if (!c.id.equals(claims.get(k)) || !c.rings[0].reached(k)) return "UNSUITABLE_SITE";
           var required =
               switch (mode) {
@@ -787,6 +950,7 @@ final class Ecosystem implements Closure.Space {
   }
 
   void changed(BlockPos pos, BlockState old, BlockState now) {
+    if (old != now) changedGeometry(pos);
     if (mutating || old == now) return;
     long k = pos.asLong();
     ground.edited(k);
@@ -861,11 +1025,15 @@ final class Ecosystem implements Closure.Space {
   private final FreshGround ground = new FreshGround(this);
 
   void chunkLoaded(LevelChunk chunk, boolean fresh) {
+    clearGeometry();
+    chunkCache.clear();
     chunkChanged(chunk.getPos().x(), chunk.getPos().z());
     ground.load(chunk, fresh);
   }
 
   void chunkUnloaded(int x, int z) {
+    clearGeometry();
+    chunkCache.clear();
     ground.unload(ChunkPos.pack(x, z));
     chunkChanged(x, z);
   }
@@ -954,6 +1122,8 @@ final class Ecosystem implements Closure.Space {
       ashes.putAll(scan.ash);
       colOwner.clear();
       colOwner.putAll(scan.columns);
+      certifiedBeds.clear();
+      certifiedBeds.putAll(scan.chosen);
       areaDirty = false;
       scan = null;
     }
@@ -964,60 +1134,63 @@ final class Ecosystem implements Closure.Space {
   private boolean step(CoreState c, int ring, List<CoreState> live) {
     var w = c.rings[ring];
     int limit = c.limit(ring);
-    if (w.head() > limit) return false;
-    var space =
-        (Wave.Space)
-            (p -> {
-              var x = at(p);
-              if (x != Wave.Cell.PASS) return x;
-              var claim = claims.get(p);
-              return claim == null || claim.equals(c.id) ? x : Wave.Cell.FOREIGN;
-            });
-    int r =
-        w.step(
-            limit,
-            space,
-            (p, d) -> {
-              if (ring > 0 && (!c.rings[ring - 1].reached(p) || !c.id.equals(claims.get(p))))
-                return false;
-              if (ring == 0) {
-                var old = claims.get(p);
-                if (old == null && !canArriveFirst(c, p, d, live)) return false;
-                var owner = old == null ? claims.putIfAbsent(p, c.id) : old;
-                if (owner != null && !owner.equals(c.id)) return false;
-
-                biomes.queue(c, p, target(c).biome());
-                if (c.closure.state() == Closure.Seal.OPEN
-                    && !c.testedHoles.contains(p)
-                    && c.candidates.size() < 32
-                    && Closure.neck(p, this)) c.candidates.add(p);
-              }
-              if (ring >= 1 && !c.beds.containsKey(p)) {
-                var witness = ground.at(p);
-                if (witness != null
-                    && witness.block().equals(ident(state(p)))
-                    && !specialNear(c, p)) {
-                  var bed =
-                      new CoreState.Bed(
-                          witness.role(),
-                          witness.biome(),
-                          witness.block(),
-                          CoreState.Origin.WORLDGEN,
-                          false);
-                  bed.slate = target(c).slate();
-                  c.beds.put(p, bed);
-                  markAreaDirty();
-                }
-              }
-              if (c.beds.containsKey(p)) {
-                if (ring == 2) markAreaDirty();
-                if (ring >= 1) habitat.touch(c, p);
-              }
-              c.frontierCommits++;
-              c.seq++;
-              return true;
-            });
+    if (w.head() > limit || everColdClaims && !claims.neighborhood(w.nextPosition())) return false;
+    workingCore = c;
+    workingRing = ring;
+    workingPeers = live;
+    int r = w.step(limit, openForCurrent, commitForCurrent);
     return r > 0;
+  }
+
+  // The scheduler is single-threaded. Reuse these capture-free hot delegates for every primitive
+  // pop.
+  private CoreState workingCore;
+  private int workingRing;
+  private List<CoreState> workingPeers;
+  private final Wave.Space openForCurrent =
+      p -> {
+        var x = at(p);
+        if (x != Wave.Cell.PASS) return x;
+        var who = claims.get(p);
+        return who == null || who.equals(workingCore.id) ? x : Wave.Cell.FOREIGN;
+      };
+  private final Wave.Visit commitForCurrent = this::visitCurrent;
+
+  private boolean visitCurrent(long p, int d) {
+    var c = workingCore;
+    int ring = workingRing;
+    var live = workingPeers;
+    if (ring > 0 && (!c.rings[ring - 1].reached(p) || !c.id.equals(claims.get(p)))) return false;
+    if (ring == 0) {
+      var old = claims.get(p);
+      if (old == null && !canArriveFirst(c, p, d, live)) return false;
+      var owner = old == null ? claims.putIfAbsent(p, c.id) : old;
+      if (owner != null && !owner.equals(c.id)) return false;
+
+      biomes.queue(c, p, target(c).biome());
+      if (c.closure.state() == Closure.Seal.OPEN
+          && !c.testedHoles.contains(p)
+          && c.candidates.size() < 32
+          && Closure.neck(p, this)) c.candidates.add(p);
+    }
+    if (ring >= 1 && !c.beds.containsKey(p)) {
+      var witness = ground.at(p);
+      if (witness != null && witness.block().equals(ident(state(p))) && !specialNear(c, p)) {
+        var bed =
+            new CoreState.Bed(
+                witness.role(), witness.biome(), witness.block(), CoreState.Origin.WORLDGEN, false);
+        bed.slate = target(c).slate();
+        c.beds.put(p, bed);
+        markAreaDirty();
+      }
+    }
+    if (c.beds.containsKey(p)) {
+      if (ring == 2) markAreaDirty();
+      if (ring >= 1) habitat.touch(c, p);
+    }
+    c.frontierCommits++;
+    c.seq++;
+    return true;
   }
 
   /**
@@ -1096,10 +1269,13 @@ final class Ecosystem implements Closure.Space {
             used++;
             continue;
           }
-          if (c.closure.pending() && ((used & 3) == 1)) {
+          if (!memoryStopped && c.closure.pending() && ((used & 3) <= 1)) {
             var before = c.closure.state();
             c.closure.step(this);
-            if (before != c.closure.state()) markAreaDirty();
+            if (before != c.closure.state()) {
+              markAreaDirty();
+              if (c.reason.equals("RECHECKING")) c.reason = "OK";
+            }
             b.pops++;
             used++;
             continue;
@@ -1112,7 +1288,7 @@ final class Ecosystem implements Closure.Space {
               break;
             }
           }
-          if (!did && c.closure.pending()) {
+          if (!did && !memoryStopped && c.closure.pending()) {
             c.closure.step(this);
             if (c.closure.state() != Closure.Seal.UNKNOWN) markAreaDirty();
             did = true;
@@ -1217,7 +1393,13 @@ final class Ecosystem implements Closure.Space {
             c.pool,
             c.key,
             target(c).biome(),
-            live ? c.reason : "UNLOADED",
+            !live
+                ? "UNLOADED"
+                : memoryStopped
+                    ? "WAITING_IO"
+                    : c.reason.equals("RECHECKING") && c.closure.state() != Closure.Seal.UNKNOWN
+                        ? "OK"
+                        : c.reason,
             c.frontierCommits,
             c.lastObserved < 0 ? -1 : Math.max(0, level.getGameTime() - c.lastObserved),
             c.stones.long2ObjectEntrySet().stream()

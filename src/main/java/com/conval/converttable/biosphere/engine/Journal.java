@@ -15,7 +15,13 @@ import java.util.concurrent.atomic.AtomicLong;
 final class Journal implements AutoCloseable {
   record Action(String id, String fingerprint, String state, String result) {}
 
-  record Initial(UUID world, Map<UUID, byte[]> cores, Map<String, Action> operations) {}
+  record Initial(
+      UUID world,
+      Map<UUID, byte[]> cores,
+      Map<String, Action> operations,
+      Map<UUID, StateParts> parts) {}
+
+  record Column(long key, UUID owner, long bedY, long period, String habitat, long revision) {}
 
   final ExecutorService writer =
       Executors.newSingleThreadExecutor(
@@ -73,9 +79,9 @@ final class Journal implements AutoCloseable {
               + " NULL,size INTEGER NOT NULL,crc INTEGER NOT NULL,PRIMARY"
               + " KEY(core,ring,revision,section,stamp))");
       s.execute(
-          "CREATE TABLE IF NOT EXISTS witness(chunk INTEGER NOT NULL,pos INTEGER PRIMARY KEY,role"
-              + " TEXT NOT NULL,biome TEXT NOT NULL,block TEXT NOT NULL)");
-      s.execute("CREATE INDEX IF NOT EXISTS witness_chunk ON witness(chunk)");
+          "CREATE TABLE IF NOT EXISTS provenance(chunk INTEGER NOT NULL,pos INTEGER PRIMARY"
+              + " KEY,role TEXT NOT NULL,biome TEXT NOT NULL,block TEXT NOT NULL)");
+      s.execute("CREATE INDEX IF NOT EXISTS witness_chunk ON provenance(chunk)");
       try (var cols = s.executeQuery("PRAGMA table_info(page)")) {
         boolean stamped = false;
         while (cols.next()) stamped |= cols.getString("name").equals("stamp");
@@ -95,10 +101,39 @@ final class Journal implements AutoCloseable {
         p.setString(2, dimension);
         p.executeUpdate();
       }
+      s.execute(
+          "CREATE INDEX IF NOT EXISTS pending_operation ON operation(stage) WHERE stage<>'ACK'");
       try (var r = s.executeQuery("SELECT world,dimension FROM meta")) {
         if (!r.next()
             || !world.toString().equals(r.getString(1))
             || !dimension.equals(r.getString(2))) throw new IOException("World/ledger mismatch");
+      }
+    }
+    try (var stmt = db.createStatement()) {
+      for (String table : StateParts.TABLES)
+        stmt.execute(
+            "CREATE TABLE IF NOT EXISTS "
+                + table
+                + "(core TEXT NOT NULL,slot INTEGER NOT NULL,payload BLOB NOT NULL,size INTEGER NOT"
+                + " NULL,crc INTEGER NOT NULL,PRIMARY KEY(core,slot))");
+      stmt.execute(
+          "CREATE TABLE IF NOT EXISTS column(xz INTEGER PRIMARY KEY,owner TEXT NOT NULL,bed_y"
+              + " INTEGER NOT NULL,last_period INTEGER NOT NULL,habitat TEXT NOT NULL,seal_revision"
+              + " INTEGER NOT NULL)");
+    }
+    var parts = new HashMap<UUID, StateParts>();
+    for (String table : StateParts.TABLES) {
+      try (var st = db.createStatement();
+          var row = st.executeQuery("SELECT core,slot,payload,size,crc FROM " + table)) {
+        while (row.next()) {
+          byte[] data = row.getBytes(3);
+          if (data.length != row.getInt(4) || Wave.crc(data) != row.getLong(5))
+            throw new IOException("Corrupt " + table + " state");
+          var id = UUID.fromString(row.getString(1));
+          var key = new StateParts.Key(table, row.getInt(2));
+          if (parts.computeIfAbsent(id, k -> new StateParts()).rows.put(key, data) != null)
+            throw new IOException("Duplicate stable state row");
+        }
       }
     }
     var cores = new HashMap<UUID, byte[]>();
@@ -113,13 +148,17 @@ final class Journal implements AutoCloseable {
       }
     }
     try (var s = db.createStatement();
-        var r = s.executeQuery("SELECT id,fingerprint,stage,result FROM operation")) {
+        var r =
+            s.executeQuery(
+                "SELECT id,fingerprint,stage,result FROM operation WHERE stage<>'ACK'")) {
       while (r.next())
         ops.put(
             r.getString(1),
             new Action(r.getString(1), r.getString(2), r.getString(3), r.getString(4)));
     }
-    return new Initial(world, Map.copyOf(cores), Map.copyOf(ops));
+    if (!cores.keySet().containsAll(parts.keySet()))
+      throw new IOException("Orphaned current head roles");
+    return new Initial(world, Map.copyOf(cores), Map.copyOf(ops), Map.copyOf(parts));
   }
 
   private <T> CompletableFuture<T> task(long bytes, Callable<T> work) {
@@ -164,7 +203,19 @@ final class Journal implements AutoCloseable {
 
   CompletableFuture<Void> checkpoint(
       Map<UUID, byte[]> immutable, Map<String, String> applied, boolean worldFence) {
-    long size = immutable.values().stream().mapToLong(a -> a.length).sum();
+    return checkpoint(immutable, applied, worldFence, Map.of(), null);
+  }
+
+  CompletableFuture<Void> checkpoint(
+      Map<UUID, byte[]> immutable,
+      Map<String, String> applied,
+      boolean worldFence,
+      Map<UUID, StateParts> parts,
+      List<Column> columns) {
+    long size =
+        immutable.values().stream().mapToLong(a -> a.length).sum()
+            + parts.values().stream().mapToLong(StateParts::size).sum()
+            + (columns == null ? 0 : columns.size() * 88L);
     return task(
         size,
         () -> {
@@ -182,6 +233,39 @@ final class Journal implements AutoCloseable {
                 p.addBatch();
               }
               p.executeBatch();
+            }
+            for (String table : StateParts.TABLES)
+              try (var p =
+                  db.prepareStatement("INSERT OR REPLACE INTO " + table + " VALUES(?,?,?,?,?)")) {
+                for (var owner : parts.entrySet())
+                  for (var part : owner.getValue().rows.entrySet())
+                    if (table.equals(part.getKey().table())) {
+                      byte[] v = part.getValue();
+                      p.setString(1, owner.getKey().toString());
+                      p.setInt(2, part.getKey().slot());
+                      p.setBytes(3, v);
+                      p.setInt(4, v.length);
+                      p.setLong(5, Wave.crc(v));
+                      p.addBatch();
+                    }
+                p.executeBatch();
+              }
+            if (columns != null) {
+              try (var clear = db.createStatement()) {
+                clear.executeUpdate("DELETE FROM column");
+              }
+              try (var p = db.prepareStatement("INSERT INTO column VALUES(?,?,?,?,?,?)")) {
+                for (var c : columns) {
+                  p.setLong(1, c.key);
+                  p.setString(2, c.owner.toString());
+                  p.setLong(3, c.bedY);
+                  p.setLong(4, c.period);
+                  p.setString(5, c.habitat);
+                  p.setLong(6, c.revision);
+                  p.addBatch();
+                }
+                p.executeBatch();
+              }
             }
             try (var p =
                 db.prepareStatement(
@@ -216,7 +300,7 @@ final class Journal implements AutoCloseable {
         () -> {
           var ret = new ArrayList<Source>();
           try (var p =
-              db.prepareStatement("SELECT pos,role,biome,block FROM witness WHERE chunk=?")) {
+              db.prepareStatement("SELECT pos,role,biome,block FROM provenance WHERE chunk=?")) {
             p.setLong(1, chunk);
             try (var r = p.executeQuery()) {
               while (r.next())
@@ -233,7 +317,7 @@ final class Journal implements AutoCloseable {
     task(
         copy.size() * 180L,
         () -> {
-          try (var p = db.prepareStatement("INSERT OR IGNORE INTO witness VALUES(?,?,?,?,?)")) {
+          try (var p = db.prepareStatement("INSERT OR IGNORE INTO provenance VALUES(?,?,?,?,?)")) {
             for (var r : copy) {
               p.setLong(1, chunk);
               p.setLong(2, r.pos);
@@ -253,7 +337,7 @@ final class Journal implements AutoCloseable {
     task(
         keys.length * 8L,
         () -> {
-          try (var p = db.prepareStatement("DELETE FROM witness WHERE pos=?")) {
+          try (var p = db.prepareStatement("DELETE FROM provenance WHERE pos=?")) {
             for (var k : keys) {
               p.setLong(1, k);
               p.addBatch();
@@ -333,6 +417,30 @@ final class Journal implements AutoCloseable {
             });
       }
     };
+  }
+
+  CompletableFuture<Optional<Column>> column(long key) {
+    return task(
+        0,
+        () -> {
+          try (var p =
+              db.prepareStatement(
+                  "SELECT owner,bed_y,last_period,habitat,seal_revision FROM column WHERE xz=?")) {
+            p.setLong(1, key);
+            try (var r = p.executeQuery()) {
+              return r.next()
+                  ? Optional.of(
+                      new Column(
+                          key,
+                          UUID.fromString(r.getString(1)),
+                          r.getLong(2),
+                          r.getLong(3),
+                          r.getString(4),
+                          r.getLong(5)))
+                  : Optional.empty();
+            }
+          }
+        });
   }
 
   CompletableFuture<Void> backup(Path target) {

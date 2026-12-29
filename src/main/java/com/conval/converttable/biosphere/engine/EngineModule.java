@@ -181,7 +181,7 @@ public final class EngineModule implements ModInitializer {
     }
 
     boolean time() {
-      return !paused && System.nanoTime() - start < 660_000;
+      return !paused && System.nanoTime() - start < 565_000;
     }
 
     boolean fits(long estimated) {

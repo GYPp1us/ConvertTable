@@ -107,6 +107,26 @@ public final class BiosphereApi {
     return EngineModule.level(level).telemetry(id);
   }
 
+  public record ArchivedColumn(
+      UUID owner, int bedY, long accountingPeriod, String habitat, long sealRevision) {}
+
+  /**
+   * Last verified saved census only: never opens a chunk, touches a block, or grants new
+   * production.
+   */
+  public static java.util.concurrent.CompletableFuture<Optional<ArchivedColumn>> archivedColumn(
+      ServerLevel level, int x, int z) {
+    return EngineModule.level(level)
+        .journal
+        .column(net.minecraft.world.level.ChunkPos.pack(x, z))
+        .thenApply(
+            row ->
+                row.map(
+                    a ->
+                        new ArchivedColumn(
+                            a.owner(), (int) a.bedY(), a.period(), a.habitat(), a.revision())));
+  }
+
   public static long commits(ServerLevel level, UUID id) {
     var c = EngineModule.level(level).stored(id);
     return c == null ? 0 : c.frontierCommits;

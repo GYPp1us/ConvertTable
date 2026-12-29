@@ -15,7 +15,42 @@ import net.minecraft.world.level.chunk.*;
  * tracked columns.
  */
 final class BiomeWrites {
-  private record Cell(CoreState c, long revision, String target) {}
+  private record Cell(CoreState c, long revision, String target, byte[] signature) {}
+
+  private static java.security.MessageDigest digester() {
+    try {
+      return java.security.MessageDigest.getInstance("SHA-256");
+    } catch (java.security.NoSuchAlgorithmException broken) {
+      throw new ExceptionInInitializerError(broken);
+    }
+  }
+
+  private final java.security.MessageDigest digest = digester();
+  private final IdentityHashMap<Holder<Biome>, byte[]> sourceKeys = new IdentityHashMap<>();
+  private final byte[] number = new byte[8];
+
+  private void feedLong(long n) {
+    for (int i = 7; i >= 0; i--) {
+      number[i] = (byte) n;
+      n >>>= 8;
+    }
+    digest.update(number);
+  }
+
+  private byte[] sourceKey(Holder<Biome> row) {
+    var key = sourceKeys.get(row);
+    if (key != null) return key;
+    key =
+        digester()
+            .digest(
+                row.unwrapKey()
+                    .orElseThrow()
+                    .identifier()
+                    .toString()
+                    .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    sourceKeys.put(row, key);
+    return key;
+  }
 
   private final Long2ObjectLinkedOpenHashMap<Short2ObjectOpenHashMap<Cell>> pending =
       new Long2ObjectLinkedOpenHashMap<>();
@@ -41,7 +76,12 @@ final class BiomeWrites {
   void queue(CoreState c, long p, String biome) {
     var cell = shared.get(c);
     if (cell == null || cell.revision != c.sealRev || !cell.target.equals(biome)) {
-      cell = new Cell(c, c.sealRev, biome);
+      byte[] key =
+          digester()
+              .digest(
+                  (c.id + "/" + c.sealRev + "/" + biome)
+                      .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+      cell = new Cell(c, c.sealRev, biome, key);
       shared.put(c, cell);
     }
     waiting.putIfAbsent(Wave.section(p), clock);
@@ -56,6 +96,7 @@ final class BiomeWrites {
     staged = null;
     handles.clear();
     shared.clear();
+    sourceKeys.clear();
   }
 
   private record Batch(
@@ -101,11 +142,11 @@ final class BiomeWrites {
       long sec = pending.firstLongKey();
       var rows = pending.removeFirst();
       stagedSince = waiting.remove(sec);
-      if (rows.size() > 128) {
+      if (rows.size() > 192) {
         var remaining = rows;
         rows = new Short2ObjectOpenHashMap<>();
         var iterator = remaining.short2ObjectEntrySet().fastIterator();
-        while (rows.size() < 128 && iterator.hasNext()) {
+        while (rows.size() < 192 && iterator.hasNext()) {
           var row = iterator.next();
           rows.put(row.getShortKey(), row.getValue());
           iterator.remove();
@@ -118,7 +159,8 @@ final class BiomeWrites {
       if (ch == null) return;
       var old = ch.getSection(e.level.getSectionIndexFromSectionY(sy)).getBiomes();
       var expected = new Short2ObjectOpenHashMap<Holder<Biome>>();
-      var digest = new StringBuilder("biomes/").append(sec);
+      digest.reset();
+      feedLong(sec);
       short[] keys = rows.keySet().toShortArray();
       Arrays.sort(keys);
       for (short i : keys) {
@@ -127,21 +169,15 @@ final class BiomeWrites {
         var handle = old.get(i & 15, i >> 8, (i >> 4) & 15);
         if (handle.equals(target(e, cell.target))) continue;
         expected.put(i, handle);
-        digest
-            .append('/')
-            .append(i)
-            .append(':')
-            .append(cell.c.id)
-            .append(':')
-            .append(cell.revision)
-            .append(':')
-            .append(handle.unwrapKey().orElseThrow().identifier())
-            .append('>')
-            .append(cell.target);
+        digest.update((byte) (i >>> 8));
+        digest.update((byte) i);
+        digest.update(cell.signature);
+        digest.update(sourceKey(handle));
       }
       if (expected.isEmpty()) return;
       staged =
-          new Batch(sec, rows, expected, "biome/" + Ecosystem.deterministic(digest.toString()));
+          new Batch(
+              sec, rows, expected, "biome/" + java.util.HexFormat.of().formatHex(digest.digest()));
     }
     var batch = staged;
     String r =

@@ -186,9 +186,14 @@ final class Wave {
   }
 
   private boolean trackLru;
+  private long recentSection = Long.MIN_VALUE;
+  private Page recentPage;
 
   private Page working(long s) {
-    return trackLru ? pages.getAndMoveToLast(s) : pages.get(s);
+    if (trackLru) return pages.getAndMoveToLast(s);
+    if (s == recentSection) return recentPage;
+    recentSection = s;
+    return recentPage = pages.get(s);
   }
 
   private boolean needs(long p, int distance) {
@@ -210,6 +215,7 @@ final class Wave {
       cold.remove(sec);
       fetching.remove(sec);
       pages.putAndMoveToLast(sec, page);
+      if (recentSection == sec) recentPage = page;
       entries += page.best.size();
       return true;
     } catch (IOException err) {
@@ -266,6 +272,7 @@ final class Wave {
     if (pg == null) {
       pg = new Page();
       pages.put(sec, pg);
+      if (recentSection == sec) recentPage = pg;
     }
     short i = local(pos);
     int old = pg.best.get(i);
@@ -281,6 +288,10 @@ final class Wave {
     nodes[b].enqueue(pos);
     costs[b].enqueue(d);
     if (queued++ == 0 || d < min) min = d;
+  }
+
+  long nextPosition() {
+    return nodes[head() % N].firstLong();
   }
 
   int head() {
@@ -383,6 +394,10 @@ final class Wave {
   }
 
   void write(DataOutputStream out, SavePage toDisk) throws IOException {
+    write(out, toDisk, null, 0);
+  }
+
+  void write(DataOutputStream out, SavePage toDisk, StateParts parts, int slot) throws IOException {
     if (toDisk != null)
       for (var e : pages.long2ObjectEntrySet()) {
         var page = e.getValue();
@@ -419,27 +434,45 @@ final class Wave {
         out.writeLong(e.getLongKey());
         out.writeLong(e.getValue().stamp);
       }
-    out.writeInt(queued);
-    for (int i = 0; i < N; i++) {
-      int n = nodes[i].size();
-      for (int j = 0; j < n; j++) {
-        long p = nodes[i].dequeueLong();
-        int d = costs[i].dequeueInt();
-        out.writeLong(p);
-        out.writeInt(d);
-        nodes[i].enqueue(p);
-        costs[i].enqueue(d);
-      }
-    }
-    out.writeInt(parked.size());
-    for (var e : parked.long2ObjectEntrySet()) {
-      out.writeLong(e.getLongKey());
-      out.writeInt(e.getValue().size());
-      for (long src : e.getValue()) out.writeLong(src);
-    }
+    StateParts.write(
+        parts,
+        "frontier",
+        slot,
+        out,
+        section -> {
+          section.writeInt(queued);
+          for (int i = 0; i < N; i++) {
+            int n = nodes[i].size();
+            for (int j = 0; j < n; j++) {
+              long p = nodes[i].dequeueLong();
+              int d = costs[i].dequeueInt();
+              section.writeLong(p);
+              section.writeInt(d);
+              nodes[i].enqueue(p);
+              costs[i].enqueue(d);
+            }
+          }
+        });
+    StateParts.write(
+        parts,
+        "parked",
+        slot,
+        out,
+        section -> {
+          section.writeInt(parked.size());
+          for (var e : parked.long2ObjectEntrySet()) {
+            section.writeLong(e.getLongKey());
+            section.writeInt(e.getValue().size());
+            for (long src : e.getValue()) section.writeLong(src);
+          }
+        });
   }
 
   static Wave read(DataInputStream in) throws IOException {
+    return read(in, null, 0);
+  }
+
+  static Wave read(DataInputStream in, StateParts parts, int slot) throws IOException {
     var w = new Wave();
     w.depth = bound(in.readInt(), Integer.MAX_VALUE);
     w.settled = bound(in.readInt(), 8_000_000);
@@ -467,17 +500,21 @@ final class Wave {
         throw new IOException("invalid immutable page reference");
       w.versions.put(s, v);
     }
-    int queued = bound(in.readInt(), 8_000_000);
+    var frontierIn = StateParts.read(parts, "frontier", slot, in);
+    int queued = bound(frontierIn.readInt(), 8_000_000);
     for (int j = 0; j < queued; j++)
-      w.enqueue(in.readLong(), bound(in.readInt(), Integer.MAX_VALUE));
-    int parked = bound(in.readInt(), 110000);
+      w.enqueue(frontierIn.readLong(), bound(frontierIn.readInt(), Integer.MAX_VALUE));
+    StateParts.consumed(parts, frontierIn);
+    var parkedIn = StateParts.read(parts, "parked", slot, in);
+    int parked = bound(parkedIn.readInt(), 110000);
     for (int j = 0; j < parked; j++) {
-      long s = in.readLong();
-      int n = bound(in.readInt(), 8_000_000);
+      long s = parkedIn.readLong();
+      int n = bound(parkedIn.readInt(), 8_000_000);
       var set = new LongOpenHashSet();
-      for (int k = 0; k < n; k++) set.add(in.readLong());
+      for (int k = 0; k < n; k++) set.add(parkedIn.readLong());
       w.parked.put(s, set);
     }
+    StateParts.consumed(parts, parkedIn);
     return w;
   }
 

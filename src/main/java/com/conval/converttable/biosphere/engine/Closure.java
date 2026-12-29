@@ -19,7 +19,7 @@ final class Closure {
     {1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}
   };
   private final LongArrayFIFOQueue queue = new LongArrayFIFOQueue();
-  private final LongOpenHashSet seen = new LongOpenHashSet();
+  private final ClaimSet seen = new ClaimSet();
   private boolean missing;
   private Seal state = Seal.UNKNOWN;
 
@@ -37,7 +37,7 @@ final class Closure {
   }
 
   long bytes() {
-    return seen.size() * 20L + queue.size() * 12L;
+    return seen.bytes() + queue.size() * 12L;
   }
 
   boolean includes(long p) {
