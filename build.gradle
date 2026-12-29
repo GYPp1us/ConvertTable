@@ -205,3 +205,13 @@ configurations.gametestCompileOnly.extendsFrom(configurations.clientCompileOnly)
 
 // Component contracts also run on a headless build, without starting a client.
 tasks.named('test') { useJUnitPlatform() }
+
+// The server ledger is transactional even on hosts without a system SQLite installation.
+// An offline validation may point at an exact mirror of this Maven coordinate.
+if (providers.gradleProperty('biosphereMaven').isPresent()) {
+    def mirror = repositories.maven { url = uri(providers.gradleProperty('biosphereMaven').get()) }
+    repositories.exclusiveContent { forRepositories(mirror); filter { includeModule 'org.xerial', 'sqlite-jdbc' } }
+}
+dependencies {
+    include(implementation('org.xerial:sqlite-jdbc:3.47.1.0') { transitive = false })
+}

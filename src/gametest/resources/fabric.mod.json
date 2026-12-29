@@ -12,7 +12,8 @@
       "com.example.converttable.ConversionTableClientGameTest"
     ],
     "fabric-gametest": [
-      "com.conval.converttable.biosphere.registry.FrostRegistryGameTest"
+      "com.conval.converttable.biosphere.registry.FrostRegistryGameTest",
+      "com.conval.converttable.biosphere.engine.EngineGameTest"
     ]
   }
 }

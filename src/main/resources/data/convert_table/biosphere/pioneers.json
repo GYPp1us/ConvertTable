@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "biomes": {
+    "minecraft:plains": {
+      "block": "minecraft:dandelion",
+      "site": "clear"
+    },
+    "minecraft:sunflower_plains": {
+      "block": "minecraft:dandelion",
+      "site": "clear"
+    },
+    "minecraft:flower_forest": {
+      "block": "minecraft:pink_tulip",
+      "site": "clear"
+    },
+    "minecraft:forest": {
+      "block": "minecraft:oak_sapling",
+      "site": "clear"
+    },
+    "minecraft:birch_forest": {
+      "block": "minecraft:birch_sapling",
+      "site": "clear"
+    },
+    "minecraft:old_growth_birch_forest": {
+      "block": "minecraft:birch_sapling",
+      "site": "clear"
+    },
+    "minecraft:dark_forest": {
+      "block": "minecraft:dark_oak_sapling",
+      "site": "clear"
+    },
+    "minecraft:pale_garden": {
+      "block": "minecraft:pale_oak_sapling",
+      "site": "clear"
+    },
+    "minecraft:dappled_forest": {
+      "block": "minecraft:poplar_sapling",
+      "site": "clear"
+    },
+    "minecraft:taiga": {
+      "block": "minecraft:spruce_sapling",
+      "site": "clear"
+    },
+    "minecraft:snowy_taiga": {
+      "block": "minecraft:spruce_sapling",
+      "site": "clear"
+    },
+    "minecraft:old_growth_pine_taiga": {
+      "block": "minecraft:stone",
+      "site": "bed"
+    },
+    "minecraft:old_growth_spruce_taiga": {
+      "block": "minecraft:stone",
+      "site": "bed"
+    },
+    "minecraft:jungle": {
+      "block": "minecraft:jungle_sapling",
+      "site": "clear"
+    },
+    "minecraft:sparse_jungle": {
+      "block": "minecraft:jungle_sapling",
+      "site": "clear"
+    },
+    "minecraft:bamboo_jungle": {
+      "block": "minecraft:jungle_sapling",
+      "site": "clear"
+    },
+    "minecraft:desert": {
+      "block": "minecraft:dead_bush",
+      "site": "clear"
+    },
+    "minecraft:badlands": {
+      "block": "minecraft:terracotta",
+      "site": "bed"
+    },
+    "minecraft:eroded_badlands": {
+      "block": "minecraft:terracotta",
+      "site": "bed"
+    },
+    "minecraft:wooded_badlands": {
+      "block": "minecraft:dead_bush",
+      "site": "clear"
+    },
+    "minecraft:savanna": {
+      "block": "minecraft:acacia_sapling",
+      "site": "clear"
+    },
+    "minecraft:savanna_plateau": {
+      "block": "minecraft:acacia_sapling",
+      "site": "clear"
+    },
+    "minecraft:windswept_savanna": {
+      "block": "minecraft:acacia_sapling",
+      "site": "clear"
+    },
+    "minecraft:snowy_plains": {
+      "block": "minecraft:spruce_sapling",
+      "site": "clear"
+    },
+    "minecraft:ice_spikes": {
+      "block": "minecraft:packed_ice",
+      "site": "bed"
+    },
+    "minecraft:windswept_hills": {
+      "block": "minecraft:cobblestone",
+      "site": "bed"
+    },
+    "minecraft:windswept_gravelly_hills": {
+      "block": "minecraft:cobblestone",
+      "site": "bed"
+    },
+    "minecraft:windswept_forest": {
+      "block": "minecraft:oak_sapling",
+      "site": "clear"
+    },
+    "minecraft:stony_peaks": {
+      "block": "minecraft:andesite",
+      "site": "bed"
+    },
+    "minecraft:grove": {
+      "block": "minecraft:spruce_sapling",
+      "site": "clear"
+    },
+    "minecraft:snowy_slopes": {
+      "block": "minecraft:snow_block",
+      "site": "bed"
+    },
+    "minecraft:jagged_peaks": {
+      "block": "minecraft:packed_ice",
+      "site": "bed"
+    },
+    "minecraft:frozen_peaks": {
+      "block": "minecraft:packed_ice",
+      "site": "bed"
+    },
+    "minecraft:meadow": {
+      "block": "minecraft:dandelion",
+      "site": "clear"
+    },
+    "minecraft:cherry_grove": {
+      "block": "minecraft:cherry_sapling",
+      "site": "clear"
+    },
+    "minecraft:river": {
+      "block": "minecraft:clay",
+      "site": "bed"
+    },
+    "minecraft:swamp": {
+      "block": "minecraft:clay",
+      "site": "bed"
+    },
+    "minecraft:mangrove_swamp": {
+      "block": "minecraft:mud",
+      "site": "bed"
+    },
+    "minecraft:frozen_river": {
+      "block": "minecraft:ice",
+      "site": "bed"
+    },
+    "minecraft:frozen_ocean": {
+      "block": "minecraft:packed_ice",
+      "site": "bed"
+    },
+    "minecraft:deep_frozen_ocean": {
+      "block": "minecraft:packed_ice",
+      "site": "bed"
+    },
+    "minecraft:cold_ocean": {
+      "block": "minecraft:gravel",
+      "site": "bed"
+    },
+    "minecraft:deep_cold_ocean": {
+      "block": "minecraft:gravel",
+      "site": "bed"
+    },
+    "minecraft:ocean": {
+      "block": "minecraft:sandstone",
+      "site": "bed"
+    },
+    "minecraft:deep_ocean": {
+      "block": "minecraft:gravel",
+      "site": "bed"
+    },
+    "minecraft:lukewarm_ocean": {
+      "block": "minecraft:sandstone",
+      "site": "bed"
+    },
+    "minecraft:deep_lukewarm_ocean": {
+      "block": "minecraft:sandstone",
+      "site": "bed"
+    },
+    "minecraft:warm_ocean": {
+      "block": "minecraft:tube_coral_block",
+      "site": "bed"
+    },
+    "minecraft:beach": {
+      "block": "minecraft:sandstone",
+      "site": "bed"
+    },
+    "minecraft:snowy_beach": {
+      "block": "minecraft:snow_block",
+      "site": "bed"
+    },
+    "minecraft:stony_shore": {
+      "block": "minecraft:cobblestone",
+      "site": "bed"
+    },
+    "minecraft:mushroom_fields": {
+      "block": "minecraft:brown_mushroom",
+      "site": "clear"
+    },
+    "minecraft:lush_caves": {
+      "block": "minecraft:moss_block",
+      "site": "bed"
+    },
+    "minecraft:dripstone_caves": {
+      "block": "minecraft:dripstone_block",
+      "site": "bed"
+    },
+    "minecraft:sulfur_caves": {
+      "block": "minecraft:sulfur",
+      "site": "bed"
+    },
+    "minecraft:ice_caves": {
+      "block": "minecraft:packed_ice",
+      "site": "bed"
+    },
+    "minecraft:deep_dark": {
+      "block": "minecraft:sculk",
+      "site": "bed"
+    }
+  }
+}
