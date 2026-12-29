@@ -1,0 +1,141 @@
+{
+  "font_actual_drawn_lines_matching_atlas_at_both_sizes": 746,
+  "actual_ink_pixels_exact": 289140,
+  "font_cells": {
+    "10": 493,
+    "12": 493
+  },
+  "all_layout_measurements": 354,
+  "book_dark_ink_min": 6.742266812077317,
+  "guide_actual_pairs": 57,
+  "guide_actual_pools": 16,
+  "seal_whitelist_size": 74,
+  "seal_examples_verified": 6,
+  "stone_examples_verified": 4,
+  "observation": [
+    {
+      "state": "leaking",
+      "scale": 1,
+      "new_landmarks": [
+        "west-corner",
+        "east-corner"
+      ],
+      "same_world_gap_ids": [
+        [
+          -3,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "physical_fov_central_changes": 28296,
+      "visual_fov_central_changes": 28297,
+      "central_pixels": 28305,
+      "gap_corner_color_counts": [
+        [
+          14,
+          14,
+          14,
+          14
+        ],
+        [
+          14,
+          14,
+          14,
+          14
+        ],
+        [
+          14,
+          14,
+          14,
+          14
+        ],
+        [
+          14,
+          14,
+          14,
+          14
+        ]
+      ],
+      "stowed_exact_base": true
+    },
+    {
+      "state": "leaking",
+      "scale": 2,
+      "new_landmarks": [
+        "west-corner",
+        "east-corner"
+      ],
+      "same_world_gap_ids": [
+        [
+          -3,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "physical_fov_central_changes": 113160,
+      "visual_fov_central_changes": 113172,
+      "central_pixels": 113220,
+      "gap_corner_color_counts": [
+        [
+          50,
+          50,
+          50,
+          50
+        ],
+        [
+          50,
+          50,
+          50,
+          50
+        ],
+        [
+          49,
+          49,
+          49,
+          49
+        ],
+        [
+          49,
+          49,
+          49,
+          49
+        ]
+      ],
+      "stowed_exact_base": true
+    },
+    {
+      "state": "sealed",
+      "scale": 1,
+      "new_landmarks": [
+        "west-corner",
+        "east-corner"
+      ],
+      "same_world_gap_ids": [],
+      "physical_fov_central_changes": 28301,
+      "visual_fov_central_changes": 28301,
+      "central_pixels": 28305,
+      "gap_corner_color_counts": [],
+      "stowed_exact_base": true
+    },
+    {
+      "state": "sealed",
+      "scale": 2,
+      "new_landmarks": [
+        "west-corner",
+        "east-corner"
+      ],
+      "same_world_gap_ids": [],
+      "physical_fov_central_changes": 113208,
+      "visual_fov_central_changes": 113211,
+      "central_pixels": 113220,
+      "gap_corner_color_counts": [],
+      "stowed_exact_base": true
+    }
+  ]
+}

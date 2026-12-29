@@ -40,6 +40,11 @@ def gather():
     chars=set(range(33,127))|{32,0x2192,0x2190,0x00B7,0x3001,0x3002,0xFF1A,0xFF0C,0xFF1B,0xFF08,0xFF09,0x00D7}
     for p in paths:
         chars.update(ord(c) for c in p.read_text() if 0x2e80<=ord(c)<=0x9fff or c in '→←·，。：；！？、（）√×')
+    # Adding a warning or a handbook spread must not delete a previously
+    # shipped glyph still referenced by an integration or translation.
+    for n in (10,12):
+        prior=HERE/f'glyphs-{n}.json'
+        if prior.is_file():chars.update(ord(c) for c in json.loads(prior.read_text())['glyphs'])
     return chars
 def extract(upstream):
     wanted=gather();licenses={}

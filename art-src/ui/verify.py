@@ -137,8 +137,16 @@ def run(root,record=None):
         cmd=['git','-C',str(root)]
         parent=subprocess.run(cmd+['cat-file','-e',BASE+'^{tree}'],capture_output=True)
         if parent.returncode==0:
-            changed=subprocess.check_output(cmd+['diff','--name-only',BASE,'--','src/main'],text=True).splitlines()
-            must(all(n.startswith(str(AS)+'/') for n in changed),'changed existing GUI or another runtime path')
+            merged=root/'docs/frost-v05/reviews/art-assets/verify.py'
+            if merged.is_file():
+                # An assembled candidate contains three frozen upstream branches, not
+                # just this UI branch. Check every allowed merged path and untouched
+                # legacy file with the same strict scope ledger as the aggregate.
+                import runpy
+                runpy.run_path(str(merged))['project_paths'](root)
+            else:
+                changed=subprocess.check_output(cmd+['diff','--name-only',BASE,'--','src/main'],text=True).splitlines()
+                must(all(n.startswith(str(AS)+'/') for n in changed),'changed existing GUI or another runtime path')
     print('11 PNG textures, %d slots, %d states, %d text regions (min %.3f:1), %d 1×/2× plates, %d width checks; exact rebuild and %d negative controls pass.'%(checks['slot_count'],checks['control_cells'],checks['text_regions'],checks['text_contrast_min'],checks['paired_scene_files'],checks['typeset_regions_measured'],len(negatives)))
     if record:record.write_text(json.dumps(checks,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':

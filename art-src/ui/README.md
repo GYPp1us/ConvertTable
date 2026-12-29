@@ -1,6 +1,6 @@
 # 雪线手记：原生像素界面与手刻图录
 
-当前第三版原生图册、FontProvider与完整触媒检索见[第三版](../../docs/frost-v05/reviews/art-assets/third.md)。以下首版说明为历史设计记录。实际新界面使用附带 OFL 的 Snowline 10/12px 字模，完整运行资源为原生 font provider，旧界面没有被替换。
+第四版[纸面实字、触媒与拆核提示](../../docs/frost-v05/reviews/art-assets/fourth.md)接续[第三版的原生图册、FontProvider 与完整触媒检索](../../docs/frost-v05/reviews/art-assets/third.md)。以下首版说明为历史设计记录。实际新界面使用附带 OFL 的 Snowline 10/12px 字模，完整运行资源为原生 font provider，旧界面没有被替换。
 
 [打开独立图录](../../docs/frost-v05/art-previews/renders/ui/index.html) · [三组状态并排](../../docs/frost-v05/art-previews/renders/ui/states.png) · [三个机位](../../docs/frost-v05/art-previews/renders/ui/field-views.png) · [完整像素坐标](../../docs/frost-v05/art-previews/renders/ui/ui_layout_coords.json)
 

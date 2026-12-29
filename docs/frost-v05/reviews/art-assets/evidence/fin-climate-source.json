@@ -1,0 +1,1991 @@
+{
+  "version": "frost-biosphere/1",
+  "scope": {
+    "dimension": "minecraft:overworld",
+    "release": "26.4.1",
+    "fabric_loader": "0.20.1",
+    "fabric_api": "0.170.0+26.4.1",
+    "registry_basis": "vanilla-overworld-preset:7595-entries",
+    "axes": [
+      "landform",
+      "preset"
+    ],
+    "invalid_pair": "reject; keep previously committed state",
+    "unit_of_sample": "a funded, successfully committed eligible patch, not a clock tick, UI interaction, new core preview or merely an ID write"
+  },
+  "landforms": {
+    "low": "地表",
+    "high": "高地",
+    "water": "水岸",
+    "cave": "地下"
+  },
+  "sites": {
+    "soil": "核心能生成小片安全地表、土/石基底和顶部有空间的自然床。不得占用玩家建筑。",
+    "wet": "含水生物群系需要连通水区、可生长水底与适宜水深。玩家可在任何起点用水桶造池；换 biome ID 不会凭空造海。",
+    "bank": "可用地表与水岸交界各一小片；允许造池修岸。蘑菇岛选稳固干燥陆块，不把菌丝扔在水底。",
+    "cavern": "地下样区有无遮挡的岩壁/顶板、空间和支撑；引水与开挖均可人工完成，不要求天然洞穴群系。"
+  },
+  "roles": [
+    "surface",
+    "subsoil",
+    "host",
+    "deep_host"
+  ],
+  "families": {
+    "loam": {
+      "bands": [
+        "temperate",
+        "mesic",
+        "loam"
+      ],
+      "target_roles": {
+        "surface": "minecraft:grass_block",
+        "subsoil": "minecraft:dirt",
+        "host": "minecraft:stone",
+        "deep_host": "minecraft:deepslate"
+      }
+    },
+    "podzol": {
+      "bands": [
+        "cold",
+        "mesic",
+        "loam"
+      ],
+      "target_roles": {
+        "surface": "minecraft:podzol",
+        "subsoil": "minecraft:dirt",
+        "host": "minecraft:stone",
+        "deep_host": "minecraft:deepslate"
+      }
+    },
+    "jungle": {
+      "bands": [
+        "hot",
+        "wet",
+        "loam"
+      ],
+      "target_roles": {
+        "surface": "minecraft:grass_block",
+        "subsoil": "minecraft:rooted_dirt",
+        "host": "minecraft:stone",
+        "deep_host": "minecraft:deepslate"
+      }
+    },
+    "arid": {
+      "bands": [
+        "hot",
+        "dry",
+        "sand"
+      ],
+      "target_roles": {
+        "surface": "minecraft:red_sandstone",
+        "subsoil": "minecraft:terracotta",
+        "host": "minecraft:sandstone",
+        "deep_host": "minecraft:deepslate"
+      }
+    },
+    "snow": {
+      "bands": [
+        "cold",
+        "mesic",
+        "snow"
+      ],
+      "target_roles": {
+        "surface": "minecraft:snow_block",
+        "subsoil": "minecraft:dirt",
+        "host": "minecraft:stone",
+        "deep_host": "minecraft:deepslate"
+      }
+    },
+    "rock": {
+      "bands": [
+        "temperate",
+        "dry",
+        "rock"
+      ],
+      "target_roles": {
+        "surface": "minecraft:stone",
+        "subsoil": "minecraft:andesite",
+        "host": "minecraft:stone",
+        "deep_host": "minecraft:deepslate"
+      }
+    },
+    "wet": {
+      "bands": [
+        "temperate",
+        "wet",
+        "loam"
+      ],
+      "target_roles": {
+        "surface": "minecraft:mud",
+        "subsoil": "minecraft:clay",
+        "host": "minecraft:stone",
+        "deep_host": "minecraft:deepslate"
+      }
+    },
+    "ice": {
+      "bands": [
+        "cold",
+        "wet",
+        "water"
+      ],
+      "target_roles": {
+        "surface": "minecraft:clay",
+        "subsoil": "minecraft:clay",
+        "host": "minecraft:stone",
+        "deep_host": "minecraft:deepslate"
+      }
+    },
+    "sea": {
+      "bands": [
+        "temperate",
+        "wet",
+        "water"
+      ],
+      "target_roles": {
+        "surface": "minecraft:clay",
+        "subsoil": "minecraft:clay",
+        "host": "minecraft:stone",
+        "deep_host": "minecraft:deepslate"
+      }
+    },
+    "shore": {
+      "bands": [
+        "temperate",
+        "mesic",
+        "sand"
+      ],
+      "target_roles": {
+        "surface": "minecraft:sandstone",
+        "subsoil": "minecraft:sandstone",
+        "host": "minecraft:stone",
+        "deep_host": "minecraft:deepslate"
+      }
+    },
+    "lush": {
+      "bands": [
+        "temperate",
+        "wet",
+        "rock"
+      ],
+      "target_roles": {
+        "surface": "minecraft:moss_block",
+        "subsoil": "minecraft:rooted_dirt",
+        "host": "minecraft:stone",
+        "deep_host": "minecraft:deepslate"
+      }
+    },
+    "deep": {
+      "bands": [
+        "cold",
+        "dry",
+        "rock"
+      ],
+      "target_roles": {
+        "surface": null,
+        "subsoil": null,
+        "host": "minecraft:stone",
+        "deep_host": "minecraft:deepslate"
+      }
+    }
+  },
+  "slates": {
+    "wood": {
+      "id": "convert_table:boughbound_reverie",
+      "label": "枝间沉梦"
+    },
+    "water": {
+      "id": "convert_table:stillwater_palimpsest",
+      "label": "止水重书"
+    },
+    "open": {
+      "id": "convert_table:unbroken_cognizance",
+      "label": "不绝灵智"
+    },
+    "rock": {
+      "id": "convert_table:unwrought_facet",
+      "label": "未琢之相"
+    }
+  },
+  "deck": {
+    "algorithm": "sha256-rank-v1",
+    "wire": "ASCII minified JSON array [\"frost-deck/1\",seedKey,pool,cycle,shortBiome]; seedKey and pool are strings, cycle non-negative JSON integer. Sort unsigned digest bytes ascending, then shortBiome code points. All short IDs ASCII.",
+    "seedKey": "lowercase world UUID + \"/\" + lowercase persistent core UUID; one stable string for life of core",
+    "advance": "once per committed eligible free patch, per core and pool; an installed key pauses the free cursor; unknown/blocked/unloaded/duplicate grants zero advances",
+    "new_cycle_bound": "n",
+    "arbitrary_phase_bound": "2*n-1",
+    "keys": "unique pair(preset,item); one item in nonconsuming calibration slot"
+  },
+  "pools": {
+    "meadow": {
+      "landform": "low",
+      "title": "温和 · 向阳",
+      "description": "草花与授粉者",
+      "site": "soil",
+      "members": [
+        {
+          "biome": "minecraft:plains",
+          "key_item": "minecraft:wheat_seeds",
+          "key_hint": "禾种指向开阔草原",
+          "slate": "open",
+          "family": "loam",
+          "anchor": "minecraft:patch_grass_plain",
+          "specimens": [
+            {
+              "item": "minecraft:wheat_seeds",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:dandelion",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:oxeye_daisy",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:oak_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:dirt",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "平原"
+        },
+        {
+          "biome": "minecraft:sunflower_plains",
+          "key_item": "minecraft:yellow_dye",
+          "key_hint": "葵花追逐明黄的太阳",
+          "slate": "open",
+          "family": "loam",
+          "anchor": "minecraft:patch_sunflower",
+          "specimens": [
+            {
+              "item": "minecraft:sunflower",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:dandelion",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:wheat_seeds",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "向日葵平原"
+        },
+        {
+          "biome": "minecraft:flower_forest",
+          "key_item": "minecraft:oxeye_daisy",
+          "key_hint": "一朵雏菊引出成片花林",
+          "slate": "open",
+          "family": "loam",
+          "anchor": "minecraft:trees_flower_forest",
+          "specimens": [
+            {
+              "item": "minecraft:pink_tulip",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:orange_tulip",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:lily_of_the_valley",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:oxeye_daisy",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:cornflower",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:allium",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "繁花森林"
+        }
+      ]
+    },
+    "broadleaf": {
+      "landform": "low",
+      "title": "温润 · 阔叶",
+      "description": "透光林下至密冠古林",
+      "site": "soil",
+      "members": [
+        {
+          "biome": "minecraft:forest",
+          "key_item": "minecraft:oak_sapling",
+          "key_hint": "橡苗召来林冠",
+          "slate": "wood",
+          "family": "loam",
+          "anchor": "minecraft:trees_birch_and_oak_leaf_litter",
+          "specimens": [
+            {
+              "item": "minecraft:oak_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:birch_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:oak_log",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:brown_mushroom",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "森林"
+        },
+        {
+          "biome": "minecraft:birch_forest",
+          "key_item": "minecraft:birch_sapling",
+          "key_hint": "白桦的幼株",
+          "slate": "wood",
+          "family": "loam",
+          "anchor": "minecraft:trees_birch",
+          "specimens": [
+            {
+              "item": "minecraft:birch_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:birch_log",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "桦木森林"
+        },
+        {
+          "biome": "minecraft:old_growth_birch_forest",
+          "key_item": "minecraft:birch_log",
+          "key_hint": "粗壮桦木对应成熟高桦",
+          "slate": "wood",
+          "family": "loam",
+          "anchor": "minecraft:birch_tall",
+          "specimens": [
+            {
+              "item": "minecraft:birch_log",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:birch_sapling",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "原始桦木林"
+        },
+        {
+          "biome": "minecraft:dark_forest",
+          "key_item": "minecraft:brown_mushroom",
+          "key_hint": "耐阴蘑菇提示幽暗林下",
+          "slate": "wood",
+          "family": "loam",
+          "anchor": "minecraft:dark_forest_vegetation",
+          "specimens": [
+            {
+              "item": "minecraft:dark_oak_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:brown_mushroom",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:red_mushroom",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "黑森林"
+        },
+        {
+          "biome": "minecraft:pale_garden",
+          "key_item": "minecraft:lily_of_the_valley",
+          "key_hint": "铃兰的苍白色映出静谧林冠",
+          "slate": "wood",
+          "family": "loam",
+          "anchor": "minecraft:pale_moss_patch",
+          "specimens": [
+            {
+              "item": "minecraft:pale_oak_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:pale_moss_block",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:closed_eyeblossom",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:pale_hanging_moss",
+              "tool": "shears"
+            }
+          ],
+          "label": "苍白之园"
+        },
+        {
+          "biome": "minecraft:dappled_forest",
+          "key_item": "minecraft:orange_tulip",
+          "key_hint": "橘瓣映照斑驳的秋叶",
+          "slate": "wood",
+          "family": "loam",
+          "anchor": "minecraft:trees_dappled_forest",
+          "specimens": [
+            {
+              "item": "minecraft:poplar_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:red_shrub",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:shelf_mushroom",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "斑驳森林"
+        }
+      ]
+    },
+    "taiga": {
+      "landform": "low",
+      "title": "凉湿 · 针叶",
+      "description": "松针、林床与浆果",
+      "site": "soil",
+      "members": [
+        {
+          "biome": "minecraft:taiga",
+          "key_item": "minecraft:spruce_sapling",
+          "key_hint": "云杉幼苗与针叶林",
+          "slate": "wood",
+          "family": "podzol",
+          "anchor": "minecraft:trees_taiga",
+          "specimens": [
+            {
+              "item": "minecraft:spruce_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:spruce_log",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:sweet_berries",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:fern",
+              "tool": "shears"
+            }
+          ],
+          "label": "针叶林"
+        },
+        {
+          "biome": "minecraft:snowy_taiga",
+          "key_item": "minecraft:snow_block",
+          "key_hint": "积雪落在针叶林冠",
+          "slate": "wood",
+          "family": "podzol",
+          "anchor": "minecraft:trees_taiga",
+          "specimens": [
+            {
+              "item": "minecraft:spruce_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:sweet_berries",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:snowball",
+              "tool": "shovel"
+            }
+          ],
+          "label": "积雪针叶林"
+        },
+        {
+          "biome": "minecraft:old_growth_pine_taiga",
+          "key_item": "minecraft:mossy_cobblestone",
+          "key_hint": "苔石标记古松林床",
+          "slate": "wood",
+          "family": "podzol",
+          "anchor": "minecraft:forest_rock",
+          "specimens": [
+            {
+              "item": "minecraft:mossy_cobblestone",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:coarse_dirt",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:spruce_log",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:sweet_berries",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "原始松木针叶林"
+        },
+        {
+          "biome": "minecraft:old_growth_spruce_taiga",
+          "key_item": "minecraft:spruce_log",
+          "key_hint": "成熟云杉林的粗干",
+          "slate": "wood",
+          "family": "podzol",
+          "anchor": "minecraft:trees_old_growth_spruce_taiga",
+          "specimens": [
+            {
+              "item": "minecraft:mossy_cobblestone",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:coarse_dirt",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:spruce_log",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:sweet_berries",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "原始云杉针叶林"
+        }
+      ]
+    },
+    "rainforest": {
+      "landform": "low",
+      "title": "湿热 · 雨林",
+      "description": "雨林林缘至竹海",
+      "site": "soil",
+      "members": [
+        {
+          "biome": "minecraft:jungle",
+          "key_item": "minecraft:vine",
+          "key_hint": "藤条指示潮热浓密林冠",
+          "slate": "wood",
+          "family": "jungle",
+          "anchor": "minecraft:trees_jungle",
+          "specimens": [
+            {
+              "item": "minecraft:jungle_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:cocoa_beans",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:bamboo",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:vine",
+              "tool": "shears"
+            },
+            {
+              "item": "minecraft:melon_slice",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "丛林"
+        },
+        {
+          "biome": "minecraft:sparse_jungle",
+          "key_item": "minecraft:melon_slice",
+          "key_hint": "喜光瓜田提示热林空地",
+          "slate": "wood",
+          "family": "jungle",
+          "anchor": "minecraft:trees_sparse_jungle",
+          "specimens": [
+            {
+              "item": "minecraft:jungle_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:melon_slice",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:vine",
+              "tool": "shears"
+            }
+          ],
+          "label": "稀疏丛林"
+        },
+        {
+          "biome": "minecraft:bamboo_jungle",
+          "key_item": "minecraft:bamboo",
+          "key_hint": "竹节锁定连片竹海",
+          "slate": "wood",
+          "family": "jungle",
+          "anchor": "minecraft:bamboo",
+          "specimens": [
+            {
+              "item": "minecraft:bamboo",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:jungle_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:cocoa_beans",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "竹林"
+        }
+      ]
+    },
+    "dryland": {
+      "landform": "low",
+      "title": "炎热 · 沙砾",
+      "description": "沙漠、红色台地与风蚀地层",
+      "site": "soil",
+      "members": [
+        {
+          "biome": "minecraft:desert",
+          "key_item": "minecraft:cactus",
+          "key_hint": "仙人掌与沙漠",
+          "slate": "rock",
+          "family": "arid",
+          "anchor": "minecraft:patch_cactus_desert",
+          "specimens": [
+            {
+              "item": "minecraft:cactus",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:sand",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:dead_bush",
+              "tool": "shears"
+            },
+            {
+              "item": "minecraft:short_dry_grass",
+              "tool": "shears"
+            }
+          ],
+          "label": "沙漠"
+        },
+        {
+          "biome": "minecraft:badlands",
+          "key_item": "minecraft:terracotta",
+          "key_hint": "陶土指向条带台地",
+          "slate": "rock",
+          "family": "arid",
+          "anchor": "minecraft:ore_gold_extra",
+          "specimens": [
+            {
+              "item": "minecraft:terracotta",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:red_sand",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:cactus",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "恶地"
+        },
+        {
+          "biome": "minecraft:eroded_badlands",
+          "key_item": "minecraft:red_sand",
+          "key_hint": "风蚀红色岩柱留下红砂",
+          "slate": "rock",
+          "family": "arid",
+          "anchor": "minecraft:ore_gold_extra",
+          "specimens": [
+            {
+              "item": "minecraft:terracotta",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:red_sand",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "风蚀恶地"
+        },
+        {
+          "biome": "minecraft:wooded_badlands",
+          "key_item": "minecraft:dead_bush",
+          "key_hint": "台地耐旱木本的气候信号",
+          "slate": "rock",
+          "family": "arid",
+          "anchor": "minecraft:trees_badlands",
+          "specimens": [
+            {
+              "item": "minecraft:terracotta",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:red_sand",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:oak_log",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:dead_bush",
+              "tool": "shears"
+            }
+          ],
+          "label": "疏林恶地"
+        }
+      ]
+    },
+    "savanna": {
+      "landform": "low",
+      "title": "暖干 · 疏树",
+      "description": "开阔旱草地与稀树台地",
+      "site": "soil",
+      "members": [
+        {
+          "biome": "minecraft:savanna",
+          "key_item": "minecraft:acacia_sapling",
+          "key_hint": "金合欢与稀树草地",
+          "slate": "open",
+          "family": "loam",
+          "anchor": "minecraft:trees_savanna",
+          "specimens": [
+            {
+              "item": "minecraft:acacia_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:acacia_log",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:wheat_seeds",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "热带草原"
+        },
+        {
+          "biome": "minecraft:savanna_plateau",
+          "key_item": "minecraft:acacia_log",
+          "key_hint": "粗干承托高出平地的林冠",
+          "slate": "open",
+          "family": "loam",
+          "anchor": "minecraft:trees_savanna",
+          "specimens": [
+            {
+              "item": "minecraft:acacia_log",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:acacia_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:coarse_dirt",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "热带高原"
+        },
+        {
+          "biome": "minecraft:windswept_savanna",
+          "key_item": "minecraft:coarse_dirt",
+          "key_hint": "风蚀露出的粗土",
+          "slate": "open",
+          "family": "loam",
+          "anchor": "minecraft:trees_windswept_savanna",
+          "specimens": [
+            {
+              "item": "minecraft:acacia_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:coarse_dirt",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:cobblestone",
+              "tool": "stone_pick"
+            }
+          ],
+          "label": "风袭热带草原"
+        }
+      ]
+    },
+    "snowfield": {
+      "landform": "low",
+      "title": "寒冷 · 旷野",
+      "description": "雪原与冰刺",
+      "site": "soil",
+      "members": [
+        {
+          "biome": "minecraft:snowy_plains",
+          "key_item": "minecraft:snowball",
+          "key_hint": "雪团与宽阔雪面",
+          "slate": "open",
+          "family": "snow",
+          "anchor": "minecraft:trees_snowy",
+          "specimens": [
+            {
+              "item": "minecraft:snowball",
+              "tool": "shovel"
+            },
+            {
+              "item": "minecraft:spruce_sapling",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "积雪平原"
+        },
+        {
+          "biome": "minecraft:ice_spikes",
+          "key_item": "minecraft:icicle",
+          "key_hint": "洞里拾得的尖冰锥，指向地表冲起的冰刺",
+          "slate": "rock",
+          "family": "snow",
+          "anchor": "minecraft:ice_spike",
+          "specimens": [
+            {
+              "item": "minecraft:packed_ice",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:ice",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:snowball",
+              "tool": "shovel"
+            }
+          ],
+          "label": "冰刺平原"
+        }
+      ]
+    },
+    "ridge": {
+      "landform": "high",
+      "title": "凉干 · 风口",
+      "description": "裸岩山峰、碎砾和向风林",
+      "site": "soil",
+      "members": [
+        {
+          "biome": "minecraft:windswept_hills",
+          "key_item": "minecraft:cobblestone",
+          "key_hint": "裸露灰岩指向风口丘陵",
+          "slate": "rock",
+          "family": "rock",
+          "anchor": "minecraft:ore_emerald",
+          "specimens": [
+            {
+              "item": "minecraft:cobblestone",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:gravel",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "风袭丘陵"
+        },
+        {
+          "biome": "minecraft:windswept_gravelly_hills",
+          "key_item": "minecraft:gravel",
+          "key_hint": "碎砾堆积的风坡",
+          "slate": "rock",
+          "family": "rock",
+          "anchor": "minecraft:ore_emerald",
+          "specimens": [
+            {
+              "item": "minecraft:gravel",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:flint",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:cobblestone",
+              "tool": "stone_pick"
+            }
+          ],
+          "label": "风袭沙砾丘陵"
+        },
+        {
+          "biome": "minecraft:windswept_forest",
+          "key_item": "minecraft:fern",
+          "key_hint": "山坡林缘耐风的蕨",
+          "slate": "wood",
+          "family": "podzol",
+          "anchor": "minecraft:trees_windswept_forest",
+          "specimens": [
+            {
+              "item": "minecraft:spruce_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:oak_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:fern",
+              "tool": "shears"
+            }
+          ],
+          "label": "风袭森林"
+        },
+        {
+          "biome": "minecraft:stony_peaks",
+          "key_item": "minecraft:calcite",
+          "key_hint": "方解石带是暖石峰的路标",
+          "slate": "rock",
+          "family": "rock",
+          "anchor": "minecraft:ore_emerald",
+          "specimens": [
+            {
+              "item": "minecraft:cobblestone",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:andesite",
+              "tool": "stone_pick"
+            }
+          ],
+          "label": "裸石山峰"
+        }
+      ]
+    },
+    "summit": {
+      "landform": "high",
+      "title": "高寒 · 脊线",
+      "description": "山谷林、雪坡与两种冰雪尖峰",
+      "site": "soil",
+      "members": [
+        {
+          "biome": "minecraft:grove",
+          "key_item": "minecraft:sweet_berries",
+          "key_hint": "寒凉山坳中的针叶林",
+          "slate": "wood",
+          "family": "snow",
+          "anchor": "minecraft:trees_grove",
+          "specimens": [
+            {
+              "item": "minecraft:spruce_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:snowball",
+              "tool": "shovel"
+            },
+            {
+              "item": "minecraft:spruce_log",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "雪林"
+        },
+        {
+          "biome": "minecraft:snowy_slopes",
+          "key_item": "minecraft:white_wool",
+          "key_hint": "白色软层暗示厚雪坡",
+          "slate": "rock",
+          "family": "snow",
+          "anchor": "minecraft:ore_emerald",
+          "specimens": [
+            {
+              "item": "minecraft:snowball",
+              "tool": "shovel"
+            }
+          ],
+          "label": "积雪山坡"
+        },
+        {
+          "biome": "minecraft:jagged_peaks",
+          "key_item": "minecraft:flint",
+          "key_hint": "尖刃轮廓像参差山脊",
+          "slate": "rock",
+          "family": "snow",
+          "anchor": "minecraft:ore_emerald",
+          "specimens": [
+            {
+              "item": "minecraft:cobblestone",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:snowball",
+              "tool": "shovel"
+            }
+          ],
+          "label": "尖峭山峰"
+        },
+        {
+          "biome": "minecraft:frozen_peaks",
+          "key_item": "minecraft:snow_block",
+          "key_hint": "压实的雪块提示封冻峰顶",
+          "slate": "rock",
+          "family": "snow",
+          "anchor": "minecraft:ore_emerald",
+          "specimens": [
+            {
+              "item": "minecraft:packed_ice",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:ice",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:snowball",
+              "tool": "shovel"
+            }
+          ],
+          "label": "冰封山峰"
+        }
+      ]
+    },
+    "bloom": {
+      "landform": "high",
+      "title": "温凉 · 向阳",
+      "description": "山花草甸与樱花坡",
+      "site": "soil",
+      "members": [
+        {
+          "biome": "minecraft:meadow",
+          "key_item": "minecraft:cornflower",
+          "key_hint": "矢车菊色的山间花甸",
+          "slate": "open",
+          "family": "loam",
+          "anchor": "minecraft:trees_meadow",
+          "specimens": [
+            {
+              "item": "minecraft:dandelion",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:cornflower",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:oxeye_daisy",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:wheat_seeds",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "草甸"
+        },
+        {
+          "biome": "minecraft:cherry_grove",
+          "key_item": "minecraft:pink_tulip",
+          "key_hint": "先在花林采一朵粉花即能定向樱林",
+          "slate": "open",
+          "family": "loam",
+          "anchor": "minecraft:trees_cherry",
+          "specimens": [
+            {
+              "item": "minecraft:cherry_sapling",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:pink_petals",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:cherry_log",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "樱花树林"
+        }
+      ]
+    },
+    "wetland": {
+      "landform": "water",
+      "title": "内陆 · 缓流",
+      "description": "河道、淡水湿地与红树林",
+      "site": "wet",
+      "members": [
+        {
+          "biome": "minecraft:river",
+          "key_item": "minecraft:sugar_cane",
+          "key_hint": "芦岸标记流动淡水",
+          "slate": "water",
+          "family": "wet",
+          "anchor": "minecraft:trees_water",
+          "specimens": [
+            {
+              "item": "minecraft:sugar_cane",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:clay_ball",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:gravel",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "河流"
+        },
+        {
+          "biome": "minecraft:swamp",
+          "key_item": "minecraft:lily_pad",
+          "key_hint": "浮叶指示静水浅滩",
+          "slate": "water",
+          "family": "wet",
+          "anchor": "minecraft:trees_swamp",
+          "specimens": [
+            {
+              "item": "minecraft:lily_pad",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:vine",
+              "tool": "shears"
+            },
+            {
+              "item": "minecraft:clay_ball",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:blue_orchid",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "沼泽"
+        },
+        {
+          "biome": "minecraft:mangrove_swamp",
+          "key_item": "minecraft:mud",
+          "key_hint": "泥滩才是红树的根床",
+          "slate": "water",
+          "family": "wet",
+          "anchor": "minecraft:trees_mangrove",
+          "specimens": [
+            {
+              "item": "minecraft:mangrove_propagule",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:mangrove_roots",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:mud",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:vine",
+              "tool": "shears"
+            },
+            {
+              "item": "minecraft:clay_ball",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "红树林沼泽"
+        }
+      ]
+    },
+    "polarwater": {
+      "landform": "water",
+      "title": "寒流 · 冰缘",
+      "description": "冰河、寒海、深寒海",
+      "site": "wet",
+      "members": [
+        {
+          "biome": "minecraft:frozen_river",
+          "key_item": "minecraft:snow",
+          "key_hint": "薄薄的水岸雪层",
+          "slate": "water",
+          "family": "ice",
+          "anchor": "minecraft:trees_water",
+          "specimens": [
+            {
+              "item": "minecraft:snowball",
+              "tool": "shovel"
+            },
+            {
+              "item": "minecraft:ice",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:clay_ball",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "冻河"
+        },
+        {
+          "biome": "minecraft:frozen_ocean",
+          "key_item": "minecraft:snow_block",
+          "key_hint": "大块积雪提示寒海上的块状浮冰",
+          "slate": "water",
+          "family": "ice",
+          "anchor": "minecraft:iceberg_blue",
+          "specimens": [
+            {
+              "item": "minecraft:ice",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:packed_ice",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:blue_ice",
+              "tool": "silk"
+            }
+          ],
+          "label": "冻洋"
+        },
+        {
+          "biome": "minecraft:deep_frozen_ocean",
+          "key_item": "minecraft:ice_crystal",
+          "key_hint": "深冰晶体指示海冰下的深水",
+          "slate": "water",
+          "family": "ice",
+          "anchor": "minecraft:iceberg_packed",
+          "specimens": [
+            {
+              "item": "minecraft:ice",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:packed_ice",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:blue_ice",
+              "tool": "silk"
+            }
+          ],
+          "label": "深冻洋"
+        },
+        {
+          "biome": "minecraft:cold_ocean",
+          "key_item": "minecraft:kelp",
+          "key_hint": "寒流海带场",
+          "slate": "water",
+          "family": "ice",
+          "anchor": "minecraft:kelp_cold",
+          "specimens": [
+            {
+              "item": "minecraft:kelp",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:seagrass",
+              "tool": "shears"
+            },
+            {
+              "item": "minecraft:gravel",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "冷水海洋"
+        },
+        {
+          "biome": "minecraft:deep_cold_ocean",
+          "key_item": "minecraft:dried_kelp",
+          "key_hint": "老熟海带色暗标志深冷海盆",
+          "slate": "water",
+          "family": "ice",
+          "anchor": "minecraft:kelp_cold",
+          "specimens": [
+            {
+              "item": "minecraft:kelp",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:gravel",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:seagrass",
+              "tool": "shears"
+            }
+          ],
+          "label": "冷水深海"
+        }
+      ]
+    },
+    "shelf": {
+      "landform": "water",
+      "title": "温流 · 海盆",
+      "description": "大洋、陆架、暖海珊瑚",
+      "site": "wet",
+      "members": [
+        {
+          "biome": "minecraft:ocean",
+          "key_item": "minecraft:seagrass",
+          "key_hint": "海草浅水场",
+          "slate": "water",
+          "family": "sea",
+          "anchor": "minecraft:seagrass_normal",
+          "specimens": [
+            {
+              "item": "minecraft:seagrass",
+              "tool": "shears"
+            },
+            {
+              "item": "minecraft:kelp",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:sand",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "海洋"
+        },
+        {
+          "biome": "minecraft:deep_ocean",
+          "key_item": "minecraft:ink_sac",
+          "key_hint": "墨色指向深水盆地",
+          "slate": "water",
+          "family": "sea",
+          "anchor": "minecraft:seagrass_deep",
+          "specimens": [
+            {
+              "item": "minecraft:kelp",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:gravel",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:seagrass",
+              "tool": "shears"
+            },
+            {
+              "item": "minecraft:magma_block",
+              "tool": "stone_pick"
+            }
+          ],
+          "label": "深海"
+        },
+        {
+          "biome": "minecraft:lukewarm_ocean",
+          "key_item": "minecraft:sand",
+          "key_hint": "温水浅陆架的沙床",
+          "slate": "water",
+          "family": "sea",
+          "anchor": "minecraft:seagrass_warm",
+          "specimens": [
+            {
+              "item": "minecraft:sand",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:seagrass",
+              "tool": "shears"
+            },
+            {
+              "item": "minecraft:kelp",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:pufferfish",
+              "tool": "fish"
+            },
+            {
+              "item": "minecraft:magma_block",
+              "tool": "stone_pick"
+            }
+          ],
+          "label": "温水海洋"
+        },
+        {
+          "biome": "minecraft:deep_lukewarm_ocean",
+          "key_item": "minecraft:clay_ball",
+          "key_hint": "细沉积物提示较深温水陆架",
+          "slate": "water",
+          "family": "sea",
+          "anchor": "minecraft:seagrass_deep_warm",
+          "specimens": [
+            {
+              "item": "minecraft:sand",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:seagrass",
+              "tool": "shears"
+            },
+            {
+              "item": "minecraft:kelp",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "温水深海"
+        },
+        {
+          "biome": "minecraft:warm_ocean",
+          "key_item": "minecraft:pufferfish",
+          "key_hint": "可在别处钓到的河豚指向热带珊瑚礁",
+          "slate": "water",
+          "family": "sea",
+          "anchor": "minecraft:warm_ocean_vegetation",
+          "specimens": [
+            {
+              "item": "minecraft:sea_pickle",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:tube_coral_block",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:brain_coral_block",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:bubble_coral_block",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:fire_coral_block",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:horn_coral_block",
+              "tool": "silk"
+            }
+          ],
+          "label": "暖水海洋"
+        }
+      ]
+    },
+    "island": {
+      "landform": "water",
+      "title": "潮边 · 露滩",
+      "description": "沙滩、岩岸与孤立蘑菇岛",
+      "site": "bank",
+      "members": [
+        {
+          "biome": "minecraft:beach",
+          "key_item": "minecraft:sandstone",
+          "key_hint": "海岸沉积的沙岩",
+          "slate": "water",
+          "family": "shore",
+          "anchor": "natural:sediment",
+          "specimens": [
+            {
+              "item": "minecraft:sand",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:sugar_cane",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:sandstone",
+              "tool": "stone_pick"
+            }
+          ],
+          "label": "沙滩"
+        },
+        {
+          "biome": "minecraft:snowy_beach",
+          "key_item": "minecraft:snowball",
+          "key_hint": "岸线上覆雪",
+          "slate": "water",
+          "family": "snow",
+          "anchor": "natural:snow",
+          "specimens": [
+            {
+              "item": "minecraft:sand",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:snowball",
+              "tool": "shovel"
+            },
+            {
+              "item": "minecraft:ice",
+              "tool": "silk"
+            }
+          ],
+          "label": "积雪沙滩"
+        },
+        {
+          "biome": "minecraft:stony_shore",
+          "key_item": "minecraft:andesite",
+          "key_hint": "裸露的岩岸",
+          "slate": "rock",
+          "family": "rock",
+          "anchor": "natural:rock",
+          "specimens": [
+            {
+              "item": "minecraft:cobblestone",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:gravel",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:andesite",
+              "tool": "stone_pick"
+            }
+          ],
+          "label": "石岸"
+        },
+        {
+          "biome": "minecraft:mushroom_fields",
+          "key_item": "minecraft:red_mushroom",
+          "key_hint": "森林里的红菇也能引来蘑菇岛",
+          "slate": "rock",
+          "family": "loam",
+          "anchor": "minecraft:mushroom_island_vegetation",
+          "specimens": [
+            {
+              "item": "minecraft:red_mushroom",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:brown_mushroom",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:mycelium",
+              "tool": "silk"
+            }
+          ],
+          "label": "蘑菇岛"
+        }
+      ]
+    },
+    "seep": {
+      "landform": "cave",
+      "title": "渗水 · 有光",
+      "description": "滴水石林与繁茂溶穴",
+      "site": "cavern",
+      "members": [
+        {
+          "biome": "minecraft:lush_caves",
+          "key_item": "minecraft:vine",
+          "key_hint": "地表湿林藤蔓提示明亮绿洞",
+          "slate": "water",
+          "family": "lush",
+          "anchor": "minecraft:cave_vines",
+          "specimens": [
+            {
+              "item": "minecraft:moss_block",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:glow_berries",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:azalea",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:small_dripleaf",
+              "tool": "shears"
+            },
+            {
+              "item": "minecraft:spore_blossom",
+              "tool": "ordinary"
+            }
+          ],
+          "label": "繁茂洞穴"
+        },
+        {
+          "biome": "minecraft:dripstone_caves",
+          "key_item": "minecraft:water_bucket",
+          "key_hint": "岩顶滴水、石笋相接",
+          "slate": "rock",
+          "family": "lush",
+          "anchor": "minecraft:pointed_dripstone",
+          "specimens": [
+            {
+              "item": "minecraft:pointed_dripstone",
+              "tool": "ordinary"
+            },
+            {
+              "item": "minecraft:dripstone_block",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:glow_lichen",
+              "tool": "shears"
+            }
+          ],
+          "label": "溶洞"
+        }
+      ]
+    },
+    "chasm": {
+      "landform": "cave",
+      "title": "深部 · 复合矿带",
+      "description": "混合矿带，可能出现冰晶、热泉或深暗；要固定温性请加触媒",
+      "site": "cavern",
+      "members": [
+        {
+          "biome": "minecraft:sulfur_caves",
+          "key_item": "minecraft:magma_block",
+          "key_hint": "地热口提示硫磺洞",
+          "slate": "rock",
+          "family": "deep",
+          "anchor": "minecraft:sulfur_spike",
+          "specimens": [
+            {
+              "item": "minecraft:sulfur",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:sulfur_spike",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:cinnabar",
+              "tool": "stone_pick"
+            }
+          ],
+          "label": "硫磺洞穴"
+        },
+        {
+          "biome": "minecraft:ice_caves",
+          "key_item": "minecraft:snowball",
+          "key_hint": "雪团把地下气候拨向结冰的洞窟",
+          "slate": "rock",
+          "family": "deep",
+          "anchor": "minecraft:ice_crystals",
+          "specimens": [
+            {
+              "item": "minecraft:ice_crystal",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:icicle",
+              "tool": "stone_pick"
+            },
+            {
+              "item": "minecraft:packed_ice",
+              "tool": "silk"
+            }
+          ],
+          "label": "冰晶洞穴"
+        },
+        {
+          "biome": "minecraft:deep_dark",
+          "key_item": "minecraft:cobbled_deepslate",
+          "key_hint": "深层板岩指示无光深域",
+          "slate": "rock",
+          "family": "deep",
+          "anchor": "minecraft:sculk_patch_deep_dark",
+          "specimens": [
+            {
+              "item": "minecraft:sculk",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:sculk_vein",
+              "tool": "silk"
+            },
+            {
+              "item": "minecraft:glow_lichen",
+              "tool": "shears"
+            }
+          ],
+          "label": "深暗之域"
+        }
+      ]
+    }
+  },
+  "geology": [
+    {
+      "biome": "minecraft:dripstone_caves",
+      "placed_feature": "minecraft:ore_copper_large",
+      "configured_feature": "minecraft:ore_copper_large",
+      "host_class": "copper_stone",
+      "anchor_y_inclusive": [
+        -16,
+        112
+      ],
+      "tool": "stone_pick",
+      "harvest": "minecraft:raw_copper",
+      "per_site_cost_W": 4
+    },
+    {
+      "biome": "minecraft:dripstone_caves",
+      "placed_feature": "minecraft:ore_iron_middle",
+      "configured_feature": "minecraft:ore_iron",
+      "host_class": "iron_stone",
+      "anchor_y_inclusive": [
+        -24,
+        56
+      ],
+      "tool": "stone_pick",
+      "harvest": "minecraft:raw_iron",
+      "per_site_cost_W": 4
+    },
+    {
+      "biome": "minecraft:stony_peaks",
+      "placed_feature": "minecraft:ore_coal_upper",
+      "configured_feature": "minecraft:ore_coal",
+      "host_class": "upper_stone",
+      "anchor_y_inclusive": [
+        136,
+        319
+      ],
+      "tool": "stone_pick",
+      "harvest": "minecraft:coal",
+      "per_site_cost_W": 2
+    },
+    {
+      "biome": "minecraft:badlands",
+      "placed_feature": "minecraft:ore_gold_extra",
+      "configured_feature": "minecraft:ore_gold",
+      "host_class": "upper_badlands",
+      "anchor_y_inclusive": [
+        32,
+        256
+      ],
+      "tool": "iron_pick",
+      "harvest": "minecraft:raw_gold",
+      "per_site_cost_W": 8
+    },
+    {
+      "biome": "minecraft:deep_dark",
+      "placed_feature": "minecraft:ore_redstone_lower",
+      "configured_feature": "minecraft:ore_redstone",
+      "host_class": "deep_stone",
+      "anchor_y_inclusive": [
+        -64,
+        -32
+      ],
+      "tool": "iron_pick",
+      "harvest": "minecraft:redstone",
+      "per_site_cost_W": 4
+    },
+    {
+      "biome": "minecraft:deep_dark",
+      "placed_feature": "minecraft:ore_diamond",
+      "configured_feature": "minecraft:ore_diamond_small",
+      "host_class": "deep_stone",
+      "anchor_y_inclusive": [
+        -64,
+        16
+      ],
+      "tool": "iron_pick",
+      "harvest": "minecraft:diamond",
+      "per_site_cost_W": 32
+    },
+    {
+      "biome": "minecraft:dripstone_caves",
+      "placed_feature": "minecraft:ore_lapis",
+      "configured_feature": "minecraft:ore_lapis",
+      "host_class": "deep_stone",
+      "anchor_y_inclusive": [
+        -32,
+        32
+      ],
+      "tool": "stone_pick",
+      "harvest": "minecraft:lapis_lazuli",
+      "per_site_cost_W": 6
+    },
+    {
+      "biome": "minecraft:windswept_hills",
+      "placed_feature": "minecraft:ore_emerald",
+      "configured_feature": "minecraft:ore_emerald",
+      "host_class": "mountain",
+      "anchor_y_inclusive": [
+        -16,
+        319
+      ],
+      "tool": "iron_pick",
+      "harvest": "minecraft:emerald",
+      "per_site_cost_W": 24
+    },
+    {
+      "biome": "minecraft:lush_caves",
+      "placed_feature": "minecraft:amethyst_geode",
+      "configured_feature": "minecraft:amethyst_geode",
+      "host_class": "exposed_geode",
+      "anchor_y_inclusive": [
+        -58,
+        30
+      ],
+      "tool": "iron_pick",
+      "harvest": "minecraft:amethyst_shard",
+      "per_site_cost_W": 8
+    },
+    {
+      "biome": "minecraft:dripstone_caves",
+      "placed_feature": "minecraft:amethyst_geode",
+      "configured_feature": "minecraft:amethyst_geode",
+      "host_class": "exposed_geode",
+      "anchor_y_inclusive": [
+        -58,
+        30
+      ],
+      "tool": "stone_pick",
+      "harvest": "minecraft:calcite",
+      "per_site_cost_W": 1
+    },
+    {
+      "biome": "minecraft:dripstone_caves",
+      "placed_feature": "minecraft:ore_diorite_lower",
+      "configured_feature": "minecraft:ore_diorite",
+      "host_class": "deep_stone",
+      "anchor_y_inclusive": [
+        0,
+        60
+      ],
+      "tool": "stone_pick",
+      "harvest": "minecraft:diorite",
+      "per_site_cost_W": 1
+    },
+    {
+      "biome": "minecraft:windswept_hills",
+      "placed_feature": "minecraft:ore_andesite_upper",
+      "configured_feature": "minecraft:ore_andesite",
+      "host_class": "upper_stone",
+      "anchor_y_inclusive": [
+        64,
+        128
+      ],
+      "tool": "stone_pick",
+      "harvest": "minecraft:andesite",
+      "per_site_cost_W": 1
+    },
+    {
+      "biome": "minecraft:deep_dark",
+      "placed_feature": "minecraft:ore_tuff",
+      "configured_feature": "minecraft:ore_tuff",
+      "host_class": "deep_stone",
+      "anchor_y_inclusive": [
+        -64,
+        0
+      ],
+      "tool": "stone_pick",
+      "harvest": "minecraft:tuff",
+      "per_site_cost_W": 1
+    }
+  ],
+  "slate_accounting": {
+    "currency": "W",
+    "cost_per_slate_W": 16,
+    "healthy_share_percent": 8,
+    "basis": "unique certified horizontal area; count each live column in exactly one slate family; charge before delivery; carry four fractions separately",
+    "deprecated_prototype_units": "never use the climate prototype 2400-cell credit in addition to W"
+  },
+  "progression": {
+    "certificate": "finite prerequisite reachability with repeated acquisition of common supplies, valid unoccupied owned plot, active loaded healthy growth, eligible tools/bed heights. Fishing is positive probability, not bounded cast time.",
+    "starts": {
+      "plains": [
+        "timber",
+        "water",
+        "strata",
+        "string_source",
+        "room",
+        "height"
+      ],
+      "desert": [
+        "local_mineshaft",
+        "aquifer",
+        "strata",
+        "string_source",
+        "room",
+        "height"
+      ],
+      "ocean_island": [
+        "local_shipwreck",
+        "sea",
+        "strata",
+        "string_source",
+        "room",
+        "height"
+      ]
+    },
+    "fishing": [
+      {
+        "table": "fish",
+        "item": "convert_table:boughbound_reverie",
+        "weight": 8,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "table": "fish",
+        "item": "convert_table:stillwater_palimpsest",
+        "weight": 6,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "table": "fish",
+        "item": "convert_table:unbroken_cognizance",
+        "weight": 2,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "table": "fish",
+        "item": "convert_table:unwrought_facet",
+        "weight": 4,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "table": "treasure",
+        "item": "minecraft:amethyst_shard",
+        "weight": 1,
+        "min": 1,
+        "max": 3
+      }
+    ],
+    "natural_fishing": {
+      "pufferfish": "fish",
+      "ink_sac": "junk",
+      "lily_pad": "junk"
+    },
+    "recipe_sha_source": "recipes_and_tags.md → recipe-contract JSON; proof parses the same recipes",
+    "minimum_features": [
+      "wood supply or prior basic tools",
+      "replenishable water and ordinary underground stone/iron or preexisting tools",
+      "local source of string",
+      "place to build and an eligible safe plot; no snow/sand prerequisite",
+      "for all mineral goals: several valid underground/high beds, not a single Y"
+    ]
+  },
+  "input_commits": {
+    "base": "ac95bc8484df07c4b003132c67dc7824cf63b1d8",
+    "mycelial": "4db69ea56b101b8cd291f50b061239f61ece886d",
+    "terrain": "c340aa4e33fe0dc9d6a84a599d7765ffed05a15a",
+    "climate": "2739d2f2e2cad264ec30e7a4d82daa32418f6ec6"
+  }
+}

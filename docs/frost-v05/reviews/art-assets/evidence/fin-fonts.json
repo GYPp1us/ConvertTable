@@ -1,0 +1,22 @@
+{
+  "10": {
+    "source_glyphs": 493,
+    "dimensions": [
+      240,
+      210
+    ],
+    "font_provider_sha256": "487f262f69c263d647d72f9bdb01382beac38b787bf6fb1ed20560a8699f6d38",
+    "atlas_sha256": "cefa53d3021ea4a1936cf120b1249b31e975b4634deec361a4ffea36a16587c7",
+    "cell_px": 10
+  },
+  "12": {
+    "source_glyphs": 493,
+    "dimensions": [
+      288,
+      252
+    ],
+    "font_provider_sha256": "9b1aefdb6738d470862085eb22bbdeb9b8a280e459f05c7770c4a963d1709daf",
+    "atlas_sha256": "4fa5e79001ffd85aea71f8cc955d635166be24095b61841dc44a72235634546b",
+    "cell_px": 12
+  }
+}

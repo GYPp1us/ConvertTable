@@ -1,8 +1,8 @@
 """Build the game-scale examples. Game/licensed font and item inputs remain local.
 
-Original PNGs are a fixed number of logical pixels. The paired 2x samples draw
-glyphs at native Unifont 16 px before composition, as opposed to enlarging the
-finished GUI. A sample state is never a claim that a Minecraft menu is wired.
+Originals use a fixed logical pixel grid. Each scale composes its own scene,
+rendering the shipped Snowline 10/12 px bitmap cells at integer zoom. Vanilla
+item art comes from the local client; these proof plates are not live menus.
 """
 from pathlib import Path
 import argparse, hashlib, io, json, zipfile
@@ -56,7 +56,16 @@ class Desk:
         spec=self.v['text'][region];x,y,w,h=spec['box'];lines=[]
         size=12 if (h>=12 and (region=="title" or region=="state" or (self.id=="arcanum_valama" and region!="page_number"))) else 10
         face=self.faces[size];leading=size+2
-        for q in strings:lines+=face.wrap(q,w)
+        for q in strings:
+            if self.id=='arcanum_valama' and region in ('caption','body') and face.width(q)>w:
+                # Prefer a clause break to leaving e.g. just 雪巅's last glyph
+                # on a line. Preserve punctuation, text and the order of actions.
+                breaks=[i+1 for i,c in enumerate(q) if c=='，']
+                breaks += [i for i,c in enumerate(q) if c=='或' and i>0]
+                natural=next(((q[:i],q[i:]) for i in breaks if face.width(q[:i])<=w and face.width(q[i:])<=w),None)
+                if natural:
+                    lines.extend(natural);continue
+            lines+=face.wrap(q,w)
         if (len(lines)-1)*leading+size>h:raise ValueError((self.id,self.state,region,lines,h,size))
         for n,q in enumerate(lines):face.put(self.im,(x,y+leading*n),q,style or spec['rgb'],self.k)
         if self.k==1:self.log.append({'screen':self.id,'state':self.state,'region':region,'lines':lines,'used_width':max(map(face.width,lines)),'room':w,'font_height':size,'x':x,'y':y,'line_height':leading,'rgb':style or spec['rgb']})
@@ -75,38 +84,63 @@ class Desk:
     def guide_art(self,i):
         if i not in (2,3,4):
             ax,ay,_,_=self.v['anchors']['woodcut'];self.paste(Image.open(self.ap/self.api['woodcuts'][i]),ax,ay);return
-        ink='#332a24';green='#436f5d';red='#904d3a'
+        ink=self.v['guide_catalog']['ink']
         if i==2:
-            self.write_at(17,39,'能封',10,52,green,'seals_positive')
-            self.write_at(74,39,'不能封',10,55,red,'seals_negative')
+            self.write_at(17,39,'能封',10,52,ink,'seals_positive')
+            self.write_at(74,39,'不能封',10,55,ink,'seals_negative')
+            # Tiny hand-inked marks are secondary to fully legible words.
+            stamp=Image.new('RGBA',(8,7));pen=ImageDraw.Draw(stamp)
+            pen.line([(0,3),(2,5),(6,0)],fill='#466453');self.paste(stamp,42,41)
+            stamp=Image.new('RGBA',(8,7));pen=ImageDraw.Draw(stamp)
+            pen.line([(1,0),(6,5)],fill='#744332');pen.line([(6,0),(1,5)],fill='#744332');self.paste(stamp,109,41)
             for k,row in enumerate(self.catalog['seal_examples']):
                 col=0 if row['seals'] else 1;j=k%3;x=17+57*col;y=55+22*j
                 self.paste(self.icon('v:'+row['id'].split(':')[1]),x,y)
                 label=row['label']
                 # The icon and its text always occupy separate integer rows.
                 self.write_at(x+17,y+3,label,10,40,ink,'actual_seal_example')
+            self.field_sketch()
         elif i==3:
-            self.write_at(17,40,'同档实例',10,104,ink,'catalyst_heading')
-            rows=[self.catalog['pools'][9]['members'][0],self.catalog['pools'][9]['members'][1],self.catalog['pools'][1]['members'][0]]
-            for j,r in enumerate(rows):
-                y=56+j*22;self.paste(self.icon('v:'+r['key'].split(':')[1]),17,y)
+            pool=next(r for r in self.catalog['pools'] if r['pool']=='bloom')
+            self.write_at(17,40,pool['landform_label']+' · '+pool['title'].replace(' · ',''),10,108,ink,'catalyst_heading')
+            for j,r in enumerate(pool['members']):
+                y=59+j*32;self.paste(self.icon('v:'+r['key'].split(':')[1]),17,y+2)
                 self.write_at(36,y,r['key_label'],10,90,ink,'key_example')
-                self.write_at(36,y+10,'→'+r['target'],10,90,green,'biome_example')
+                self.write_at(36,y+11,'→'+r['target'],10,90,ink,'biome_example')
         else:
             for j,r in enumerate(self.catalog['stones']):
                 x=18+56*(j%2);y=40+40*(j//2)
                 self.paste(self.model_icon(r['id'],r['state']).resize((24,24),NN),x+14,y)
                 self.write_at(x+14,y+25,r['verb'],10,42,ink,'stone_verb')
+    def field_sketch(self):
+        # A print of the same raised-view survey contours, not a second imagined map.
+        from survey_overlay import evidence_dir
+        v=json.loads((evidence_dir(self.out)/'survey-world.json').read_text())['leaking']['views']['raised']
+        small=Image.new('RGBA',(58,25));pen=ImageDraw.Draw(small)
+        point=lambda xy:(round((xy[0]-90)*.23),round((xy[1]-100)*.32))
+        for i,path in enumerate(v['frontiers']):
+            for a,b in path:pen.line([point(a),point(b)],fill=('#6e543c','#765942','#796049')[i])
+        for g in v['gaps']:
+            xx,yy=point(tuple(sum(p[i] for p in g['corners'])/4 for i in (0,1)))
+            for dx,dy in [(-1,-1),(1,1)]:
+                pen.line([(xx+2*dx,yy),(xx+2*dx,yy+2*dy),(xx,yy+2*dy)],fill='#783b29')
+        self.paste(small,16,127)
+        self.write_at(76,126,'三圈边界',10,52,'#332a24','survey_ring_key')
+        self.write_at(76,139,'红角是漏口',10,52,'#332a24','survey_gap_key')
     def catalog_page(self,which):
-        data=next(r for r in self.catalog['pools'] if r['pool']==which);ink='#332a24';green='#386256'
+        data=next(r for r in self.catalog['pools'] if r['pool']==which);layout=self.v['guide_catalog'];ink=layout['ink']
         self.text('chapter','触媒对照');self.text('heading',data['landform_label'])
         self.write_at(16,38,data['title'],10,112,ink,'actual_climate_pool')
-        self.write_at(149,38,'触媒　群系',10,107,ink,'catalog_heading')
+        self.write_at(149,38,'触媒 → 群系',10,107,ink,'catalog_heading')
+        # Keep the original catalog order. A pair has one entry on each leaf;
+        # 3,4,5,6 entries split 2+1, 2+2, 3+2 and 3+3 respectively.
+        split=(len(data['members'])+1)//2
+        assert split<=layout['rows_per_column']
         for j,row in enumerate(data['members']):
-            x=16 if j<3 else 149;y=53+29*(j%3)
+            x=layout['two_columns'][j>=split];y=layout['row_y'][j if j<split else j-split]
             self.paste(self.icon('v:'+row['key'].split(':')[1]),x,y+2)
-            self.write_at(x+20,y,row['key_label'],10,94,ink,'catalog_key')
-            self.write_at(x+20,y+12,row['target'],12,94,green,'catalog_biome')
+            self.write_at(x+layout['label_x_offset'],y,row['key_label'],10,layout['label_width'],ink,'catalog_key')
+            self.write_at(x+layout['label_x_offset'],y+12,row['target'],12,layout['label_width'],ink,'catalog_biome')
         self.write_at(17,143,'先核对场地',10,112)
         self.text('aside','装入对应触媒')
         k=next(j for j,v in enumerate(self.catalog['pools']) if v['pool']==which)
@@ -123,7 +157,7 @@ class Desk:
     def draw(self,id,state,k):
         self.set(id,state,k);v=self.v
         if id=='limen_buvega_gui':
-            ready=state=='ready';self.text('title','雪巅仪式');self.text('condition','雪巅就绪' if ready else '须天然或人造雪巅')
+            ready=state=='ready';self.text('title','雪巅仪式');self.text('condition','就绪，持杖启动' if ready else '须天然或人造雪巅')
             self.p('readiness','ready' if ready else 'missing');self.item('left_tablet','boughbound_reverie');self.item('right_tablet','stillwater_palimpsest')
             self.item('offering','v:amethyst_shard')
             if ready:
@@ -169,7 +203,8 @@ class Desk:
             if str(state).startswith('catalog:'):
                 self.catalog_page(state.split(':',1)[1]);return self.im
             i=int(state);b=self.book[i]
-            for r,kname in [('chapter','title'),('caption','caption'),('heading','heading'),('body','body'),('aside','aside')]:self.text(r,b[kname])
+            for r,kname in [('chapter','title'),('caption','caption'),('heading','heading'),('body','body'),('aside','aside')]:
+                if b[kname]:self.text(r,b[kname])
             self.text('page_number',str(i+1)+' / 5')
             self.guide_art(i)
             for j,g in enumerate(['hill','escort','rings','globe','stone']):self.a('chapter_'+str(j+1),'tab_'+g+('_selected' if i==j else '_normal'))

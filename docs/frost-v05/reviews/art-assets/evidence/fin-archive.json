@@ -1,0 +1,110 @@
+{
+  "sha256": "992a0ec6b26c1e35dc120ca7d65be59aabb75362b38082743aaf814e3b2c7797",
+  "bytes": 262275,
+  "game": "26.4.1",
+  "resource_format": [
+    104,
+    0
+  ],
+  "production_assets": 248,
+  "pack_metadata": 1,
+  "preview_only_models": 23,
+  "entries": 272,
+  "display_items": [
+    {
+      "id": "convert_table:proof/limen_buvega/quiet",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/limen_buvega/quiet']"
+    },
+    {
+      "id": "convert_table:proof/limen_buvega/ready",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/limen_buvega/ready']"
+    },
+    {
+      "id": "convert_table:proof/origo_bjorda/expanding_cold",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/origo_bjorda/expanding_cold']"
+    },
+    {
+      "id": "convert_table:proof/origo_bjorda/expanding_hot",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/origo_bjorda/expanding_hot']"
+    },
+    {
+      "id": "convert_table:proof/origo_bjorda/expanding_temperate",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/origo_bjorda/expanding_temperate']"
+    },
+    {
+      "id": "convert_table:proof/origo_bjorda/idle",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/origo_bjorda/idle']"
+    },
+    {
+      "id": "convert_table:proof/origo_bjorda/stable",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/origo_bjorda/stable']"
+    },
+    {
+      "id": "convert_table:proof/origo_bjorda/withering",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/origo_bjorda/withering']"
+    },
+    {
+      "id": "convert_table:proof/litura_andasa/0",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/litura_andasa/0']"
+    },
+    {
+      "id": "convert_table:proof/litura_andasa/1",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/litura_andasa/1']"
+    },
+    {
+      "id": "convert_table:proof/litura_andasa/2",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/litura_andasa/2']"
+    },
+    {
+      "id": "convert_table:proof/litura_andasa/3",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/litura_andasa/3']"
+    },
+    {
+      "id": "convert_table:proof/lux_liosa/off",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/lux_liosa/off']"
+    },
+    {
+      "id": "convert_table:proof/lux_liosa/on",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/lux_liosa/on']"
+    },
+    {
+      "id": "convert_table:proof/recessus_flota/frozen",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/recessus_flota/frozen']"
+    },
+    {
+      "id": "convert_table:proof/recessus_flota/off",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/recessus_flota/off']"
+    },
+    {
+      "id": "convert_table:proof/recessus_flota/slow",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/recessus_flota/slow']"
+    },
+    {
+      "id": "convert_table:proof/vallum_herma/active",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/vallum_herma/active']"
+    },
+    {
+      "id": "convert_table:proof/vallum_herma/inactive",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/vallum_herma/inactive']"
+    },
+    {
+      "id": "convert_table:proof/venatus_vidima/idle",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/venatus_vidima/idle']"
+    },
+    {
+      "id": "convert_table:proof/venatus_vidima/paused",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/venatus_vidima/paused']"
+    },
+    {
+      "id": "convert_table:proof/venatus_vidima/working",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/venatus_vidima/working']"
+    },
+    {
+      "id": "convert_table:proof/arcanum_valama/open",
+      "command": "/give @s minecraft:stick[minecraft:item_model='convert_table:proof/arcanum_valama/open']"
+    }
+  ],
+  "contains_mod_code": false,
+  "contains_vanilla_files": false,
+  "second_archive_byte_identical": true
+}

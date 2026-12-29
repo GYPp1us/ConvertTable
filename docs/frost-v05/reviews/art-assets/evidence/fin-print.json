@@ -1,0 +1,757 @@
+{
+  "parent": "aa7cda8e79baa4d3b5d76bdc5c1728cad6f83fd7",
+  "frozen_contract": "c0bd756cf2b3f989a26f85c19d6d2efb904e28c8",
+  "complete_spreads": 21,
+  "original_book_images": 42,
+  "printed_lines_at_both_scales": 586,
+  "actual_stroke_pixels": 243060,
+  "observed_edge_pairs": 549690,
+  "worst_observed_adjacent": 6.382318952982132,
+  "worst_real_substrate": 6.382318952982132,
+  "old_54_range": [
+    2.6037418134510655,
+    3.310603873939332
+  ],
+  "new_54_range": [
+    6.382318952982132,
+    6.742266812077317
+  ],
+  "previously_failing_images": 36,
+  "index_and_warning": {
+    "conditions": "高地 · 温凉向阳",
+    "pairs": [
+      [
+        "矢车菊",
+        "→草甸"
+      ],
+      [
+        "粉郁金香",
+        "→樱花树林"
+      ]
+    ],
+    "index": [
+      {
+        "pool": "meadow",
+        "members": 3,
+        "columns": [
+          2,
+          1
+        ]
+      },
+      {
+        "pool": "broadleaf",
+        "members": 6,
+        "columns": [
+          3,
+          3
+        ]
+      },
+      {
+        "pool": "taiga",
+        "members": 4,
+        "columns": [
+          2,
+          2
+        ]
+      },
+      {
+        "pool": "rainforest",
+        "members": 3,
+        "columns": [
+          2,
+          1
+        ]
+      },
+      {
+        "pool": "dryland",
+        "members": 4,
+        "columns": [
+          2,
+          2
+        ]
+      },
+      {
+        "pool": "savanna",
+        "members": 3,
+        "columns": [
+          2,
+          1
+        ]
+      },
+      {
+        "pool": "snowfield",
+        "members": 2,
+        "columns": [
+          1,
+          1
+        ]
+      },
+      {
+        "pool": "ridge",
+        "members": 4,
+        "columns": [
+          2,
+          2
+        ]
+      },
+      {
+        "pool": "summit",
+        "members": 4,
+        "columns": [
+          2,
+          2
+        ]
+      },
+      {
+        "pool": "bloom",
+        "members": 2,
+        "columns": [
+          1,
+          1
+        ]
+      },
+      {
+        "pool": "wetland",
+        "members": 3,
+        "columns": [
+          2,
+          1
+        ]
+      },
+      {
+        "pool": "polarwater",
+        "members": 5,
+        "columns": [
+          3,
+          2
+        ]
+      },
+      {
+        "pool": "shelf",
+        "members": 5,
+        "columns": [
+          3,
+          2
+        ]
+      },
+      {
+        "pool": "island",
+        "members": 4,
+        "columns": [
+          2,
+          2
+        ]
+      },
+      {
+        "pool": "seep",
+        "members": 2,
+        "columns": [
+          1,
+          1
+        ]
+      },
+      {
+        "pool": "chasm",
+        "members": 3,
+        "columns": [
+          2,
+          1
+        ]
+      }
+    ],
+    "warning": "潜行右键拆核，不返还核心。"
+  },
+  "actual_tooltip_glyphs": {
+    "text": "潜行右键拆核，不返还核心。",
+    "start_xy": [
+      104,
+      312
+    ],
+    "pixels": 690,
+    "font_sha256": "aea3e9918b0d31de6f94623080f04c31c8c16a5b1a2e8d99ab39f1acdddd30f7"
+  },
+  "negative_controls": {
+    "low-contrast glyph and matching forged color metadata": "observed paper contrast #89 草甸: 3.134",
+    "cross-pool chapter example": "intro includes a cross-pool or wrong catalyst",
+    "both rows on one leaf": "empty or unbalanced leaf bloom",
+    "warning moved away from action": "action and cost not adjacent, or split mid-word",
+    "missing tooltip warning pixels": "irreversible-cost line absent from actual tooltip pixels"
+  },
+  "all_original_assets": {
+    "exact_original_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
+    "same_decoded_different_encoding": [],
+    "changed": [
+      {
+        "n": 22,
+        "rgb_pixels_changed": 12689,
+        "bbox": [
+          104,
+          212,
+          470,
+          352
+        ]
+      },
+      {
+        "n": 30,
+        "rgb_pixels_changed": 3392,
+        "bbox": [
+          190,
+          130,
+          1014,
+          423
+        ]
+      },
+      {
+        "n": 31,
+        "rgb_pixels_changed": 242,
+        "bbox": [
+          155,
+          101,
+          218,
+          110
+        ]
+      },
+      {
+        "n": 32,
+        "rgb_pixels_changed": 968,
+        "bbox": [
+          310,
+          202,
+          436,
+          220
+        ]
+      },
+      {
+        "n": 43,
+        "rgb_pixels_changed": 202,
+        "bbox": [
+          191,
+          62,
+          239,
+          71
+        ]
+      },
+      {
+        "n": 44,
+        "rgb_pixels_changed": 808,
+        "bbox": [
+          382,
+          124,
+          478,
+          142
+        ]
+      },
+      {
+        "n": 45,
+        "rgb_pixels_changed": 202,
+        "bbox": [
+          191,
+          62,
+          239,
+          71
+        ]
+      },
+      {
+        "n": 46,
+        "rgb_pixels_changed": 808,
+        "bbox": [
+          382,
+          124,
+          478,
+          142
+        ]
+      },
+      {
+        "n": 47,
+        "rgb_pixels_changed": 202,
+        "bbox": [
+          191,
+          62,
+          239,
+          71
+        ]
+      },
+      {
+        "n": 48,
+        "rgb_pixels_changed": 808,
+        "bbox": [
+          382,
+          124,
+          478,
+          142
+        ]
+      },
+      {
+        "n": 61,
+        "rgb_pixels_changed": 742,
+        "bbox": [
+          99,
+          86,
+          326,
+          201
+        ]
+      },
+      {
+        "n": 62,
+        "rgb_pixels_changed": 2968,
+        "bbox": [
+          198,
+          172,
+          652,
+          402
+        ]
+      },
+      {
+        "n": 63,
+        "rgb_pixels_changed": 2437,
+        "bbox": [
+          99,
+          72,
+          337,
+          201
+        ]
+      },
+      {
+        "n": 64,
+        "rgb_pixels_changed": 9748,
+        "bbox": [
+          198,
+          144,
+          674,
+          402
+        ]
+      },
+      {
+        "n": 65,
+        "rgb_pixels_changed": 3124,
+        "bbox": [
+          99,
+          52,
+          337,
+          201
+        ]
+      },
+      {
+        "n": 66,
+        "rgb_pixels_changed": 12496,
+        "bbox": [
+          198,
+          104,
+          674,
+          402
+        ]
+      },
+      {
+        "n": 67,
+        "rgb_pixels_changed": 2414,
+        "bbox": [
+          99,
+          52,
+          301,
+          201
+        ]
+      },
+      {
+        "n": 68,
+        "rgb_pixels_changed": 9656,
+        "bbox": [
+          198,
+          104,
+          602,
+          402
+        ]
+      },
+      {
+        "n": 69,
+        "rgb_pixels_changed": 473,
+        "bbox": [
+          99,
+          160,
+          274,
+          201
+        ]
+      },
+      {
+        "n": 70,
+        "rgb_pixels_changed": 1892,
+        "bbox": [
+          198,
+          320,
+          548,
+          402
+        ]
+      },
+      {
+        "n": 71,
+        "rgb_pixels_changed": 1179,
+        "bbox": [
+          102,
+          70,
+          298,
+          201
+        ]
+      },
+      {
+        "n": 72,
+        "rgb_pixels_changed": 4716,
+        "bbox": [
+          204,
+          140,
+          596,
+          402
+        ]
+      },
+      {
+        "n": 73,
+        "rgb_pixels_changed": 1225,
+        "bbox": [
+          118,
+          70,
+          298,
+          201
+        ]
+      },
+      {
+        "n": 74,
+        "rgb_pixels_changed": 4900,
+        "bbox": [
+          236,
+          140,
+          596,
+          402
+        ]
+      },
+      {
+        "n": 75,
+        "rgb_pixels_changed": 2363,
+        "bbox": [
+          99,
+          70,
+          334,
+          201
+        ]
+      },
+      {
+        "n": 76,
+        "rgb_pixels_changed": 9452,
+        "bbox": [
+          198,
+          140,
+          668,
+          402
+        ]
+      },
+      {
+        "n": 77,
+        "rgb_pixels_changed": 852,
+        "bbox": [
+          99,
+          70,
+          290,
+          201
+        ]
+      },
+      {
+        "n": 78,
+        "rgb_pixels_changed": 3408,
+        "bbox": [
+          198,
+          140,
+          580,
+          402
+        ]
+      },
+      {
+        "n": 79,
+        "rgb_pixels_changed": 1707,
+        "bbox": [
+          99,
+          70,
+          298,
+          201
+        ]
+      },
+      {
+        "n": 80,
+        "rgb_pixels_changed": 6828,
+        "bbox": [
+          198,
+          140,
+          596,
+          402
+        ]
+      },
+      {
+        "n": 81,
+        "rgb_pixels_changed": 1717,
+        "bbox": [
+          99,
+          70,
+          322,
+          201
+        ]
+      },
+      {
+        "n": 82,
+        "rgb_pixels_changed": 6868,
+        "bbox": [
+          198,
+          140,
+          644,
+          402
+        ]
+      },
+      {
+        "n": 83,
+        "rgb_pixels_changed": 1016,
+        "bbox": [
+          103,
+          70,
+          298,
+          201
+        ]
+      },
+      {
+        "n": 84,
+        "rgb_pixels_changed": 4064,
+        "bbox": [
+          206,
+          140,
+          596,
+          402
+        ]
+      },
+      {
+        "n": 85,
+        "rgb_pixels_changed": 2101,
+        "bbox": [
+          98,
+          70,
+          298,
+          201
+        ]
+      },
+      {
+        "n": 86,
+        "rgb_pixels_changed": 8404,
+        "bbox": [
+          196,
+          140,
+          596,
+          402
+        ]
+      },
+      {
+        "n": 87,
+        "rgb_pixels_changed": 1803,
+        "bbox": [
+          100,
+          70,
+          298,
+          201
+        ]
+      },
+      {
+        "n": 88,
+        "rgb_pixels_changed": 7212,
+        "bbox": [
+          200,
+          140,
+          596,
+          402
+        ]
+      },
+      {
+        "n": 89,
+        "rgb_pixels_changed": 1142,
+        "bbox": [
+          103,
+          70,
+          298,
+          201
+        ]
+      },
+      {
+        "n": 90,
+        "rgb_pixels_changed": 4568,
+        "bbox": [
+          206,
+          140,
+          596,
+          402
+        ]
+      },
+      {
+        "n": 91,
+        "rgb_pixels_changed": 1334,
+        "bbox": [
+          99,
+          70,
+          310,
+          201
+        ]
+      },
+      {
+        "n": 92,
+        "rgb_pixels_changed": 5336,
+        "bbox": [
+          198,
+          140,
+          620,
+          402
+        ]
+      },
+      {
+        "n": 93,
+        "rgb_pixels_changed": 833,
+        "bbox": [
+          118,
+          70,
+          298,
+          201
+        ]
+      },
+      {
+        "n": 94,
+        "rgb_pixels_changed": 3332,
+        "bbox": [
+          236,
+          140,
+          596,
+          402
+        ]
+      },
+      {
+        "n": 95,
+        "rgb_pixels_changed": 961,
+        "bbox": [
+          118,
+          70,
+          298,
+          201
+        ]
+      },
+      {
+        "n": 96,
+        "rgb_pixels_changed": 3844,
+        "bbox": [
+          236,
+          140,
+          596,
+          402
+        ]
+      },
+      {
+        "n": 97,
+        "rgb_pixels_changed": 1686,
+        "bbox": [
+          99,
+          70,
+          290,
+          201
+        ]
+      },
+      {
+        "n": 98,
+        "rgb_pixels_changed": 6744,
+        "bbox": [
+          198,
+          140,
+          580,
+          402
+        ]
+      },
+      {
+        "n": 99,
+        "rgb_pixels_changed": 1064,
+        "bbox": [
+          100,
+          70,
+          290,
+          201
+        ]
+      },
+      {
+        "n": 100,
+        "rgb_pixels_changed": 4256,
+        "bbox": [
+          200,
+          140,
+          580,
+          402
+        ]
+      },
+      {
+        "n": 101,
+        "rgb_pixels_changed": 1736,
+        "bbox": [
+          99,
+          70,
+          300,
+          201
+        ]
+      },
+      {
+        "n": 102,
+        "rgb_pixels_changed": 6944,
+        "bbox": [
+          198,
+          140,
+          600,
+          402
+        ]
+      }
+    ]
+  }
+}

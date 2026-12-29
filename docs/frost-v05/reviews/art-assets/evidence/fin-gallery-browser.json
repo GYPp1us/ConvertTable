@@ -1,0 +1,59 @@
+{
+  "browser": "151.0.7922.34",
+  "variants": [
+    {
+      "edition": "site",
+      "viewport_width": 320,
+      "all_images_decoded_at_declared_original_size": 102,
+      "filter_options": [
+        18,
+        7,
+        77,
+        102
+      ],
+      "gallery_document_overflow_px": 0,
+      "pan_test": {
+        "max": 1986,
+        "moved": 46
+      },
+      "zoom_keyboard_hash_and_reload_verified": true,
+      "uncaught_errors": 0
+    },
+    {
+      "edition": "site",
+      "viewport_width": 390,
+      "all_images_decoded_at_declared_original_size": 102,
+      "filter_options": [
+        18,
+        7,
+        77,
+        102
+      ],
+      "gallery_document_overflow_px": 0,
+      "pan_test": {
+        "max": 1916,
+        "moved": 46
+      },
+      "zoom_keyboard_hash_and_reload_verified": true,
+      "uncaught_errors": 0
+    },
+    {
+      "edition": "site",
+      "viewport_width": 1280,
+      "all_images_decoded_at_declared_original_size": 102,
+      "filter_options": [
+        18,
+        7,
+        77,
+        102
+      ],
+      "gallery_document_overflow_px": 0,
+      "pan_test": {
+        "max": 1079,
+        "moved": 46
+      },
+      "zoom_keyboard_hash_and_reload_verified": true,
+      "uncaught_errors": 0
+    }
+  ]
+}

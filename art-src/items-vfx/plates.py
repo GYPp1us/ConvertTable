@@ -89,10 +89,11 @@ def tooltip(res,base,out,client,uni,world):
             mul=((tint>>16)&255,(tint>>8)&255,tint&255);im.putdata([tuple((c*m+127)//255 for c,m in zip(px,mul))+(px[3],) for px in pixels(im)])
         return im
     bg=Image.open(res/'textures/gui/sprites/tooltip'/(STYLE+'_background.png')).convert('RGBA');fg=Image.open(res/'textures/gui/sprites/tooltip'/(STYLE+'_frame.png')).convert('RGBA')
+    root=res.parents[4]
+    fixtures={r['id']:r for r in json.loads((root/'docs/frost-v05/reviews/art-assets/presentation-fixtures.json').read_text())}
     panels=[]
-    for idx,(title,clause,action,selected) in enumerate([
-        ('Quaestio Kytiai','雪祀寻途 · 卜问天地通万灵，寻求我去路','触发祭坛仪式、全程牵引灵体随行、右键落地种核；潜行右键可安全解体核心',0),
-        ('Unbroken Cognizance','不绝灵智 · 一日发蒙生灵智，代代相连结','用于雪山祭坛仪式与常规转换；草原/繁花/樱花生态成熟后可反哺产出',3)]):
+    for idx,(item,selected) in enumerate([('quaestio_kytiai',0),('unbroken_cognizance',3)]):
+        fixture=fixtures[item];title=fixture['title']['text'];clause=fixture['lore'][0]['text'];action=fixture['lore'][2]['text']
         backdrop=ImageOps.fit(world,(W,H),method=Image.Resampling.LANCZOS);backdrop=ImageEnhance.Brightness(backdrop).enhance(.48);scene=backdrop.convert('RGBA').resize((W*2,H*2),NN)
         def put(obj,x,y):scene.alpha_composite(obj.resize((obj.width*2,obj.height*2),NN),(x*2,y*2))
         gx,gy=14,14;put(inv,gx,gy)
@@ -136,10 +137,13 @@ def grid_icons(res,out):
             x=54+i*240;y=14+row*122;q.paste(native,(x,y),native.getchannel('A'));q.paste(tx,(x+116,y+42),tx.getchannel('A'))
     q.save(out/'07-inventory.png')
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=H.parents[1]);p.add_argument('--base',type=Path);p.add_argument('--passes',type=Path,required=True);p.add_argument('--client',type=Path,required=True);p.add_argument('--unifont',type=Path,required=True);args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=H.parents[1]);p.add_argument('--base',type=Path);p.add_argument('--passes',type=Path,required=True);p.add_argument('--client',type=Path,required=True);p.add_argument('--unifont',type=Path,required=True);p.add_argument('--tooltip-only',action='store_true');args=p.parse_args()
     res=args.root/BASE;base=(args.base or args.root)/BASE;out=args.root/'docs/frost-v05/art-previews/renders/items';out.mkdir(parents=True,exist_ok=True)
     f=lambda n:Image.open(args.passes/(n+'.png')).convert('RGB')
-    hero=f('family');webp(hero,out/'01-family.webp');grid_icons(res,out);optics(res,out,hero);particles(res,out);tooltip(res,base,out,args.client,args.unifont,hero)
+    hero=f('family')
+    if args.tooltip_only:
+        tooltip(res,base,out,args.client,args.unifont,hero);return
+    webp(hero,out/'01-family.webp');grid_icons(res,out);optics(res,out,hero);particles(res,out);tooltip(res,base,out,args.client,args.unifont,hero)
     def plate(target,names,captions):
         W=750 if len(names)==2 else 550;H=W*3//4;scene=Image.new('RGB',(W*len(names),H+46),'#1d272e')
         for i,n in enumerate(names):

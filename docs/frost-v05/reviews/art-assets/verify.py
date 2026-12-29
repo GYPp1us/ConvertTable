@@ -290,6 +290,12 @@ def main():
     r={"presentation_contract":{"fixture_titles":len(ids),"reader_lines":45,"actual_production_game_bindings_verified":False},"source_integrity":project_paths(root),"resource_graph":graph(a,args.client),"labpbr":material_audit(a),"blind_inputs":plates(root),"negative_controls":mutation_controls(a)}
     import runpy
     r["third_visual_pixels"]=runpy.run_path(str(HERE/"third-proof.py"))["report"](root)
+    fourth=runpy.run_path(str(HERE/"fin-proof.py"))
+    ed=fourth["Edition"](root);ink=ed.all_lines()
+    contract=(HERE/"evidence/fin-climate-source.json").read_bytes()
+    check(hashlib.sha256(contract).hexdigest()==ed.catalog["climate_sha256"]=="311d90fddeafed46d6683ba15f89a0035fd674395f18d414d5085c3ac87fd8b7","frozen climate authority")
+    fourth["semantics"](ed,ink,json.loads(contract))
+    r["final_printed_book"]={"original_images":len({v["plate"] for v in ink}), "all_printed_lines":len(ink),"minimum_actual_stroke_to_adjacent_paper":min(v["contrast"] for v in ink),"minimum_actual_stroke_to_untouched_substrate":min(v["under_ink"] for v in ink)}
     r["core_projected_gap"]=runpy.run_path(str(HERE/"crown_gap.py"))["calculate"](root)
     subprocess.run([__import__("sys").executable,str(root/"art-src/blocks/sample_proof.py"),"--out",str(root/"docs/frost-v05/reviews/art-assets/evidence/vene-sample-display"),"--check-only"],check=True,stdout=subprocess.DEVNULL)
     if args.out:args.out.write_text(json.dumps(r,ensure_ascii=False,indent=2)+"\n")

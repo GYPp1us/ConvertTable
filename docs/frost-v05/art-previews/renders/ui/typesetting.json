@@ -590,9 +590,9 @@
       "state": "ready",
       "region": "condition",
       "lines": [
-        "雪巅就绪"
+        "就绪，持杖启动"
       ],
-      "used_width": 40,
+      "used_width": 64,
       "room": 121,
       "font_height": 10,
       "x": 23,
@@ -1418,7 +1418,7 @@
         "自动收获"
       ],
       "used_width": 39,
-      "room": 97,
+      "room": 60,
       "font_height": 10,
       "x": 9,
       "y": 5,
@@ -1448,9 +1448,9 @@
         "收获物"
       ],
       "used_width": 30,
-      "room": 48,
+      "room": 33,
       "font_height": 10,
-      "x": 59,
+      "x": 78,
       "y": 15,
       "line_height": 12,
       "rgb": "#f5efe0"
@@ -1523,7 +1523,7 @@
         "自动收获"
       ],
       "used_width": 39,
-      "room": 97,
+      "room": 60,
       "font_height": 10,
       "x": 9,
       "y": 5,
@@ -1553,9 +1553,9 @@
         "收获物"
       ],
       "used_width": 30,
-      "room": 48,
+      "room": 33,
       "font_height": 10,
-      "x": 59,
+      "x": 78,
       "y": 15,
       "line_height": 12,
       "rgb": "#f5efe0"
@@ -1628,7 +1628,7 @@
         "自动收获"
       ],
       "used_width": 39,
-      "room": 97,
+      "room": 60,
       "font_height": 10,
       "x": 9,
       "y": 5,
@@ -1658,9 +1658,9 @@
         "收获物"
       ],
       "used_width": 30,
-      "room": 48,
+      "room": 33,
       "font_height": 10,
-      "x": 59,
+      "x": 78,
       "y": 15,
       "line_height": 12,
       "rgb": "#f5efe0"
@@ -1745,10 +1745,10 @@
       "state": "0",
       "region": "caption",
       "lines": [
-        "天然雪山，或人工雪",
-        "巅。"
+        "天然雪山，",
+        "或人工雪巅。"
       ],
-      "used_width": 101,
+      "used_width": 66,
       "room": 112,
       "font_height": 12,
       "x": 17,
@@ -1777,8 +1777,8 @@
       "region": "body",
       "lines": [
         "左右各放石板。",
-        "按仪式添器物或留",
-        "空。",
+        "按仪式添器物",
+        "或留空。",
         "手持雪祀杖启动。",
         "同板加紫晶可重铸。"
       ],
@@ -1816,7 +1816,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -1840,10 +1840,10 @@
       "state": "1",
       "region": "caption",
       "lines": [
-        "沿雪脊同行，留意灵",
-        "体。"
+        "沿雪脊同行，",
+        "留意灵体。"
       ],
-      "used_width": 101,
+      "used_width": 65,
       "room": 112,
       "font_height": 12,
       "x": 17,
@@ -1871,12 +1871,12 @@
       "state": "1",
       "region": "body",
       "lines": [
-        "手持杖，灵体跟随。",
-        "选定新生态的地点。",
-        "右键安置种核。",
-        "潜行右键安全拆核。"
+        "持杖引灵。",
+        "选好地点，右键种核。",
+        "潜行右键拆核，",
+        "不返还核心。"
       ],
-      "used_width": 102,
+      "used_width": 107,
       "room": 108,
       "font_height": 12,
       "x": 149,
@@ -1889,9 +1889,9 @@
       "state": "1",
       "region": "aside",
       "lines": [
-        "拆核不返核心"
+        "触媒和石板会掉落"
       ],
-      "used_width": 72,
+      "used_width": 96,
       "room": 108,
       "font_height": 12,
       "x": 149,
@@ -1910,7 +1910,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -1932,26 +1932,11 @@
     {
       "screen": "arcanum_valama",
       "state": "2",
-      "region": "caption",
-      "lines": [
-        "能封与不能封"
-      ],
-      "used_width": 72,
-      "room": 112,
-      "font_height": 12,
-      "x": 17,
-      "y": 128,
-      "line_height": 14,
-      "rgb": "#332a24"
-    },
-    {
-      "screen": "arcanum_valama",
-      "state": "2",
       "region": "heading",
       "lines": [
-        "哪些墙有效"
+        "看边界，补漏口"
       ],
-      "used_width": 60,
+      "used_width": 76,
       "room": 107,
       "font_height": 12,
       "x": 149,
@@ -1964,13 +1949,13 @@
       "state": "2",
       "region": "body",
       "lines": [
-        "玻璃、玻璃板可封。",
-        "硬化混凝土可封。",
-        "粉末、石、楼梯不封。",
-        "举镜找到漏口。",
-        "补齐红角处空格。"
+        "外圈先行，中圈随后。",
+        "内圈扩张最慢。",
+        "混凝土粉要先硬化。",
+        "持镜找漏口。",
+        "补齐红角处的空格。"
       ],
-      "used_width": 100,
+      "used_width": 107,
       "room": 108,
       "font_height": 12,
       "x": 149,
@@ -2004,7 +1989,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -2021,7 +2006,7 @@
       "x": 17,
       "y": 39,
       "line_height": 10,
-      "rgb": "#436f5d"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -2036,7 +2021,7 @@
       "x": 74,
       "y": 39,
       "line_height": 10,
-      "rgb": "#904d3a"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -2130,6 +2115,36 @@
     },
     {
       "screen": "arcanum_valama",
+      "state": "2",
+      "region": "survey_ring_key",
+      "lines": [
+        "三圈边界"
+      ],
+      "used_width": 40,
+      "room": 52,
+      "font_height": 10,
+      "x": 76,
+      "y": 126,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "2",
+      "region": "survey_gap_key",
+      "lines": [
+        "红角是漏口"
+      ],
+      "used_width": 49,
+      "room": 52,
+      "font_height": 10,
+      "x": 76,
+      "y": 139,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
       "state": "3",
       "region": "chapter",
       "lines": [
@@ -2148,10 +2163,9 @@
       "state": "3",
       "region": "caption",
       "lines": [
-        "按场地查全部气候",
-        "档。"
+        "先核对场地和气候。"
       ],
-      "used_width": 96,
+      "used_width": 102,
       "room": 112,
       "font_height": 12,
       "x": 17,
@@ -2164,9 +2178,9 @@
       "state": "3",
       "region": "heading",
       "lines": [
-        "实际触媒表"
+        "用触媒定群系"
       ],
-      "used_width": 60,
+      "used_width": 71,
       "room": 107,
       "font_height": 12,
       "x": 149,
@@ -2218,7 +2232,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -2227,10 +2241,10 @@
       "state": "3",
       "region": "catalyst_heading",
       "lines": [
-        "同档实例"
+        "高地 · 温凉向阳"
       ],
-      "used_width": 40,
-      "room": 104,
+      "used_width": 77,
+      "room": 108,
       "font_height": 10,
       "x": 17,
       "y": 40,
@@ -2248,7 +2262,7 @@
       "room": 90,
       "font_height": 10,
       "x": 36,
-      "y": 56,
+      "y": 59,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -2263,9 +2277,9 @@
       "room": 90,
       "font_height": 10,
       "x": 36,
-      "y": 66,
+      "y": 70,
       "line_height": 10,
-      "rgb": "#436f5d"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -2278,7 +2292,7 @@
       "room": 90,
       "font_height": 10,
       "x": 36,
-      "y": 78,
+      "y": 91,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -2293,39 +2307,9 @@
       "room": 90,
       "font_height": 10,
       "x": 36,
-      "y": 88,
-      "line_height": 10,
-      "rgb": "#436f5d"
-    },
-    {
-      "screen": "arcanum_valama",
-      "state": "3",
-      "region": "key_example",
-      "lines": [
-        "橡树苗"
-      ],
-      "used_width": 30,
-      "room": 90,
-      "font_height": 10,
-      "x": 36,
-      "y": 100,
+      "y": 102,
       "line_height": 10,
       "rgb": "#332a24"
-    },
-    {
-      "screen": "arcanum_valama",
-      "state": "3",
-      "region": "biome_example",
-      "lines": [
-        "→森林"
-      ],
-      "used_width": 30,
-      "room": 90,
-      "font_height": 10,
-      "x": 36,
-      "y": 110,
-      "line_height": 10,
-      "rgb": "#436f5d"
     },
     {
       "screen": "arcanum_valama",
@@ -2339,21 +2323,6 @@
       "font_height": 12,
       "x": 17,
       "y": 20,
-      "line_height": 14,
-      "rgb": "#332a24"
-    },
-    {
-      "screen": "arcanum_valama",
-      "state": "4",
-      "region": "caption",
-      "lines": [
-        "四款石器，作用各异。"
-      ],
-      "used_width": 106,
-      "room": 112,
-      "font_height": 12,
-      "x": 17,
-      "y": 128,
       "line_height": 14,
       "rgb": "#332a24"
     },
@@ -2417,7 +2386,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -2591,9 +2560,9 @@
       "state": "catalog:meadow",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -2629,7 +2598,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -2659,7 +2628,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -2671,8 +2640,8 @@
       "used_width": 20,
       "room": 94,
       "font_height": 10,
-      "x": 36,
-      "y": 111,
+      "x": 169,
+      "y": 53,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -2686,10 +2655,10 @@
       "used_width": 48,
       "room": 94,
       "font_height": 12,
-      "x": 36,
-      "y": 123,
+      "x": 169,
+      "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -2732,7 +2701,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -2786,9 +2755,9 @@
       "state": "catalog:broadleaf",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -2824,7 +2793,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -2854,7 +2823,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -2884,7 +2853,7 @@
       "x": 36,
       "y": 123,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -2914,7 +2883,7 @@
       "x": 169,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -2944,7 +2913,7 @@
       "x": 169,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -2974,7 +2943,7 @@
       "x": 169,
       "y": 123,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3017,7 +2986,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -3071,9 +3040,9 @@
       "state": "catalog:taiga",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -3109,7 +3078,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3139,7 +3108,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3151,8 +3120,8 @@
       "used_width": 20,
       "room": 94,
       "font_height": 10,
-      "x": 36,
-      "y": 111,
+      "x": 169,
+      "y": 53,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -3166,10 +3135,10 @@
       "used_width": 84,
       "room": 94,
       "font_height": 12,
-      "x": 36,
-      "y": 123,
+      "x": 169,
+      "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3182,7 +3151,7 @@
       "room": 94,
       "font_height": 10,
       "x": 169,
-      "y": 53,
+      "y": 82,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -3197,9 +3166,9 @@
       "room": 94,
       "font_height": 12,
       "x": 169,
-      "y": 65,
+      "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3242,7 +3211,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -3296,9 +3265,9 @@
       "state": "catalog:rainforest",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -3334,7 +3303,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3364,7 +3333,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3376,8 +3345,8 @@
       "used_width": 20,
       "room": 94,
       "font_height": 10,
-      "x": 36,
-      "y": 111,
+      "x": 169,
+      "y": 53,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -3391,10 +3360,10 @@
       "used_width": 24,
       "room": 94,
       "font_height": 12,
-      "x": 36,
-      "y": 123,
+      "x": 169,
+      "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3437,7 +3406,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -3491,9 +3460,9 @@
       "state": "catalog:dryland",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -3529,7 +3498,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3559,7 +3528,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3571,8 +3540,8 @@
       "used_width": 20,
       "room": 94,
       "font_height": 10,
-      "x": 36,
-      "y": 111,
+      "x": 169,
+      "y": 53,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -3586,10 +3555,10 @@
       "used_width": 48,
       "room": 94,
       "font_height": 12,
-      "x": 36,
-      "y": 123,
+      "x": 169,
+      "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3602,7 +3571,7 @@
       "room": 94,
       "font_height": 10,
       "x": 169,
-      "y": 53,
+      "y": 82,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -3617,9 +3586,9 @@
       "room": 94,
       "font_height": 12,
       "x": 169,
-      "y": 65,
+      "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3662,7 +3631,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -3716,9 +3685,9 @@
       "state": "catalog:savanna",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -3754,7 +3723,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3784,7 +3753,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3796,8 +3765,8 @@
       "used_width": 20,
       "room": 94,
       "font_height": 10,
-      "x": 36,
-      "y": 111,
+      "x": 169,
+      "y": 53,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -3811,10 +3780,10 @@
       "used_width": 72,
       "room": 94,
       "font_height": 12,
-      "x": 36,
-      "y": 123,
+      "x": 169,
+      "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3857,7 +3826,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -3911,9 +3880,9 @@
       "state": "catalog:snowfield",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -3949,7 +3918,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -3961,8 +3930,8 @@
       "used_width": 20,
       "room": 94,
       "font_height": 10,
-      "x": 36,
-      "y": 82,
+      "x": 169,
+      "y": 53,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -3976,10 +3945,10 @@
       "used_width": 48,
       "room": 94,
       "font_height": 12,
-      "x": 36,
-      "y": 94,
+      "x": 169,
+      "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4022,7 +3991,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -4076,9 +4045,9 @@
       "state": "catalog:ridge",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -4114,7 +4083,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4144,7 +4113,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4156,8 +4125,8 @@
       "used_width": 10,
       "room": 94,
       "font_height": 10,
-      "x": 36,
-      "y": 111,
+      "x": 169,
+      "y": 53,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -4171,10 +4140,10 @@
       "used_width": 48,
       "room": 94,
       "font_height": 12,
-      "x": 36,
-      "y": 123,
+      "x": 169,
+      "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4187,7 +4156,7 @@
       "room": 94,
       "font_height": 10,
       "x": 169,
-      "y": 53,
+      "y": 82,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -4202,9 +4171,9 @@
       "room": 94,
       "font_height": 12,
       "x": 169,
-      "y": 65,
+      "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4247,7 +4216,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -4301,9 +4270,9 @@
       "state": "catalog:summit",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -4339,7 +4308,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4369,7 +4338,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4377,36 +4346,6 @@
       "region": "catalog_key",
       "lines": [
         "燧石"
-      ],
-      "used_width": 20,
-      "room": 94,
-      "font_height": 10,
-      "x": 36,
-      "y": 111,
-      "line_height": 10,
-      "rgb": "#332a24"
-    },
-    {
-      "screen": "arcanum_valama",
-      "state": "catalog:summit",
-      "region": "catalog_biome",
-      "lines": [
-        "尖峭山峰"
-      ],
-      "used_width": 48,
-      "room": 94,
-      "font_height": 12,
-      "x": 36,
-      "y": 123,
-      "line_height": 12,
-      "rgb": "#386256"
-    },
-    {
-      "screen": "arcanum_valama",
-      "state": "catalog:summit",
-      "region": "catalog_key",
-      "lines": [
-        "雪块"
       ],
       "used_width": 20,
       "room": 94,
@@ -4421,7 +4360,7 @@
       "state": "catalog:summit",
       "region": "catalog_biome",
       "lines": [
-        "冰封山峰"
+        "尖峭山峰"
       ],
       "used_width": 48,
       "room": 94,
@@ -4429,7 +4368,37 @@
       "x": 169,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "catalog_key",
+      "lines": [
+        "雪块"
+      ],
+      "used_width": 20,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:summit",
+      "region": "catalog_biome",
+      "lines": [
+        "冰封山峰"
+      ],
+      "used_width": 48,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 94,
+      "line_height": 12,
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4472,7 +4441,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -4526,9 +4495,9 @@
       "state": "catalog:bloom",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -4564,7 +4533,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4576,8 +4545,8 @@
       "used_width": 40,
       "room": 94,
       "font_height": 10,
-      "x": 36,
-      "y": 82,
+      "x": 169,
+      "y": 53,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -4591,10 +4560,10 @@
       "used_width": 48,
       "room": 94,
       "font_height": 12,
-      "x": 36,
-      "y": 94,
+      "x": 169,
+      "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4637,7 +4606,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -4691,9 +4660,9 @@
       "state": "catalog:wetland",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -4729,7 +4698,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4759,7 +4728,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4771,8 +4740,8 @@
       "used_width": 20,
       "room": 94,
       "font_height": 10,
-      "x": 36,
-      "y": 111,
+      "x": 169,
+      "y": 53,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -4786,10 +4755,10 @@
       "used_width": 60,
       "room": 94,
       "font_height": 12,
-      "x": 36,
-      "y": 123,
+      "x": 169,
+      "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4832,7 +4801,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -4886,9 +4855,9 @@
       "state": "catalog:polarwater",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -4924,7 +4893,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4954,7 +4923,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -4984,7 +4953,7 @@
       "x": 36,
       "y": 123,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5014,7 +4983,7 @@
       "x": 169,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5044,7 +5013,7 @@
       "x": 169,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5087,7 +5056,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -5141,9 +5110,9 @@
       "state": "catalog:shelf",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -5179,7 +5148,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5209,7 +5178,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5239,7 +5208,7 @@
       "x": 36,
       "y": 123,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5269,7 +5238,7 @@
       "x": 169,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5299,7 +5268,7 @@
       "x": 169,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5342,7 +5311,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -5396,9 +5365,9 @@
       "state": "catalog:island",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -5434,7 +5403,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5464,7 +5433,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5472,36 +5441,6 @@
       "region": "catalog_key",
       "lines": [
         "安山岩"
-      ],
-      "used_width": 30,
-      "room": 94,
-      "font_height": 10,
-      "x": 36,
-      "y": 111,
-      "line_height": 10,
-      "rgb": "#332a24"
-    },
-    {
-      "screen": "arcanum_valama",
-      "state": "catalog:island",
-      "region": "catalog_biome",
-      "lines": [
-        "石岸"
-      ],
-      "used_width": 24,
-      "room": 94,
-      "font_height": 12,
-      "x": 36,
-      "y": 123,
-      "line_height": 12,
-      "rgb": "#386256"
-    },
-    {
-      "screen": "arcanum_valama",
-      "state": "catalog:island",
-      "region": "catalog_key",
-      "lines": [
-        "红蘑菇"
       ],
       "used_width": 30,
       "room": 94,
@@ -5516,15 +5455,45 @@
       "state": "catalog:island",
       "region": "catalog_biome",
       "lines": [
+        "石岸"
+      ],
+      "used_width": 24,
+      "room": 94,
+      "font_height": 12,
+      "x": 169,
+      "y": 65,
+      "line_height": 12,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "catalog_key",
+      "lines": [
+        "红蘑菇"
+      ],
+      "used_width": 30,
+      "room": 94,
+      "font_height": 10,
+      "x": 169,
+      "y": 82,
+      "line_height": 10,
+      "rgb": "#332a24"
+    },
+    {
+      "screen": "arcanum_valama",
+      "state": "catalog:island",
+      "region": "catalog_biome",
+      "lines": [
         "蘑菇岛"
       ],
       "used_width": 36,
       "room": 94,
       "font_height": 12,
       "x": 169,
-      "y": 65,
+      "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5567,7 +5536,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -5621,9 +5590,9 @@
       "state": "catalog:seep",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -5659,7 +5628,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5671,8 +5640,8 @@
       "used_width": 20,
       "room": 94,
       "font_height": 10,
-      "x": 36,
-      "y": 82,
+      "x": 169,
+      "y": 53,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -5686,10 +5655,10 @@
       "used_width": 24,
       "room": 94,
       "font_height": 12,
-      "x": 36,
-      "y": 94,
+      "x": 169,
+      "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5732,7 +5701,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },
@@ -5786,9 +5755,9 @@
       "state": "catalog:chasm",
       "region": "catalog_heading",
       "lines": [
-        "触媒　群系"
+        "触媒 → 群系"
       ],
-      "used_width": 50,
+      "used_width": 60,
       "room": 107,
       "font_height": 10,
       "x": 149,
@@ -5824,7 +5793,7 @@
       "x": 36,
       "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5854,7 +5823,7 @@
       "x": 36,
       "y": 94,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5866,8 +5835,8 @@
       "used_width": 50,
       "room": 94,
       "font_height": 10,
-      "x": 36,
-      "y": 111,
+      "x": 169,
+      "y": 53,
       "line_height": 10,
       "rgb": "#332a24"
     },
@@ -5881,10 +5850,10 @@
       "used_width": 48,
       "room": 94,
       "font_height": 12,
-      "x": 36,
-      "y": 123,
+      "x": 169,
+      "y": 65,
       "line_height": 12,
-      "rgb": "#386256"
+      "rgb": "#332a24"
     },
     {
       "screen": "arcanum_valama",
@@ -5927,7 +5896,7 @@
       "room": 32,
       "font_height": 10,
       "x": 168,
-      "y": 160,
+      "y": 155,
       "line_height": 12,
       "rgb": "#332a24"
     },

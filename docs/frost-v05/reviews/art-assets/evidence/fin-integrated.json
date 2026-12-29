@@ -1,0 +1,247 @@
+{
+  "presentation_contract": {
+    "fixture_titles": 15,
+    "reader_lines": 45,
+    "actual_production_game_bindings_verified": false
+  },
+  "source_integrity": {
+    "baseline": "ac95bc8484df07c4b003132c67dc7824cf63b1d8",
+    "three_upstream_commits": [
+      "beff00bd7c12b55d9829f5defe677f709621f774",
+      "e6f7da6b5cc8cf6898761b38c7e56caceb1065ac",
+      "48ca04ecf772cf47583afb802eaadd4cdb5296cc"
+    ],
+    "legacy_src_paths_byte_unchanged": 364,
+    "legacy_java_paths_checked": 83,
+    "new_runtime_asset_paths": 248,
+    "legacy_gui_workstations": 5,
+    "modified_old_src_paths": 0,
+    "shared_upstream_runtime_paths": 0
+  },
+  "resource_graph": {
+    "texture_edges": 16349,
+    "models": 76,
+    "frost_faces_at_1_to_1_density": 9194,
+    "blockstates_edges": 49,
+    "blockstates": 13,
+    "items_edges": 20,
+    "items": 18,
+    "particle_frames": 41,
+    "particle_definitions": 12,
+    "json_files_including_metadata": 139,
+    "runtime_files": 495
+  },
+  "labpbr": {
+    "all_material_sets": 94,
+    "spec_pixels": 24064,
+    "visible_height_pixels": 22184,
+    "frost_material_sets": 35,
+    "ash_surface_pixels": 1024,
+    "ash_dim_crack_pixels": 14,
+    "vfx_material_sets": 5,
+    "silver_item_pixels": 108,
+    "copper_item_pixels": 224,
+    "slope_y": 435,
+    "slope_x": 561,
+    "spec_alpha_255": 0,
+    "min_visible_height": 87,
+    "max_visible_height": 255,
+    "max_visible_normal_xy2": 0.0868897,
+    "max_norm_error": 1.1102230246251565e-16,
+    "frost_max_emission": 106
+  },
+  "blind_inputs": {
+    "images": 102,
+    "native_gui_states": 36,
+    "original_plus_double_gui": 72,
+    "world_modes_in_native_gui_pairs": 6
+  },
+  "negative_controls": {
+    "dangling texture": "dangling texture",
+    "parent cycle": "model parent cycle",
+    "alias cycle": "missing/cyclic",
+    "duplicate key": "duplicate JSON key",
+    "7x8 particle": "particle size",
+    "unmounted item": "no player item dispatch",
+    "non-unit world UV": "non-unit texel density",
+    "reserved A255": "illegal emission",
+    "aluminum for silver": "silver selected",
+    "invalid tangent disk": "invalid tangent disk",
+    "inverted green plane": "DirectX height-slope",
+    "polished ash": "ash smoothness"
+  },
+  "third_visual_pixels": {
+    "font_actual_drawn_lines_matching_atlas_at_both_sizes": 746,
+    "actual_ink_pixels_exact": 289140,
+    "font_cells": {
+      "10": 493,
+      "12": 493
+    },
+    "all_layout_measurements": 354,
+    "book_dark_ink_min": 6.742266812077317,
+    "guide_actual_pairs": 57,
+    "guide_actual_pools": 16,
+    "seal_whitelist_size": 74,
+    "seal_examples_verified": 6,
+    "stone_examples_verified": 4,
+    "observation": [
+      {
+        "state": "leaking",
+        "scale": 1,
+        "new_landmarks": [
+          "west-corner",
+          "east-corner"
+        ],
+        "same_world_gap_ids": [
+          [
+            -3,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "physical_fov_central_changes": 28296,
+        "visual_fov_central_changes": 28297,
+        "central_pixels": 28305,
+        "gap_corner_color_counts": [
+          [
+            14,
+            14,
+            14,
+            14
+          ],
+          [
+            14,
+            14,
+            14,
+            14
+          ],
+          [
+            14,
+            14,
+            14,
+            14
+          ],
+          [
+            14,
+            14,
+            14,
+            14
+          ]
+        ],
+        "stowed_exact_base": true
+      },
+      {
+        "state": "leaking",
+        "scale": 2,
+        "new_landmarks": [
+          "west-corner",
+          "east-corner"
+        ],
+        "same_world_gap_ids": [
+          [
+            -3,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "physical_fov_central_changes": 113160,
+        "visual_fov_central_changes": 113172,
+        "central_pixels": 113220,
+        "gap_corner_color_counts": [
+          [
+            50,
+            50,
+            50,
+            50
+          ],
+          [
+            50,
+            50,
+            50,
+            50
+          ],
+          [
+            49,
+            49,
+            49,
+            49
+          ],
+          [
+            49,
+            49,
+            49,
+            49
+          ]
+        ],
+        "stowed_exact_base": true
+      },
+      {
+        "state": "sealed",
+        "scale": 1,
+        "new_landmarks": [
+          "west-corner",
+          "east-corner"
+        ],
+        "same_world_gap_ids": [],
+        "physical_fov_central_changes": 28301,
+        "visual_fov_central_changes": 28301,
+        "central_pixels": 28305,
+        "gap_corner_color_counts": [],
+        "stowed_exact_base": true
+      },
+      {
+        "state": "sealed",
+        "scale": 2,
+        "new_landmarks": [
+          "west-corner",
+          "east-corner"
+        ],
+        "same_world_gap_ids": [],
+        "physical_fov_central_changes": 113208,
+        "visual_fov_central_changes": 113211,
+        "central_pixels": 113220,
+        "gap_corner_color_counts": [],
+        "stowed_exact_base": true
+      }
+    ]
+  },
+  "final_printed_book": {
+    "original_images": 42,
+    "all_printed_lines": 586,
+    "minimum_actual_stroke_to_adjacent_paper": 6.382318952982132,
+    "minimum_actual_stroke_to_untouched_substrate": 6.382318952982132
+  },
+  "core_projected_gap": {
+    "rendered_silhouette": {
+      "actual_alpha_components": 2,
+      "crown_pixels": 4939,
+      "real_render_background_gap_px": 35.777,
+      "render_sha256": "fcb987e630317366f21516b41400429cd0fefeb03d78ff12a4d3714ffee92dd7"
+    },
+    "views": [
+      {
+        "azimuth": 32.0,
+        "elevation": 27.0,
+        "overlap_pixels": 0,
+        "minimum_separation_px": 34.438,
+        "crown_visible_pixels": 5040
+      },
+      {
+        "azimuth": 12.000000000000002,
+        "elevation": 25.0,
+        "overlap_pixels": 0,
+        "minimum_separation_px": 44.598,
+        "crown_visible_pixels": 5238
+      }
+    ],
+    "actual_crown_model_sha256": "3894d235c0a5a6ea052fad87037fd23177abda1499a60c7fb20e0b224a2c25ab",
+    "unit": "520px native block render",
+    "not_a_subjective_score": true
+  }
+}

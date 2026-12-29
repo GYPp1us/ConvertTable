@@ -1,4 +1,4 @@
-"""Deterministically export the exact 61-image neutral edition and compare every archived byte."""
+"""Deterministically export the complete original-resolution neutral edition and compare every archived byte."""
 import argparse,hashlib,json,tempfile,zipfile
 from pathlib import Path
 from edition import build,listing

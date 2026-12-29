@@ -216,8 +216,8 @@
     "url": "items/04-hover.png",
     "width": 1544,
     "height": 436,
-    "sha256": "3d6516f049477939be678f5bf35d66c634d3244a6279b12ed020e51194f335ca",
-    "bytes": 72147
+    "sha256": "c061245d9b7ee9d08e4b2f02f2a13696729b9371b3d45502b167b104c5ef05fe",
+    "bytes": 72556
   },
   {
     "id": "23",
@@ -296,8 +296,8 @@
     "url": "ui/states.png",
     "width": 1224,
     "height": 527,
-    "sha256": "dcfb2684c4363120d482ecb0fe16c25e26b1d6fe359f9ebd6c8396ddf37bcf2b",
-    "bytes": 19030
+    "sha256": "1c9aeb4706ae901713cd7435d0dcb34b978f5c19e7d87d4bcfd8de4e9f1ae499",
+    "bytes": 19146
   },
   {
     "id": "31",
@@ -306,8 +306,8 @@
     "url": "ui/plates/rite-ready.png",
     "width": 440,
     "height": 250,
-    "sha256": "e1f58e1abfc1eb9302d0d2ddb082f67d0936c901d1a04d2042e2c82cd9e7562c",
-    "bytes": 105004
+    "sha256": "81e003104175ae8aa418e3fe02d5499fee81fc4d8abeb305701d1eab3b736dd6",
+    "bytes": 105084
   },
   {
     "id": "32",
@@ -316,8 +316,8 @@
     "url": "ui/plates/rite-ready-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "be54d4c8b8afe264abb4d7839ed2d0aaaab35d10a3b489254af5e5ec40b33756",
-    "bytes": 410306
+    "sha256": "4b228a25c3eed20f631c7d8cfd56e02543fffe68aea09b608a053c0740b5efc3",
+    "bytes": 410393
   },
   {
     "id": "33",
@@ -426,8 +426,8 @@
     "url": "ui/plates/harvest-working.png",
     "width": 440,
     "height": 250,
-    "sha256": "f3c37f2f50ee00c351a6d4facebe51b8e3cf9aac059212b3f805b7c5a685a225",
-    "bytes": 105242
+    "sha256": "6fb3d6870d3f44bb2f4d2fca388c6bacc94ce567381ff58c0789e8aba9de2931",
+    "bytes": 105246
   },
   {
     "id": "44",
@@ -436,8 +436,8 @@
     "url": "ui/plates/harvest-working-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "df9bcf11c342946cc3660d18cf3eec27b3ad03108b2a80c0ee96a37d521b259e",
-    "bytes": 415193
+    "sha256": "9e637387d55951285b2543c2b69e47f70674eccb53092e27b75d0179d8aeba10",
+    "bytes": 415196
   },
   {
     "id": "45",
@@ -446,8 +446,8 @@
     "url": "ui/plates/harvest-paused.png",
     "width": 440,
     "height": 250,
-    "sha256": "2f1a73a538b3ed651fb5624535ecd867a5c0438a867fe791495859f84a444ad9",
-    "bytes": 86946
+    "sha256": "8a7749f1a4403b597c25a1a81678ae15bdbbd19c4cfbb1f092efa5fc28db94c4",
+    "bytes": 86951
   },
   {
     "id": "46",
@@ -456,8 +456,8 @@
     "url": "ui/plates/harvest-paused-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "1a327919aa1cfb0496ccfc767416258e2feb7f8160d3f58abd57b573ab8e7348",
-    "bytes": 347875
+    "sha256": "739cd91f114057530e49ee2c538e4801666554021702800bcc5fa945c671ac2a",
+    "bytes": 347878
   },
   {
     "id": "47",
@@ -466,8 +466,8 @@
     "url": "ui/plates/harvest-full.png",
     "width": 440,
     "height": 250,
-    "sha256": "41519f667b3320e4f131b8dd2094dd2e60d3ebc52e1ed52e5d5f12fa0a3af68d",
-    "bytes": 113047
+    "sha256": "978357ccec2800a953ce8e49d335e791c686f4a042e8b1de4025a96a4bbf5bcc",
+    "bytes": 113051
   },
   {
     "id": "48",
@@ -476,8 +476,8 @@
     "url": "ui/plates/harvest-full-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "aaa9f1253e9a38f704554552c7e055d9c3b8736496da58fe60be701fc0e78723",
-    "bytes": 431718
+    "sha256": "7214956ac93f3512fdd40223d6f54959438ce6e5e2db304cc0c3676543e35f46",
+    "bytes": 431719
   },
   {
     "id": "49",
@@ -606,8 +606,8 @@
     "url": "ui/plates/book-1.png",
     "width": 440,
     "height": 250,
-    "sha256": "3b253ef3867fdd3f15597aa24fc83aa2e0b7a7234d0ae96fcf64add6a9cf618d",
-    "bytes": 83477
+    "sha256": "797776ea6d373655cb301efcfe190917aafb33428a9b52758acbb72bce870133",
+    "bytes": 83491
   },
   {
     "id": "62",
@@ -616,8 +616,8 @@
     "url": "ui/plates/book-1-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "16d54bab82a840ba123ee3090f69cbbdeece24bade633df560ef1e69984a112e",
-    "bytes": 321839
+    "sha256": "e8a84e4d7aabc71a28bb89dc88cc3f2b7733eead66775be25982973394a467f8",
+    "bytes": 321888
   },
   {
     "id": "63",
@@ -626,8 +626,8 @@
     "url": "ui/plates/book-2.png",
     "width": 440,
     "height": 250,
-    "sha256": "f28c9a6fd287d28754123eb424a600d630b722c69d8b5c01f62a35c81f292f36",
-    "bytes": 69044
+    "sha256": "eaeaa5c8cc5b136f8a5927eb833bf6fa4b4450ebfa395637e4b5763eef2e4d42",
+    "bytes": 68872
   },
   {
     "id": "64",
@@ -636,8 +636,8 @@
     "url": "ui/plates/book-2-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "a4f1368512eaca9ede8e1c577da4d72cfef52f7d6c4ac704676ea4209f5775a6",
-    "bytes": 269443
+    "sha256": "1e5803ad254d81f34a583b1231c970b2d842cd579a37054825b342a41407ad2c",
+    "bytes": 269250
   },
   {
     "id": "65",
@@ -646,8 +646,8 @@
     "url": "ui/plates/book-3.png",
     "width": 440,
     "height": 250,
-    "sha256": "7c33e973d4439f59079ee03b8aeb438926bba867ce78c0f1a44d0ca033def24b",
-    "bytes": 91355
+    "sha256": "680fcffdb152560d13bd040fba37ce78599b529c0620321d591ea15e3058d698",
+    "bytes": 91657
   },
   {
     "id": "66",
@@ -656,8 +656,8 @@
     "url": "ui/plates/book-3-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "a776f235e2cdaaa1001728986a0fca64306d08847509e615e9a8c023d2e15512",
-    "bytes": 337510
+    "sha256": "4b9340cec9fea0ca1eb58e297d82518a778304e249791ecf22e9de31a22b4a53",
+    "bytes": 338104
   },
   {
     "id": "67",
@@ -666,8 +666,8 @@
     "url": "ui/plates/book-4.png",
     "width": 440,
     "height": 250,
-    "sha256": "990efa5fe378e673bd3e81d77b5a17ab9ee636c1437bea1d1b9b3c0c29536c8d",
-    "bytes": 83794
+    "sha256": "738df7559a189bd7641563b248011ae7cd75c374d57a4e0bd12ed2f6dd9a3cab",
+    "bytes": 83030
   },
   {
     "id": "68",
@@ -676,8 +676,8 @@
     "url": "ui/plates/book-4-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "783cc462baa472dbf10c70a4f9e641842a213f9a94a5b46ad124ce8882707cbf",
-    "bytes": 322327
+    "sha256": "a7c74c4f0fc10117932bba10e077d451a0e6793ca525a2c95cbd1066b3231c09",
+    "bytes": 321394
   },
   {
     "id": "69",
@@ -686,8 +686,8 @@
     "url": "ui/plates/book-5.png",
     "width": 440,
     "height": 250,
-    "sha256": "e1e7194c4d6c43ccb3ade2c746260c48f4fa4ee6ba7fb9fad6e3df2f866de8b1",
-    "bytes": 69208
+    "sha256": "2826ee180ba5262b076897ef83779f1d001db5e91c208f5c8cc6a757663a9ff7",
+    "bytes": 68912
   },
   {
     "id": "70",
@@ -696,8 +696,8 @@
     "url": "ui/plates/book-5-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "b52b35b3f3568b5aa33033372a4c4fed0d09f9cabc01144cc84451a874627023",
-    "bytes": 269747
+    "sha256": "c1796f84a1842d5d860b0b360fdd7c4cdfdf7d571ae94a478d7ccabdbb7c9395",
+    "bytes": 269303
   },
   {
     "id": "71",
@@ -706,8 +706,8 @@
     "url": "ui/plates/book-catalog-meadow.png",
     "width": 440,
     "height": 250,
-    "sha256": "6091dbef54b7df8e7b54bcce62a9097f320d72f4552fd1fabf270b535b3175b7",
-    "bytes": 82584
+    "sha256": "f1f9b0ff1227121e64eaa35bc0a4345817d7d48a3bc3c20bc308b4202ca16147",
+    "bytes": 82483
   },
   {
     "id": "72",
@@ -716,8 +716,8 @@
     "url": "ui/plates/book-catalog-meadow-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "5160c313aec8fbfc0bd46b66e46386e11d3399821491cabab51ee29c63506e71",
-    "bytes": 320488
+    "sha256": "1506fd2864460b586efcd14c321193ade7e39e3b82483778dbdaa5bcb0e6f5e9",
+    "bytes": 320325
   },
   {
     "id": "73",
@@ -726,8 +726,8 @@
     "url": "ui/plates/book-catalog-broadleaf.png",
     "width": 440,
     "height": 250,
-    "sha256": "5d54bf8f3e07dd627cfdaf991801577299263fe0847c82d6f9a7eddc9f4a597d",
-    "bytes": 84799
+    "sha256": "8e0a2c9c9c16812e4e5bde547b13cc5ac517ebe2e6f835abd7bf350e05fb7a09",
+    "bytes": 84707
   },
   {
     "id": "74",
@@ -736,8 +736,8 @@
     "url": "ui/plates/book-catalog-broadleaf-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "32335c47fa97e30557eafa04fac63ffaa7220a054969a2e3e0242599ef6abbb8",
-    "bytes": 323271
+    "sha256": "6ab69de33a3b1d2a9a47643395dccdd477a508e13d0ac52d70836ab28bdf14a8",
+    "bytes": 323192
   },
   {
     "id": "75",
@@ -746,8 +746,8 @@
     "url": "ui/plates/book-catalog-taiga.png",
     "width": 440,
     "height": 250,
-    "sha256": "dab754f694b5e36452d2caf4fb38095105c5c0de189f58d15295105e5209b8c5",
-    "bytes": 83991
+    "sha256": "dca175424c9376a89abb2191decaa9b205e6873554b44421ecb8533d3fc12aa3",
+    "bytes": 83925
   },
   {
     "id": "76",
@@ -756,8 +756,8 @@
     "url": "ui/plates/book-catalog-taiga-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "dba07698752654cd081255db77900dda96db233b6420c4c846e6722f114b3d04",
-    "bytes": 322330
+    "sha256": "c2eab39cf062d12662c598d6aaa14204e8a92542e37ce2c363df8a0a07a9ca4b",
+    "bytes": 322211
   },
   {
     "id": "77",
@@ -766,8 +766,8 @@
     "url": "ui/plates/book-catalog-rainforest.png",
     "width": 440,
     "height": 250,
-    "sha256": "12939ad97ae149f5dc8202a495af626fa43246108c3b5c43bf856606c4f4181c",
-    "bytes": 82458
+    "sha256": "500941b1693415337b73e24802c3f42242759cd18d657e21441164b21f7d4279",
+    "bytes": 82490
   },
   {
     "id": "78",
@@ -776,8 +776,8 @@
     "url": "ui/plates/book-catalog-rainforest-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "a50a2d4c3b866c00b0107f9e6160136fb1a85ac96dd2e62db0442e12b7487ed5",
-    "bytes": 320083
+    "sha256": "8363a29ac7d826ab95f8a8a667209c5e8bae2bd5df4722446c1c1af69908d4b5",
+    "bytes": 320120
   },
   {
     "id": "79",
@@ -786,8 +786,8 @@
     "url": "ui/plates/book-catalog-dryland.png",
     "width": 440,
     "height": 250,
-    "sha256": "c1d08ec9782abb309bad90e2f7d9ab64371198a251b0a7f933fd8654021ea07e",
-    "bytes": 83524
+    "sha256": "0c0a53fcf89bc7e7ffa338340c97928a415817499901572622a8900f7fb7f3fb",
+    "bytes": 83410
   },
   {
     "id": "80",
@@ -796,8 +796,8 @@
     "url": "ui/plates/book-catalog-dryland-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "eec3565cd81b4b539710e035aeba924c0585fdb9621113ebb8085470569d8675",
-    "bytes": 321326
+    "sha256": "bbb47674f5249d0a957011b2399c5f827bd0efd1a11eaa01bcbc5f2337fde7b9",
+    "bytes": 321411
   },
   {
     "id": "81",
@@ -806,8 +806,8 @@
     "url": "ui/plates/book-catalog-savanna.png",
     "width": 440,
     "height": 250,
-    "sha256": "be92fa5cbc6b8be72a52af8824739520f0b724038fb6b73a788b1c999d7be970",
-    "bytes": 83639
+    "sha256": "81a2f531099b1b6e013b5c3dac40a566d6cf27e095f24e8874ee6025c23a8922",
+    "bytes": 83566
   },
   {
     "id": "82",
@@ -816,8 +816,8 @@
     "url": "ui/plates/book-catalog-savanna-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "b19128e83dfa2724d7e623ae84b3aa44c9cec0f72cdd8cd0b83a6a1a568615c7",
-    "bytes": 321881
+    "sha256": "0b4a9df359b76af241d8e34d4baa82fa4ca57bf7dd1afd5e458e4389806b62bb",
+    "bytes": 321718
   },
   {
     "id": "83",
@@ -826,8 +826,8 @@
     "url": "ui/plates/book-catalog-snowfield.png",
     "width": 440,
     "height": 250,
-    "sha256": "83707ff57a47d1ef6c5916dcd75595737b75f7b0b37c676b5713675484dc2cd9",
-    "bytes": 81883
+    "sha256": "1e1475bb9dc877fc71458ea8ef18a9e19c3c63b2a26d1596776a993f9fd56dad",
+    "bytes": 81759
   },
   {
     "id": "84",
@@ -836,8 +836,8 @@
     "url": "ui/plates/book-catalog-snowfield-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "c756b79bf0272b712c40428264221af2a0d70f1f325c3606bcad4548aa7d725a",
-    "bytes": 319424
+    "sha256": "44ff5d3a7eb54194e7f265c07bd8a19b8f1cd18581104c03f2d9f91fcb5cc5b4",
+    "bytes": 319269
   },
   {
     "id": "85",
@@ -846,8 +846,8 @@
     "url": "ui/plates/book-catalog-ridge.png",
     "width": 440,
     "height": 250,
-    "sha256": "d6cb28f2d0d45116111135e215b2466914835dcd06a3d5050f52d80a44904633",
-    "bytes": 84375
+    "sha256": "3e81d1d4de7a95351cb9c3c2dd8553a67cdbdca5a6e64b947c9186703b1badf1",
+    "bytes": 84180
   },
   {
     "id": "86",
@@ -856,8 +856,8 @@
     "url": "ui/plates/book-catalog-ridge-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "76b3f9fa2b5bd4096e0690cf339731bbbc2701d71c3bbdf3c2a66d1ed7669c42",
-    "bytes": 322427
+    "sha256": "4b170585c88044484f5509eac45350fcbf93e6a9b977204219b8fb61ac9a689a",
+    "bytes": 322294
   },
   {
     "id": "87",
@@ -866,8 +866,8 @@
     "url": "ui/plates/book-catalog-summit.png",
     "width": 440,
     "height": 250,
-    "sha256": "96f6cddac911c3de04526f802d662d5a138b46b91a3748cb679fb5b366c4947d",
-    "bytes": 83402
+    "sha256": "65810b0842f01ab745555173f418edc5ea64a6be00bc52714bfb90f4b5b6c191",
+    "bytes": 83238
   },
   {
     "id": "88",
@@ -876,8 +876,8 @@
     "url": "ui/plates/book-catalog-summit-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "cf7585e811a7b325f1a9930a5e2dc3fafea5db062b488aeeda4464b1170fddae",
-    "bytes": 321444
+    "sha256": "c96caa4443ba1f838eac8a8fcfc17cf612ce7dbc607b5941e37ea3ddced8a775",
+    "bytes": 321372
   },
   {
     "id": "89",
@@ -886,8 +886,8 @@
     "url": "ui/plates/book-catalog-bloom.png",
     "width": 440,
     "height": 250,
-    "sha256": "d065ea64d54fb4c330401e6ceafc8dfcad4f20bf55e4faa381b48be62f193ca0",
-    "bytes": 81870
+    "sha256": "b47b2248d4aecaa7070b57e2c29c589f9c01e39be816934935dc8eb4c300b452",
+    "bytes": 81807
   },
   {
     "id": "90",
@@ -896,8 +896,8 @@
     "url": "ui/plates/book-catalog-bloom-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "a0e852e93b16efc199a9e183ff30acb12ce3b0ec796ae4b603cdc6d8f8f5551a",
-    "bytes": 319454
+    "sha256": "bb553f6d9c5b2b6460a7fbf2f952a429ecd670879523754a3953e52406f5415e",
+    "bytes": 319377
   },
   {
     "id": "91",
@@ -906,8 +906,8 @@
     "url": "ui/plates/book-catalog-wetland.png",
     "width": 440,
     "height": 250,
-    "sha256": "3c6f9b2240b2b2f81c7d58b6f1d1ab82adb252fe65572bd61f7939dbf4211764",
-    "bytes": 82588
+    "sha256": "ef08b85cffa9cd6a7f4160c5ea3a078f5732652cdda64f078bf0568d00fbb4a0",
+    "bytes": 82549
   },
   {
     "id": "92",
@@ -916,8 +916,8 @@
     "url": "ui/plates/book-catalog-wetland-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "085a02c9870a523332bca10a99341f842b3e4c0d8d20469c8797c7425ed63e8f",
-    "bytes": 320375
+    "sha256": "51ad660ca0d174668d08684f85063fe2fcbe3f03347c90aa8e2f1852549b88b1",
+    "bytes": 320503
   },
   {
     "id": "93",
@@ -926,8 +926,8 @@
     "url": "ui/plates/book-catalog-polarwater.png",
     "width": 440,
     "height": 250,
-    "sha256": "0b76b943525fd006b9904ac190ea0dc3f4410a028f5d8c1920122c59bbb5711d",
-    "bytes": 83501
+    "sha256": "09837fef085c5a3b3e3a7e01633c6d2c220d01929a5534de366ae2f05ab3f0d6",
+    "bytes": 83291
   },
   {
     "id": "94",
@@ -936,8 +936,8 @@
     "url": "ui/plates/book-catalog-polarwater-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "7426676203a0b6c7ac244ae8a724bb818a7adcb7d77560e30004dbf229885bd1",
-    "bytes": 321614
+    "sha256": "dc799e0b39b163ab560333e1cecb9a13cd9065473601053d93f8d96e1548a9fc",
+    "bytes": 321618
   },
   {
     "id": "95",
@@ -946,8 +946,8 @@
     "url": "ui/plates/book-catalog-shelf.png",
     "width": 440,
     "height": 250,
-    "sha256": "a6e0f58a0acdecfb1ccda7b74b3209784de8dc4460575f51efcb5e86663b152d",
-    "bytes": 84189
+    "sha256": "28b96fefb2ad250962b26562be13207289b4e963d48eddbffcbe65d37c94a2b0",
+    "bytes": 84064
   },
   {
     "id": "96",
@@ -956,8 +956,8 @@
     "url": "ui/plates/book-catalog-shelf-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "da815032ff8303bf065fd2a0802195dcc08ea8e54b3a190be9975822fadb6364",
-    "bytes": 322217
+    "sha256": "b97d06df2399cab2a75eb4a347a0cdc677351b27f0ba28c1c36cda10c578e152",
+    "bytes": 322193
   },
   {
     "id": "97",
@@ -966,8 +966,8 @@
     "url": "ui/plates/book-catalog-island.png",
     "width": 440,
     "height": 250,
-    "sha256": "4e1ff44f7212e19fb4f3f92a6afbcdcbb594e33dccebd9fc7524bc2342c007d4",
-    "bytes": 83533
+    "sha256": "b920d59e690535555f2cf8762f006798392b4dd085caa6ac7850d3dc77da1bce",
+    "bytes": 83405
   },
   {
     "id": "98",
@@ -976,8 +976,8 @@
     "url": "ui/plates/book-catalog-island-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "7325043f5bf5f54d9df2c9fd498930cc2d882b846f90c516b7734da2e20713bf",
-    "bytes": 321509
+    "sha256": "dcfa0944c6219b81555d5bf1782ca51f66063b499115aa853a8e06e9bf5141ba",
+    "bytes": 321496
   },
   {
     "id": "99",
@@ -986,8 +986,8 @@
     "url": "ui/plates/book-catalog-seep.png",
     "width": 440,
     "height": 250,
-    "sha256": "552f52970d4d0889a0cd3ebf9e90b6889c1b522e18e1f183019e0909ddc73c2b",
-    "bytes": 82020
+    "sha256": "481eceba8134fb30fff6d27c37b4241b2f12a8d1d9618a137bab61469118bae2",
+    "bytes": 81975
   },
   {
     "id": "100",
@@ -996,8 +996,8 @@
     "url": "ui/plates/book-catalog-seep-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "ea2b90c4dc79895f81b19ddd5af7be37b9fa2ea84dfd31dca5882f78792a00b0",
-    "bytes": 319732
+    "sha256": "5076fccb08b6bd707893b27b41145db80d0861dfa325d757751532b33220cd71",
+    "bytes": 319645
   },
   {
     "id": "101",
@@ -1006,8 +1006,8 @@
     "url": "ui/plates/book-catalog-chasm.png",
     "width": 440,
     "height": 250,
-    "sha256": "a45503814b555cec007460047619a6bc66939f839dd9e697905928e062759183",
-    "bytes": 83598
+    "sha256": "b5ff1db48062590d757609688257847f751aec617f626f6939207a8c1d4dbe92",
+    "bytes": 83488
   },
   {
     "id": "102",
@@ -1016,7 +1016,7 @@
     "url": "ui/plates/book-catalog-chasm-2x.png",
     "width": 880,
     "height": 500,
-    "sha256": "5a2b697a6c887b127265978e9b3a4e24cbde981c1dff567ae333c71698aac34b",
-    "bytes": 321852
+    "sha256": "0c9156a11f50459acd1e5e77e0887a8d9be5003a78272103f2d87d11a2763c46",
+    "bytes": 321658
   }
 ]

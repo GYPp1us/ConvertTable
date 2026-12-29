@@ -204,7 +204,7 @@ def draw_core():
     return im,v
 def draw_harvest():
     im=surface(176,158);v=view(im.size);skin(im,64)
-    text(v,'title',9,5,97,10);text(v,'sample_label',34,15,23,10);text(v,'outputs',59,15,48,10)
+    text(v,'title',9,5,60,10);text(v,'sample_label',34,15,23,10);text(v,'outputs',78,15,33,10)
     machine(v,im,'sample',13,24,'sample','imprint')
     for r in range(3):
         for c in range(3):machine(v,im,'output_'+str(r*3+c),112+c*18,11+r*18,'extract_only','output')
@@ -233,8 +233,8 @@ def draw_book():
     side([(135,174),(139,175),(142,184),(139,182),(137,185)],'#804b39')
     v['anchors']['woodcut']=[16,38,112,84]
     for k,x,y,w,h in [('chapter',17,20,109,12),('caption',17,128,112,28),('heading',149,20,107,12),
-                      ('body',149,40,108,94),('aside',149,137,108,23),('page_number',168,160,32,10)]:text(v,k,x,y,w,h,'ink')
-    v['guide_catalog']={'two_columns':[16,149],'rows_per_column':3,'row_y':[52,82,112],'icon_size':16,'label_x_offset':20,'label_width':94,
+                      ('body',149,40,108,94),('aside',149,137,108,16),('page_number',168,155,32,10)]:text(v,k,x,y,w,h,'ink')
+    v['guide_catalog']={'two_columns':[16,149],'rows_per_column':3,'row_y':[53,82,111],'split':'balanced-left-first','ink':color('ink'),'icon_size':16,'label_x_offset':20,'label_width':94,
       'target_font':'convert_table:snowline_12','key_font':'convert_table:snowline_10','page_controls':'previous / next','source':'live CatalogView'}
     for i,g in enumerate(['hill','escort','rings','globe','stone']):
         v['actions']['chapter_'+str(i+1)]={'box':[262,25+26*i,12,16],'kind':'tab','icon':g}

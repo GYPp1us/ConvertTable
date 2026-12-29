@@ -2295,7 +2295,7 @@
           "box": [
             9,
             5,
-            97,
+            60,
             10
           ],
           "rgb": "#f5efe0",
@@ -2313,9 +2313,9 @@
         },
         "outputs": {
           "box": [
-            59,
+            78,
             15,
-            48,
+            33,
             10
           ],
           "rgb": "#f5efe0",
@@ -2436,7 +2436,7 @@
             149,
             137,
             108,
-            23
+            16
           ],
           "rgb": "#332a24",
           "font": "convert_table:snowline_12"
@@ -2444,7 +2444,7 @@
         "page_number": {
           "box": [
             168,
-            160,
+            155,
             32,
             10
           ],
@@ -2537,10 +2537,12 @@
         ],
         "rows_per_column": 3,
         "row_y": [
-          52,
+          53,
           82,
-          112
+          111
         ],
+        "split": "balanced-left-first",
+        "ink": "#332a24",
         "icon_size": 16,
         "label_x_offset": 20,
         "label_width": 94,
