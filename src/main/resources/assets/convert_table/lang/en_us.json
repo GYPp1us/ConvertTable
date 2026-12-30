@@ -526,5 +526,6 @@
   "lens.convert_table.window_edges": "Edges continue beyond view",
   "lens.convert_table.unknown_edges": "Some edges are not visible",
   "lens.convert_table.partial_edges": "Dense edges: partial view",
-  "lens.convert_table.no_edges": "No edges known here"
+  "lens.convert_table.no_edges": "No edges known here",
+  "lens.convert_table.unseen_edges": "Some ground has not been surveyed"
 }

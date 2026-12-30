@@ -526,5 +526,6 @@
   "lens.convert_table.window_edges": "轮廓延至观测范围外",
   "lens.convert_table.unknown_edges": "部分细节尚不可见",
   "lens.convert_table.partial_edges": "轮廓较密，仅显示一部分",
-  "lens.convert_table.no_edges": "此处尚无轮廓可读"
+  "lens.convert_table.no_edges": "此处尚无轮廓可读",
+  "lens.convert_table.unseen_edges": "部分地带尚未观测"
 }

@@ -106,7 +106,7 @@ public final class LensOverlay {
     private static Component contourLabel(SurveyPacket.Field f){
         if(f.contours().isEmpty())return t("waiting_edges");
         var v=f.contours().get();return switch(v.state().name()){
-            case "READY" -> t((v.unloadedMask()|v.coldMask()|v.noDataMask())!=0?"unknown_edges":v.clippedMask()!=0?"partial_edges":v.windowMask()!=0?"window_edges":"seen_edges");
+            case "READY" -> t((v.unloadedMask()|v.coldMask()|v.noDataMask())!=0?"unknown_edges":v.unobservedMask()!=0?"unseen_edges":v.clippedMask()!=0?"partial_edges":v.windowMask()!=0?"window_edges":"seen_edges");
             case "PENDING","BUSY" -> t("waiting_edges");default -> t("no_edges");
         };
     }

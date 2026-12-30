@@ -96,13 +96,17 @@ public final class SurveyReaderJourney implements FabricClientGameTest {
             c.getInput().lookAt(wall);shot(c,"breach-live");
             c.runOnClient(mc->mc.options.screenEffectScale().set(0.0));shot(c,"breach-reduced");
             c.runOnClient(mc->mc.options.screenEffectScale().set(1.0));
-            var measured=c.computeOnClient(mc->LensOverlay.visible().get().contours().get());
-            ConvertTable.LOGGER.info("SUR_NATIVE_CONTOUR actual {} segments, origin {}, masks missing/cold/clipped/window {}/{}/{}/{}",
-                    measured.segments().size(),measured.origin(),measured.unloadedMask(),measured.coldMask(),measured.clippedMask(),measured.windowMask());
+            c.waitFor(mc->LensOverlay.visible().flatMap(SurveyPacket.Field::contours).filter(v->v.state()==SurveyContours.State.READY)
+                    .map(v->v.segments().stream().map(SurveyContours.Segment::ring).distinct().count()==3).orElse(false),900);
+            var measured=c.computeOnClient(mc->LensOverlay.visible().orElseThrow().contours().orElseThrow());
+            var counts=new int[3];for(var edge:measured.segments())counts[edge.ring()]++;
+            ConvertTable.LOGGER.info("SUR_NATIVE_CONTOUR actual {} segments; outer/middle/inner {}/{}/{}; absolute origin {}; masks unloaded/cold/unobserved/clipped/window {}/{}/{}/{}/{}",
+                    measured.segments().size(),counts[0],counts[1],counts[2],measured.origin(),measured.unloadedMask(),measured.coldMask(),measured.unobservedMask(),measured.clippedMask(),measured.windowMask());
             c.runOnClient(mc->{float normal=mc.player.getFieldOfViewModifier(true,1);mc.gameMode.useItem(mc.player,InteractionHand.OFF_HAND);
                 ok(mc.player.isUsingItem(),"real active use");float raised=mc.player.getFieldOfViewModifier(true,1);
                 ok(raised<normal*.7,"native raised field of view "+normal+" -> "+raised);
                 ConvertTable.LOGGER.info("SUR_NATIVE_FOV {} -> {}",normal,raised);mc.gameMode.releaseUsingItem(mc.player);});
+            shot(c,"equipped-same-camera");
             var recorded=c.computeOnClient(mc->LensOverlay.lastReply);
             ok(recorded!=null&&recorded.field().isPresent(),"record actual decoded server frame before unequip");
             s.runOnServer(g->g.getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY));
@@ -124,7 +128,11 @@ public final class SurveyReaderJourney implements FabricClientGameTest {
             ConvertTable.LOGGER.info("SUR_NATIVE_LATE genuine recorded S2C payload delivered after stow and in next equip epoch, both ignored; 34 idle ticks without requests");
             s.runOnServer(g->{var p=g.getPlayerList().getPlayers().getFirst();for(String id:List.of("root","read","summon","lens","inspect","enclose","climate","yield")){
                 var entry=g.getAdvancements().get(ConvertTable.id("snowline/"+id));ok(entry!=null&&p.getAdvancements().getOrStartProgress(entry).isDone(),"real journey award "+id);}});
+            ConvertTable.LOGGER.info("SUR_NATIVE_ADVANCEMENTS 8/8 observed root, read, summon, lens, inspect, enclose, climate, yield; test-seeded physical harvest slot");
             ViewerProof.in(c);
+            var mods=net.fabricmc.loader.api.FabricLoader.getInstance();
+            if(!mods.isModLoaded("jei")&&!mods.isModLoaded("roughlyenoughitems"))
+                com.conval.converttable.biosphere.guide.LiveGuideWitness.run(c,s);
             ConvertTable.LOGGER.info("SUR_NATIVE_READER book hand + table N/E/S/W, five woodcuts, dynamic key spread, saved page {}, offhand, zoom, no stow residue",remembered);
         }
         c.waitTicks(3);ok(!c.computeOnClient(mc->LensOverlay.active()||LensOverlay.visible().isPresent()),"no marks after leaving world");
