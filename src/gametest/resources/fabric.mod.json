@@ -20,7 +20,8 @@
       "com.conval.converttable.biosphere.engine.EngineEconomyGameTest",
       "com.conval.converttable.biosphere.altar.AltarGameTest",
       "com.conval.converttable.biosphere.core.ClimateFrontDoorTest",
-      "com.conval.converttable.biosphere.survey.SurveyFieldGameTest"
+      "com.conval.converttable.biosphere.survey.SurveyFieldGameTest",
+      "com.conval.converttable.biosphere.engine.ContourObservationGameTest"
     ]
   }
 }
