@@ -129,13 +129,18 @@ public final class ClimateMenu extends AbstractContainerMenu {
         if(index<0||index>=slots.size()||!stillValid(p))return ItemStack.EMPTY;
         Slot source=getSlot(index);ItemStack stack=source.getItem();
         if(stack.isEmpty()||!source.mayPickup(p))return ItemStack.EMPTY;
-        ItemStack original=stack.copy();boolean moved;
+        ItemStack original=stack.copy();boolean moved;boolean insertedSingle=false;
         if(index<2)moved=moveItemStackTo(stack,2,38,true);
-        else if(getSlot(0).getItem().isEmpty()&&getSlot(0).mayPlace(stack))moved=moveItemStackTo(stack,0,1,false);
+        else if(getSlot(0).getItem().isEmpty()&&getSlot(0).mayPlace(stack)){
+            moved=moveItemStackTo(stack,0,1,false);insertedSingle=moved&&!stack.isEmpty();
+        }
         else if(index<29)moved=moveItemStackTo(stack,29,38,false);
         else moved=moveItemStackTo(stack,2,29,false);
         if(!moved)return ItemStack.EMPTY;
         if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
-        source.onTake(p,stack);return original;
+        source.onTake(p,stack);
+        // Vanilla repeats QUICK_MOVE while the original item remains. This action consumes
+        // one key only; leave the remainder in its original slot rather than moving it to the hotbar.
+        return insertedSingle?ItemStack.EMPTY:original;
     }
 }

@@ -39,6 +39,9 @@ public final class ArmillaryClient implements ClientModInitializer {
             world(l);long key=s.pos().asLong();var old=poses.get(key);
             if(old==null||s.sampleTick()>=old.sampleTick())poses.put(key,s);
         });
+        ClientBlockEntityEvents.BLOCK_ENTITY_UNLOAD.register((be,l)->{
+            if(l==world&&be instanceof CoreEntity)poses.remove(be.getBlockPos().asLong());
+        });
         ClientChunkEvents.CHUNK_UNLOAD.register((l,c)->{
             if(l==world)poses.keySet().removeIf(k->(BlockPos.getX(k)>>4)==c.getPos().x()&&(BlockPos.getZ(k)>>4)==c.getPos().z());
         });

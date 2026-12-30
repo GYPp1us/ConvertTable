@@ -38,6 +38,8 @@ public final class ArmillaryRenderer implements BlockEntityRenderer<CoreEntity,A
         final List<List<BlockStateModelPart>> geometry=new ArrayList<>();
         double yaw, bob;
     }
+    private record Cached(BlockStateModel model,List<BlockStateModelPart> parts){}
+    private final Map<ExtraModelKey<BlockStateModel>,Cached> baked=new IdentityHashMap<>();
     public ArmillaryRenderer(BlockEntityRendererProvider.Context ctx){}
     public State createRenderState(){return new State();}
     public void extractRenderState(CoreEntity block,State s,float partial,Vec3 camera,ModelFeatureRenderer.CrumblingOverlay crumble){
@@ -54,7 +56,12 @@ public final class ArmillaryRenderer implements BlockEntityRenderer<CoreEntity,A
             var key=MODELS.get(style.resource()+"/"+part);
             if(key==null){s.geometry.add(List.of());continue;}
             var model=manager.getModel(key);if(model==null)throw new IllegalStateException("Unbaked armillary "+key);
-            var slices=new ArrayList<BlockStateModelPart>();model.collectParts(RandomSource.create(0),slices);s.geometry.add(slices);
+            var partCache=baked.get(key);
+            if(partCache==null||partCache.model()!=model){
+                var slices=new ArrayList<BlockStateModelPart>();model.collectParts(RandomSource.create(0),slices);
+                partCache=new Cached(model,List.copyOf(slices));baked.put(key,partCache);
+            }
+            s.geometry.add(partCache.parts());
         }
     }
     public void submit(State s,PoseStack pose,SubmitNodeCollector out,CameraRenderState camera){
