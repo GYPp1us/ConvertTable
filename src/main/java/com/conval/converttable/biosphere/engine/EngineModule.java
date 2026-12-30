@@ -26,6 +26,13 @@ public final class EngineModule implements ModInitializer {
     return LEVELS.computeIfAbsent(level, Ecosystem::new);
   }
 
+  /** Unlike level(), an observation can never open storage for a new dimension. */
+  static Ecosystem observed(ServerLevel level) {
+    if (!level.getServer().isSameThread())
+      throw new IllegalStateException("Contour queries require the server thread");
+    return LEVELS.get(level);
+  }
+
   @Override
   public void onInitialize() {
     CORE_TYPE =
@@ -38,6 +45,7 @@ public final class EngineModule implements ModInitializer {
           for (var l : s.getAllLevels()) level(l);
         });
     ServerTickEvents.END_SERVER_TICK.register(EngineModule::tick);
+    SurveyContours.register();
     ServerLifecycleEvents.END_DATA_PACK_RELOAD.register(
         (s, m, ok) -> {
           if (ok) for (var l : s.getAllLevels()) level(l).reload();

@@ -262,6 +262,16 @@ final class Wave {
     }
   }
 
+  private static final long[] EMPTY_OBSERVATION_PAGE = new long[64];
+
+  /** One already committed page. Null means cold; zero means known not committed at this sample.
+   * This path deliberately never calls resident(), pending(), working() or the page journal. */
+  long[] observationPage(long section) {
+    if (cold.contains(section)) return null;
+    var page = pages.get(section);
+    return page == null ? EMPTY_OBSERVATION_PAGE : page.reached.clone();
+  }
+
   int coldCount() {
     return cold.size();
   }

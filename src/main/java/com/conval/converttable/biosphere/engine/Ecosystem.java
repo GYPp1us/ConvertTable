@@ -1404,6 +1404,11 @@ final class Ecosystem implements Closure.Space {
         biomes.oldest());
   }
 
+  /** Peek only. Do not finish journal loading, warm cold pages, or run a topology rebuild for a lens. */
+  boolean observationReady() {
+    return loaded && !broken && journal.fault == null && !topologyDirty;
+  }
+
   CoreState stored(UUID id) {
     return cores.get(id);
   }
