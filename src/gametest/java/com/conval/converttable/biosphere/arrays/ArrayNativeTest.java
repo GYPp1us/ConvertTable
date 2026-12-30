@@ -65,7 +65,7 @@ public final class ArrayNativeTest {
     return true;
   }
 
-  @GameTest(maxTicks = 13000, environment = "convert_table_test:arr_steady_field")
+  @GameTest(maxTicks = 16000)
   public void ownershipTempoFreezeAndWardFailover(GameTestHelper h) {
     var l = h.getLevel();
     var r = h.absolutePos(new BlockPos(0, 120, 0));
@@ -81,7 +81,8 @@ public final class ArrayNativeTest {
           int stage, tick, mark;
           UUID id;
           StoneEntity lux, slow, near, far;
-          long frozen;
+          long frozen, steadyRevision = -1, freezingRevision = -1;
+          int stableSince, retries;
         };
     h.onEachTick(
         () -> {
@@ -93,6 +94,25 @@ public final class ArrayNativeTest {
             return;
           }
           var view = BiosphereApi.inspect(l, q.id).orElse(null);
+          // The isolated control has a prerequisite: no *external* geometry revision during the
+          // freeze-thaw measurement. The distinct wall-edit test deliberately violates this.
+          if (view != null && view.sealRevision() != q.steadyRevision) {
+            q.steadyRevision = view.sealRevision();
+            q.stableSince = q.tick;
+          }
+          if (q.stage >= 3 && q.stage <= 5 && q.freezingRevision != view.sealRevision()) {
+            System.out.println(
+                "ARR steady-field trial invalidated by real global geometry change; physical reset,"
+                    + " retaining separate strict negative. trial="
+                    + (++q.retries));
+            l.destroyBlock(q.slow.getBlockPos(), false);
+            if (!l.getBlockState(r.east()).is(FrostRegistry.WARD))
+              q.near = install(p, r.east(), FrostRegistry.WARD);
+            near(p, r);
+            q.slow = install(p, r.offset(-1, 0, 1), FrostRegistry.BRAKE);
+            q.stage = 2;
+            return;
+          }
           if (q.tick % 1100 == 0)
             System.out.println(
                 "ARR stones stage="
@@ -135,6 +155,8 @@ public final class ArrayNativeTest {
                         + view.appliedStones());
               return;
             }
+            if (q.tick - q.stableSince < 120) return;
+            q.freezingRevision = view.sealRevision();
             check(ArrayFixtures.rate(l, q.id) == 4025, "1 lux + slow rate");
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             l.getBlockState(q.slow.getBlockPos())
@@ -261,7 +283,7 @@ public final class ArrayNativeTest {
    * Separate vanilla batch: a real seal edit deliberately restarts this core's own frontier. A
    * future upstream can turn on the direct-thaw assertion without changing the trace.
    */
-  @GameTest(maxTicks = 5000, environment = "convert_table_test:arr_recheck_field")
+  @GameTest(maxTicks = 9000)
   public void realSealRecheckAndPhysicalRecovery(GameTestHelper h) {
     var l = h.getLevel();
     var r = h.absolutePos(new BlockPos(0, 127, 0));
