@@ -272,6 +272,8 @@ final class Wave {
     return page == null ? EMPTY_OBSERVATION_PAGE : page.reached.clone();
   }
 
+  static boolean neverAllocated(long[] observed) { return observed == EMPTY_OBSERVATION_PAGE; }
+
   int coldCount() {
     return cold.size();
   }
