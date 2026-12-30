@@ -11,14 +11,16 @@
     "fabric-client-gametest": [
       "com.example.converttable.ConversionTableClientGameTest",
       "com.conval.converttable.biosphere.altar.SpiritAtlasGameTest",
-      "com.conval.converttable.biosphere.core.ClimatePlayerJourney"
+      "com.conval.converttable.biosphere.core.ClimatePlayerJourney",
+      "com.conval.converttable.biosphere.arrays.ArrayPlayerJourney"
     ],
     "fabric-gametest": [
       "com.conval.converttable.biosphere.registry.FrostRegistryGameTest",
       "com.conval.converttable.biosphere.engine.EngineGameTest",
       "com.conval.converttable.biosphere.engine.EngineEconomyGameTest",
       "com.conval.converttable.biosphere.altar.AltarGameTest",
-      "com.conval.converttable.biosphere.core.ClimateFrontDoorTest"
+      "com.conval.converttable.biosphere.core.ClimateFrontDoorTest",
+      "com.conval.converttable.biosphere.arrays.ArrayNativeTest"
     ]
   }
 }
