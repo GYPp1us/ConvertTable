@@ -10,6 +10,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.*;
 import net.fabricmc.fabric.api.client.rendering.v1.level.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.resources.Identifier;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
@@ -90,19 +92,28 @@ public final class LensOverlay {
         int n=Math.clamp((int)Math.ceil(a.distanceTo(b)/.85),1,112);
         for(int i=0;i<n;i++)p.line(a.lerp(b,(double)i/n),a.lerp(b,Math.min(1,(i+.45)/n)),col,1.0f);
     }
+    private static final Identifier VISOR=ConvertTable.id("textures/gui/frost/intuitus_oguna_hud.png");
+    /** Use the approved engraved lens strip with unstretched corners across languages and HUD scales. */
+    private static void surround(GuiGraphicsExtractor g,int x,int y,int w,int h){
+        int[][] ix={{0,3,0,3},{3,w-6,3,110},{w-3,3,113,3}}, iy={{0,3,0,3},{3,h-6,3,14},{h-3,3,17,3}};
+        for(var u:ix)for(var v:iy)g.blit(GuiPipeline.TEXTURED,VISOR,x+u[0],y+v[0],u[2],v[2],u[1],v[1],u[3],v[3],116,20);
+    }
+    private static String steps(int cost){
+        int n=Math.max(0,cost);return n%10==0?Integer.toString(n/10):(n/10)+"."+(n%10);
+    }
     private static void hud(GuiGraphicsExtractor g){
         var mc=Minecraft.getInstance();if(!active()||mc.gui.hud.isHidden()||mc.gui.screen()!=null)return;
         var sample=visible();int x=7,y=8;var font=mc.font;
         if(sample.isEmpty()){
             var label=t(received<0?"seeking":"away");
-            g.fill(x,y,x+font.width(label)+10,y+15,0xf0202929);g.text(font,label,x+5,y+4,0xffeadfc6,false);return;
+            surround(g,x,y,font.width(label)+13,16);g.text(font,label,x+5,y+4,0xffeadfc6,false);return;
         }
         var f=sample.get();var first=Component.translatableWithFallback("climate.convert_table.seal."+f.seal().toLowerCase(Locale.ROOT),f.seal());
-        var range=t("reach",f.reaches().get(0),f.reaches().get(1),f.reaches().get(2));
+        var range=t("reach",steps(f.reaches().get(0)),steps(f.reaches().get(1)),steps(f.reaches().get(2)));
         var third=t("marks",f.holeCount(),f.stoneCount());var warning=t("redundant",f.wards()-1);
         int w=Math.max(font.width(first),Math.max(font.width(range),font.width(third)));
         if(f.wards()>1)w=Math.max(w,font.width(warning));w+=15;
-        g.fill(x,y,x+w,y+(f.wards()>1?49:37),0xf21a2527);g.fill(x,y,x+2,y+12,COLORS[0]);
+        surround(g,x,y,w+2,f.wards()>1?50:39);g.fill(x,y,x+2,y+12,COLORS[0]);
         g.fill(x,y+12,x+2,y+23,COLORS[1]);g.fill(x,y+23,x+2,y+34,COLORS[2]);
         g.text(font,first,x+7,y+3,0xffe6efd9,false);g.text(font,range,x+7,y+14,0xffe8ddc3,false);
         g.text(font,third,x+7,y+25,0xffd1dcd7,false);

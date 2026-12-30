@@ -11,6 +11,6 @@ public abstract class LensFocus {
     @Inject(method="getFieldOfViewModifier",at=@At("RETURN"),cancellable=true)
     private void ogunaFocus(boolean firstPerson,float effectScale,CallbackInfoReturnable<Float> result){
         var p=(AbstractClientPlayer)(Object)this;
-        if(firstPerson&&p.isUsingItem()&&p.getUseItem().is(FrostRegistry.SURVEY))result.setReturnValue(result.getReturnValue()*.35f);
+        if(firstPerson&&com.conval.converttable.biosphere.survey.Observation.holding(p)&&p.isUsingItem()&&p.getUseItem().is(FrostRegistry.SURVEY))result.setReturnValue(result.getReturnValue()*.35f);
     }
 }

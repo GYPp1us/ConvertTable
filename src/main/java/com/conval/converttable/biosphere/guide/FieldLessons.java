@@ -18,7 +18,8 @@ public final class FieldLessons {
     public static void award(ServerPlayer player,String lesson) {
         var entry=player.level().getServer().getAdvancements().get(ConvertTable.id("snowline/"+lesson));
         // A resource pack can deliberately remove an advancement; that does not disable the instrument.
-        if(entry!=null)player.getAdvancements().award(entry,"witness");
+        if(entry!=null&&entry.value().criteria().containsKey("witness")&&!player.getAdvancements().getOrStartProgress(entry).isDone())
+            player.getAdvancements().award(entry,"witness");
     }
     public static void witness(ServerPlayer player, boolean owner, BiosphereApi.Survey s){
         award(player,"inspect");

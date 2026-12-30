@@ -34,14 +34,22 @@ public final class SurveyReaderJourney implements FabricClientGameTest {
             c.clickScreenButton(tabs[3]);c.clickScreenButton("下一页");shot(c,"climate-live");
             String remembered=c.computeOnClient(mc->((GuideScreen)mc.gui.screen()).pageId());ok(remembered.startsWith("climate-"),"live pool page "+remembered);
             close(c);
-            s.runOnServer(g->g.getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY));
             for(var facing:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
-                s.runOnServer(g->g.overworld().setBlockAndUpdate(table,FrostRegistry.GUIDE.defaultBlockState().setValue(FrostBlock.FACING,facing)));
-                c.waitFor(mc->mc.level.getBlockState(table).is(FrostRegistry.GUIDE)&&mc.level.getBlockState(table).getValue(FrostBlock.FACING)==facing,180);
+                s.runOnServer(g->{g.overworld().removeBlock(table,false);g.getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.MAIN_HAND,KeyCatalog.ARCANUM_VALAMA.displayStack());});
+                double px=table.getX()+.5+2*facing.getStepX(),pz=table.getZ()+.5+2*facing.getStepZ();
+                s.runCommand("tp @a "+px+" "+table.getY()+" "+pz);
+                c.waitFor(mc->mc.player.getMainHandItem().is(FrostRegistry.GUIDE.asItem())&&mc.level.getBlockState(table).isAir()&&Math.abs(mc.player.getX()-px)<.2,200);
+                c.getInput().lookAt(table.below());c.getInput().holdShift();c.waitTicks(4);
+                c.runOnClient(mc->mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,
+                  new BlockHitResult(Vec3.atCenterOf(table.below()).add(0,.5,0),Direction.UP,table.below(),false)));
+                c.getInput().releaseShift();
+                c.waitFor(mc->mc.level.getBlockState(table).is(FrostRegistry.GUIDE)&&mc.level.getBlockState(table).getValue(FrostBlock.FACING)==facing&&mc.player.getMainHandItem().isEmpty(),240);
+                shot(c,"placed-"+facing.getSerializedName());
                 c.runOnClient(mc->mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(table).add(0,-.36,0),Direction.UP,table,false)));opened(c);
                 ok(c.computeOnClient(mc->((GuideScreen)mc.gui.screen()).pageId().equals(remembered)),"bookmark table "+facing);
                 close(c);
             }
+            s.runCommand("tp @a 1.65 139.05 2.65 153 24");
             s.runOnServer(g->{var p=g.getPlayerList().getPlayers().getFirst();p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(FrostRegistry.SURVEY));});
             c.waitFor(mc->LensOverlay.visible().map(f->f.root().equals(root)).orElse(false),400);
             c.getInput().lookAt(root);shot(c,"offhand-survey");
@@ -54,6 +62,7 @@ public final class SurveyReaderJourney implements FabricClientGameTest {
             shot(c,"stowed-same-camera");
             s.runOnServer(g->{var p=g.getPlayerList().getPlayers().getFirst();for(String id:List.of("root","read","lens","inspect")){
                 var entry=g.getAdvancements().get(ConvertTable.id("snowline/"+id));ok(entry!=null&&p.getAdvancements().getOrStartProgress(entry).isDone(),"real journey award "+id);}});
+            ViewerProof.in(c);
             ConvertTable.LOGGER.info("SUR_NATIVE_READER book hand + table N/E/S/W, five woodcuts, dynamic key spread, saved page {}, offhand, zoom, no stow residue",remembered);
         }
         c.waitTicks(3);ok(!c.computeOnClient(mc->LensOverlay.active()||LensOverlay.visible().isPresent()),"no marks after leaving world");
