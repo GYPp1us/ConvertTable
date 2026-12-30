@@ -222,6 +222,20 @@ public final class BiosphereApi {
     return EngineModule.level(actor.level()).stone(actor, op, core, rev, stone, mode);
   }
 
+  /**
+   * One native array registration entrance. The device supplies its actual world and position. A
+   * present player can witness placement; later reconciliation uses that saved placement only.
+   */
+  public static String registerArray(
+      com.conval.converttable.biosphere.arrays.StoneEntity device,
+      ServerPlayer witness,
+      UUID operation,
+      long revision,
+      boolean removed) {
+    if (device == null || !(device.getLevel() instanceof ServerLevel level)) return "DENIED";
+    return EngineModule.level(level).registerArray(device, witness, operation, revision, removed);
+  }
+
   public static String proposePatch(ServerLevel level, UUID core, BlockPos site, long revision) {
     var e = EngineModule.level(level);
     String r = e.eligibility(core, site, revision);

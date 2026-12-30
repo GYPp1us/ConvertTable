@@ -1,5 +1,6 @@
 package com.conval.converttable.biosphere.engine;
 
+import com.conval.converttable.biosphere.arrays.StoneEntity;
 import com.conval.converttable.biosphere.registry.*;
 import com.example.converttable.ConvertTable;
 import it.unimi.dsi.fastutil.longs.*;
@@ -952,22 +953,149 @@ final class Ecosystem implements Closure.Space {
           if (!isLoaded(k)) return "UNLOADED";
           if (!claims.ready(k)) return "WAITING_IO";
           if (!c.id.equals(claims.get(k)) || !c.rings[0].reached(k)) return "UNSUITABLE_SITE";
-          var required =
-              switch (mode) {
-                case LUX -> FrostRegistry.HASTE;
-                case SLOW, FROZEN -> FrostRegistry.BRAKE;
-                case WARD -> FrostRegistry.WARD;
-                case HARVESTER -> FrostRegistry.HARVESTER;
-                case OFF -> null;
-              };
-          if (required != null && !state(k).is(required)) return "UNSUITABLE_SITE";
-          causalEvent();
-          if (mode == BiosphereApi.Stone.OFF) c.stones.remove(k);
-          else c.stones.put(k, mode.name());
-          c.rev++;
-          c.seq++;
-          return "OK";
+          return applyStone(c, k, mode);
         });
+  }
+
+  // Native array placement receipts share the existing world journal and its save fence.
+  // Only an actual in-range owner can record a placement. The random instance is not an
+  // authority by itself: the journal binds it to this dimension, position, owner and block.
+  private final Map<String, Object> arrayWriting = new HashMap<>();
+
+  private String arrayKey(StoneEntity a) {
+    return "array-placement/" + a.placementInstance();
+  }
+
+  private String arrayFingerprint(StoneEntity a) {
+    return level.dimension().identifier()
+        + "/"
+        + a.getBlockPos().asLong()
+        + "/"
+        + a.installer()
+        + "/"
+        + ident(a.getBlockState());
+  }
+
+  private boolean sameArray(StoneEntity a) {
+    return a != null
+        && a.getLevel() == level
+        && !a.isRemoved()
+        && a.installer() != null
+        && level.hasChunkAt(a.getBlockPos())
+        && level.getBlockEntity(a.getBlockPos()) == a;
+  }
+
+  private void arrayReceipt(StoneEntity a, String value) {
+    String key = arrayKey(a), fp = arrayFingerprint(a);
+    if (value.equals("OK") && arrayWriting.containsKey(key)) return;
+    Object fence = new Object();
+    arrayWriting.put(key, fence);
+    journal
+        .prepare(key, fp)
+        .whenCompleteAsync(
+            (previous, error) -> {
+              if (!arrayWriting.remove(key, fence)) return;
+              if (error != null) {
+                broken = true;
+                ConvertTable.LOGGER.error("Array placement journal failed", error);
+                return;
+              }
+              if (!fp.equals(previous.fingerprint()) || previous.result().equals("REVOKED")) return;
+              done.put(key, new Journal.Action(key, fp, "APPLIED", value));
+              applied.put(key, value);
+            },
+            level.getServer());
+  }
+
+  private boolean arrayAllowed(StoneEntity a) {
+    var pos = a.getBlockPos();
+    var owner = a.installer();
+    var srv = level.getServer();
+    if (!level.getWorldBorder().isWithinBounds(pos) || !perms(owner, pos)) return false;
+    var online = srv.getPlayerList().getPlayer(owner);
+    if (online != null)
+      return !online.isSpectator() && online.mayBuild() && online.mayInteract(level, pos);
+    // No stand-in player. Recheck the same native dedicated spawn/whitelist rules for the
+    // actual account whose placement was witnessed, even when that account is absent.
+    if (srv instanceof net.minecraft.server.dedicated.DedicatedServer dedicated) {
+      var id = new net.minecraft.server.players.NameAndId(owner, a.placementOwnerName());
+      var pl = dedicated.getPlayerList();
+      if (pl.getBans().isBanned(id) || !pl.isWhiteListed(id)) return false;
+      var spawn = level.getRespawnData();
+      int radius = dedicated.spawnProtectionRadius();
+      if (level.dimension() == spawn.dimension()
+          && radius > 0
+          && !pl.getOps().isEmpty()
+          && !pl.isOp(id)
+          && Math.max(
+                  Math.abs((long) pos.getX() - spawn.pos().getX()),
+                  Math.abs((long) pos.getZ() - spawn.pos().getZ()))
+              <= radius) return false;
+    }
+    return true;
+  }
+
+  String registerArray(StoneEntity a, ServerPlayer witness, UUID op, long rev, boolean removed) {
+    if (removed) {
+      if (a.getLevel() == level && a.installer() != null) arrayReceipt(a, "REVOKED");
+      return "OK";
+    }
+    if (!sameArray(a)) return "DENIED";
+    if (witness != null) {
+      if (!witness.getUUID().equals(a.installer()) || !actor(witness, a.getBlockPos()))
+        return "DENIED";
+      arrayReceipt(a, "OK");
+      return "WAITING_IO";
+    }
+    if (!ready()) return waitReason();
+    UUID id = a.binding();
+    if (op == null || id == null) return "DENIED";
+    var c = cores.get(id);
+    if (c == null || c.retired || !c.owner.equals(a.installer()) || !arrayAllowed(a))
+      return "DENIED";
+    String key = arrayKey(a), fp = arrayFingerprint(a);
+    if (arrayWriting.containsKey(key)) return "WAITING_IO";
+    String lookup = observeOperation(key, fp);
+    if (lookup != null) return lookup;
+    if (!done.get(key).result().equals("OK")) return "NO_PLACEMENT";
+    long k = a.getBlockPos().asLong();
+    var mode = a.placementIntent();
+    return mutate(
+        c.owner + "/" + op,
+        "array-register/" + a.placementInstance() + "/" + id + "/" + rev + "/" + k + "/" + mode,
+        () -> {
+          if (rev != c.rev) return "STALE";
+          if (!claims.ready(k)) return "WAITING_IO";
+          var owner = claims.get(k);
+          // The very socket holding the core's three restarted frontiers at zero may release
+          // its own prior freeze. This admits no new device, claim, or frontier step.
+          boolean releasing =
+              mode == BiosphereApi.Stone.SLOW
+                  && "FROZEN".equals(c.stones.get(k))
+                  && (owner == null || c.id.equals(owner));
+          if (!releasing && (topologyDirty || !c.id.equals(owner) || !c.rings[0].reached(k)))
+            return "UNSUITABLE_SITE";
+          if (mode.name().equals(c.stones.get(k))) return "OK";
+          return applyStone(c, k, mode);
+        });
+  }
+
+  private String applyStone(CoreState c, long k, BiosphereApi.Stone mode) {
+    var required =
+        switch (mode) {
+          case LUX -> FrostRegistry.HASTE;
+          case SLOW, FROZEN -> FrostRegistry.BRAKE;
+          case WARD -> FrostRegistry.WARD;
+          case HARVESTER -> FrostRegistry.HARVESTER;
+          case OFF -> null;
+        };
+    if (required != null && !state(k).is(required)) return "UNSUITABLE_SITE";
+    causalEvent();
+    if (mode == BiosphereApi.Stone.OFF) c.stones.remove(k);
+    else c.stones.put(k, mode.name());
+    c.rev++;
+    c.seq++;
+    return "OK";
   }
 
   void changed(BlockPos pos, BlockState old, BlockState now) {

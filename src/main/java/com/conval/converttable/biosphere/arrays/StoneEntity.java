@@ -15,6 +15,7 @@ import net.minecraft.world.level.storage.*;
 
 public class StoneEntity extends BlockEntity {
   private UUID installer, binding, operation;
+  private String ownerName = "";
   private long revision = -1;
   private Stone requested;
   private boolean frozen;
@@ -56,14 +57,44 @@ public class StoneEntity extends BlockEntity {
   }
 
   public void placed(ServerPlayer p) {
-    if (installer != null || !ArrayModule.access(p, this)) return;
+    // Vanilla setPlacedBy occurs after item NBT is applied. A new server-accepted physical
+    // placement receives a fresh identity; copied block tags cannot transport old authority.
+    UUID previous = installer;
+    installer = null;
+    if (!ArrayModule.access(p, this)) {
+      installer = previous;
+      return;
+    }
     installer = p.getUUID();
+    ownerName = p.nameAndId().name();
+    machine = UUID.randomUUID();
+    binding = null;
+    home = null;
+    operation = null;
+    revision = -1;
+    requested = null;
+    frozen = false;
     placing = new java.lang.ref.WeakReference<>(p);
+    BiosphereApi.registerArray(this, p, null, -1, false);
     setChanged();
     service(p.level());
   }
 
-  private Stone desired() {
+  public UUID placementInstance() {
+    return machine;
+  }
+
+  public String placementOwnerName() {
+    return ownerName;
+  }
+
+  @Override
+  public void preRemoveSideEffects(BlockPos pos, BlockState previous) {
+    if (level instanceof ServerLevel) BiosphereApi.registerArray(this, null, null, -1, true);
+    super.preRemoveSideEffects(pos, previous);
+  }
+
+  public Stone placementIntent() {
     var s = getBlockState();
     if (s.is(FrostRegistry.HASTE)) return Stone.LUX;
     if (s.is(FrostRegistry.WARD)) return Stone.WARD;
@@ -89,7 +120,7 @@ public class StoneEntity extends BlockEntity {
   protected void onLoadedTick(ServerLevel l) {}
 
   protected void linked(ServerLevel l, ArrayReadView.Claim claim, BiosphereApi.Snapshot snap) {
-    var mode = desired();
+    var mode = placementIntent();
     if (!ArrayReadView.effective(l, claim, worldPosition, mode))
       state(ArrayState.Status.REDUNDANT, "off");
     else if (mode == Stone.SLOW) state(ArrayState.Status.SLOW, "slow");
@@ -135,6 +166,11 @@ public class StoneEntity extends BlockEntity {
             && !old.phase().equals("RETIRED")
             && old.appliedStones().containsKey(worldPosition)) {
           if (old.appliedStones().get(worldPosition) == Stone.FROZEN) {
+            if (!frozen && reconcile(l, old).equals("OK")) {
+              suspended();
+              state(ArrayState.Status.SLOW, "slow");
+              return;
+            }
             suspended();
             state(frozen ? ArrayState.Status.FROZEN : ArrayState.Status.THAW_PENDING, "frozen");
           } else waiting(ArrayState.Status.JOINING);
@@ -163,31 +199,9 @@ public class StoneEntity extends BlockEntity {
       waiting(ArrayState.Status.UNBOUND);
       return;
     }
-    var mode = desired();
+    var mode = placementIntent();
     if (snap.appliedStones().get(worldPosition) != mode) {
-      var placer = l.getServer().getPlayerList().getPlayer(installer);
-      // GameTest players, integrated servers, and dedicated servers all use the native Level player
-      // list.
-      if (placer == null && placing.get() != null && !placing.get().isRemoved())
-        placer = placing.get();
-      if (placer == null)
-        placer =
-            l.players().stream()
-                .filter(p -> p.getUUID().equals(installer))
-                .findFirst()
-                .orElse(null);
-      if (placer == null || !ArrayModule.access(placer, this)) {
-        waiting(ArrayState.Status.OWNER_AWAY);
-        return;
-      }
-      if (operation == null || requested != mode || revision != snap.revision()) {
-        operation = UUID.randomUUID();
-        requested = mode;
-        revision = snap.revision();
-        setChanged();
-      }
-      String result =
-          BiosphereApi.placeStone(placer, operation, binding, revision, worldPosition, mode);
+      String result = reconcile(l, snap);
       if (!result.equals("OK")) {
         if (!result.equals(BiosphereApi.WAITING)) {
           operation = null;
@@ -196,7 +210,9 @@ public class StoneEntity extends BlockEntity {
         waiting(
             result.equals("CORRUPT") || result.equals("CONFLICT")
                 ? ArrayState.Status.RECONCILE
-                : ArrayState.Status.JOINING);
+                : result.equals("NO_PLACEMENT") || result.equals("DENIED")
+                    ? ArrayState.Status.OWNER_AWAY
+                    : ArrayState.Status.JOINING);
         return;
       }
       snap = BiosphereApi.inspect(l, binding).orElseThrow();
@@ -206,6 +222,29 @@ public class StoneEntity extends BlockEntity {
       setChanged();
     }
     linked(l, claim, snap);
+  }
+
+  private String reconcile(ServerLevel l, BiosphereApi.Snapshot snap) {
+    var mode = placementIntent();
+    if (operation == null || requested != mode || revision != snap.revision()) {
+      operation = UUID.randomUUID();
+      requested = mode;
+      revision = snap.revision();
+      setChanged();
+    }
+    String result = BiosphereApi.registerArray(this, null, operation, revision, false);
+    // Legacy files lack a witnessed placement. An actual in-range owner may establish one;
+    // no distance or protection is waived on this migration path.
+    if (result.equals("NO_PLACEMENT")) {
+      var owner = l.getServer().getPlayerList().getPlayer(installer);
+      if (owner == null) owner = placing.get();
+      if (owner != null && ArrayModule.access(owner, this)) {
+        ownerName = owner.nameAndId().name();
+        result = BiosphereApi.registerArray(this, owner, null, -1, false);
+        setChanged();
+      }
+    }
+    return result;
   }
 
   protected void state(ArrayState.Status next, String appearance) {
@@ -230,7 +269,10 @@ public class StoneEntity extends BlockEntity {
   protected void saveAdditional(ValueOutput out) {
     super.saveAdditional(out);
     out.putString("Machine", machine.toString());
-    if (installer != null) out.putString("Installer", installer.toString());
+    if (installer != null) {
+      out.putString("Installer", installer.toString());
+      out.putString("InstallerName", ownerName);
+    }
     if (binding != null) out.putString("Binding", binding.toString());
     if (home != null) out.putLong("Root", home.asLong());
     if (operation != null) {
@@ -253,6 +295,7 @@ public class StoneEntity extends BlockEntity {
     UUID id = uuid(in, "Machine");
     if (id != null) machine = id;
     installer = uuid(in, "Installer");
+    ownerName = in.getStringOr("InstallerName", "");
     binding = uuid(in, "Binding");
     home = in.getLong("Root").map(BlockPos::of).orElse(null);
     operation = uuid(in, "BindingOperation");
