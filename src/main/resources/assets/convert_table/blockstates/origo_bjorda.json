@@ -1,22 +1,7 @@
 {
   "variants": {
-    "phase=idle": {
-      "model": "convert_table:block/frost/origo_bjorda/idle"
-    },
-    "phase=expanding,climate=cold": {
-      "model": "convert_table:block/frost/origo_bjorda/expanding_cold"
-    },
-    "phase=expanding,climate=temperate": {
-      "model": "convert_table:block/frost/origo_bjorda/expanding_temperate"
-    },
-    "phase=expanding,climate=hot": {
-      "model": "convert_table:block/frost/origo_bjorda/expanding_hot"
-    },
-    "phase=stable": {
-      "model": "convert_table:block/frost/origo_bjorda/stable"
-    },
-    "phase=withering": {
-      "model": "convert_table:block/frost/origo_bjorda/withering"
+    "": {
+      "model": "convert_table:block/frost/parts/origo_bjorda/idle/body"
     }
   }
 }

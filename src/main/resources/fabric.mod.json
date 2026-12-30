@@ -12,17 +12,20 @@
   "mixins": [
     "convert_table.mixins.json",
     "convert_table.engine.mixins.json",
-    "convert_table.altar.mixins.json"
+    "convert_table.altar.mixins.json",
+    "convert_table.core.mixins.json"
   ],
   "entrypoints": {
     "main": [
       "com.example.converttable.ConvertTable",
       "com.conval.converttable.biosphere.engine.EngineModule",
-      "com.conval.converttable.biosphere.altar.AltarBindings"
+      "com.conval.converttable.biosphere.altar.AltarBindings",
+      "com.conval.converttable.biosphere.core.ClimateDesk"
     ],
     "client": [
       "com.example.converttable.ConvertTableClient",
-      "com.conval.converttable.biosphere.altar.AltarClient"
+      "com.conval.converttable.biosphere.altar.AltarClient",
+      "com.conval.converttable.biosphere.core.ArmillaryClient"
     ],
     "jei_mod_plugin": [
       "com.example.converttable.compat.ConversionJeiPlugin"
