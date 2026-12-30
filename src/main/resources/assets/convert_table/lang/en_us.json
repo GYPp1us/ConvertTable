@@ -486,5 +486,11 @@
   "arrays.convert_table.reconcile": "Receipt on hold",
   "arrays.convert_table.help.reconcile": "Inventory is held for reconciliation rather than issuing a duplicate.",
   "arrays.convert_table.thaw_pending": "Thaw pending",
-  "arrays.convert_table.help.thaw_pending": "Boundary recalculating. If it remains frozen, lift and replace this stone."
+  "arrays.convert_table.help.thaw_pending": "Boundary recalculating. If it remains frozen, lift and replace this stone.",
+  "arrays.convert_table.sprouting": "No mature beds",
+  "arrays.convert_table.help.sprouting": "Plant or enroll a suitable bed in a sealed inner field.",
+  "arrays.convert_table.strained": "Yield too low",
+  "arrays.convert_table.help.strained": "Let the field recover or remove an extra harvester.",
+  "arrays.convert_table.rate_help": "Maximum 4 W per 1,200 loaded ticks. A sample never pays this cost.",
+  "arrays.convert_table.rate_cost": "This source costs %s W. At most 4 W fit in each loaded minute."
 }

@@ -284,7 +284,13 @@ public final class HarvestEntity extends StoneEntity implements WorldlyContainer
     }
     if (!snap.phase().equals("HEALTHY")) {
       accruing = false;
-      state(ArrayState.Status.RESTING, "paused");
+      state(
+          switch (snap.phase()) {
+            case "SPROUTING" -> ArrayState.Status.SPROUTING;
+            case "STRAINED" -> ArrayState.Status.STRAINED;
+            default -> ArrayState.Status.RESTING;
+          },
+          "paused");
       return;
     }
     if (room(sample) == 0 && staged.isEmpty()) {
@@ -358,6 +364,7 @@ public final class HarvestEntity extends StoneEntity implements WorldlyContainer
       case "WAITING_IO", "OVER_CAP" -> state(ArrayState.Status.CHARGING, "working");
       case "OUTPUT_FULL" -> {
         boolean ready = allowance.affords(price);
+        if (ready) accruing = false;
         state(
             ready ? ArrayState.Status.FULL : ArrayState.Status.CHARGING,
             ready ? "paused" : "working");

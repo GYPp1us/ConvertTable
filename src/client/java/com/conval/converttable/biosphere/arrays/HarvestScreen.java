@@ -44,6 +44,12 @@ public final class HarvestScreen extends AbstractContainerScreen<HarvestMenu> {
     g.text(font, small(pos), 37, 38, LIGHT, false);
     g.text(font, small(menu.status().label()), 9, 51, LIGHT, false);
     g.text(font, small(playerInventoryTitle), 9, 65, DARK, false);
+    if (x >= 35 && x < 109 && y >= 24 && y < 36)
+      g.setTooltipForNextFrame(
+          font,
+          menu.price() > 0 ? tr("rate_cost", menu.price()) : tr("rate_help"),
+          g.mouseX(),
+          g.mouseY());
     if (x >= 36 && x < 109 && y >= 37 && y < 48 && root != null)
       g.setTooltipForNextFrame(
           font, tr("root_xyz", root.getX(), root.getY(), root.getZ()), g.mouseX(), g.mouseY());

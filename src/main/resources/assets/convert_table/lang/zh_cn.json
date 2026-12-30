@@ -486,5 +486,11 @@
   "arrays.convert_table.reconcile": "等待账本核对",
   "arrays.convert_table.help.reconcile": "交付记录不一致，阵座保留库存并暂停，以免重复出货。",
   "arrays.convert_table.thaw_pending": "冻结未解除",
-  "arrays.convert_table.help.thaw_pending": "边界正在重算。如果一直无法恢复，请取下这块阵石再放回。"
+  "arrays.convert_table.help.thaw_pending": "边界正在重算。如果一直无法恢复，请取下这块阵石再放回。",
+  "arrays.convert_table.sprouting": "尚无成熟床地",
+  "arrays.convert_table.help.sprouting": "先登记并培育密闭内圈的合适床地。",
+  "arrays.convert_table.strained": "生态趋紧",
+  "arrays.convert_table.help.strained": "等生态恢复，或移除多余的采收阵座。",
+  "arrays.convert_table.rate_help": "每 1200 个加载刻最多恢复 4 W 的采收额度，样本不会被消耗。",
+  "arrays.convert_table.rate_cost": "这处资源每次花费 %s W，每加载分钟最多累积 4 W。"
 }

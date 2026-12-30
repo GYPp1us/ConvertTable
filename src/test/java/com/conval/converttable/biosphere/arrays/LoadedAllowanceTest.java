@@ -47,4 +47,18 @@ class LoadedAllowanceTest {
     b.debit(8);
     assertEquals(0, b.read());
   }
+
+  @Test
+  void actualFrozenCatalogPrices() {
+    for (int w : new int[] {1, 2, 4, 6, 8, 24, 32}) {
+      var a = new LoadedAllowance();
+      int required = 300 * w;
+      for (int t = 0; t < required - 1; t++) a.tick(w);
+      assertFalse(a.affords(w));
+      a.tick(w);
+      assertTrue(a.affords(w));
+      a.debit(w);
+      assertEquals(0, a.read());
+    }
+  }
 }

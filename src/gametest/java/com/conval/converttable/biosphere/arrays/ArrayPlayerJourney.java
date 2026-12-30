@@ -219,10 +219,26 @@ public final class ArrayPlayerJourney implements FabricClientGameTest {
                   ContainerInput.QUICK_MOVE,
                   mc.player));
       c.waitFor(
-          mc -> ((HarvestMenu) mc.player.containerMenu).status() == ArrayState.Status.RESTING, 400);
-      shot(c, "09-resting-real-core");
+          mc -> ((HarvestMenu) mc.player.containerMenu).status() == ArrayState.Status.SPROUTING,
+          400);
+      shot(c, "09-waiting-for-beds");
       c.runOnClient(mc -> mc.player.closeContainer());
       sv.runCommand("tp @a -1.05 144.0 2.3 160 16");
+      c.waitFor(mc -> mc.gui.screen() == null && Math.abs(mc.player.getX() + 1.05) < .2, 350);
+      c.waitTicks(8);
+      sv.runOnServer(
+          g -> {
+            var p = g.getPlayerList().getPlayers().getFirst();
+            p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            var a = (StoneEntity) p.level().getBlockEntity(h.west(2));
+            ConvertTable.LOGGER.info(
+                "ARR click audit: pre {} {} {} {}",
+                p.position(),
+                p.getMainHandItem(),
+                a.status(),
+                a.visual());
+          });
+      c.waitFor(mc -> mc.player.getMainHandItem().isEmpty(), 300);
       var brake = h.west(2);
       c.getInput().lookAt(brake);
       c.runOnClient(
@@ -230,7 +246,15 @@ public final class ArrayPlayerJourney implements FabricClientGameTest {
               mc.gameMode.useItemOn(
                   mc.player,
                   InteractionHand.MAIN_HAND,
-                  new BlockHitResult(Vec3.atCenterOf(brake), Direction.UP, brake, false)));
+                  new BlockHitResult(
+                      Vec3.atBottomCenterOf(brake).add(0, .25, 0), Direction.UP, brake, false)));
+      c.waitTicks(30);
+      sv.runOnServer(
+          g -> {
+            var a = (StoneEntity) g.overworld().getBlockEntity(brake);
+            ConvertTable.LOGGER.info(
+                "ARR click audit: post {} {} {}", a.status(), a.visual(), a.binding());
+          });
       c.waitFor(
           mc -> ((StoneEntity) mc.level.getBlockEntity(brake)).visual().equals("frozen"), 450);
       shot(c, "10-frozen-world");
@@ -239,7 +263,8 @@ public final class ArrayPlayerJourney implements FabricClientGameTest {
               mc.gameMode.useItemOn(
                   mc.player,
                   InteractionHand.MAIN_HAND,
-                  new BlockHitResult(Vec3.atCenterOf(brake), Direction.UP, brake, false)));
+                  new BlockHitResult(
+                      Vec3.atBottomCenterOf(brake).add(0, .25, 0), Direction.UP, brake, false)));
       c.waitFor(mc -> ((StoneEntity) mc.level.getBlockEntity(brake)).visual().equals("slow"), 450);
       shot(c, "11-thawed-world");
       ConvertTable.LOGGER.info(

@@ -25,7 +25,9 @@ public final class ArrayState {
     FULL,
     OWNER_AWAY,
     RECONCILE,
-    THAW_PENDING;
+    THAW_PENDING,
+    SPROUTING,
+    STRAINED;
 
     public Component label() {
       return Component.translatable(

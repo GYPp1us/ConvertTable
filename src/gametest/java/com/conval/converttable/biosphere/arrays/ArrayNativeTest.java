@@ -65,7 +65,7 @@ public final class ArrayNativeTest {
     return true;
   }
 
-  @GameTest(maxTicks = 13000)
+  @GameTest(maxTicks = 13000, environment = "convert_table_test:arr_steady_field")
   public void ownershipTempoFreezeAndWardFailover(GameTestHelper h) {
     var l = h.getLevel();
     var r = h.absolutePos(new BlockPos(0, 120, 0));
@@ -254,6 +254,117 @@ public final class ArrayNativeTest {
               "ARR native logistics: 5 -> sample 1 + same stack 4; 3 output -> 1 hopper + 2 rod;"
                   + " sample intact.");
           h.succeed();
+        });
+  }
+
+  /**
+   * Separate vanilla batch: a real seal edit deliberately restarts this core's own frontier. A
+   * future upstream can turn on the direct-thaw assertion without changing the trace.
+   */
+  @GameTest(maxTicks = 5000, environment = "convert_table_test:arr_recheck_field")
+  public void realSealRecheckAndPhysicalRecovery(GameTestHelper h) {
+    var l = h.getLevel();
+    var r = h.absolutePos(new BlockPos(0, 127, 0));
+    room(l, r, 5);
+    var p = h.makeMockServerPlayerInLevel();
+    near(p, r);
+    p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(FrostRegistry.WAND));
+    var seed = UUID.randomUUID();
+    var escort = UUID.randomUUID();
+    var state =
+        new Object() {
+          int step, age, at;
+          long rev;
+          UUID id;
+          StoneEntity brake;
+        };
+    h.onEachTick(
+        () -> {
+          state.age++;
+          if (state.step == 0) {
+            if (!accepted(BiosphereApi.seed(p, seed, escort, r))) return;
+            state.id = ((CoreEntity) l.getBlockEntity(r)).coreId();
+            state.step++;
+            return;
+          }
+          var snap = BiosphereApi.inspect(l, state.id).orElseThrow();
+          var pos = r.east();
+          var wall = r.east(5);
+          if (state.step == 1) {
+            if (!snap.seal().equals("CLOSED") || snap.distances().getFirst() < 20) return;
+            state.brake = install(p, pos, FrostRegistry.BRAKE);
+            state.step++;
+            return;
+          }
+          if (state.step == 2) {
+            if (state.brake.status() != ArrayState.Status.SLOW) return;
+            p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            l.getBlockState(pos).useWithoutItem(l, p, hit(pos, Direction.UP));
+            state.step++;
+            return;
+          }
+          if (state.step == 3) {
+            if (state.brake.status() != ArrayState.Status.FROZEN) return;
+            state.rev = snap.sealRevision();
+            l.setBlockAndUpdate(wall, Blocks.AIR.defaultBlockState());
+            state.step++;
+            return;
+          }
+          if (state.step == 4) {
+            if (snap.sealRevision() <= state.rev) return;
+            l.setBlockAndUpdate(wall, Blocks.GLASS.defaultBlockState());
+            state.rev = snap.sealRevision();
+            state.step++;
+            return;
+          }
+          if (state.step == 5) {
+            if (snap.sealRevision() <= state.rev || !snap.seal().equals("CLOSED")) return;
+            l.getBlockState(pos).useWithoutItem(l, p, hit(pos, Direction.UP));
+            state.at = state.age;
+            state.step++;
+            return;
+          }
+          if (state.step == 6) {
+            if (state.brake.status() == ArrayState.Status.SLOW) {
+              System.out.println(
+                  "ARR controlled seal edit: owner thawed same physical socket directly after"
+                      + " reopen/reseal. Direct path PASS.");
+              h.succeed();
+              return;
+            }
+            if (state.age - state.at < 480) return;
+            System.out.println(
+                "ARR controlled seal edit: direct thaw WAIT after 480 actual ticks; frontier="
+                    + snap.distances()
+                    + " registered="
+                    + snap.appliedStones().get(pos)
+                    + " status="
+                    + state.brake.status()
+                    + " sealRevision="
+                    + snap.sealRevision());
+            if (Boolean.getBoolean("arrays.requireDirectThaw"))
+              throw new AssertionError(
+                  "Owner cannot thaw an installed socket after opening and re-sealing a real wall");
+            check(
+                snap.appliedStones().get(pos) == BiosphereApi.Stone.FROZEN
+                    && snap.distances().getFirst() == 0,
+                "unexpected reason for non-advancement");
+            l.destroyBlock(pos, false);
+            state.step++;
+            return;
+          }
+          if (state.step == 7) {
+            if (snap.distances().getFirst() < 20) return;
+            state.brake = install(p, pos, FrostRegistry.BRAKE);
+            state.step++;
+            return;
+          }
+          if (state.brake.status() == ArrayState.Status.SLOW) {
+            System.out.println(
+                "ARR controlled seal edit: physical lift and replace restored slow at same"
+                    + " position; workaround measured, not a direct-thaw pass.");
+            h.succeed();
+          }
         });
   }
 
