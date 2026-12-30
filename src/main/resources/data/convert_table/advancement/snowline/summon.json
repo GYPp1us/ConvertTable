@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "witness": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "convert_table:quaestio_kytiai"
+    },
+    "title": {
+      "translate": "snowlesson.convert_table.summon.title"
+    },
+    "description": {
+      "translate": "snowlesson.convert_table.summon.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "witness"
+    ]
+  ],
+  "parent": "convert_table:snowline/read"
+}

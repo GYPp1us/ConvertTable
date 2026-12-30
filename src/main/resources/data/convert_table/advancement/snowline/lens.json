@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "intuitus_oguna": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "convert_table:intuitus_oguna"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "convert_table:intuitus_oguna"
+    },
+    "title": {
+      "translate": "snowlesson.convert_table.lens.title"
+    },
+    "description": {
+      "translate": "snowlesson.convert_table.lens.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "intuitus_oguna"
+    ]
+  ],
+  "parent": "convert_table:snowline/read"
+}

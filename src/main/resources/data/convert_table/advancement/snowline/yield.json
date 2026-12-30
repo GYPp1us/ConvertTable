@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "witness": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "convert_table:venatus_vidima"
+    },
+    "title": {
+      "translate": "snowlesson.convert_table.yield.title"
+    },
+    "description": {
+      "translate": "snowlesson.convert_table.yield.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "witness"
+    ]
+  ],
+  "parent": "convert_table:snowline/climate"
+}

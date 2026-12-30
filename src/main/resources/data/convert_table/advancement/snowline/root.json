@@ -1,0 +1,46 @@
+{
+  "criteria": {
+    "arcanum_valama": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "convert_table:arcanum_valama"
+          }
+        ]
+      }
+    },
+    "quaestio_kytiai": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "convert_table:quaestio_kytiai"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "convert_table:arcanum_valama"
+    },
+    "title": {
+      "translate": "snowlesson.convert_table.root.title"
+    },
+    "description": {
+      "translate": "snowlesson.convert_table.root.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  },
+  "requirements": [
+    [
+      "arcanum_valama",
+      "quaestio_kytiai"
+    ]
+  ]
+}

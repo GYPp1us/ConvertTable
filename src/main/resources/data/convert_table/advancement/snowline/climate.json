@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "witness": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "convert_table:stillwater_palimpsest"
+    },
+    "title": {
+      "translate": "snowlesson.convert_table.climate.title"
+    },
+    "description": {
+      "translate": "snowlesson.convert_table.climate.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "witness"
+    ]
+  ],
+  "parent": "convert_table:snowline/enclose"
+}
