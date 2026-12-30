@@ -3,6 +3,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.conval.converttable.biosphere.core.ClimateWire;
 import com.conval.converttable.biosphere.survey.SurveyPacket;
 import com.conval.converttable.biosphere.engine.BiosphereApi;
+import com.conval.converttable.biosphere.engine.SurveyContours;
 import com.conval.converttable.biosphere.altar.Rite;
 import java.util.*;
 import io.netty.buffer.Unpooled;
@@ -24,7 +25,10 @@ class GuidePacketsTest {
     @Test void observedFieldIncludesItsDimensionSessionAndAllCappedCounts(){
         var holes=new ArrayList<SurveyPacket.Aperture>();var stones=new ArrayList<SurveyPacket.Stone>();
         for(int i=0;i<SurveyPacket.LIMIT;i++){var p=new BlockPos(-i,87,i);holes.add(new SurveyPacket.Aperture(p,3));stones.add(new SurveyPacket.Stone(p,BiosphereApi.Stone.WARD));}
-        for(var field:List.of(Optional.<SurveyPacket.Field>empty(),Optional.of(new SurveyPacket.Field(UUID.randomUUID(),UUID.randomUUID(),new BlockPos(-3333,76,90),23,"SPROUTING","OPEN",List.of(100,70,40),holes,stones,500,320,220)))){
+        var core=UUID.randomUUID();var origin=new BlockPos(-3336,72,87);
+        var realShape=new SurveyContours.Frame(SurveyContours.State.READY,core,80,900,12,origin,0,2,0,0,7,
+                List.of(new SurveyContours.Segment(2,origin,origin.east(3))));
+        for(var field:List.of(Optional.<SurveyPacket.Field>empty(),Optional.of(new SurveyPacket.Field(UUID.randomUUID(),core,new BlockPos(-3333,76,90),23,"SPROUTING","OPEN",List.of(100,70,40),holes,stones,500,320,220,Optional.of(realShape))))){
             var packet=new SurveyPacket.Frame(7,95,"custom:moon",field);var b=buffer();try{SurveyPacket.Frame.CODEC.encode(b,packet);assertEquals(packet,SurveyPacket.Frame.CODEC.decode(b));assertEquals(0,b.readableBytes());}finally{b.release();}
         }
     }

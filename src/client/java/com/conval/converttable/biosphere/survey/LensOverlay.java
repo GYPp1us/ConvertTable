@@ -1,6 +1,7 @@
 package com.conval.converttable.biosphere.survey;
 
 import com.conval.converttable.biosphere.engine.BiosphereApi;
+import com.conval.converttable.biosphere.engine.SurveyContours;
 import com.example.converttable.ConvertTable;
 import com.mojang.blaze3d.vertex.*;
 import java.util.*;
@@ -26,9 +27,14 @@ public final class LensOverlay {
     private static long token=0,serial=0,received=-1;
     private static int clock=0,expiry=0,next=0;
     private static SurveyPacket.Field marks;
+    private static List<Rim> rims=List.of();
+    private static SurveyContours.Frame lastSource;
+    // Read-only diagnostics used to distinguish an actual late network reply from a packet that never arrived.
+    static SurveyPacket.Frame lastReply;
+    static long lateWhileStowed, lateFromSession;
     private static Component t(String key,Object...a){return Component.translatable("lens.convert_table."+key,a);}
     private static final int[] COLORS={0xff8bd3db,0xffedbc70,0xffc39bd9};
-    static void clear(){scene=null;equipped=false;marks=null;token++;serial=0;received=-1;clock=0;expiry=0;next=0;}
+    static void clear(){scene=null;equipped=false;marks=null;rims=List.of();lastSource=null;lastReply=null;token++;serial=0;received=-1;clock=0;expiry=0;next=0;}
     private static boolean hand(Minecraft mc){return mc.player!=null&&mc.level!=null&&mc.player.isAlive()&&Observation.holding(mc.player);}
     public static boolean active(){var mc=Minecraft.getInstance();return hand(mc)&&equipped&&scene==mc.level;}
     public static Optional<SurveyPacket.Field> visible(){return active()&&clock<=expiry?Optional.ofNullable(marks):Optional.empty();}
@@ -38,15 +44,20 @@ public final class LensOverlay {
             if(!hand(mc)){if(scene!=null||equipped)clear();return;}
             if(mc.level!=scene||!equipped){clear();scene=mc.level;equipped=true;}
             clock++;
-            if(clock>expiry)marks=null;
+            if(clock>expiry){marks=null;rims=List.of();lastSource=null;lastReply=null;}
             if(clock>=next&&ClientPlayNetworking.canSend(SurveyPacket.Look.TYPE)){
                 ClientPlayNetworking.send(new SurveyPacket.Look(token,++serial));next=clock+14;
             }
         });
         ClientPlayNetworking.registerGlobalReceiver(SurveyPacket.Frame.TYPE,(f,ctx)->{
             var mc=ctx.client();
-            if(!active()||f.session()!=token||f.serial()<=received||f.serial()>serial||!f.dimension().equals(mc.level.dimension().identifier().toString()))return;
+            if(!active()){lateWhileStowed++;return;}
+            if(f.session()!=token||!f.dimension().equals(mc.level.dimension().identifier().toString())){lateFromSession++;return;}
+            if(f.serial()<=received||f.serial()>serial)return;
+            lastReply=f;
             received=f.serial();marks=f.field().orElse(null);expiry=clock+37;
+            var source=marks==null?null:marks.contours().filter(v->v.state()==SurveyContours.State.READY).orElse(null);
+            if(!Objects.equals(source,lastSource)){rims=source==null?List.of():lines(source);lastSource=source;}
         });
         LevelRenderEvents.COLLECT_SUBMITS.register(ctx->{
             var mc=Minecraft.getInstance();var field=visible();
@@ -54,9 +65,11 @@ public final class LensOverlay {
             var f=field.get();var cam=ctx.levelState().cameraRenderState.pos;
             double beat=mc.options.screenEffectScale().get()<=.001?1:.75+.25*Math.cos((clock%48)*Math.PI/24);
             int red=((int)(beat*240)<<24)|0x00f86d62;
+            var snapshot=rims;
             ctx.submitNodeCollector().submitCustomGeometry(ctx.poseStack(),RenderTypes.linesDepthBias(),(pose,out)->{
                 var pen=new Pen(pose,out,cam);var eye=Vec3.atCenterOf(f.root());
-                // Real positions only. The 3 public reach values are path costs, never projected into spherical boundaries.
+                // Only actual edges from the source, never a circle around the scalar path cost.
+                for(var edge:snapshot)pen.line(edge.start,edge.end,edge.color,1.25f);
                 for(var h:f.holes())corners(pen,h.pos(),red);
                 for(var stone:f.stones()){
                     var to=Vec3.atCenterOf(stone.pos()).add(0,.34,0);
@@ -66,6 +79,36 @@ public final class LensOverlay {
             });
         });
         HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR,ConvertTable.id("oguna_hud"),LensOverlay::hud);
+    }
+    private record Edge(BlockPos start,int axis){}
+    private record Rim(Vec3 start,Vec3 end,int color){}
+    /** Resolve exact coincidences without offsets or false parallel surfaces. A shared edge is striped along its real extent. */
+    static List<Rim> lines(SurveyContours.Frame frame){
+        Map<Edge,Integer> masks=new LinkedHashMap<>();
+        for(var e:frame.segments()){
+            var a=e.start();var b=e.end();int sx=Math.abs(a.getX()-b.getX()),sy=Math.abs(a.getY()-b.getY()),sz=Math.abs(a.getZ()-b.getZ());
+            int length=sx+sy+sz;if(length<=0||length>SurveyContours.SIDE||((sx>0?1:0)+(sy>0?1:0)+(sz>0?1:0)!=1))continue;
+            int axis=sx>0?0:sy>0?1:2;int dx=axis==0?1:0,dy=axis==1?1:0,dz=axis==2?1:0;
+            var low=new BlockPos(Math.min(a.getX(),b.getX()),Math.min(a.getY(),b.getY()),Math.min(a.getZ(),b.getZ()));
+            for(int i=0;i<length;i++)masks.merge(new Edge(low.offset(i*dx,i*dy,i*dz),axis),1<<e.ring(),(x,y)->x|y);
+        }
+        var result=new ArrayList<Rim>();
+        masks.forEach((edge,bits)->{
+            var a=Vec3.atLowerCornerOf(edge.start());var b=a.add(edge.axis()==0?1:0,edge.axis()==1?1:0,edge.axis()==2?1:0);
+            int count=Integer.bitCount(bits),index=0;
+            for(int ring=0;ring<3;ring++)if((bits&(1<<ring))!=0){
+                double start=(double)(index++)/count,end=(double)index/count;
+                if(count>1)end-=.035;else if(ring==1)end=.80;else if(ring==2){start=.22;end=.71;}
+                result.add(new Rim(a.lerp(b,start),a.lerp(b,end),COLORS[ring]));
+            }
+        });return List.copyOf(result);
+    }
+    private static Component contourLabel(SurveyPacket.Field f){
+        if(f.contours().isEmpty())return t("waiting_edges");
+        var v=f.contours().get();return switch(v.state().name()){
+            case "READY" -> t((v.unloadedMask()|v.coldMask()|v.noDataMask())!=0?"unknown_edges":v.clippedMask()!=0?"partial_edges":v.windowMask()!=0?"window_edges":"seen_edges");
+            case "PENDING","BUSY" -> t("waiting_edges");default -> t("no_edges");
+        };
     }
     private record Pen(PoseStack.Pose pose,VertexConsumer out,Vec3 eye) {
         void line(Vec3 a,Vec3 b,int color,float weight){
@@ -112,11 +155,11 @@ public final class LensOverlay {
         var range=t("reach",steps(f.reaches().get(0)),steps(f.reaches().get(1)),steps(f.reaches().get(2)));
         var third=t("marks",f.holeCount(),f.stoneCount());var warning=t("redundant",f.wards()-1);
         int w=Math.max(font.width(first),Math.max(font.width(range),font.width(third)));
-        if(f.wards()>1)w=Math.max(w,font.width(warning));w+=15;
-        surround(g,x,y,w+2,f.wards()>1?50:39);g.fill(x,y,x+2,y+12,COLORS[0]);
+        var bounds=contourLabel(f);w=Math.max(w,font.width(bounds));if(f.wards()>1)w=Math.max(w,font.width(warning));w+=15;
+        surround(g,x,y,w+2,f.wards()>1?61:50);g.fill(x,y,x+2,y+12,COLORS[0]);
         g.fill(x,y+12,x+2,y+23,COLORS[1]);g.fill(x,y+23,x+2,y+34,COLORS[2]);
         g.text(font,first,x+7,y+3,0xffe6efd9,false);g.text(font,range,x+7,y+14,0xffe8ddc3,false);
         g.text(font,third,x+7,y+25,0xffd1dcd7,false);
-        if(f.wards()>1)g.text(font,warning,x+7,y+37,0xffffc591,false);
+        g.text(font,bounds,x+7,y+36,0xffd1dcd7,false);if(f.wards()>1)g.text(font,warning,x+7,y+47,0xffffc591,false);
     }
 }

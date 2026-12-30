@@ -520,5 +520,11 @@
   "snowlesson.convert_table.climate.title": "此地的气候",
   "snowlesson.convert_table.climate.desc": "在自己的核心放入匹配的触媒，再持镜观察。",
   "snowlesson.convert_table.yield.title": "第一份收成",
-  "snowlesson.convert_table.yield.desc": "照料自己的栖地，待产出槽有收成时举镜察看。"
+  "snowlesson.convert_table.yield.desc": "照料自己的栖地，待产出槽有收成时举镜察看。",
+  "lens.convert_table.waiting_edges": "正在辨认轮廓…",
+  "lens.convert_table.seen_edges": "此处轮廓已读出",
+  "lens.convert_table.window_edges": "轮廓延至观测范围外",
+  "lens.convert_table.unknown_edges": "部分细节尚不可见",
+  "lens.convert_table.partial_edges": "轮廓较密，仅显示一部分",
+  "lens.convert_table.no_edges": "此处尚无轮廓可读"
 }

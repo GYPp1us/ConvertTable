@@ -520,5 +520,11 @@
   "snowlesson.convert_table.climate.title": "A climate of its own",
   "snowlesson.convert_table.climate.desc": "Set a matching key at your own core and inspect it with the lens.",
   "snowlesson.convert_table.yield.title": "First harvest",
-  "snowlesson.convert_table.yield.desc": "Tend your habitat and sight its core when its output contains a harvest."
+  "snowlesson.convert_table.yield.desc": "Tend your habitat and sight its core when its output contains a harvest.",
+  "lens.convert_table.waiting_edges": "Tracing nearby edges…",
+  "lens.convert_table.seen_edges": "Local edges traced",
+  "lens.convert_table.window_edges": "Edges continue beyond view",
+  "lens.convert_table.unknown_edges": "Some edges are not visible",
+  "lens.convert_table.partial_edges": "Dense edges: partial view",
+  "lens.convert_table.no_edges": "No edges known here"
 }

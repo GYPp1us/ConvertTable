@@ -17,6 +17,7 @@ public final class Observation {
     private static final Map<ServerLevel,Map<Long,Set<CoreEntity>>> loaded=new IdentityHashMap<>();
     private static final Map<UUID,Long> cooldown=new HashMap<>();
     private Observation(){}
+    static long lastLookTick(ServerPlayer p){return cooldown.getOrDefault(p.getUUID(),Long.MIN_VALUE);}
     public static boolean holding(Player p){return p!=null&&(p.getMainHandItem().is(FrostRegistry.SURVEY)||p.getOffhandItem().is(FrostRegistry.SURVEY));}
     public static void register(){
         PayloadTypeRegistry.serverboundPlay().register(SurveyPacket.Look.TYPE,SurveyPacket.Look.CODEC);
@@ -41,6 +42,12 @@ public final class Observation {
             ServerPlayNetworking.send(p,sample(p,q));
         });
     }
+    static List<BlockPos> nearest(Set<BlockPos> points,Comparator<BlockPos> byDistance){
+        if(points.size()<=SurveyPacket.LIMIT)return points.stream().sorted(byDistance).toList();
+        var heap=new PriorityQueue<BlockPos>(SurveyPacket.LIMIT,byDistance.reversed());
+        for(var p:points){if(heap.size()<SurveyPacket.LIMIT)heap.add(p);else if(byDistance.compare(p,heap.peek())<0){heap.poll();heap.add(p);}}
+        return heap.stream().sorted(byDistance).toList();
+    }
     private static long chunk(BlockPos p){return ChunkPos.pack(p.getX()>>4,p.getZ()>>4);}
     static SurveyPacket.Frame sample(ServerPlayer p,SurveyPacket.Look q){
         var w=p.level();String dim=w.dimension().identifier().toString(); Optional<SurveyPacket.Field> result=Optional.empty();
@@ -62,10 +69,10 @@ public final class Observation {
                     var s=BiosphereApi.survey(p,best.coreId()); if(s.isPresent()){
                         var raw=s.get();var f=raw.core();
                         Comparator<BlockPos> order=Comparator.comparingDouble((BlockPos b)->b.distSqr(at)).thenComparing(BlockPos::compareTo);
-                        var holes=raw.suspectedHoles().keySet().stream().sorted(order).limit(SurveyPacket.LIMIT).map(b->new SurveyPacket.Aperture(b,raw.suspectedHoles().get(b))).toList();
-                        var stones=f.appliedStones().keySet().stream().sorted(order).limit(SurveyPacket.LIMIT).map(b->new SurveyPacket.Stone(b,f.appliedStones().get(b))).toList();
+                        var holes=nearest(raw.suspectedHoles().keySet(),order).stream().map(b->new SurveyPacket.Aperture(b,raw.suspectedHoles().get(b))).toList();
+                        var stones=nearest(f.appliedStones().keySet(),order).stream().map(b->new SurveyPacket.Stone(b,f.appliedStones().get(b))).toList();
                         int wards=(int)f.appliedStones().values().stream().filter(v->v==BiosphereApi.Stone.WARD).count();
-                        result=Optional.of(new SurveyPacket.Field(f.world(),f.core(),best.getBlockPos(),f.sequence(),f.phase(),f.seal(),f.distances(),holes,stones,raw.suspectedHoles().size(),f.appliedStones().size(),wards));
+                        result=Optional.of(new SurveyPacket.Field(f.world(),f.core(),best.getBlockPos(),f.sequence(),f.phase(),f.seal(),f.distances(),holes,stones,raw.suspectedHoles().size(),f.appliedStones().size(),wards,SurveyContours.query(p,f.core())));
                         FieldLessons.witness(p,p.getUUID().equals(best.owner()),raw);
                     }
                 }
