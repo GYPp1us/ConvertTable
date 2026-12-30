@@ -271,6 +271,7 @@ public final class ArrayNativeTest {
     p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(FrostRegistry.WAND));
     var seed = UUID.randomUUID();
     var escort = UUID.randomUUID();
+    var retire = UUID.randomUUID();
     var state =
         new Object() {
           int step, age, at;
@@ -281,6 +282,13 @@ public final class ArrayNativeTest {
     h.onEachTick(
         () -> {
           state.age++;
+          if (state.step == 9) {
+            near(p, r);
+            p.setShiftKeyDown(true);
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(FrostRegistry.WAND));
+            if (accepted(BiosphereApi.dismantle(p, retire, r))) h.succeed();
+            return;
+          }
           if (state.step == 0) {
             if (!accepted(BiosphereApi.seed(p, seed, escort, r))) return;
             state.id = ((CoreEntity) l.getBlockEntity(r)).coreId();
@@ -329,7 +337,7 @@ public final class ArrayNativeTest {
               System.out.println(
                   "ARR controlled seal edit: owner thawed same physical socket directly after"
                       + " reopen/reseal. Direct path PASS.");
-              h.succeed();
+              state.step = 9;
               return;
             }
             if (state.age - state.at < 480) return;
@@ -363,7 +371,7 @@ public final class ArrayNativeTest {
             System.out.println(
                 "ARR controlled seal edit: physical lift and replace restored slow at same"
                     + " position; workaround measured, not a direct-thaw pass.");
-            h.succeed();
+            state.step = 9;
           }
         });
   }
@@ -527,6 +535,7 @@ public final class ArrayNativeTest {
     var escort = UUID.randomUUID();
     var enrollment = UUID.randomUUID();
     var climate = UUID.randomUUID();
+    var retire = UUID.randomUUID();
     var q =
         new Object() {
           int stage, tick, mark, months;
@@ -539,6 +548,13 @@ public final class ArrayNativeTest {
     h.onEachTick(
         () -> {
           q.tick++;
+          if (q.stage == 7) {
+            near(p, r);
+            p.setShiftKeyDown(true);
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(FrostRegistry.WAND));
+            if (accepted(BiosphereApi.dismantle(p, retire, r))) h.succeed();
+            return;
+          }
           if (q.stage == 0) {
             if (!accepted(BiosphereApi.seed(p, seed, escort, r))) return;
             q.core = ((CoreEntity) l.getBlockEntity(r)).coreId();
@@ -657,7 +673,7 @@ public final class ArrayNativeTest {
           check(
               q.harvest.getItem(1).getCount() == 1 && q.harvest.getItem(0).getCount() == 1,
               "repeat produced twice");
-          h.succeed();
+          q.stage = 7;
         });
   }
 }
