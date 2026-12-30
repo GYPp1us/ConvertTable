@@ -436,5 +436,14 @@
   "climate.convert_table.pool.shelf": "Warm seas",
   "climate.convert_table.pool.island": "Tidal shore",
   "climate.convert_table.pool.seep": "Seep caves",
-  "climate.convert_table.pool.chasm": "Deep caverns"
+  "climate.convert_table.pool.chasm": "Deep caverns",
+  "climate.convert_table.read_rings": "Ring distances",
+  "climate.convert_table.note.resync": "Unconfirmed; check again",
+  "climate.convert_table.note.unready": "The core is waking",
+  "climate.convert_table.not_changed": "No change yet; try again",
+  "climate.convert_table.ring_units": "Reach / blocks",
+  "climate.convert_table.lane_outer": "Biomes",
+  "climate.convert_table.lane_middle": "Soils",
+  "climate.convert_table.lane_inner": "Growth",
+  "climate.convert_table.rings_button": "Rings ›"
 }

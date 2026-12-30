@@ -436,5 +436,14 @@
   "climate.convert_table.pool.shelf": "温流海盆",
   "climate.convert_table.pool.island": "潮边露滩",
   "climate.convert_table.pool.seep": "渗水有光",
-  "climate.convert_table.pool.chasm": "深部矿带"
+  "climate.convert_table.pool.chasm": "深部矿带",
+  "climate.convert_table.read_rings": "三圈范围",
+  "climate.convert_table.note.resync": "尚未确认，请核对",
+  "climate.convert_table.note.unready": "核心尚未苏醒",
+  "climate.convert_table.not_changed": "暂未变更，请稍后再试",
+  "climate.convert_table.ring_units": "范围 · 格",
+  "climate.convert_table.lane_outer": "外·群系",
+  "climate.convert_table.lane_middle": "中·土壤",
+  "climate.convert_table.lane_inner": "内·生长",
+  "climate.convert_table.rings_button": "三圈 ›"
 }

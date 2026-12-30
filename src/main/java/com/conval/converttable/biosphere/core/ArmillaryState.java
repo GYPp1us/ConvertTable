@@ -55,7 +55,7 @@ public final class ArmillaryState {
         Appearance current=new Appearance(Pose.IDLE,Hue.TEMPERATE);
         Motion motion=new Motion(0,0,0,0);
         Set<UUID> viewers=Set.of();
-        long commits=-1;
+        long commits=-1;long lastAdvance=Long.MIN_VALUE;
     }
     private static final Map<ServerLevel,Map<CoreEntity,Tracked>> LEVELS=new IdentityHashMap<>();
     static void register(){
@@ -73,11 +73,15 @@ public final class ArmillaryState {
                 var c=entry.getKey();
                 if(c.coreId()==null||c.isRemoved()||Math.floorMod(now+c.getBlockPos().asLong(),10L)!=0)continue;
                 var t=entry.getValue();var viewers=PlayerLookup.tracking(c); 
-                if(viewers.isEmpty()){t.viewers=Set.of();t.commits=-1;continue;}
+                if(viewers.isEmpty()){t.viewers=Set.of();t.commits=-1;t.lastAdvance=Long.MIN_VALUE;continue;}
                 var snapshot=BiosphereApi.inspect(l,c.coreId());
                 var style=new Appearance(Pose.IDLE,Hue.TEMPERATE);
                 if(snapshot.isPresent()){
-                    var s=snapshot.get();boolean advance=t.commits>=0&&s.frontierCommits()>t.commits;
+                    var s=snapshot.get();
+                    if(t.commits>=0&&s.frontierCommits()>t.commits)t.lastAdvance=now;
+                    // A 3s grace bridges budgeted wave slices; a frozen front is stationary immediately.
+                    boolean advance=t.lastAdvance!=Long.MIN_VALUE && now-t.lastAdvance<=60
+                            && !s.appliedStones().containsValue(BiosphereApi.Stone.FROZEN);
                     t.commits=s.frontierCommits();
                     var book=BiosphereApi.catalog(l);
                     var member=book.biomes().get(s.target()); Hue hue=Hue.TEMPERATE;
@@ -92,7 +96,9 @@ public final class ArmillaryState {
                 var signal=new Signal(l.dimension().identifier().toString(),c.getBlockPos(),c.coreId(),style,t.motion,now);
                 Set<UUID> next=new HashSet<>();
                 for(var p:viewers){
-                    next.add(p.getUUID());if(changed||!t.viewers.contains(p.getUUID()))ServerPlayNetworking.send(p,signal);
+                    if(ServerPlayNetworking.canSend(p,Signal.TYPE)){
+                        next.add(p.getUUID());if(changed||!t.viewers.contains(p.getUUID()))ServerPlayNetworking.send(p,signal);
+                    }
                 }
                 t.viewers=next;
             }

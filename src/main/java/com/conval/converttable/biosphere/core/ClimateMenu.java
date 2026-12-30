@@ -108,7 +108,7 @@ public final class ClimateMenu extends AbstractContainerMenu {
             feedback="WAITING_IO";return;
         }
         pending=null;
-        feedback=reply.equals("OK")?(a.action()==ClimateWire.Action.ENROLL?"BED_OK":"CLIMATE_OK"):reply;
+        feedback=reply.equals(BiosphereApi.WAITING)?"RESYNC":reply.equals("OK")?(a.action()==ClimateWire.Action.ENROLL?"BED_OK":"CLIMATE_OK"):reply;
     }
     @Override public void broadcastChanges(){
         if(core!=null && player instanceof ServerPlayer p && p.containerMenu==this && stillValid(p)){

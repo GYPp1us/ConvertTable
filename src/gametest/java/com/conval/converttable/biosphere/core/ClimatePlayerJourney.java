@@ -61,7 +61,7 @@ public final class ClimatePlayerJourney implements FabricClientGameTest {
             shot(c,"02-growing-world");open(c,root);
             c.waitFor(mc->((ClimateMenu)mc.player.containerMenu).getSlot(2).getItem().is(Items.WHEAT_SEEDS),300);
             c.runOnClient(mc->{var m=(ClimateMenu)mc.player.containerMenu;check(m.slots.size()==38,"real 38 slots");check(m.opening.book().pools().size()==16,"16 real groups");});
-            shot(c,"03-unlocked-desk");shift(c,2);
+            shot(c,"03-unlocked-desk");c.clickScreenButton("三圈范围");shot(c,"15-rings-measured");c.clickScreenButton("返回");shift(c,2);
             c.waitFor(mc->((ClimateMenu)mc.player.containerMenu).view().key().equals("minecraft:wheat_seeds"),300);
             c.runOnClient(mc->{var m=(ClimateMenu)mc.player.containerMenu;
                 check(m.getSlot(0).getItem().getCount()==1&&m.getSlot(2).getItem().getCount()==3,"one of four keys");
@@ -96,6 +96,58 @@ public final class ClimatePlayerJourney implements FabricClientGameTest {
             c.runOnClient(mc->mc.player.closeContainer());c.waitFor(mc->!(mc.gui.screen() instanceof ClimateScreen),150);
             c.runOnClient(mc->mc.options.screenEffectScale().set(0.0));shot(c,"09-quiet-motion");
             c.runOnClient(mc->mc.options.screenEffectScale().set(1.0));
+            // Actually construct the one cell the player approved. Nearby unrelated construction
+            // is a negative control: an ordinary block at the same distance has no consent.
+            var approved=root.offset(0,0,-2);var control=root.offset(3,0,-2);
+            server.runOnServer(g->{var l=g.overworld();var player=g.getPlayerList().getPlayers().getFirst();
+                l.setBlockAndUpdate(control,Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+                player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.DIRT,1));});
+            c.waitFor(mc->mc.player.getMainHandItem().is(Items.DIRT),300);
+            c.runOnClient(mc->mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(approved.below()).add(0,.5,0),Direction.UP,approved.below(),false)));
+            server.waitFor(g->g.overworld().getBlockState(approved).is(Blocks.DIRT),300);
+            server.runOnServer(g->{var l=g.overworld();var p=g.getPlayerList().getPlayers().getFirst();
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(FrostRegistry.WAND));
+                ConvertTable.LOGGER.info("CLIMATE_BED built actual dirt at {} source={} adjacent protected={}",approved,
+                    l.getBiome(approved).unwrapKey(),l.getBlockState(control));});
+            // Secondary controlled series: the switch uses the identical server configuration
+            // and the exact real input item; these portraits never install a pose or inject a packet.
+            for(String band:List.of("COLD","HOT")){
+                String pool=band.equals("COLD")?"snowfield":"dryland";var key=band.equals("COLD")?Items.SNOWBALL:Items.CACTUS;
+                server.runOnServer(g->{var box=(CoreEntity)g.overworld().getBlockEntity(root);box.setItem(0,ItemStack.EMPTY);});
+                server.waitFor(g->{var l=g.overworld();var box=(CoreEntity)l.getBlockEntity(root);return BiosphereApi.inspect(l,box.coreId()).orElseThrow().key().isEmpty();},300);
+                open(c,root);c.waitFor(mc->((ClimateMenu)mc.player.containerMenu).view().key().isEmpty(),250);
+                c.runOnClient(mc->{var m=(ClimateMenu)mc.player.containerMenu;ClientPlayNetworking.send(m.request(ClimateWire.Action.SET_POOL,pool,root));});
+                c.waitFor(mc->((ClimateMenu)mc.player.containerMenu).view().pool().equals(pool),400);
+                c.runOnClient(mc->mc.player.closeContainer());c.waitFor(mc->!(mc.gui.screen() instanceof ClimateScreen),200);
+                server.runOnServer(g->{var b=(CoreEntity)g.overworld().getBlockEntity(root);b.setItem(0,new ItemStack(key));});
+                c.waitFor(mc->{var signal=ArmillaryClient.sample(mc.level,root);return signal!=null&&signal.style().resource().equals("expanding_"+band.toLowerCase(Locale.ROOT));},400);
+                shot(c,band.equals("COLD")?"10-expanding-cold":"11-expanding-hot");
+            }
+            server.waitFor(g->{var l=g.overworld();return l.getBlockState(approved).is(FrostRegistry.ASH);},1900);
+            c.waitFor(mc->mc.level.getBlockState(approved).is(FrostRegistry.ASH),400);
+            server.runOnServer(g->{var l=g.overworld();check(l.getBlockState(control).is(Blocks.CHISELED_STONE_BRICKS),"unrelated block unchanged");
+                ConvertTable.LOGGER.info("CLIMATE_BED_PASS actual approved soil -> physical litura_andasa after native menu climate changes; unrelated masonry remained unchanged");});
+            c.getInput().lookAt(approved);shot(c,"16-physical-ash");c.getInput().lookAt(root);
+            BlockPos brake=root.offset(0,0,-1);UUID anchor=UUID.randomUUID();
+            server.runOnServer(g->{g.overworld().setBlockAndUpdate(brake,FrostRegistry.BRAKE.defaultBlockState());});
+            server.waitFor(g->{var l=g.overworld();var b=(CoreEntity)l.getBlockEntity(root);var s=BiosphereApi.inspect(l,b.coreId()).orElseThrow();
+                var p=g.getPlayerList().getPlayers().getFirst();String reply=BiosphereApi.placeStone(p,anchor,b.coreId(),s.revision(),brake,BiosphereApi.Stone.FROZEN);
+                if(reply.equals("WAITING_IO")||reply.equals("UNSUITABLE_SITE"))return false;check(reply.equals("OK"),"fixture brake "+reply);return true;},700);
+            server.runOnServer(g->{var l=g.overworld();var b=(CoreEntity)l.getBlockEntity(root);
+                PortraitFixture.productiveMonth(l,b.coreId(),0);var s=BiosphereApi.inspect(l,b.coreId()).orElseThrow();
+                check(s.phase().equals("HEALTHY"),"real funded ledger "+s.phase());ConvertTable.LOGGER.info("CLIMATE_PORTRAIT funded phase={} balance={} target={}",s.phase(),s.balance(),s.target());
+            });
+            c.waitFor(mc->ArmillaryClient.sample(mc.level,root).style().pose()==ArmillaryState.Pose.STABLE,400);shot(c,"12-stable-funded-fixture");
+            server.runOnServer(g->{var l=g.overworld();var b=(CoreEntity)l.getBlockEntity(root);
+                PortraitFixture.productiveMonth(l,b.coreId(),15);var s=BiosphereApi.inspect(l,b.coreId()).orElseThrow();
+                check(s.phase().equals("DORMANT"),"real overharvest ledger "+s.phase());ConvertTable.LOGGER.info("CLIMATE_PORTRAIT overharvest phase={} balance={} target={}",s.phase(),s.balance(),s.target());
+            });
+            c.waitFor(mc->ArmillaryClient.sample(mc.level,root).style().pose()==ArmillaryState.Pose.WITHERING,400);shot(c,"13-withering-depleted-fixture");
+            // Independent user setting and language: reopen the real container, at another UI scale.
+            c.runOnClient(mc->{mc.options.guiScale().set(1);mc.options.languageCode="en_us";mc.getLanguageManager().setSelected("en_us");});
+            var english=c.computeOnClient(mc->mc.reloadResourcePacks());c.waitFor(mc->english.isDone(),800);english.join();
+            c.waitFor(mc->mc.gui.overlay()==null,800);c.waitTicks(15);open(c,root);c.waitFor(mc->mc.gui.overlay()==null,400);shot(c,"14-english-scale-one");
             ConvertTable.LOGGER.info("CLIMATE_JOURNEY_PASS real menu, physical key 4→3+1, rejected mismatch, confirmed new family, retained named key, exact 1-cell authorization, hopper 2→0, quiet motion.");
         }
     }

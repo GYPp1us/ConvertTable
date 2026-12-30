@@ -19,9 +19,9 @@ public final class ClimateScreen extends AbstractContainerScreen<ClimateMenu> {
     private static final Identifier ATLAS=ConvertTable.id("textures/gui/frost/frost_controls.png");
     private static final FontDescription.Resource SMALL=new FontDescription.Resource(ConvertTable.id("snowline_10"));
     private static final int INK=0xfff5efe0, AQUA=0xffa7e3d4, HINT=0xffc3cfd2, WARN=0xffffce93;
-    private final List<Key> climate=new ArrayList<>(), beds=new ArrayList<>();
+    private final List<Key> climate=new ArrayList<>(), beds=new ArrayList<>(), detail=new ArrayList<>();
     private int ox=0,oy=0,oz=-2,role=0;
-    private boolean building,confirm;
+    private boolean building,confirm,measuring;
     private Key apply;
     private static Component t(String k,Object... args){return ClimateDesk.text(k,args);}
     private static Component small(Component c){return c.copy().withStyle(s->s.withFont(SMALL));}
@@ -39,7 +39,7 @@ public final class ClimateScreen extends AbstractContainerScreen<ClimateMenu> {
     }
     public ClimateScreen(ClimateMenu menu,Inventory inv,Component title){super(menu,inv,title,196,192);}
     @Override protected void init(){
-        super.init();climate.clear();beds.clear();
+        super.init();climate.clear();beds.clear();detail.clear();
         for(int a=0;a<2;a++)for(int dir:List.of(-1,1)){
             final boolean terrain=a==0;final int d=dir;
             key(climate,d<0?9:70,29+27*a,12,12,d,t(terrain?(d<0?"terrain_prev":"terrain_next"):(d<0?"climate_prev":"climate_next")),()->{
@@ -62,13 +62,17 @@ public final class ClimateScreen extends AbstractContainerScreen<ClimateMenu> {
             send(ClimateWire.Action.ENROLL,BiosphereApi.Role.values()[role].name(),bed());confirm=false;refresh();
         });
         key(beds,54,80,29,13,0,t("back"),()->mode(false));
+        key(detail,9,80,73,13,0,t("back"),()->{measuring=false;mode(false);});
+        key(new ArrayList<>(),86,85,45,11,2,t("read_rings"),()->{
+            measuring=!measuring;building=false;confirm=false;setFocused(null);refresh();
+        });
         refresh();
     }
     private void send(ClimateWire.Action action,String value,BlockPos p){
         ClientPlayNetworking.send(menu.request(action,value,p));
     }
     private BlockPos bed(){return menu.opening.pos().offset(ox,oy,oz);}
-    private void mode(boolean value){building=value;confirm=false;setFocused(null);refresh();}
+    private void mode(boolean value){building=value;confirm=false;measuring=false;setFocused(null);refresh();}
     private Key key(List<Key> set,int x,int y,int w,int h,int dir,Component label,Runnable fn){
         Key result=addRenderableWidget(new Key(leftPos+x,topPos+y,w,h,dir,label,fn));
         result.setTooltip(Tooltip.create(label));set.add(result);return result;
@@ -79,6 +83,11 @@ public final class ClimateScreen extends AbstractContainerScreen<ClimateMenu> {
             super(x,y,w,h,label,b->action.run(),DEFAULT_NARRATION);this.dir=dir;
         }
         @Override protected void extractContents(GuiGraphicsExtractor g){
+            if(dir==2){
+                var v=menu.view();var text=v.revision()<0?t("waiting"):t("rings_button");
+                if(isFocused()||isHovered())g.outline(getX(),getY(),getWidth(),getHeight(),0xff9eb6ac);
+                drawFit(g,text,getX()+1,getY()+1,getWidth()-2,AQUA,false);return;
+            }
             if(dir!=0){
                 int sx,sy;
                 if(dir<0){sx=!active?125:isFocused()?94:isHovered()?32:1;sy=1;}
@@ -94,8 +103,9 @@ public final class ClimateScreen extends AbstractContainerScreen<ClimateMenu> {
     }
     @Override protected void containerTick(){super.containerTick();refresh();}
     private void refresh(){
-        for(int i=0;i<climate.size();i++){var k=climate.get(i);k.setVisible(!building);k.active=i==4||menu.view().writable();}
+        for(int i=0;i<climate.size();i++){var k=climate.get(i);k.setVisible(!building&&!measuring);k.active=i==4||menu.view().writable();}
         for(var k:beds){k.setVisible(building);k.active=true;}
+        for(var k:detail){k.setVisible(measuring);k.active=true;}
         if(apply!=null){
             apply.active=menu.view().writable()&&ClimateMenu.validBed(menu.opening.pos(),bed());
             apply.setMessage(t(confirm?"confirm":"preview"));var p=bed();
@@ -131,14 +141,25 @@ public final class ClimateScreen extends AbstractContainerScreen<ClimateMenu> {
     private static String distance(int cost){
         long n=Math.max(0,cost);return n%10==0?Long.toString(n/10):(n/10)+"."+(n%10);
     }
+    /** Keep the number visible. Prose can wrap into its tooltip; a measurement cannot be ellipsized. */
+    private void ring(GuiGraphicsExtractor g,String lane,int y,int units){
+        var value=small(Component.literal(distance(units)));
+        int w=font.width(value);
+        label(g,t("lane_"+lane),10,y,Math.max(1,70-w-4),HINT);
+        g.text(font,value,81-w,y,INK,false);
+        if(over(g,9,y,73,10))tip(g,List.of(t(lane,distance(units))));
+    }
     @Override protected void extractLabels(GuiGraphicsExtractor g){
         var v=menu.view();var active=menu.opening.book().pool(v.pool());int mx=g.mouseX()-leftPos,my=g.mouseY()-topPos;
         g.text(font,title,10,5,INK,false);
         if(!v.writable()||!v.feedback().isEmpty()){
-            String msg=!v.writable()?"readonly":v.feedback().toLowerCase(Locale.ROOT);
-            label(g,part("note",msg),86,5,103,msg.endsWith("_ok")?AQUA:WARN);
+            String msg=v.revision()<0?"unready":!v.writable()?"readonly":v.feedback().toLowerCase(Locale.ROOT);
+            label(g,Component.translatableWithFallback("climate.convert_table.note."+msg,t("not_changed").getString()),86,5,103,msg.endsWith("_ok")?AQUA:WARN);
         }
-        if(!building){
+        if(measuring){
+            label(g,t("ring_units"),10,19,72,AQUA);
+            ring(g,"outer",33,v.outer());ring(g,"middle",47,v.middle());ring(g,"inner",61,v.inner());
+        }else if(!building){
             label(g,t("terrain"),10,19,70,HINT);label(g,t("climate"),10,46,70,HINT);
             label(g,active==null?t("waiting"):part("land",active.terrain()),23,31,45,INK);
             label(g,active==null?t("waiting"):part("pool",active.id()),23,58,45,INK);
@@ -151,7 +172,7 @@ public final class ClimateScreen extends AbstractContainerScreen<ClimateMenu> {
         boolean locked=!v.key().isEmpty();boolean waiting=v.revision()<0;
         sprite(g,89,57,locked?87:99,16,10,10);label(g,t(locked?"locked":"natural"),101,57,29,locked?AQUA:INK);
         label(g,biome(v.biome()),89,76,75,INK);
-        label(g,t("slate"),167,76,24,HINT);
+        label(g,t("slate"),164,76,28,HINT);
         String phase=v.phase().toLowerCase(Locale.ROOT);int level=phase.equals("healthy")?3:phase.equals("strained")?2:phase.equals("dormant")?1:0;
         sprite(g,135,30,level==1?183:level==2?171:level==3?159:195,16,10,10);
         label(g,part("phase",phase),147,30,40,level==1||level==2?WARN:INK);
@@ -163,8 +184,6 @@ public final class ClimateScreen extends AbstractContainerScreen<ClimateMenu> {
         int[] icons={231,1,21,41}, off={241,11,31,51};
         for(int i=0;i<4;i++)sprite(g,132+i*13,87,(v.stones()&(1<<i))!=0?icons[i]:off[i],i==0?16:31,8,7);
         // Outside, soil and roots: always show real committed distances, with titled hover detail.
-        var rings=t("distances",distance(v.outer()),distance(v.middle()),distance(v.inner()));
-        label(g,waiting?t("waiting"):rings,87,87,44,HINT);
         label(g,playerInventoryTitle,18,98,160,0xff263034);
         if(over(g,88,18,43,54)&&!getMenu().getSlot(0).hasItem()&&active!=null){
             List<Component> l=new ArrayList<>();l.add(t("key_hint"));for(var m:active.members())l.add(t("key_row",item(m.item()),biome(m.biome())));tip(g,l);
