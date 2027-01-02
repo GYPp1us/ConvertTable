@@ -6,9 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to release (must already exist, e.g. v0.2.0)'
+        description: 'Existing tag to release (e.g. v0.5.0 or v0.5.0-rc1)'
         required: true
         type: string
+      prerelease:
+        description: 'Mark as pre-release (auto-enabled if tag contains "-")'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -19,7 +24,7 @@ concurrency:
 
 jobs:
   release:
-    name: Publish GitHub Release
+    name: Build, Verify & Publish Release
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,92 +40,143 @@ jobs:
           java-version: '25'
           cache: gradle
 
-      - name: Resolve version
+      - name: Resolve version & target metadata
         id: meta
         run: |
           set -euo pipefail
-          VERSION=$(grep -E '^version=' gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+          read_prop() {
+            grep -E "^$1=" gradle.properties | head -n1 | cut -d= -f2- | tr -d '\r '
+          }
+          VERSION=$(read_prop version)
+          MC_VERSION=$(read_prop minecraft_version)
+          LOADER_VERSION=$(read_prop loader_version)
+          FABRIC_API_VERSION=$(read_prop fabric_api_version)
+
           if [ -n "${{ inputs.tag }}" ]; then
             TAG="${{ inputs.tag }}"
           else
             TAG="${GITHUB_REF_NAME}"
           fi
+
+          IS_PRERELEASE="false"
+          if [ "${{ inputs.prerelease }}" = "true" ] || [[ "$TAG" == *-* ]]; then
+            IS_PRERELEASE="true"
+          fi
+
+          HAS_GAMETEST="false"
+          if grep -q 'enableGameTests' build.gradle; then
+            HAS_GAMETEST="true"
+          fi
+
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "mc_version=$MC_VERSION" >> "$GITHUB_OUTPUT"
+          echo "loader_version=$LOADER_VERSION" >> "$GITHUB_OUTPUT"
+          echo "fabric_api_version=$FABRIC_API_VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "Resolved version=$VERSION tag=$TAG"
+          echo "is_prerelease=$IS_PRERELEASE" >> "$GITHUB_OUTPUT"
+          echo "has_gametest=$HAS_GAMETEST" >> "$GITHUB_OUTPUT"
+          echo "Resolved tag=$TAG version=$VERSION mc=$MC_VERSION prerelease=$IS_PRERELEASE"
 
       - name: Verify tag matches gradle.properties
         run: |
           set -euo pipefail
           VERSION="${{ steps.meta.outputs.version }}"
           TAG="${{ steps.meta.outputs.tag }}"
-          if [ "$TAG" != "v$VERSION" ]; then
-            echo "::error::Tag '$TAG' does not match gradle.properties version 'v$VERSION'."
-            echo "Bump version in gradle.properties, or retag as v$VERSION."
+          if [ "$TAG" = "v$VERSION" ]; then
+            echo "Exact release tag match: $TAG"
+          elif [[ "$TAG" == v${VERSION}-* ]]; then
+            echo "Pre-release tag match for version $VERSION: $TAG"
+          else
+            echo "::error::Tag '$TAG' does not match gradle.properties version 'v$VERSION' (or 'v$VERSION-*')."
             exit 1
           fi
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Build
-        run: ./gradlew build --stacktrace --no-daemon
+      - name: Check & Build (JUnit + Asset Model Check + JAR)
+        run: ./gradlew check build --stacktrace --no-daemon
 
-      - name: Locate and verify jars
+      - name: Headless Server GameTest
+        if: ${{ steps.meta.outputs.has_gametest == 'true' }}
+        env:
+          JDK_JAVA_OPTIONS: -Darrays.requireDirectThaw=true
+        run: ./gradlew runGameTest --stacktrace --no-daemon
+
+      - name: Locate, verify jars & compute SHA-256
         id: jars
         run: |
           set -euo pipefail
-          MOD_JAR=$(ls build/libs/convert-table-*.jar | grep -v -- '-sources.jar' | head -n1)
-          SRC_JAR=$(ls build/libs/convert-table-*-sources.jar | head -n1)
+          MOD_JAR=$(find build/libs -maxdepth 1 -name 'convert-table-*.jar' ! -name '*-sources.jar' | sort | head -n1)
+          SRC_JAR=$(find build/libs -maxdepth 1 -name 'convert-table-*-sources.jar' | sort | head -n1)
           test -f "$MOD_JAR" || { echo "::error::Missing mod jar"; exit 1; }
           test -f "$SRC_JAR" || { echo "::error::Missing sources jar"; exit 1; }
-          unzip -p "$MOD_JAR" fabric.mod.json | grep -q '"id": "convert_table"' \
-            || { echo "::error::Mod jar metadata is wrong"; exit 1; }
+
+          python3 - "$MOD_JAR" "${{ steps.meta.outputs.version }}" <<'PY'
+          import json, sys, zipfile
+          jar_path, expected_ver = sys.argv[1], sys.argv[2]
+          with zipfile.ZipFile(jar_path) as zf:
+              meta = json.loads(zf.read("fabric.mod.json").decode("utf-8"))
+          assert meta.get("id") == "convert_table", f"unexpected mod id: {meta.get('id')}"
+          assert meta.get("version") == expected_ver, f"version mismatch: {meta.get('version')} != {expected_ver}"
+          print("Verified release JAR metadata:", meta["id"], meta["version"])
+          PY
+
+          MOD_NAME=$(basename "$MOD_JAR")
+          SRC_NAME=$(basename "$SRC_JAR")
+          mkdir -p release-dist
+          cp "$MOD_JAR" "release-dist/$MOD_NAME"
+          cp "$SRC_JAR" "release-dist/$SRC_NAME"
           # Stable-named copy so /releases/latest/download/convert-table.jar always resolves.
-          cp "$MOD_JAR" convert-table.jar
-          echo "mod_jar=$MOD_JAR" >> "$GITHUB_OUTPUT"
-          echo "src_jar=$SRC_JAR" >> "$GITHUB_OUTPUT"
-          sha256sum "$MOD_JAR" "$SRC_JAR" | tee SHA256SUMS.txt
+          cp "$MOD_JAR" "release-dist/convert-table.jar"
+
+          (
+            cd release-dist
+            sha256sum "$MOD_NAME" "$SRC_NAME" convert-table.jar > SHA256SUMS.txt
+          )
+          cat release-dist/SHA256SUMS.txt
+
+          echo "mod_file=release-dist/$MOD_NAME" >> "$GITHUB_OUTPUT"
+          echo "src_file=release-dist/$SRC_NAME" >> "$GITHUB_OUTPUT"
+          echo "mod_name=$MOD_NAME" >> "$GITHUB_OUTPUT"
+          echo "src_name=$SRC_NAME" >> "$GITHUB_OUTPUT"
 
       - name: Compose release notes
-        id: notes
         run: |
           set -euo pipefail
-          VERSION="${{ steps.meta.outputs.version }}"
           cat > NOTES.md <<'EOF'
-          ## ConvertTable ${{ steps.meta.outputs.version }}
+          ## ConvertTable ${{ steps.meta.outputs.tag }}
 
-          Automated release built from `${{ github.sha }}` with Java 25.
+          Automated release built and verified from `${{ github.sha }}` with Java 25.
 
           ### Install
-          1. Download `convert-table-${{ steps.meta.outputs.version }}.jar` below.
-          2. Put it in your instance's `mods` folder together with [Fabric API](https://modrinth.com/mod/fabric-api).
+          1. Download `${{ steps.jars.outputs.mod_name }}` below (or `convert-table.jar` for the stable latest link).
+          2. Place it in your instance's `mods` folder together with [Fabric API](https://modrinth.com/mod/fabric-api).
           3. Install on **both client and server** for multiplayer. Do not install the `-sources` jar.
 
           ### Requirements
           | Component | Version |
           | --- | --- |
-          | Minecraft | 26.3 |
-          | Fabric Loader | 0.19.5+ |
-          | Fabric API | 0.161.0+26.3 |
-          | Java | 25 |
+          | Minecraft | `${{ steps.meta.outputs.mc_version }}` |
+          | Fabric Loader | `${{ steps.meta.outputs.loader_version }}+` |
+          | Fabric API | `${{ steps.meta.outputs.fabric_api_version }}` |
+          | Java | `25` |
 
           ### Artifacts
-          - `convert-table.jar` — stable-named copy, always the newest build
-          - `convert-table-${{ steps.meta.outputs.version }}.jar` — install this one
-          - `convert-table-${{ steps.meta.outputs.version }}-sources.jar` — development only
-          - `SHA256SUMS.txt` — checksums
+          - `${{ steps.jars.outputs.mod_name }}` — install this mod jar
+          - `convert-table.jar` — stable-named copy for `/releases/latest/download/convert-table.jar`
+          - `${{ steps.jars.outputs.src_name }}` — sources jar (development only)
+          - `SHA256SUMS.txt` — SHA-256 checksums
           EOF
           {
             echo ""
             echo "### Checksums"
             echo '```'
-            cat SHA256SUMS.txt
+            cat release-dist/SHA256SUMS.txt
             echo '```'
           } >> NOTES.md
-          echo "Release notes written."
 
-      - name: Create GitHub Release
+      - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -130,11 +186,16 @@ jobs:
             echo "Release $TAG already exists; keeping its notes and verified assets."
             exit 0
           fi
+          EXTRA_FLAGS=()
+          if [ "${{ steps.meta.outputs.is_prerelease }}" = "true" ]; then
+            EXTRA_FLAGS+=(--prerelease)
+          fi
           gh release create "$TAG" \
-            --title "ConvertTable ${{ steps.meta.outputs.version }}" \
+            --title "ConvertTable $TAG" \
             --notes-file NOTES.md \
             --verify-tag \
-            "${{ steps.jars.outputs.mod_jar }}#${{ steps.jars.outputs.mod_jar }}" \
-            "${{ steps.jars.outputs.src_jar }}#${{ steps.jars.outputs.src_jar }}" \
-            convert-table.jar \
-            SHA256SUMS.txt
+            "${EXTRA_FLAGS[@]}" \
+            "${{ steps.jars.outputs.mod_file }}#${{ steps.jars.outputs.mod_name }}" \
+            "${{ steps.jars.outputs.src_file }}#${{ steps.jars.outputs.src_name }}" \
+            "release-dist/convert-table.jar#convert-table.jar" \
+            "release-dist/SHA256SUMS.txt#SHA256SUMS.txt"

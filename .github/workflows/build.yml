@@ -6,6 +6,12 @@ on:
     tags-ignore: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      run_gametest:
+        description: 'Run headless server GameTests (runGameTest)'
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -16,7 +22,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build (Java 25)
+    name: Build & Test (Java 25)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -29,56 +35,132 @@ jobs:
           java-version: '25'
           cache: gradle
 
+      - name: Resolve metadata from gradle.properties
+        id: meta
+        run: |
+          set -euo pipefail
+          read_prop() {
+            grep -E "^$1=" gradle.properties | head -n1 | cut -d= -f2- | tr -d '\r '
+          }
+          echo "version=$(read_prop version)" >> "$GITHUB_OUTPUT"
+          echo "mc_version=$(read_prop minecraft_version)" >> "$GITHUB_OUTPUT"
+          echo "loader_version=$(read_prop loader_version)" >> "$GITHUB_OUTPUT"
+          echo "fabric_api_version=$(read_prop fabric_api_version)" >> "$GITHUB_OUTPUT"
+          if grep -q 'enableGameTests' build.gradle; then
+            echo "has_gametest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_gametest=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Build
-        run: ./gradlew build --stacktrace --no-daemon
+      - name: Check & Build (JUnit + Asset Model Check + JAR)
+        run: ./gradlew check build --stacktrace --no-daemon
 
-      - name: Collect artifacts
+      - name: Headless Server GameTest
+        if: ${{ steps.meta.outputs.has_gametest == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_gametest) }}
+        env:
+          JDK_JAVA_OPTIONS: -Darrays.requireDirectThaw=true
+        run: ./gradlew runGameTest --stacktrace --no-daemon
+
+      - name: Collect artifacts & compute SHA-256
         id: collect
         run: |
           set -euo pipefail
           echo "Built files:"
-          ls -l build/libs
-          MOD_JAR=$(ls build/libs/convert-table-*.jar | grep -v -- '-sources.jar' | head -n1)
+          ls -la build/libs
+          MOD_JAR=$(find build/libs -maxdepth 1 -name 'convert-table-*.jar' ! -name '*-sources.jar' | sort | head -n1)
+          SRC_JAR=$(find build/libs -maxdepth 1 -name 'convert-table-*-sources.jar' | sort | head -n1 || true)
           test -n "$MOD_JAR" || { echo "::error::No mod jar produced"; exit 1; }
-          echo "mod_jar=$MOD_JAR" >> "$GITHUB_OUTPUT"
-          echo "version=$(grep -E '^version=' gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+          MOD_NAME=$(basename "$MOD_JAR")
+          SRC_NAME=$( [ -n "$SRC_JAR" ] && basename "$SRC_JAR" || echo "" )
 
-      - name: Package check
+          (
+            cd build/libs
+            if [ -n "$SRC_NAME" ]; then
+              sha256sum "$MOD_NAME" "$SRC_NAME" > SHA256SUMS.txt
+            else
+              sha256sum "$MOD_NAME" > SHA256SUMS.txt
+            fi
+          )
+          cat build/libs/SHA256SUMS.txt
+
+          echo "mod_jar=$MOD_JAR" >> "$GITHUB_OUTPUT"
+          echo "mod_name=$MOD_NAME" >> "$GITHUB_OUTPUT"
+          echo "src_jar=$SRC_JAR" >> "$GITHUB_OUTPUT"
+
+      - name: Package metadata check
         run: |
           set -euo pipefail
           JAR="${{ steps.collect.outputs.mod_jar }}"
+          EXPECTED_VER="${{ steps.meta.outputs.version }}"
           echo "Inspecting $JAR"
-          unzip -l "$JAR" | grep -E 'fabric.mod.json|convert_table.mixins.json' \
-            || { echo "::error::Jar is missing required metadata"; exit 1; }
-          unzip -p "$JAR" fabric.mod.json
+          unzip -l "$JAR" | grep -q 'fabric.mod.json' \
+            || { echo "::error::Jar is missing fabric.mod.json"; exit 1; }
+          unzip -l "$JAR" | grep -q 'convert_table.mixins.json' \
+            || { echo "::error::Jar is missing convert_table.mixins.json"; exit 1; }
+          python3 - "$JAR" "$EXPECTED_VER" <<'PY'
+          import json, sys, zipfile
+          jar_path, expected_ver = sys.argv[1], sys.argv[2]
+          with zipfile.ZipFile(jar_path) as zf:
+              meta = json.loads(zf.read("fabric.mod.json").decode("utf-8"))
+          assert meta.get("id") == "convert_table", f"unexpected mod id: {meta.get('id')}"
+          assert meta.get("version") == expected_ver, f"version mismatch: {meta.get('version')} != {expected_ver}"
+          print("Verified fabric.mod.json:", meta["id"], meta["version"])
+          PY
 
-      - name: Upload mod jar
+      - name: Upload mod jar & checksums
         uses: actions/upload-artifact@v4
         with:
-          name: convert-table-${{ steps.collect.outputs.version }}
+          name: convert-table-${{ steps.meta.outputs.version }}
           path: |
-            build/libs/convert-table-*.jar
-            !build/libs/*-sources.jar
+            ${{ steps.collect.outputs.mod_jar }}
+            build/libs/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
 
       - name: Upload sources jar
+        if: ${{ steps.collect.outputs.src_jar != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: convert-table-${{ steps.collect.outputs.version }}-sources
-          path: build/libs/*-sources.jar
+          name: convert-table-${{ steps.meta.outputs.version }}-sources
+          path: ${{ steps.collect.outputs.src_jar }}
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-${{ github.run_number }}
+          path: |
+            build/reports/tests
+            build/test-results
+            build/run/gametest/logs
+            run/logs
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Build summary
         if: always()
         run: |
           {
-            echo "## Build result"
+            echo "## ConvertTable CI Summary"
             echo ""
-            echo "- Version: \`${{ steps.collect.outputs.version }}\`"
-            echo "- Mod jar: \`${{ steps.collect.outputs.mod_jar }}\`"
+            echo "| Field | Value |"
+            echo "| --- | --- |"
+            echo "| Version | \`${{ steps.meta.outputs.version }}\` |"
+            echo "| Minecraft | \`${{ steps.meta.outputs.mc_version }}\` |"
+            echo "| Fabric Loader | \`${{ steps.meta.outputs.loader_version }}\` |"
+            echo "| Fabric API | \`${{ steps.meta.outputs.fabric_api_version }}\` |"
+            echo "| Server GameTest | \`${{ steps.meta.outputs.has_gametest == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_gametest) }}\` |"
+            echo "| Commit | \`${{ github.sha }}\` |"
+            echo ""
+            if [ -f build/libs/SHA256SUMS.txt ]; then
+              echo "### SHA-256 Checksums"
+              echo '```'
+              cat build/libs/SHA256SUMS.txt
+              echo '```'
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
