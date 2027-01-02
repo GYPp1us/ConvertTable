@@ -47,6 +47,12 @@ jobs:
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          for property in minecraft_version loader_version fabric_api_version; do
+            value=$(grep -E "^$property=" gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+            test -n "$value"
+            printf '%s=%s\n' "$property" "$value" >> "$GITHUB_OUTPUT"
+          done
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "Resolved version=$VERSION tag=$TAG"
 
       - name: Verify tag matches gradle.properties
@@ -70,12 +76,12 @@ jobs:
         id: jars
         run: |
           set -euo pipefail
-          MOD_JAR=$(ls build/libs/convert-table-*.jar | grep -v -- '-sources.jar' | head -n1)
-          SRC_JAR=$(ls build/libs/convert-table-*-sources.jar | head -n1)
+          VERSION="${{ steps.meta.outputs.version }}"
+          MOD_JAR="build/libs/convert-table-$VERSION.jar"
+          SRC_JAR="build/libs/convert-table-$VERSION-sources.jar"
           test -f "$MOD_JAR" || { echo "::error::Missing mod jar"; exit 1; }
           test -f "$SRC_JAR" || { echo "::error::Missing sources jar"; exit 1; }
-          unzip -p "$MOD_JAR" fabric.mod.json | grep -q '"id": "convert_table"' \
-            || { echo "::error::Mod jar metadata is wrong"; exit 1; }
+          unzip -p "$MOD_JAR" fabric.mod.json | python3 -c 'import json, sys; mod = json.load(sys.stdin); assert mod["id"] == "convert_table", "Mod jar metadata is wrong"; assert mod["version"] == sys.argv[1], "Mod jar version does not match tag"' "$VERSION"
           # Stable-named copy so /releases/latest/download/convert-table.jar always resolves.
           cp "$MOD_JAR" convert-table.jar
           echo "mod_jar=$MOD_JAR" >> "$GITHUB_OUTPUT"
@@ -90,7 +96,7 @@ jobs:
           cat > NOTES.md <<'EOF'
           ## ConvertTable ${{ steps.meta.outputs.version }}
 
-          Automated release built from `${{ github.sha }}` with Java 25.
+          Automated release built from `${{ steps.meta.outputs.commit }}` with Java 25.
 
           ### Install
           1. Download `convert-table-${{ steps.meta.outputs.version }}.jar` below.
@@ -100,9 +106,9 @@ jobs:
           ### Requirements
           | Component | Version |
           | --- | --- |
-          | Minecraft | 26.3 |
-          | Fabric Loader | 0.19.5+ |
-          | Fabric API | 0.161.0+26.3 |
+          | Minecraft | ${{ steps.meta.outputs.minecraft_version }} |
+          | Fabric Loader | ${{ steps.meta.outputs.loader_version }} |
+          | Fabric API | ${{ steps.meta.outputs.fabric_api_version }} |
           | Java | 25 |
 
           ### Artifacts

@@ -18,9 +18,7 @@ final class ClaimSet extends AbstractLongSet {
   private boolean lru;
 
   private static byte[] packed(long[] words) throws java.io.IOException {
-    var pg = new Wave.Page();
-    System.arraycopy(words, 0, pg.reached, 0, 64);
-    return pg.bits();
+    return Wave.Page.encodeBits(words);
   }
 
   boolean pending(long sec) {

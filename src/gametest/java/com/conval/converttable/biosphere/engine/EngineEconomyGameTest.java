@@ -131,6 +131,19 @@ public final class EngineEconomyGameTest {
               if (st.source == null) st.source = q.above();
             }
           }
+          // inspect() reports zero area while the incremental census is dirty. At this point
+          // it has certified all sixteen physical columns, so its ash account must agree too.
+          try {
+            var field = Ecosystem.class.getDeclaredField("ashes");
+            field.setAccessible(true);
+            var cached = (Map<?, ?>) field.get(env);
+            check(Objects.equals(cached.getOrDefault(c.id, null), ash == 0 ? null : ash)
+                    || Objects.equals(cached.get(c.id), ash),
+                "certified ash census differs from real columns: actual=" + ash
+                    + " cached=" + cached.get(c.id));
+          } catch (ReflectiveOperationException error) {
+            throw new AssertionError("cannot read the real census", error);
+          }
           if (st.tick % 800 == 0)
             System.out.println(
                 "ENG-real16 stage="

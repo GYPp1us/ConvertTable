@@ -522,6 +522,9 @@ final class Habitat {
                   bed.cost = t.price;
                   env.changedHabitat(c, bed, t.slate);
                 }
+                // The census also supplies the ash fraction to the loaded-time ledger. Free
+                // transitions, withering and repair change the same physical/recorded bed.
+                env.markAreaDirty();
               }
               for (var effect : shape.effects())
                 if (c.beds.containsKey(effect.pos().asLong())
@@ -635,6 +638,7 @@ final class Habitat {
           bed.origin = CoreState.Origin.HARVEST_VOID;
           bed.state = "minecraft:air";
           c.seq++;
+          env.markAreaDirty();
           return "OK";
         });
   }

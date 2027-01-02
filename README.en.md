@@ -8,11 +8,11 @@
 
 Turn building materials into the styles you need, or produce blocks continuously with an amethyst network.
 
-Version **v0.3.2** supports **Minecraft Java 26.3 / Fabric**. All five blocks can be crafted at a crafting table or found in the **Functional Blocks** creative tab.
+Version **v0.5.0** supports **Minecraft Java 26.4.1 / Fabric**. The original five devices remain craftable and available in the **Functional Blocks** creative tab. Snowpeak artificial ecosystems add an altar, a biosphere core, four support stones, a survey lens and a field guide. Even a single-biome world can cultivate new biome resources in a sealed, maintained habitat. Open the Arcanum Valama guide for the actual rituals, enclosures and climate controls.
 
 ## Install
 
-Download the mod JAR for 26.3 from [Releases](https://github.com/GYPp1us/ConvertTable/releases/latest). Put it in `mods` with [Fabric API](https://modrinth.com/mod/fabric-api). Use Fabric Loader 0.19.5 or newer and Java 25. Multiplayer requires the same mod version on both sides; a missing or different client version is rejected before entering the world. Remove the old version when updating and keep only one enabled mod file. Do not install the `-sources` file.
+Download the mod JAR for 26.4.1 from [Releases](https://github.com/GYPp1us/ConvertTable/releases/latest). Put it in `mods` with [Fabric API](https://modrinth.com/mod/fabric-api). The tested dependencies are Fabric Loader 0.20.1, Fabric API 0.170.0+26.4.1 and Java 25. Select the versions for Minecraft 26.4.1. Multiplayer requires the same mod version on both sides; a missing or different client version is rejected before entering the world. Remove the old version when updating and keep only one enabled mod file. Do not install the `-sources` file.
 
 ## Choose a block
 
@@ -163,7 +163,7 @@ The complete default [recipe workbook](outputs/01a0f354-50a1-7850-9a3e-c4f75b907
 
 Some Farmer's Delight conversion groups and the seed-draw advanced recipe require Farmer's Delight to be installed. The workbook still lists these optional-mod recipes.
 
-Optionally install **JEI or REI** for 26.3 to browse conversion recipes and uses. JEI also shows the crystal table and catalyst pedestal growth recipes. View growth targets in the pedestal screen or workbook. Servers can change conversion recipes; the in-game catalogue determines the available materials and costs.
+Optionally install **JEI or REI** for 26.4.1 to browse conversion recipes and uses. JEI also shows the crystal table and catalyst pedestal growth recipes. View growth targets in the pedestal screen or workbook. Servers can change conversion recipes; the in-game catalogue determines the available materials and costs.
 
 **New recipes are missing after an update:** keep only the same new mod version enabled on both sides. Unchanged 0.1.1 (formerly 1.5.2) 0.2.0, 0.3.0 and 0.3.1 defaults are backed up and updated automatically; customized recipes are preserved, so the administrator must add new recipes and restart. Multiplayer growth recipes follow the server catalogue. In JEI, press **U** over a catalyst, original sample or workstation, or **R** over an output.
 

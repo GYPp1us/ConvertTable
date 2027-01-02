@@ -81,8 +81,7 @@ final class Ecosystem implements Closure.Space {
     private long age = 1;
     private boolean valid;
 
-    UUID get(long p) {
-      long key = Wave.section(p);
+    private long[][] sectionWords(long key) {
       boolean different = active.length != cores.size();
       if (!valid || different) {
         valid = true;
@@ -100,13 +99,27 @@ final class Ecosystem implements Closure.Space {
         ages[slot] = age;
         keys[slot] = key;
       }
-      int i = Wave.local(p);
+      return words;
+    }
+
+    UUID get(long p) {
+      var words = sectionWords(Wave.section(p));
+      return owner(words, Wave.local(p));
+    }
+
+    private UUID owner(long[][] words, int i) {
       long mask = 1L << (i & 63);
       for (int k = 0; k < active.length; k++) {
         var row = words[k];
         if (!active[k].retired && row != null && (row[i >>> 6] & mask) != 0) return active[k].id;
       }
       return null;
+    }
+
+    private boolean anyForeign(long[][] words, CoreState current) {
+      for (int k = 0; k < active.length; k++)
+        if (active[k] != current && !active[k].retired && words[k] != null) return true;
+      return false;
     }
 
     UUID putIfAbsent(long p, UUID owner) {
@@ -337,8 +350,9 @@ final class Ecosystem implements Closure.Space {
     chunkCache.clear();
     gridTick++;
     if (!ready() || cores.isEmpty()) return;
-    recentlyBroken.long2ObjectEntrySet().removeIf(x -> x.getValue().time < level.getGameTime());
-    if (level.getGameTime() % 100 == 0)
+    if (!recentlyBroken.isEmpty())
+      recentlyBroken.long2ObjectEntrySet().removeIf(x -> x.getValue().time < level.getGameTime());
+    if (!offers.isEmpty() && level.getGameTime() % 100 == 0)
       offers
           .values()
           .removeIf(x -> !cores.containsKey(x.core) || x.expires < cores.get(x.core).loadedTick);
@@ -858,6 +872,7 @@ final class Ecosystem implements Closure.Space {
 
   void placed(ServerPlayer player, BlockPos pos, BlockState actual) {
     long k = pos.asLong();
+    explicitGrowthEdit(k);
     var o = offers.remove(k);
     if (o == null
         || !touchedOffers.remove(k)
@@ -1098,14 +1113,126 @@ final class Ecosystem implements Closure.Space {
     return "OK";
   }
 
+  private NaturalGrowth growth;
+
+  void naturalGrowth(BlockPos pos, BlockState observed, Runnable vanilla) {
+    if (!loaded || cores.isEmpty() || growth != null) {
+      vanilla.run();
+      return;
+    }
+    long start = System.nanoTime();
+    NaturalGrowth scope = growthAt(pos, observed);
+    if (!EngineModule.measuring) EngineModule.externalNanos += System.nanoTime() - start;
+    if (scope == null) {
+      vanilla.run();
+      return;
+    }
+    growth = scope;
+    boolean completed = false;
+    try {
+      vanilla.run();
+      completed = true;
+    } finally {
+      growth = null;
+      long finish = System.nanoTime();
+      try {
+        finishNaturalGrowth(scope, completed);
+      } finally {
+        if (!EngineModule.measuring) EngineModule.externalNanos += System.nanoTime() - finish;
+      }
+    }
+  }
+
+  private NaturalGrowth growthAt(BlockPos pos, BlockState observed) {
+    long root = pos.asLong();
+    NaturalGrowth.Root primary = null;
+    String original = null;
+    for (var c : cores.values()) if (!c.retired) {
+      var bed = c.beds.get(root);
+      if (bed == null || bed.origin != CoreState.Origin.ECO || bed.cost <= 0
+          || c.protectedEdits.contains(root)) continue;
+      if (original == null) original = ident(observed);
+      if (!bed.state.equals(original)) continue;
+      if (primary != null) return null;
+      primary = new NaturalGrowth.Root(c, bed, observed);
+    }
+    if (primary == null || !isLoaded(root) || level.getBlockState(pos) != observed) return null;
+    String species = NaturalGrowth.species(observed);
+    if (species == null) return null;
+    var scope = new NaturalGrowth(pos, species, primary);
+    var c = primary.owner();
+    // Vanilla can consume a genuine 2x2 sapling cluster. Only preserve actual paid stems of
+    // the same already-owned species, never grant new rights to a player's adjacent sapling.
+    for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+      if (dx == 0 && dz == 0) continue;
+      var adjacent = pos.offset(dx, 0, dz);
+      long k = adjacent.asLong();
+      var bed = c.beds.get(k);
+      if (bed == null || bed.cost <= 0 || bed.origin != CoreState.Origin.ECO
+          || c.protectedEdits.contains(k) || !bed.state.equals(original) || !isLoaded(k)) continue;
+      var actual = level.getBlockState(adjacent);
+      if (actual.is(observed.getBlock())) scope.paid.put(k, new NaturalGrowth.Root(c, bed, actual));
+    }
+    return scope;
+  }
+
+  private boolean stillOwned(NaturalGrowth.Root r, long k) {
+    return !r.owner().retired && r.owner().beds.get(k) == r.bed()
+        && r.bed().origin == CoreState.Origin.ECO && r.bed().cost > 0
+        && r.bed().state.equals(ident(r.start())) && !r.owner().protectedEdits.contains(k);
+  }
+
+  private void finishNaturalGrowth(NaturalGrowth scope, boolean completed) {
+    long main = scope.center.asLong();
+    var origin = scope.paid.get(main);
+    var stem = scope.changes.get(main);
+    var physical = isLoaded(main) ? level.getBlockState(scope.center) : null;
+    boolean adult = completed && stem != null && physical != null
+        && !scope.explicitEdits.contains(main) && stillOwned(origin, main)
+        && scope.stem(physical) && scope.paidTransition(origin, stem, physical, true);
+    for (var row : scope.changes.entrySet()) {
+      long k = row.getKey();
+      var edits = row.getValue();
+      var retained = scope.paid.get(k);
+      var at = edits.getFirst().pos();
+      if (completed && !scope.explicitEdits.contains(k) && isLoaded(k)) {
+        var result = level.getBlockState(at);
+        if ((k == main || adult) && retained != null && stillOwned(retained, k)
+            && scope.paidTransition(retained, edits, result, k == main)) {
+          externalEdit(at, retained.start(), result, retained, false);
+          continue;
+        }
+        if (adult && retained == null && scope.newTissue(edits, result)) {
+          externalEdit(at, edits.getFirst().old(), result, null, true);
+          continue;
+        }
+      }
+      for (var edit : edits) externalEdit(edit.pos(), edit.old(), edit.now(), null, false);
+    }
+  }
+
+  private void explicitGrowthEdit(long k) {
+    if (growth == null) return;
+    growth.explicitEdits.add(k);
+    var edits = growth.changes.remove(k);
+    if (edits != null) for (var edit : edits) externalEdit(edit.pos(), edit.old(), edit.now(), null, false);
+  }
+
   void changed(BlockPos pos, BlockState old, BlockState now) {
     if (old != now) changedGeometry(pos);
     if (mutating || old == now) return;
     long k = pos.asLong();
     ground.edited(k);
     if (!loaded || cores.isEmpty()) return;
+    if (growth != null && growth.capture(pos, old, now)) return;
+    externalEdit(pos, old, now, null, false);
+  }
+
+  private void externalEdit(BlockPos pos, BlockState old, BlockState now,
+      NaturalGrowth.Root retained, boolean newTreeTissue) {
+    long k = pos.asLong();
     if (offers.containsKey(k)) {
-      if (!old.isAir() || !touchedOffers.add(k)) {
+      if (retained != null || newTreeTissue || !old.isAir() || !touchedOffers.add(k)) {
         offers.remove(k);
         touchedOffers.remove(k);
       }
@@ -1119,6 +1246,28 @@ final class Ecosystem implements Closure.Space {
           topologyDirty = true;
         }
         var b = c.beds.get(k);
+        if (retained != null && c == retained.owner() && b == retained.bed()) {
+          if (old != now) {
+            b.revision++;
+            b.state = ident(now);
+            c.seq++;
+            markAreaDirty();
+          }
+          continue;
+        }
+        if (retained != null || newTreeTissue) {
+          if (b == null) continue; // Unenrolled native tree tissue is not a writable site.
+          if (newTreeTissue && b.clear && b.cost == 0
+              && b.origin == CoreState.Origin.ENROLLED && b.state.equals("minecraft:air")
+              && !c.protectedEdits.contains(k)) {
+            // The original empty-space-only consent cannot be used while physical tissue
+            // occupies this cell; do not adopt or charge for an additional unearned block.
+            b.revision++;
+            c.seq++;
+            markAreaDirty();
+            continue;
+          }
+        }
         if (b != null) {
           if (b.cost > 0 && b.state.equals(ident(old)) && now.isAir())
             recentlyBroken.put(k, new Broken(c, b, b.state, b.cost, level.getGameTime()));
@@ -1148,6 +1297,7 @@ final class Ecosystem implements Closure.Space {
   }
 
   void playerHarvest(BlockPos pos, BlockState old) {
+    explicitGrowthEdit(pos.asLong());
     var t = recentlyBroken.remove(pos.asLong());
     if (t == null || !t.expected.equals(ident(old))) return;
     var b = t.bed;
@@ -1208,7 +1358,7 @@ final class Ecosystem implements Closure.Space {
     }
   }
 
-  private void markAreaDirty() {
+  void markAreaDirty() {
     areaDirty = true;
     scan = null;
   }
@@ -1280,8 +1430,11 @@ final class Ecosystem implements Closure.Space {
   }
 
   private final Map<UUID, Integer> ringTurns = new HashMap<>();
+  // Single-server-thread work scratch, reused only for one complete synchronous scheduling pass.
+  private final ArrayList<CoreState> liveWork = new ArrayList<>();
+  private int[] usedWork = new int[0];
 
-  private boolean step(CoreState c, int ring, List<CoreState> live) {
+  private boolean step(CoreState c, int ring, List<CoreState> live, EngineModule.TickBudget budget) {
     var w = c.rings[ring];
     int limit = c.limit(ring);
     if (w.head() > limit || everColdClaims && !claims.neighborhood(w.nextPosition(limit)))
@@ -1289,9 +1442,9 @@ final class Ecosystem implements Closure.Space {
     workingCore = c;
     workingRing = ring;
     workingPeers = live;
-    int r = w.step(limit, openForCurrent, commitForCurrent);
-    // A competing site was rotated; account for that attempt, try another record. No fake frontier
-    // commit.
+    int r = w.stepBudgeted(limit, openForCurrent, commitForCurrent, budget);
+    // A competing site was rotated, or an exact held proof used a bounded slice without
+    // dispatch. Both charge a real scheduling attempt; neither fabricates a frontier commit.
     return r != 0 && r != -2;
   }
 
@@ -1300,12 +1453,90 @@ final class Ecosystem implements Closure.Space {
   private CoreState workingCore;
   private int workingRing;
   private List<CoreState> workingPeers;
+
+  // A 3x3x3 expansion can touch at most two sections on each axis. The actual section
+  // references and original ownership words are reused only within its synchronous,
+  // nonmutating neighbor walk, never across a commit or physics event.
+  private static final class ExpansionSection {
+    long generation;
+    SectionRead read;
+    long[][] words;
+    boolean ownerReady, hasForeign;
+  }
+
+  private final ExpansionSection[] expansion = new ExpansionSection[8];
+  private long expansionGeneration;
+  private int expansionX, expansionY, expansionZ;
+
+  private void beginLocalExpansion(long center) {
+    if (++expansionGeneration == 0) {
+      Arrays.fill(expansion, null);
+      expansionGeneration = 1;
+    }
+    expansionX = (BlockPos.getX(center) - 1) >> 4;
+    expansionY = (BlockPos.getY(center) - 1) >> 4;
+    expansionZ = (BlockPos.getZ(center) - 1) >> 4;
+  }
+
+  private Wave.Cell localExpansionCell(long p) {
+    int x = BlockPos.getX(p), y = BlockPos.getY(p), z = BlockPos.getZ(p);
+    if (y < level.getMinY() || y > level.getMaxY()) return Wave.Cell.UNKNOWN;
+    int dx = (x >> 4) - expansionX, dy = (y >> 4) - expansionY, dz = (z >> 4) - expansionZ;
+    if ((dx | dy | dz) < 0 || dx > 1 || dy > 1 || dz > 1)
+      throw new IllegalStateException("Wave used a nonadjacent expansion reference");
+    int slot = (dx << 2) | (dy << 1) | dz;
+    var s = expansion[slot];
+    if (s == null) expansion[slot] = s = new ExpansionSection();
+    if (s.generation != expansionGeneration) {
+      s.generation = expansionGeneration;
+      s.read = geometry(p);
+      s.ownerReady = false;
+      s.words = null;
+    }
+    var read = s.read;
+    if (read.sec == null
+        || !read.inside && !level.getWorldBorder().isWithinBounds(x + .5, z + .5))
+      return Wave.Cell.UNKNOWN;
+    if (!read.noSeals
+        && read.sec.getBlockState(x & 15, y & 15, z & 15).is(FrostRegistry.SEALS))
+      return Wave.Cell.WALL;
+    // Just like openForCurrent.at, ownership is queried only after a real physical PASS.
+    if (!s.ownerReady) {
+      s.words = claims.sectionWords(Wave.section(p));
+      s.hasForeign = claims.anyForeign(s.words, workingCore);
+      s.ownerReady = true;
+    }
+    if (!s.hasForeign) return Wave.Cell.PASS;
+    // Preserve the original first-UUID ownership lookup, including any anomalously overlapping
+    // serialized claims. A foreign mask alone would change that decision.
+    var who = claims.owner(s.words, (x & 15) | ((z & 15) << 4) | ((y & 15) << 8));
+    return who == null || who.equals(workingCore.id) ? Wave.Cell.PASS : Wave.Cell.FOREIGN;
+  }
+
   private final Wave.Space openForCurrent =
-      p -> {
-        var x = at(p);
-        if (x != Wave.Cell.PASS) return x;
-        var who = claims.get(p);
-        return who == null || who.equals(workingCore.id) ? x : Wave.Cell.FOREIGN;
+      new Wave.Space() {
+        @Override
+        public Wave.Cell at(long p) {
+          var x = Ecosystem.this.at(p);
+          if (x != Wave.Cell.PASS) return x;
+          var who = claims.get(p);
+          return who == null || who.equals(workingCore.id) ? x : Wave.Cell.FOREIGN;
+        }
+
+        @Override
+        public boolean stableDuringExpansion() {
+          return true;
+        }
+
+        @Override
+        public void beginExpansion(long center) {
+          beginLocalExpansion(center);
+        }
+
+        @Override
+        public Wave.Cell atNeighbor(long p) {
+          return localExpansionCell(p);
+        }
       };
   private final Wave.Visit commitForCurrent = this::visitCurrent;
 
@@ -1351,9 +1582,13 @@ final class Ecosystem implements Closure.Space {
    * UUID; not by RR order.
    */
   static int lowerBound(long root, long p) {
-    int x = Math.abs(BlockPos.getX(root) - BlockPos.getX(p)),
-        y = Math.abs(BlockPos.getY(root) - BlockPos.getY(p)),
-        z = Math.abs(BlockPos.getZ(root) - BlockPos.getZ(p));
+    return lowerBoundDelta(
+        Math.abs(BlockPos.getX(root) - BlockPos.getX(p)),
+        Math.abs(BlockPos.getY(root) - BlockPos.getY(p)),
+        Math.abs(BlockPos.getZ(root) - BlockPos.getZ(p)));
+  }
+
+  static int lowerBoundDelta(int x, int y, int z) {
     int lo = Math.min(x, Math.min(y, z)),
         hi = Math.max(x, Math.max(y, z)),
         mid = x + y + z - lo - hi;
@@ -1362,12 +1597,12 @@ final class Ecosystem implements Closure.Space {
 
   private boolean canArriveFirst(CoreState current, long p, int d, List<CoreState> live) {
     long mine = current.arrival(d);
+    boolean insideCurrentClosed = current.closure.state() == Closure.Seal.CLOSED
+        && current.closure.includes(p);
     for (int i = 0; i < live.size(); i++) {
       var other = live.get(i);
       if (other == current || other.tempo() == 0) continue;
-      if (current.closure.state() == Closure.Seal.CLOSED
-              && current.closure.includes(p)
-              && !current.closure.includes(other.root)
+      if (insideCurrentClosed && !current.closure.includes(other.root)
           || other.closure.state() == Closure.Seal.CLOSED && !other.closure.includes(p)) continue;
       int head = other.rings[0].head();
       if (head == Integer.MAX_VALUE) continue;
@@ -1404,10 +1639,14 @@ final class Ecosystem implements Closure.Space {
     b.habitatNs += t1 - t0;
     b.networkNs += t2 - t1;
     b.sectionNs += t3 - t2;
-    var live = cores.values().stream().filter(c -> !c.retired && rootLoaded(c)).toList();
+    liveWork.clear();
+    for (var c : cores.values()) if (!c.retired && rootLoaded(c)) liveWork.add(c);
+    var live = liveWork;
     if (live.isEmpty()) return;
     int perCore = live.size() == 1 ? 256 : 128;
-    int[] usedBy = new int[live.size()];
+    if (usedWork.length < live.size()) usedWork = new int[live.size()];
+    else Arrays.fill(usedWork, 0, live.size(), 0);
+    int[] usedBy = usedWork;
     // Partition a small, actual charged share for certifying loaded habitat. The only proof
     // still consists of SIX checked real faces per dequeue. Its work is bounded by the same
     // deadline, 256-pop ceiling and per-core deficit as the ordinary expansion.
@@ -1464,7 +1703,7 @@ final class Ecosystem implements Closure.Space {
           boolean did = false;
           for (int j = 0; j < 3; j++) {
             int ring = Math.floorMod(index++, 3);
-            if (!memoryStopped && c.tempo() > 0 && step(c, ring, live)) {
+            if (!memoryStopped && c.tempo() > 0 && step(c, ring, live, b)) {
               did = true;
               break;
             }
@@ -1530,6 +1769,11 @@ final class Ecosystem implements Closure.Space {
         c == null ? 0 : Arrays.stream(c.rings).mapToInt(Wave::parkedSections).sum(),
         memoryStopped || journal.queuedBytes.get() >= Journal.MAX_QUEUE,
         biomes.oldest());
+  }
+
+  /** Peek only. Do not finish journal loading, warm cold pages, or run a topology rebuild for a lens. */
+  boolean observationReady() {
+    return loaded && !broken && journal.fault == null && !topologyDirty;
   }
 
   CoreState stored(UUID id) {

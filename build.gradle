@@ -136,7 +136,7 @@ java {
 jar {
 	inputs.property "archivesName", project.base.archivesName
 
-	from("README.md") {
+	from(["README.md", "README.en.md"]) {
 		rename { "${it}_convert-table" }
 	}
 }

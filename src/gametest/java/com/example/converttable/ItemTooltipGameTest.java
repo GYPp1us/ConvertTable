@@ -1,6 +1,9 @@
 package com.example.converttable;
 
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -67,7 +70,21 @@ final class ItemTooltipGameTest {
         var items = context.computeOnClient(mc -> BuiltInRegistries.ITEM.stream()
             .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(ConvertTable.MOD_ID))
             .map(ItemStack::new).toList());
-        if (items.size() != 10) throw new AssertionError("Unexpected mod item count: " + items.size());
+        // The four renamed slates retain their original IDs. World-only cores,
+        // ash and the escort do not get collectible item registrations.
+        Set<String> expected = Set.of(
+            "black_gold_conversion_table", "end_conversion_table", "sculk_conversion_table",
+            "crystal_table", "catalyst_pedestal", "connection_rod",
+            "boughbound_reverie", "stillwater_palimpsest", "unbroken_cognizance", "unwrought_facet",
+            "limen_buvega", "quaestio_kytiai", "intuitus_oguna", "lux_liosa", "recessus_flota",
+            "vallum_herma", "venatus_vidima", "arcanum_valama");
+        Set<String> found = items.stream().map(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).getPath())
+            .collect(Collectors.toSet());
+        if (!found.equals(expected)) {
+            var missing = new TreeSet<>(expected); missing.removeAll(found);
+            var extra = new TreeSet<>(found); extra.removeAll(expected);
+            throw new AssertionError("Registered item mismatch: missing=" + missing + ", extra=" + extra);
+        }
         for (ItemStack stack : items) {
             var style = stack.get(DataComponents.TOOLTIP_STYLE);
             if (style == null || !style.getNamespace().equals(ConvertTable.MOD_ID))

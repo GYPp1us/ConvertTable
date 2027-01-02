@@ -14,6 +14,7 @@
     "convert_table.engine.mixins.json",
     "convert_table.altar.mixins.json",
     "convert_table.core.mixins.json",
+    "convert_table.survey.mixins.json",
     "convert_table.arrays.mixins.json"
   ],
   "entrypoints": {
@@ -22,23 +23,28 @@
       "com.conval.converttable.biosphere.engine.EngineModule",
       "com.conval.converttable.biosphere.altar.AltarBindings",
       "com.conval.converttable.biosphere.core.ClimateDesk",
+      "com.conval.converttable.biosphere.guide.FieldGuide",
       "com.conval.converttable.biosphere.arrays.ArrayModule"
     ],
     "client": [
       "com.example.converttable.ConvertTableClient",
       "com.conval.converttable.biosphere.altar.AltarClient",
       "com.conval.converttable.biosphere.core.ArmillaryClient",
+      "com.conval.converttable.biosphere.guide.FieldGuideClient",
       "com.conval.converttable.biosphere.arrays.ArrayClient"
     ],
     "jei_mod_plugin": [
-      "com.example.converttable.compat.ConversionJeiPlugin"
+      "com.example.converttable.compat.ConversionJeiPlugin",
+      "com.conval.converttable.biosphere.guide.compat.SnowJei"
     ],
     "rei_client": [
-      "com.example.converttable.compat.ConversionReiPlugin"
+      "com.example.converttable.compat.ConversionReiPlugin",
+      "com.conval.converttable.biosphere.guide.compat.SnowRei"
     ],
     "convert_table:frost_content": [
       "com.conval.converttable.biosphere.engine.EngineFactory",
       "com.conval.converttable.biosphere.altar.AltarContent",
+      "com.conval.converttable.biosphere.guide.GuideContent",
       "com.conval.converttable.biosphere.arrays.ArrayBlocks"
     ]
   },

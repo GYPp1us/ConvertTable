@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "witness": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "convert_table:arcanum_valama"
+    },
+    "title": {
+      "translate": "snowlesson.convert_table.read.title"
+    },
+    "description": {
+      "translate": "snowlesson.convert_table.read.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "witness"
+    ]
+  ],
+  "parent": "convert_table:snowline/root"
+}

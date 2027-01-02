@@ -4,7 +4,9 @@ import it.unimi.dsi.fastutil.ints.*;
 import it.unimi.dsi.fastutil.longs.*;
 import it.unimi.dsi.fastutil.shorts.Short2IntOpenHashMap;
 import java.io.*;
+import java.nio.ByteBuffer;
 import java.util.*;
+import java.util.function.BooleanSupplier;
 import java.util.zip.CRC32;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -20,13 +22,28 @@ final class Wave {
 
   interface Space {
     Cell at(long pos);
+
+    // Only the synchronous real server read path opts in. Generic callers may have
+    // interleaved mutations, so their observations are never memoized implicitly.
+    default boolean stableDuringExpansion() { return false; }
+
+    default void beginExpansion(long center) {}
+
+    default Cell atNeighbor(long pos) { return at(pos); }
   }
 
   interface Visit {
     boolean commit(long pos, int distance);
   }
 
-  record Direction(int x, int y, int z, int cost, int[][] intermediates) {}
+  record Direction(int x, int y, int z, int cost, int index, int[][] intermediates,
+      int[] intermediateIndices) {}
+
+  private static int neighborIndex(int x, int y, int z) {
+    return (x + 1) * 9 + (y + 1) * 3 + z + 1;
+  }
+
+  private static final Cell[] CELLS = Cell.values();
 
   static final Direction[] DIRECTIONS;
 
@@ -47,7 +64,9 @@ final class Wave {
                   y,
                   z,
                   new int[] {0, 10, 14, 17}[Integer.bitCount(mask)],
-                  sub.toArray(int[][]::new)));
+                  neighborIndex(x, y, z),
+                  sub.toArray(int[][]::new),
+                  sub.stream().mapToInt(a -> neighborIndex(a[0], a[1], a[2])).toArray()));
         }
     DIRECTIONS = dirs.toArray(Direction[]::new);
   }
@@ -108,6 +127,22 @@ final class Wave {
       }
     }
 
+    private int distanceBytes() {
+      return 2 + count * 6;
+    }
+
+    private void encodeDistances(ByteBuffer out) {
+      out.putShort((short) count);
+      if (dense != null) {
+        for (short i = 0; i < 4096; i++)
+          if (dense[i] != 0) out.putShort(i).putInt(dense[i] - 1);
+      } else
+        for (var it = sparse.short2IntEntrySet().fastIterator(); it.hasNext(); ) {
+          var e = it.next();
+          out.putShort(e.getShortKey()).putInt(e.getIntValue());
+        }
+    }
+
     void writeDistances(DataOutput out) throws IOException {
       out.writeShort(count);
       if (dense != null) {
@@ -133,19 +168,26 @@ final class Wave {
     }
 
     byte[] bits() throws IOException {
+      return encodeBits(reached);
+    }
+
+    static byte[] encodeBits(long[] reached) throws IOException {
       int n = 0;
       for (long word : reached) n += Long.bitCount(word);
-      var raw = new ByteArrayOutputStream();
-      var out = new DataOutputStream(raw);
-      if (n == 4096) out.writeByte(0);
-      else if (n * 2 < 512) {
-        out.writeByte(1);
-        for (int i = 0; i < 4096; i++) if (reached(i)) out.writeShort(i);
-      } else {
-        out.writeByte(2);
-        for (long word : reached) out.writeLong(Long.reverseBytes(word));
+      if (n == 4096) return new byte[] {0};
+      if (n * 2 < 512) {
+        // Exact old sparse layout: ascending occupied indices, big-endian 16-bit values.
+        var raw = ByteBuffer.allocate(1 + n * 2);
+        raw.put((byte) 1);
+        for (int w = 0; w < reached.length; w++)
+          for (long bits = reached[w]; bits != 0; bits &= bits - 1)
+            raw.putShort((short) (w * 64 + Long.numberOfTrailingZeros(bits)));
+        return raw.array();
       }
-      return raw.toByteArray();
+      var raw = ByteBuffer.allocate(513);
+      raw.put((byte) 2);
+      for (long word : reached) raw.putLong(Long.reverseBytes(word));
+      return raw.array();
     }
 
     void decode(byte[] b) throws IOException {
@@ -198,14 +240,14 @@ final class Wave {
   }
 
   private static byte[] packed(Page page) throws IOException {
-    var bytes = new ByteArrayOutputStream();
-    try (var out = new DataOutputStream(bytes)) {
-      var bits = page.bits();
-      out.writeShort(bits.length);
-      out.write(bits);
-      page.writeDistances(out);
-    }
-    return bytes.toByteArray();
+    // Cold-page storage is still exactly: bit-payload length, bit-payload, distance count,
+    // then the original sparse iteration (or dense ascending) cell/cost pairs. Allocate the
+    // immutable final array once instead of growing and copying a stream on the server thread.
+    var bits = page.bits();
+    var bytes = ByteBuffer.allocate(2 + bits.length + page.distanceBytes());
+    bytes.putShort((short) bits.length).put(bits);
+    page.encodeDistances(bytes);
+    return bytes.array();
   }
 
   private static Page unpack(byte[] raw) throws IOException {
@@ -262,6 +304,18 @@ final class Wave {
     }
   }
 
+  private static final long[] EMPTY_OBSERVATION_PAGE = new long[64];
+
+  /** One already committed page. Null means cold; zero means known not committed at this sample.
+   * This path deliberately never calls resident(), pending(), working() or the page journal. */
+  long[] observationPage(long section) {
+    if (cold.contains(section)) return null;
+    var page = pages.get(section);
+    return page == null ? EMPTY_OBSERVATION_PAGE : page.reached.clone();
+  }
+
+  static boolean neverAllocated(long[] observed) { return observed == EMPTY_OBSERVATION_PAGE; }
+
   int coldCount() {
     return cold.size();
   }
@@ -305,9 +359,6 @@ final class Wave {
     final long[] pending = new long[64];
     int records;
 
-    boolean has(int loc) {
-      return (pending[loc >>> 6] & (1L << (loc & 63))) != 0;
-    }
   }
 
   private final Long2ObjectOpenHashMap<FrontPage> frontierSections = new Long2ObjectOpenHashMap<>();
@@ -341,14 +392,38 @@ final class Wave {
     enqueue(pos, d);
   }
 
+  /**
+   * Only called after the stable neighbor read contract: needs and all intervening physical
+   * checks refer to the same, unmodified Wave. There is exactly one Direction for this target.
+   * Preserve the same first-page allocation, dirty stamp, distance, FIFO and pending-bit order.
+   */
+  private void offerPrepared(long pos, int d, long sec, short i, Page page, int previous) {
+    if (page == null) {
+      page = new Page();
+      pages.put(sec, page);
+      if (recentSection == sec) recentPage = page;
+    }
+    if (previous == Integer.MAX_VALUE) entries++;
+    page.stamp = 0;
+    page.put(i, d);
+    enqueue(pos, d, sec, i);
+  }
+
   private void track(long pos) {
-    var f = frontierSections.computeIfAbsent(section(pos), k -> new FrontPage());
-    int i = local(pos);
-    f.pending[i >>> 6] |= 1L << (i & 63);
+    track(section(pos), local(pos));
+  }
+
+  private void track(long section, int index) {
+    var f = frontierSections.computeIfAbsent(section, k -> new FrontPage());
+    f.pending[index >>> 6] |= 1L << (index & 63);
     f.records++;
   }
 
   private void enqueue(long pos, int d) {
+    enqueue(pos, d, section(pos), local(pos));
+  }
+
+  private void enqueue(long pos, int d, long section, short index) {
     int slot = d % N;
     LongArrayFIFOQueue bucket = lanes[slot];
     if (bucket == null || laneCost[slot] != d) {
@@ -360,7 +435,7 @@ final class Wave {
       lanes[slot] = bucket;
       laneCost[slot] = d;
     }
-    track(pos);
+    track(section, index);
     bucket.enqueue(pos);
     queued++;
     if (d < min) min = d;
@@ -419,9 +494,7 @@ final class Wave {
     throw new NoSuchElementException("no eligible position");
   }
 
-  private boolean heldCanShorten(long pos, int d) {
-    return !holdCosts.isEmpty() && heldIndex.earlier(pos, d, holdCosts.firstIntKey());
-  }
+  private static final BooleanSupplier UNLIMITED = () -> true;
 
   /**
    * Every still admissible path has a first not-yet-settled site on the current Dial frontier. The
@@ -444,26 +517,37 @@ final class Wave {
           if (cold.contains(key)) return floor;
           Page pg = pages.get(key);
           if (pg == null) return floor;
-          for (int x = Math.max(px - radius, sx << 4);
-              x <= Math.min(px + radius, (sx << 4) + 15);
-              x++)
-            for (int y = Math.max(py - radius, sy << 4);
-                y <= Math.min(py + radius, (sy << 4) + 15);
-                y++)
-              for (int z = Math.max(pz - radius, sz << 4);
-                  z <= Math.min(pz + radius, (sz << 4) + 15);
-                  z++) {
-                int local = (x & 15) | ((z & 15) << 4) | ((y & 15) << 8);
-                if (!front.has(local) || pg.reached(local)) continue;
-                int d = pg.best((short) local);
+          // Each local x row is a contiguous 16-bit slice of the page's actual
+          // frontier/reached words. Scan only eligible points inside the same near box.
+          int x0 = sx << 4;
+          int lx = Math.max(px - radius, x0) - x0;
+          int hx = Math.min(px + radius, x0 + 15) - x0;
+          int clip = ((1 << (hx - lx + 1)) - 1) << lx;
+          for (int y = Math.max(py - radius, sy << 4);
+              y <= Math.min(py + radius, (sy << 4) + 15);
+              y++)
+            for (int z = Math.max(pz - radius, sz << 4);
+                z <= Math.min(pz + radius, (sz << 4) + 15);
+                z++) {
+              int row = ((z & 15) << 4) | ((y & 15) << 8);
+              int word = row >>> 6, shift = row & 63;
+              int bits =
+                  clip
+                      & (int) (front.pending[word] >>> shift)
+                      & ~(int) (pg.reached[word] >>> shift);
+              while (bits != 0) {
+                int localX = Integer.numberOfTrailingZeros(bits);
+                bits &= bits - 1;
+                int d = pg.best((short) (row | localX));
                 if (d == Integer.MAX_VALUE) continue;
-                long q = BlockPos.asLong(x, y, z);
-                long dist = (long) Math.max(floor, d) + Ecosystem.lowerBound(q, target);
+                long dist = (long) Math.max(floor, d)
+                    + Ecosystem.lowerBoundDelta(Math.abs(x0 + localX - px), Math.abs(y - py), Math.abs(z - pz));
                 if (dist < result) {
                   result = (int) dist;
                   if (result == floor) return result;
                 }
               }
+            }
         }
     // Unexamined sites lie at Chebyshev radius+1 or farther, costing >= 10*(radius+1).
     if (cap - floor > 29) {
@@ -479,13 +563,12 @@ final class Wave {
         int x0 = SectionPos.x(section) << 4,
             y0 = SectionPos.y(section) << 4,
             z0 = SectionPos.z(section) << 4;
-        long near =
-            BlockPos.asLong(
-                Math.max(x0, Math.min(x0 + 15, px)),
-                Math.max(y0, Math.min(y0 + 15, py)),
-                Math.max(z0, Math.min(z0 + 15, pz)));
+        int ax = Math.max(x0, Math.min(x0 + 15, px)),
+            ay = Math.max(y0, Math.min(y0 + 15, py)),
+            az = Math.max(z0, Math.min(z0 + 15, pz));
         int base =
-            (int) Math.min(Integer.MAX_VALUE, (long) floor + Ecosystem.lowerBound(near, target));
+            (int) Math.min(Integer.MAX_VALUE, (long) floor
+                + Ecosystem.lowerBoundDelta(Math.abs(ax - px), Math.abs(ay - py), Math.abs(az - pz)));
         if (base >= broad) continue;
         var pg = pages.get(section);
         if (inspect <= 0 || cold.contains(section) || pg == null) {
@@ -506,7 +589,10 @@ final class Wave {
             int at = pg.best((short) index);
             if (at == Integer.MAX_VALUE) continue;
             long v =
-                (long) Math.max(floor, at) + Ecosystem.lowerBound(position(section, index), target);
+                (long) Math.max(floor, at) + Ecosystem.lowerBoundDelta(
+                    Math.abs(x0 + (index & 15) - px),
+                    Math.abs(y0 + (index >> 8) - py),
+                    Math.abs(z0 + ((index >> 4) & 15) - pz));
             if (v < localBest) localBest = (int) v;
           }
           if (inspect < 0 || localBest == base) break;
@@ -549,17 +635,48 @@ final class Wave {
   }
 
   int step(int maxDistance, Space world, Visit visit) {
+    // The synchronous test/standalone path finishes the exact proof within this call.
+    int r;
+    do r = stepBudgeted(maxDistance, world, visit, UNLIMITED); while (r == -3);
+    return r;
+  }
+
+  int stepBudgeted(int maxDistance, Space world, Visit visit, BooleanSupplier time) {
     if (head() > maxDistance || head() == Integer.MAX_VALUE) return 0;
     long pos = nextPosition(maxDistance);
     boolean delayed = preferHeld(maxDistance) || min > maxDistance;
     int d = delayed ? holds.get(pos) : min;
     if (!cold.isEmpty())
-      for (int x : new int[] {-1, 1})
-        for (int y : new int[] {-1, 1})
-          for (int z : new int[] {-1, 1}) if (!resident(section(offset(pos, x, y, z)))) return -2;
+      for (int x = -1; x <= 1; x += 2)
+        for (int y = -1; y <= 1; y += 2)
+          for (int z = -1; z <= 1; z += 2) if (!resident(section(offset(pos, x, y, z)))) return -2;
+    var section = section(pos);
+    var pg = pages.get(section);
+    short i = local(pos);
+    boolean stale = pg.reached(i) || pg.best(i) != d;
+    boolean requeue = delayed && min < d;
+    Cell here = null;
+    boolean heldEarlier = false;
+    // Stage the exact held proof BEFORE taking the queue record, changing serviceCycle,
+    // marking a claim or mutating world state. Other cores may advance between slices;
+    // on resume this physical/ownership read is fresh. This wave has not changed at all.
+    if (!stale && !requeue) {
+      here = world.at(pos);
+      if (here == Cell.PASS && !holdCosts.isEmpty()) {
+        int minimum = holdCosts.firstIntKey();
+        int proof = time == UNLIMITED
+            ? (heldIndex.earlier(pos, d, minimum) ? HeldDistances.YES : HeldDistances.NO)
+            : heldIndex.earlierBounded(pos, d, minimum, time);
+        if (proof == HeldDistances.PENDING) return -3; // a charged real proof slice, not a frontier commit
+        heldEarlier = proof == HeldDistances.YES;
+      }
+    }
+    // A completed immutable negative proof survives this admission pause; it will be
+    // re-used only for the same query on the same unmodified held index, after a fresh
+    // world/ownership read. Do not start the indivisible dispatch after its deadline.
+    if (!time.getAsBoolean()) return -3;
     serviceCycle++;
-    if (delayed) removeHeld(pos, d);
-    else {
+    if (!delayed) {
       var queue = bands.get(d);
       queue.dequeueLong();
       queued--;
@@ -572,57 +689,126 @@ final class Wave {
         min = bands.isEmpty() ? Integer.MAX_VALUE : bands.firstIntKey();
       }
     }
-    var section = section(pos);
     var front = frontierSections.get(section);
-    if (--front.records == 0) frontierSections.remove(section);
-    var pg = pages.get(section(pos));
-    short i = local(pos);
-    if (pg.reached(i) || pg.best(i) != d) return 1;
-    front.pending[i >>> 6] &=
-        ~(1L << (i & 63)); // stale entries for other costs cannot resurrect an old candidate
+    // A held retry is only removed after its result is known. The point's exact cost plus
+    // distance to itself equals d, never strictly less than d, so leaving it temporarily in
+    // the held search cannot turn a denial into a positive proof. During the one synchronous
+    // visit, the scheduler inspects other waves, not this wave's transient record.
+    if (!delayed && --front.records == 0) frontierSections.remove(section);
+    if (stale) {
+      if (delayed) finishHeld(pos, d, section, front);
+      return 1;
+    }
+    if (!delayed) front.pending[i >>> 6] &= ~(1L << (i & 63));
     // Resumed expensive candidates re-enter their exact ordinary band behind any
     // cheaper runnable records; an under-explored ordinary lane cannot be bypassed.
-    if (delayed && min < d) {
+    if (requeue) {
+      finishHeld(pos, d, section, front);
+      front.pending[i >>> 6] &= ~(1L << (i & 63));
       enqueue(pos, d);
       return -1;
     }
-    Cell here = world.at(pos);
-    if (here == Cell.UNKNOWN) {
-      park(pos, pos);
+    if (here != Cell.PASS) {
+      if (delayed) {
+        finishHeld(pos, d, section, front);
+        front.pending[i >>> 6] &= ~(1L << (i & 63));
+      }
+      if (here == Cell.UNKNOWN) park(pos, pos);
       return 1;
     }
-    if (here != Cell.PASS) return 1;
-    if (heldCanShorten(pos, d) || !visit.commit(pos, d)) {
-      hold(pos, d);
+    if (heldEarlier || !visit.commit(pos, d)) {
+      if (!delayed) hold(pos, d);
+      else {
+        holds.getAndMoveToLast(pos);
+        // A former last record would have removed this FrontierPage in the original
+        // dequeue/requeue, dropping all stale pending bits. Keep that exact behavior.
+        if (front.records == 1) {
+          frontierSections.remove(section);
+          track(pos);
+        } else front.pending[i >>> 6] |= 1L << (i & 63);
+      }
       return -1;
+    }
+    if (delayed) {
+      finishHeld(pos, d, section, front);
+      front.pending[i >>> 6] &= ~(1L << (i & 63));
     }
     pg.stamp = 0;
     pg.mark(i);
     depth = Math.max(depth, d);
     settled++;
+    // The real server thread has completed visit.commit, and the expansion below only
+    // changes this Wave's own frontier/parks. Reuse a real neighbor observation within this
+    // single pop; never between pops, across world/claim mutations, or for generic callers.
+    boolean stable = world.stableDuringExpansion();
+    world.beginExpansion(pos);
+    long known = 0, values = 0;
+    int px = BlockPos.getX(pos), py = BlockPos.getY(pos), pz = BlockPos.getZ(pos);
     for (Direction dir : DIRECTIONS) {
-      long to = offset(pos, dir.x, dir.y, dir.z);
+      long to = BlockPos.asLong(px + dir.x, py + dir.y, pz + dir.z);
       int nd = d + dir.cost;
-      if (!needs(to, nd)) continue;
-      Cell target = world.at(to);
+      long targetSection = 0;
+      short targetIndex = 0;
+      Page targetPage = null;
+      int previous = Integer.MAX_VALUE;
+      if (stable) {
+        targetSection = section(to);
+        if (!cold.isEmpty() && !resident(targetSection)) continue;
+        targetPage = working(targetSection);
+        targetIndex = local(to);
+        if (targetPage != null) {
+          if (targetPage.reached(targetIndex)) continue;
+          previous = targetPage.best(targetIndex);
+          if (previous <= nd) continue;
+        }
+      } else if (!needs(to, nd)) continue;
+      long bit = 1L << dir.index;
+      Cell target;
+      if (stable && (known & bit) != 0) target = CELLS[(int) (values >>> (2 * dir.index)) & 3];
+      else {
+        target = world.atNeighbor(to);
+        if (stable) {
+          known |= bit;
+          values |= (long) target.ordinal() << (2 * dir.index);
+        }
+      }
       if (target == Cell.UNKNOWN) {
         park(pos, to);
         continue;
       }
       if (target != Cell.PASS) continue;
       boolean valid = true;
-      for (int[] middle : dir.intermediates) {
-        long mp = offset(pos, middle[0], middle[1], middle[2]);
-        Cell c = world.at(mp);
+      for (int mi = 0; mi < dir.intermediates.length; mi++) {
+        int[] middle = dir.intermediates[mi];
+        long mp = BlockPos.asLong(px + middle[0], py + middle[1], pz + middle[2]);
+        int index = dir.intermediateIndices[mi];
+        bit = 1L << index;
+        Cell c;
+        if (stable && (known & bit) != 0) c = CELLS[(int) (values >>> (2 * index)) & 3];
+        else {
+          c = world.atNeighbor(mp);
+          if (stable) {
+            known |= bit;
+            values |= (long) c.ordinal() << (2 * index);
+          }
+        }
         if (c != Cell.PASS) {
           if (c == Cell.UNKNOWN) park(pos, mp);
           valid = false;
           break;
         }
       }
-      if (valid) offer(to, nd);
+      if (valid) {
+        if (stable) offerPrepared(to, nd, targetSection, targetIndex, targetPage, previous);
+        else offer(to, nd);
+      }
     }
     return 1;
+  }
+
+  private void finishHeld(long pos, int distance, long section, FrontPage front) {
+    removeHeld(pos, distance);
+    if (--front.records == 0) frontierSections.remove(section);
   }
 
   private void park(long source, long target) {

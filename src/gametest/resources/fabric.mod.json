@@ -9,6 +9,7 @@
   ],
   "entrypoints": {
     "fabric-client-gametest": [
+      "com.conval.converttable.biosphere.survey.SurveyReaderJourney",
       "com.example.converttable.ConversionTableClientGameTest",
       "com.conval.converttable.biosphere.altar.SpiritAtlasGameTest",
       "com.conval.converttable.biosphere.core.ClimatePlayerJourney",
@@ -20,6 +21,8 @@
       "com.conval.converttable.biosphere.engine.EngineEconomyGameTest",
       "com.conval.converttable.biosphere.altar.AltarGameTest",
       "com.conval.converttable.biosphere.core.ClimateFrontDoorTest",
+      "com.conval.converttable.biosphere.survey.SurveyFieldGameTest",
+      "com.conval.converttable.biosphere.engine.ContourObservationGameTest",
       "com.conval.converttable.biosphere.arrays.ArrayNativeTest"
     ]
   }

@@ -187,6 +187,26 @@ final class EngineTest {
     }
   }
 
+  @Test
+  void exactHeldWitnessIsRevokedWhenItsCellDisappearsOrIsReplaced() {
+    var index = new HeldDistances();
+    long near = p(-16, 112, -17), next = p(-15, 112, -17), distant = p(-40, 112, -40);
+    index.put(near, 10);
+    index.put(distant, 0);
+    assertTrue(index.earlier(near, 11, 0));
+    assertTrue(index.earlier(next, 21, 0));
+    assertFalse(index.earlier(next, 20, 0)); // exact weighted equality is not earlier
+    index.remove(near, 10);
+    assertFalse(index.earlier(next, 21, 0));
+    index.put(near, 12);
+    assertTrue(index.earlier(next, 23, 0));
+    index.put(near, 80);
+    assertFalse(index.earlier(next, 23, 0));
+    index.remove(near, 80);
+    index.remove(distant, 0);
+    assertFalse(index.earlier(next, 100, 0));
+  }
+
   static void minute(Book b, int area, int ash) {
     for (int i = 0; i < 1200; i++) b.advance(new int[] {area, 0, 0, 0}, ash, 0, false);
     b.settleCredits(false, 0);
@@ -608,6 +628,42 @@ final class EngineTest {
             assertTrue(lower <= exact, "a reachable pending contender was excluded");
         }
       for (int n = 0; n < 10; n++) w.step(900, room, (q, d) -> true);
+    }
+  }
+
+  @Test
+  void clippedNearRowsMatchTheExactPendingCellScanAcrossNegativeSectionEdges() {
+    long root = p(-16, 112, -16);
+    Wave w = new Wave(root);
+    Wave.Space room =
+        q ->
+            Math.abs(BlockPos.getX(q) + 16) <= 5
+                    && Math.abs(BlockPos.getY(q) - 112) <= 5
+                    && Math.abs(BlockPos.getZ(q) + 16) <= 5
+                ? Wave.Cell.PASS
+                : Wave.Cell.WALL;
+    for (int stage = 0; stage < 12; stage++) {
+      int floor = w.head();
+      assertNotEquals(Integer.MAX_VALUE, floor);
+      for (int j = 0; j < 15; j++) {
+        int px = -19 + (j % 6), py = 109 + ((j * 3 + stage) % 7),
+            pz = -19 + ((j * 5 + stage) % 7);
+        long target = p(px, py, pz);
+        for (int gap : new int[] {0, 9, 10, 19, 20, 29}) {
+          int cap = floor + gap, radius = Math.min(2, gap / 10);
+          int expected = Math.min(cap, floor + radius * 10 + 9) + 1;
+          for (int x = px - radius; x <= px + radius; x++)
+            for (int y = py - radius; y <= py + radius; y++)
+              for (int z = pz - radius; z <= pz + radius; z++) {
+                long cell = p(x, y, z);
+                int d = w.distance(cell);
+                if (!w.reached(cell) && d != Integer.MAX_VALUE)
+                  expected = Math.min(expected, Math.max(floor, d) + Ecosystem.lowerBound(cell, target));
+              }
+          assertEquals(expected, w.contenderBound(target, floor, cap));
+        }
+      }
+      for (int n = 0; n < 15; n++) w.step(300, room, (q, d) -> true);
     }
   }
 

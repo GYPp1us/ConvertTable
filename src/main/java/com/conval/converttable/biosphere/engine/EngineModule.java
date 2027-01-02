@@ -26,6 +26,13 @@ public final class EngineModule implements ModInitializer {
     return LEVELS.computeIfAbsent(level, Ecosystem::new);
   }
 
+  /** Unlike level(), an observation can never open storage for a new dimension. */
+  static Ecosystem observed(ServerLevel level) {
+    if (!level.getServer().isSameThread())
+      throw new IllegalStateException("Contour queries require the server thread");
+    return LEVELS.get(level);
+  }
+
   @Override
   public void onInitialize() {
     CORE_TYPE =
@@ -38,6 +45,7 @@ public final class EngineModule implements ModInitializer {
           for (var l : s.getAllLevels()) level(l);
         });
     ServerTickEvents.END_SERVER_TICK.register(EngineModule::tick);
+    SurveyContours.register();
     ServerLifecycleEvents.END_DATA_PACK_RELOAD.register(
         (s, m, ok) -> {
           if (ok) for (var l : s.getAllLevels()) level(l).reload();
@@ -95,6 +103,12 @@ public final class EngineModule implements ModInitializer {
         });
   }
 
+  public static void naturalGrowth(ServerLevel level, BlockPos pos, BlockState state, Runnable vanilla) {
+    var e = LEVELS.get(level);
+    if (e == null) vanilla.run();
+    else e.naturalGrowth(pos, state, vanilla);
+  }
+
   public static void changed(Level l, BlockPos p, BlockState old, BlockState now) {
     if (l instanceof ServerLevel s) {
       var e = LEVELS.get(s);
@@ -136,8 +150,8 @@ public final class EngineModule implements ModInitializer {
         }
     }
     long prelude = System.nanoTime() - started;
-    var active =
-        LEVELS.values().stream().filter(e -> e.level.getServer() == server && e.active()).toList();
+    var active = new ArrayList<Ecosystem>(LEVELS.size());
+    for (var e : LEVELS.values()) if (e.level.getServer() == server && e.active()) active.add(e);
     if (!budget.paused && !active.isEmpty()) {
       for (int n = 0; n < active.size() && budget.time(); n++) {
         var e = active.get(Math.floorMod(rr + n, active.size()));
@@ -169,7 +183,7 @@ public final class EngineModule implements ModInitializer {
     measuring = false;
   }
 
-  static final class TickBudget {
+  static final class TickBudget implements java.util.function.BooleanSupplier {
     final long start;
     final boolean paused;
     int pops, writes, sections, columns;
@@ -182,6 +196,11 @@ public final class EngineModule implements ModInitializer {
 
     boolean time() {
       return !paused && System.nanoTime() - start < 475_000;
+    }
+
+    @Override
+    public boolean getAsBoolean() {
+      return time();
     }
 
     boolean fits(long estimated) {
