@@ -46,7 +46,7 @@ jobs:
           echo "mc_version=$(read_prop minecraft_version)" >> "$GITHUB_OUTPUT"
           echo "loader_version=$(read_prop loader_version)" >> "$GITHUB_OUTPUT"
           echo "fabric_api_version=$(read_prop fabric_api_version)" >> "$GITHUB_OUTPUT"
-          if grep -q 'enableGameTests' build.gradle; then
+          if grep -qE 'enableGameTests[[:space:]]*=[[:space:]]*true' build.gradle; then
             echo "has_gametest=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_gametest=false" >> "$GITHUB_OUTPUT"
@@ -60,6 +60,7 @@ jobs:
 
       - name: Headless Server GameTest
         if: ${{ steps.meta.outputs.has_gametest == 'true' && (github.event_name != 'workflow_dispatch' || inputs.run_gametest) }}
+        timeout-minutes: 10
         env:
           JDK_JAVA_OPTIONS: -Darrays.requireDirectThaw=true
         run: ./gradlew runGameTest --stacktrace --no-daemon
